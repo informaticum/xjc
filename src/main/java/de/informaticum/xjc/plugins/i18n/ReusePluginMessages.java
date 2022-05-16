@@ -18,6 +18,7 @@ implements ResourceBundleEntry {
 
     /* C. Main Javadoc Contents and Javadoc Supply (@param, @throws, etc.) */
     PUBLIC_QNAMES_IMPLNOTE,
+    PUBLIC_QNAMES_COMMENT,
 
     ;
 
