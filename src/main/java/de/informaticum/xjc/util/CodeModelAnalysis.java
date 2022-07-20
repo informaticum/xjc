@@ -5,7 +5,9 @@ import static com.sun.codemodel.JExpr._null;
 import static com.sun.codemodel.JExpr._super;
 import static com.sun.codemodel.JExpr._this;
 import static com.sun.codemodel.JExpr.cast;
+import static de.informaticum.xjc.util.IterationUtil.iterableOf;
 import static de.informaticum.xjc.util.IterationUtil.streamOf;
+import static java.lang.String.format;
 import static java.lang.String.join;
 import static java.util.Arrays.stream;
 import static java.util.Collections.emptyList;
@@ -19,6 +21,7 @@ import static java.util.Collections.unmodifiableMap;
 import static java.util.Collections.unmodifiableNavigableSet;
 import static java.util.Collections.unmodifiableSet;
 import static java.util.Collections.unmodifiableSortedSet;
+import static java.util.List.of;
 import static java.util.stream.Collectors.toList;
 import static org.assertj.core.api.Assertions.assertThat;
 import java.io.StringWriter;
@@ -38,7 +41,9 @@ import java.util.Set;
 import java.util.SortedSet;
 import java.util.TreeSet;
 import java.util.function.Predicate;
+import javax.lang.model.SourceVersion;
 import com.sun.codemodel.JClass;
+import com.sun.codemodel.JCodeModel;
 import com.sun.codemodel.JCommentPart;
 import com.sun.codemodel.JDefinedClass;
 import com.sun.codemodel.JDocComment;
@@ -49,7 +54,9 @@ import com.sun.codemodel.JInvocation;
 import com.sun.codemodel.JMethod;
 import com.sun.codemodel.JMod;
 import com.sun.codemodel.JMods;
+import com.sun.codemodel.JPackage;
 import com.sun.codemodel.JType;
+import com.sun.codemodel.JTypeVar;
 import com.sun.codemodel.JVar;
 import jakarta.xml.bind.JAXBElement;
 
@@ -572,6 +579,152 @@ public enum CodeModelAnalysis {
 // TODO } else if (copy-factory-method (in some util class)?) {
         }
         return Optional.empty();
+    }
+
+    /**
+     * Inspects a specific {@linkplain JTypeVar type variable} within the scope of the given method. Such type variable may be declared directly at the method, or at the enclosing
+     * class, or at any outer class if nested.
+     *
+     * @param $scope
+     *            the scoping method
+     * @param stvn
+     *            the simple type variable name
+     * @return the specific type variable if it exists
+     * @throws IllegalArgumentException
+     *             if the given name is not a valid type identifier
+     */
+    public static final Optional<JTypeVar> getTypeVariable(final JMethod $scope, final String stvn)
+    throws IllegalArgumentException {
+        if (SourceVersion.isIdentifier(stvn)) {
+            if (!SourceVersion.isKeyword(stvn)) {
+                final var typeVars = stream($scope.typeParams());
+                final var lookup = typeVars.filter(tv -> tv.name().equals(stvn));
+                final var result = lookup.findFirst();
+                return result.or(() -> getTypeVariable(enclosingClass($scope), stvn));
+            } else {
+                throw new IllegalArgumentException(format("Illegaly, the given type variable name [%s] is a keyword in Java %s!", stvn, SourceVersion.latest()));
+            }
+        } else {
+            throw new IllegalArgumentException(format("Illegaly, the given type variable name [%s] is not a syntactically valid identifier (simple name) in Java %s!", stvn, SourceVersion.latest()));
+        }
+    }
+
+    /**
+     * Inspects a specific {@linkplain JTypeVar type variable} within the scope of the given class. Such type variable may be declared directly at the enclosing class, or at any
+     * outer class if nested.
+     *
+     * @param $Scope
+     *            the scoping class
+     * @param stvn
+     *            the simple type variable name
+     * @return the specific type variable if it exists
+     * @throws IllegalArgumentException
+     *             if the given name is not a valid type identifier
+     */
+    public static final Optional<JTypeVar> getTypeVariable(final JDefinedClass $Scope, final String stvn)
+    throws IllegalArgumentException {
+        if (SourceVersion.isIdentifier(stvn)) {
+            if (!SourceVersion.isKeyword(stvn)) {
+                final var typeVars = stream($Scope.typeParams());
+                final var lookup = typeVars.filter(tv -> tv.name().equals(stvn));
+                final var result = lookup.findFirst();
+                return result.or(() -> {
+                    final var $parent = $Scope.parentContainer();
+                    if ($parent.isClass()) {
+                        assertThat($parent).isInstanceOf(JDefinedClass.class);
+                        return getTypeVariable((JDefinedClass) $parent, stvn);
+                    } else {
+                        return Optional.empty();
+                    }
+                });
+            } else {
+                throw new IllegalArgumentException(format("Illegaly, the given type variable name [%s] is a keyword in Java %s!", stvn, SourceVersion.latest()));
+            }
+        } else {
+            throw new IllegalArgumentException(format("Illegaly, the given type variable name [%s] is not a syntactically valid identifier (simple name) in Java %s!", stvn, SourceVersion.latest()));
+        }
+    }
+
+    /**
+     * Inspects a specific {@linkplain JDefinedClass defined class} within the scope of the given code model. This method also finds nested classes.
+     *
+     * @param $model
+     *            the code model use for lookup
+     * @param fqcn
+     *            the fully qualified class name
+     * @return the according defined class
+     * @throws IllegalArgumentException
+     *             if the given name is not a syntactically valid qualified name
+     */
+    public static final Optional<JDefinedClass> getDefinedClass(final JCodeModel $model, final String fqcn)
+    throws IllegalArgumentException {
+        if (SourceVersion.isName(fqcn)) {
+            for (final var $package : iterableOf($model.packages())) {
+                final var prefix = $package.isUnnamed(/* a.k.a. is root package */) ? "" : $package.name() + ".";
+                if (fqcn.startsWith(prefix)) {
+                    final var hierarchySuffix = fqcn.substring(prefix.length());
+                    final var hierarchyNesting = hierarchySuffix.split("\\.");
+                    final var lookup = find($package, hierarchyNesting);
+                    if (lookup != null) {
+                        return Optional.of(lookup);
+                    }
+                }
+            }
+            return Optional.empty();
+        } else {
+            throw new IllegalArgumentException(format("Illegaly, the given FQCN [%s] is not a syntactically valid qualified name in Java %s!", fqcn, SourceVersion.latest()));
+        }
+    }
+
+    private static JDefinedClass find(final JPackage $package, final String[] hierarchyNesting) {
+        assert $package != null;
+        assert hierarchyNesting != null;
+        final var nesting = new ArrayList<>(of(hierarchyNesting));
+        if (nesting.isEmpty()) {
+            return null;
+        } else {
+            final var hit = $package._getClass(nesting.get(0));
+            if (hit == null) {
+                return null;
+            } else {
+                nesting.remove(0);
+                return find(hit, nesting);
+            }
+        }
+    }
+
+    private static JDefinedClass find(final JDefinedClass $Class, final List<String> hierarchyNesting) {
+        assert $Class != null;
+        assert hierarchyNesting != null;
+        if (hierarchyNesting.isEmpty()) {
+            return $Class;
+        } else {
+            final var hit = streamOf($Class.classes()).filter(c -> c.name().equals(hierarchyNesting.get(0))).findFirst();
+            if (hit.isPresent()) {
+                hierarchyNesting.remove(0);
+                return find(hit.get(), hierarchyNesting);
+            } else {
+                return null;
+            }
+        }
+    }
+
+    /**
+     * Inspects a specific {@linkplain JClass class} within the scope of the given code model. The return value is either (a) a currently {@linkplain JDefinedClass created class},
+     * or (b) an {@linkplain com.sun.codemodel.JCodeModel.JReferencedClass existing Java class} identified by the given FQCN, or (c) is {@linkplain com.sun.codemodel.JDirectClass
+     * unknown} to the current code generating process.
+     *
+     * @implNote This implementation is way better than {@link JCodeModel#_getClass(String)} because it can find nested classes
+     * @param $model
+     *            the code model use for lookup
+     * @param fqcn
+     *            the fully qualified class name
+     * @return the according class
+     * @throws IllegalArgumentException
+     *             if the given name is not a syntactically valid qualified name
+     */
+    public static final JClass getClass(final JCodeModel $model, final String fqcn) throws IllegalArgumentException {
+        return getDefinedClass($model, fqcn).map($Class -> (JClass) $Class).orElseGet(() -> $model.ref(fqcn));
     }
 
     /**
