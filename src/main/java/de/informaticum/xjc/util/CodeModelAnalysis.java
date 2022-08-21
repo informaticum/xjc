@@ -65,7 +65,7 @@ public enum CodeModelAnalysis {
     /*pkg*/ static final String JDOC_FIELD = "jdoc";
     /*pkg*/ static final String OUTER_FIELD = "outer";
 
-    private static final Class<?>[] DIAMOND = {};
+    private static final JClass[] DIAMOND = {};
 
     private static final String UNEXPECTED_MODIFICATION = "WTF! The long-time existing constructor/factory-method has been modified ;-(";
 
