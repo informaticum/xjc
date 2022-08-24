@@ -962,6 +962,18 @@ public enum CodeModelAnalysis {
     }
 
     /**
+     * I'm pretty sure, the {@code protected} modifier of {@link JMethod#owner()} is a bug! As an opposite example, {@link JType#owner()} is {@code public}, which is the very much
+     * better design decision. However, lets deal with this situation and provide a custom Getter.
+     * 
+     * @param $method
+     *            the method to analyse
+     * @return the owner code model object
+     */
+    public static final JCodeModel owner(final JMethod $method) {
+        return enclosingClass($method).owner(); 
+    }
+
+    /**
      * Reflectively inspects all exception classes currently thrown by the given {@linkplain JMethod method/constructor}.
      * 
      * @param $method
