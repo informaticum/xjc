@@ -1,6 +1,8 @@
 package de.informaticum.xjc.api;
 
+import static java.util.ResourceBundle.getBundle;
 import java.text.MessageFormat;
+import java.util.MissingResourceException;
 import java.util.ResourceBundle;
 
 /**
@@ -9,6 +11,23 @@ import java.util.ResourceBundle;
  * {@linkplain #text() without}. Further, the format pattern must follow the {@link MessageFormat} conventions.
  */
 public abstract interface ResourceBundleEntry {
+
+    /**
+     * Refers to {@link ResourceBundle#getBundle(String)} using the name of the given class with package name replacement (i.e., replaces package infix {@code .i18n.} by
+     * {@code .l10n.}).
+     *
+     * @param baseClass
+     *            the base name of the resource bundle, a fully qualified class name
+     * @exception NullPointerException
+     *                see {@link ResourceBundle#getBundle(String)}
+     * @exception MissingResourceException
+     *                see {@link ResourceBundle#getBundle(String)}
+     * @return a resource bundle for the given base name and the default locale
+     */
+    public static ResourceBundle defaultLocalisedBundleFor(final Class<? extends ResourceBundleEntry> baseClass)
+    throws NullPointerException, MissingResourceException {
+        return getBundle(baseClass.getName().replace(".i18n.", ".l10n."));
+    }
 
     /**
      * The name of this single entry, used when returning a formatted message (either {@linkplain #format(Object...) with parameters} or {@linkplain #text() without}). This method
