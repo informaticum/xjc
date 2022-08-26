@@ -1,6 +1,6 @@
 package de.informaticum.xjc.plugins.i18n;
 
-import static java.util.ResourceBundle.getBundle;
+import static de.informaticum.xjc.api.ResourceBundleEntry.defaultLocalisedBundleFor;
 import java.util.ResourceBundle;
 import de.informaticum.xjc.api.ResourceBundleEntry;
 
@@ -28,7 +28,7 @@ implements ResourceBundleEntry {
 
     ;
 
-    private static final ResourceBundle RB = getBundle(BoilerplatePluginMessages.class.getName().replace(".i18n.", ".l10n."));
+    private static final ResourceBundle RB = defaultLocalisedBundleFor(BoilerplatePluginMessages.class);
 
     @Override
     public final ResourceBundle bundle() {
