@@ -1,6 +1,7 @@
 package de.informaticum.xjc.api;
 
 import static java.util.Arrays.asList;
+import static java.util.Collections.emptyList;
 import static java.util.Objects.requireNonNull;
 import static org.assertj.core.api.Assertions.assertThat;
 import java.util.ArrayList;
@@ -24,14 +25,26 @@ implements XjcOption {
     private boolean activated;
 
     /**
-     * Creates a new {@linkplain #isActivated() inactive} instance, expecting a specific number of option arguments.
+     * Creates a new {@linkplain #isActivated() inactive} instance without any further option arguments.
+     *
+     * @param argument
+     *            the ID/the argument name of this XJC option (must be unique in the execution context)
+     * @param description
+     *            some short explanation of this XJC option
+     */
+    public CommandLineArgument(final String argument, final String description) {
+        this(argument, description, emptyList());
+    }
+
+    /**
+     * Creates a new {@linkplain #isActivated() inactive} instance, supporting any number of option arguments.
      *
      * @param argument
      *            the ID/the argument name of this XJC option (must be unique in the execution context)
      * @param description
      *            some short explanation of this XJC option
      * @param optionParameters
-     *            the names of all expected option arguments (if any)
+     *            the names of all expected option arguments
      */
     public CommandLineArgument(final String argument, final String description, final String... optionParameters) {
         this(argument, description, asList(optionParameters));
