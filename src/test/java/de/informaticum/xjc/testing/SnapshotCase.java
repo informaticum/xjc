@@ -83,17 +83,17 @@ public final class SnapshotCase {
      * a short label of the according bug. When fixing such a bug, the according entries must be removed (and the case must compile).
      */
     public static final Map<String, Set<String>> KNOWN_COMPILE_FAILURES = Map.ofEntries(
-        entry("mark-generated",                         Set.of("javax-generated compiler.err.doesnt.exist")),
-        entry("mark-generated-noDate",                  Set.of("javax-generated compiler.err.doesnt.exist")),
-        entry("all-plugins",                            Set.of("javax-generated compiler.err.doesnt.exist", "final-collection-fields/clone-of-final-fields compiler.err.cant.assign.val.to.var")),
-        entry("rootpackage-all-plugins",                Set.of("javax-generated compiler.err.doesnt.exist", "final-collection-fields/clone-of-final-fields compiler.err.cant.assign.val.to.var")),
-        entry("inheritedcollections-all-plugins",       Set.of("javax-generated compiler.err.doesnt.exist", "final-collection-fields/clone-of-final-fields compiler.err.cant.assign.val.to.var")),
-        entry("elementclasses-all-plugins",             Set.of("javax-generated compiler.err.doesnt.exist", "final-collection-fields/clone-of-final-fields compiler.err.cant.assign.val.to.var")),
+        entry("mark-generated",                         Set.of("javax-generated compiler.err.cant.resolve.location")),
+        entry("mark-generated-noDate",                  Set.of("javax-generated compiler.err.cant.resolve.location")),
+        entry("all-plugins",                            Set.of("javax-generated compiler.err.cant.resolve.location", "final-collection-fields/clone-of-final-fields compiler.err.cant.assign.val.to.var")),
+        entry("rootpackage-all-plugins",                Set.of("javax-generated compiler.err.cant.resolve.location", "final-collection-fields/clone-of-final-fields compiler.err.cant.assign.val.to.var")),
+        entry("inheritedcollections-all-plugins",       Set.of("javax-generated compiler.err.cant.resolve.location", "final-collection-fields/clone-of-final-fields compiler.err.cant.assign.val.to.var")),
+        entry("elementclasses-all-plugins",             Set.of("javax-generated compiler.err.cant.resolve.location", "final-collection-fields/clone-of-final-fields compiler.err.cant.assign.val.to.var")),
         entry("mark-generated-Xann",                    Set.of("duplicate-generated compiler.err.duplicate.annotation.missing.container")),
         entry("properties-final-fields",                Set.of("final-collection-fields compiler.err.var.not.initialized.in.default.constructor", "final-collection-fields compiler.err.cant.assign.val.to.var")),
         entry("globalbindings-properties-final-fields", Set.of("final-collection-fields compiler.err.cant.assign.val.to.var")),
         entry("properties-all-but-remove-setters",      Set.of("final-collection-fields compiler.err.cant.assign.val.to.var")),
-        entry("specialcases-all-plugins",               Set.of("javax-generated compiler.err.doesnt.exist", "clone-of-final-fields compiler.err.cant.assign.val.to.var")));
+        entry("specialcases-all-plugins",               Set.of("javax-generated compiler.err.cant.resolve.location", "clone-of-final-fields compiler.err.cant.assign.val.to.var")));
 
     /**
      * All golden-master test cases.
