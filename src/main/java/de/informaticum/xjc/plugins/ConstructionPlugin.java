@@ -278,9 +278,9 @@ extends AssignmentPlugin {
     }
 
     private final void addInterface(final ClassOutline clazz, final Class<?> interfaceClass) {
+        assertThat(interfaceClass).isInterface();
         final var $ImplClass = clazz.getImplClass();
         final var $InterfaceClass = this.reference(interfaceClass);
-        assertThat(interfaceClass).isInterface();
         if ($InterfaceClass.isAssignableFrom($ImplClass)) {
             LOG.warn(SKIP_INTERFACE, interfaceClass, fullNameOf(clazz));
         } else {
