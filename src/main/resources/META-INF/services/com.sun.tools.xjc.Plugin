@@ -1,5 +1,6 @@
 de.informaticum.xjc.plugins.BoilerplatePlugin
 de.informaticum.xjc.plugins.ConstructionPlugin
+de.informaticum.xjc.plugins.IncludeSourcesPlugin
 de.informaticum.xjc.plugins.PropertyPlugin
 de.informaticum.xjc.plugins.ReusePlugin
 de.informaticum.xjc.plugins.TracePlugin
