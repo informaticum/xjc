@@ -973,6 +973,17 @@ public enum CodeModelAnalysis {
     }
 
     /**
+     * As far as I can see a given {@link JMethod} does not tell about its enclosing package; Thus, this helper method reflectively inspects the package of the enclosing class.
+     * 
+     * @param $method
+     *            the method to analyse
+     * @return the enclosing package
+     */
+    public static final JPackage _package(final JMethod $method) {
+        return enclosingClass($method)._package(); 
+    }
+
+    /**
      * I'm pretty sure, the {@code protected} modifier of {@link JMethod#owner()} is a bug! As an opposite example, {@link JType#owner()} is {@code public}, which is the very much
      * better design decision. However, lets deal with this situation and provide a custom Getter.
      * 

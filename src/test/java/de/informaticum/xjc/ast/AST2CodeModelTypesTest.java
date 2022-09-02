@@ -1,0 +1,108 @@
+package de.informaticum.xjc.ast;
+
+import static com.sun.codemodel.ClassType.CLASS;
+import static com.sun.codemodel.ClassType.INTERFACE;
+import static de.informaticum.xjc.ast.AstWorker.ALL_AVAILABLE_RUNTIME_CLASSES;
+import static java.nio.file.Files.walkFileTree;
+import static java.util.Arrays.asList;
+import static org.assertj.core.api.Assertions.assertThat;
+import java.io.IOException;
+import java.nio.file.Path;
+import com.sun.codemodel.ClassType;
+import com.sun.codemodel.JCodeModel;
+import com.sun.codemodel.JDefinedClass;
+import de.informaticum.xjc.util.CodeModelAnalysis;
+import org.junit.BeforeClass;
+import org.junit.Test;
+import org.junit.runner.RunWith;
+import org.junit.runners.Parameterized;
+import org.junit.runners.Parameterized.Parameter;
+import org.junit.runners.Parameterized.Parameters;
+
+@RunWith(Parameterized.class)
+public class AST2CodeModelTypesTest {
+
+    @Parameters(name = "{0}")
+    public static Iterable<Object[]> data() {
+        return asList(new Object[][]{ //
+            {"de.informaticum.xjc.ast.foreign.String", CLASS}, //
+            {"de.informaticum.xjc.ast.foreign.Text", CLASS}, //
+            {"de.informaticum.xjc.ast.types.arrays.PrimitvesOneDimensionalArrays", CLASS}, //
+            {"de.informaticum.xjc.ast.types.arrays.PrimitvesTwoDimensionalArrays", CLASS}, //
+            {"de.informaticum.xjc.ast.types.generics.CWithTypeParameters", CLASS}, //
+            {"de.informaticum.xjc.ast.types.generics.CWithTypeParameters.Nested", CLASS}, //
+            {"de.informaticum.xjc.ast.types.overrides.ReturnByJavaLangFQCN", CLASS}, //
+            {"de.informaticum.xjc.ast.types.overrides.ReturnByJavaLangImport", CLASS}, //
+            {"de.informaticum.xjc.ast.types.overrides.ReturnByMethodTypeParameter", CLASS}, //
+            {"de.informaticum.xjc.ast.types.overrides.ReturnByNested", CLASS}, //
+            {"de.informaticum.xjc.ast.types.overrides.ReturnByNested.String", INTERFACE}, //
+            {"de.informaticum.xjc.ast.types.overrides.ReturnByPackageFQCN", CLASS}, //
+            {"de.informaticum.xjc.ast.types.overrides.ReturnByPackageImplicit", CLASS}, //
+            {"de.informaticum.xjc.ast.types.overrides.ReturnByPackageImport", CLASS}, //
+            {"de.informaticum.xjc.ast.types.overrides.ReturnByTypeParameter", CLASS}, //
+            {"de.informaticum.xjc.ast.types.overrides.String", CLASS}, //
+            {"de.informaticum.xjc.ast.types.primitives.Primitives", CLASS}, //
+            {"de.informaticum.xjc.ast.types.straight.Foo", CLASS}, //
+            {"de.informaticum.xjc.ast.types.straight.MissingByFQCN", CLASS}, //
+            {"de.informaticum.xjc.ast.types.straight.MissingByImport", CLASS}, //
+            {"de.informaticum.xjc.ast.types.straight.RefererByFQCN", CLASS}, //
+            {"de.informaticum.xjc.ast.types.straight.RefererByImport", CLASS}, //
+            {"de.informaticum.xjc.ast.types.voids.Voids", CLASS}, //
+        });
+    }
+
+    private static JCodeModel model = new JCodeModel();
+
+    @BeforeClass
+    public static void parseSourceFolder()
+    throws IOException {
+        final var root = Path.of("./src/test/jp2cm");
+
+        final var ast2skeleton = new AST2CodeModelSkeleton();
+        final var skeletonWorker = new AstWorker(cu -> ast2skeleton.visit(cu, model.rootPackage()));
+        walkFileTree(root, skeletonWorker);
+
+        final var ast2stub = new AST2CodeModelStub();
+        final var stubWorker = new AstWorker(root, ALL_AVAILABLE_RUNTIME_CLASSES, cu -> ast2stub.visit(cu, model.rootPackage()));
+        walkFileTree(root, stubWorker);
+    }
+
+    @Parameter(0)
+    public String fqcn;
+
+    @Parameter(1)
+    public ClassType typeOfBaseClass;
+
+    @Test
+    public void testExistence() {
+        final var $class = CodeModelAnalysis.getClass(model, this.fqcn);
+        assertThat($class).isNotNull();
+    }
+
+    @Test
+    public void testJClass()
+    throws Exception {
+        final var $class = CodeModelAnalysis.getClass(model, this.fqcn);
+        assertThat($class).isNotNull();
+        assertThat($class).isInstanceOf(JDefinedClass.class);
+    }
+
+    @Test
+    public void testBaseClassType()
+    throws Exception {
+        final var $class = CodeModelAnalysis.getClass(model, this.fqcn);
+        assertThat($class).isNotNull();
+        assertThat($class).isInstanceOf(JDefinedClass.class);
+        assertThat(((JDefinedClass) $class).getClassType()).isEqualTo(this.typeOfBaseClass);
+    }
+
+    @Test
+    public void testMarkerAnnotation() {
+        final var $class = CodeModelAnalysis.getClass(model, this.fqcn);
+        assertThat($class).isNotNull();
+        assertThat($class).isInstanceOf(JDefinedClass.class);
+        final var marker = new SkeletalMarker(){};
+        assertThat(marker.findSkeletonMarker((JDefinedClass) $class)).isPresent();
+    }
+
+}
