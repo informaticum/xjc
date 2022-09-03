@@ -15,6 +15,16 @@ implements ResourceBundleEntry {
     /* B. Description of the XJC Plugin's Options */
     ADOPT_GENERATED_DESCRIPTION,
 
+    /**
+     * The description of the XJC option {@code -noDate}.
+     */
+    ADOPT_GENERATED_NODATE_DESCRIPTION,
+
+    /**
+     * The description of the XJC option {@code -Xann}.
+     */
+    ADOPT_GENERATED_CLASS_DESCRIPTION,
+
     /* C. Main Javadoc Contents and Javadoc Supply (@param, @throws, etc.) */
 
     ;

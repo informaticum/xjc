@@ -2,6 +2,9 @@ package de.informaticum.xjc.plugins;
 
 import static com.sun.codemodel.JExpr.direct;
 import static com.sun.codemodel.JExpr.lit;
+import static de.informaticum.xjc.plugins.i18n.AdoptAnnotationsPluginMessages.ADOPT_GENERATED_CLASS_DESCRIPTION;
+import static de.informaticum.xjc.plugins.i18n.AdoptAnnotationsPluginMessages.ADOPT_GENERATED_DESCRIPTION;
+import static de.informaticum.xjc.plugins.i18n.AdoptAnnotationsPluginMessages.ADOPT_GENERATED_NODATE_DESCRIPTION;
 import static de.informaticum.xjc.util.CodeModelAnalysis.render;
 import static de.informaticum.xjc.util.CodeRetrofit.copyAnnotation;
 import static java.time.ZonedDateTime.now;
@@ -44,19 +47,19 @@ extends BasePlugin {
     /**
      * The option name of the origin {@code Generated}-plug-in: {@link com.sun.tools.xjc.addon.at_generated.PluginImpl#getOptionName()}.
      */
-    protected static final CommandLineArgument ADOPT_GENERATED = new CommandLineArgument("mark-generated", "mark the generated code as @" + JAVAX_ANNOTATION_GENERATED);
+    protected static final CommandLineArgument ADOPT_GENERATED = new CommandLineArgument("mark-generated", ADOPT_GENERATED_DESCRIPTION.format(JAVAX_ANNOTATION_GENERATED));
 
     /**
      * The additional argument of the origin {@code Generated}-plug-in to decide whether or not to include a date field:
      * {@link com.sun.tools.xjc.addon.at_generated.PluginImpl#getUsage()}.
      */
-    protected static final CommandLineArgument ADOPT_GENERATED_NODATE = new CommandLineArgument("noDate", "do not add date");
+    protected static final CommandLineArgument ADOPT_GENERATED_NODATE = new CommandLineArgument("noDate", ADOPT_GENERATED_NODATE_DESCRIPTION.text());
 
     /**
      * The additional argument of the origin {@code Generated}-plug-in to specify an alternate {@code Generated} annotation class:
      * {@link com.sun.tools.xjc.addon.at_generated.PluginImpl#getUsage()}.
      */
-    protected static final CommandLineArgument ADOPT_GENERATED_CLASS = new CommandLineArgument("Xann", "generate <annotation> instead of @" + JAVAX_ANNOTATION_GENERATED, "annotation");
+    protected static final CommandLineArgument ADOPT_GENERATED_CLASS = new CommandLineArgument("Xann", ADOPT_GENERATED_CLASS_DESCRIPTION.format("annotation", JAVAX_ANNOTATION_GENERATED), "annotation");
 
     /**
      * If there is no template date, this singleton timestamp will be used.
