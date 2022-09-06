@@ -62,6 +62,14 @@ implements InitialisedOutline, InitialisedOptions, InitialisedErrorHandler {
     /**
      * @see #sayHi() 1. say hi
      * @see #run() 2. execute the specific add-on's implementation
+     * @implNote Any catched {@link SAXParseException} will be logged but will not be send to the {@link #errorHandler() error handler}. This is because the source of such
+     *           exception is expected to report this error immediately. (At the end the catched exception will be rethrown.)
+     * @implNote Any catched {@link Exception} will be logged, will be wrapped within a new {@link SAXParseException}, and will
+     *           {@linkplain ErrorHandler#fatalError(SAXParseException) be send} to the {@link #errorHandler() error handler}. (At the end this new {@link SAXParseException}
+     *           exception will be rethrown.)
+     * @implNote Any catched {@link AssertionError} will be logged, will be wrapped within a new {@link RuntimeException} that is wrapped within a new {@link SAXParseException},
+     *           and will {@linkplain ErrorHandler#fatalError(SAXParseException) be send} to the {@link #errorHandler() error handler}. (At the end this new
+     *           {@link SAXParseException} exception will be rethrown.)
      */
     @Override
     public final boolean run(final Outline outline, final Options options, final ErrorHandler errorHandler)
@@ -73,19 +81,19 @@ implements InitialisedOutline, InitialisedOptions, InitialisedErrorHandler {
             this.currentErrorHandler = errorHandler;
             this.sayHi();
             return this.run();
-        } catch (final SAXException any) {
-            LOG.error("Plugin cannot recover from error.", any);
-            throw any;
-        } catch (final RuntimeException any) {
-            LOG.error("Plugin cannot recover from error.", any);
-            try { errorHandler.fatalError(new SAXParseException(any.getMessage(), null, any)); }
-            catch (final RuntimeException ignore) { any.addSuppressed(ignore); }
-            throw any;
+        } catch (final SAXParseException nonRecoverableError) {
+            LOG.error("Plugin cannot recover from error.", nonRecoverableError);
+            throw nonRecoverableError;
         } catch (final Exception any) {
             LOG.error("Plugin cannot recover from error.", any);
-            try { errorHandler.fatalError(new SAXParseException(any.getMessage(), null, any)); }
-            catch (final RuntimeException ignore) { any.addSuppressed(ignore); }
-            throw new RuntimeException(any.getMessage(), any);
+            final var nonRecoverableError = new SAXParseException(any.getMessage(), null, any);
+            errorHandler.fatalError(nonRecoverableError);
+            throw nonRecoverableError;
+        } catch (final AssertionError any) {
+            LOG.error("Plugin cannot recover from unexpected situation.", any);
+            final var nonRecoverableError = new SAXParseException(any.getMessage(), null, new RuntimeException(any));
+            errorHandler.fatalError(nonRecoverableError);
+            throw nonRecoverableError;
         }
     }
 
