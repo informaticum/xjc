@@ -766,7 +766,7 @@ extends AssignmentPlugin {
         $factoryLookup.ifPresent($factory -> {
             LOG.info(REMOVE_FACTORY, $ObjectFactory.fullName(), $factory.name());
             $ObjectFactory.methods().remove($factory);
-            assertThat(getMethod($ObjectFactory, guessFactoryName(clazz))).isNull();
+            assertThat(getMethod($ObjectFactory, guessFactoryName(clazz))).isEmpty();
         });
     }
 
