@@ -59,6 +59,8 @@ import static de.informaticum.xjc.util.OutlineAnalysis.isOptional;
 import static de.informaticum.xjc.util.OutlineAnalysis.javadocNameOf;
 import static java.util.Arrays.asList;
 import static java.util.function.Predicate.not;
+import static java.util.stream.Collectors.toList;
+import static java.util.stream.Stream.concat;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.slf4j.LoggerFactory.getLogger;
 import java.util.AbstractMap.SimpleImmutableEntry;
@@ -117,7 +119,7 @@ extends AssignmentPlugin {
         final var args = asList(PRIVATE_FIELDS, FINAL_FIELDS,                                          // field options
                                 STRAIGHT_GETTERS, OPTIONAL_GETTERS, OPTIONAL_ORDEFAULT, FINAL_GETTERS, // getter options
                                 COLLECTION_SETTERS, FINAL_SETTERS, REMOVE_SETTERS);                    // setter options
-        return new ArrayList<>(super.getPluginArguments()){{this.addAll(args);}};
+        return concat(super.getPluginArguments().stream(), args.stream()).collect(toList());
     }
 
     @Override

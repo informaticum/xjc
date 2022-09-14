@@ -127,10 +127,11 @@ import static de.informaticum.xjc.util.OutlineAnalysis.superAndGeneratedProperti
 import static java.lang.String.format;
 import static java.util.Arrays.asList;
 import static java.util.function.Predicate.not;
+import static java.util.stream.Collectors.toList;
+import static java.util.stream.Stream.concat;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.slf4j.LoggerFactory.getLogger;
 import java.util.AbstractMap.SimpleImmutableEntry;
-import java.util.ArrayList;
 import java.util.List;
 import java.util.Map.Entry;
 import java.util.Optional;
@@ -227,7 +228,7 @@ extends AssignmentPlugin {
                                 GENERATE_CLONE,                                                        // clone options
                                 GENERATE_BUILDER, GENERATE_FACTORY_WITHER, GENERATE_ADDITIONAL_WITHER, // builder/factory method options
                                 HIDE_DEFAULT_FACTORIES, REMOVE_DEFAULT_FACTORIES);                     // ObjectFactory options
-        return new ArrayList<>(super.getPluginArguments()){{this.addAll(args);}};
+        return concat(super.getPluginArguments().stream(), args.stream()).collect(toList());
     }
 
     @Override
