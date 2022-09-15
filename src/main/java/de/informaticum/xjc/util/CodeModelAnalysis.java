@@ -815,6 +815,7 @@ public enum CodeModelAnalysis {
      *            the method/constructor to analyse
      * @return set of all exception types thrown by the given method/constructor
      */
+    @SuppressWarnings("unchecked")
     public static final Set<JClass> allThrows(final JMethod $method) {
         try {
             final var internalThrowsSet = JMethod.class.getDeclaredMethod(GETTHROWS_METHOD);
@@ -867,6 +868,7 @@ public enum CodeModelAnalysis {
      *            the method to analyse
      * @return the current {@code @param} map
      */
+    @SuppressWarnings("unchecked")
     public static final Map<String, JCommentPart> allJavadocParams(final JMethod $method) {
         final var javadoc = currentJavadoc($method);
         if (javadoc.isPresent()) {
@@ -891,6 +893,7 @@ public enum CodeModelAnalysis {
      *            the method to analyse
      * @return the current {@code @throws} map
      */
+    @SuppressWarnings("unchecked")
     public static final Map<JClass,JCommentPart> allJavadocThrows(final JMethod $method) {
         final var javadoc = currentJavadoc($method);
         if (javadoc.isPresent()) {
