@@ -195,6 +195,7 @@ public enum CodeRetrofit {
      *            the target to annotate
      * @return the attached/copied annotation
      */
+    @SuppressWarnings("unchecked")
     public static final JAnnotationUse copyAnnotation(final JAnnotationUse $annotation, final JAnnotatable $target) {
         final var $copy = $target.annotate($annotation.getAnnotationClass());
         $copy.getAnnotationMembers(); // initialises the internal field
