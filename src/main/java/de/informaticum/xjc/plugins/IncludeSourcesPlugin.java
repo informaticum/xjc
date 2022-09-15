@@ -38,7 +38,7 @@ extends BasePlugin {
     private static final String UNMARK_AST2CM_STUBS = "Unmark each skeletal code-model class.";
 
     private static final String OPTION_NAME = "informaticum-xjc-sources";
-    private final CommandLineArgument optionSourcesRootFolder = new CommandLineArgument("sources-folder", SOURCES_ROOT_FOLDER_DESCRIPTION.text(), "path");
+    private final CommandLineArgument optionSourcesRootFolder = new CommandLineArgument("sources-folder", SOURCES_ROOT_FOLDER_DESCRIPTION.format("path"), "path");
 
     /**
      * Creates a new instance of this XJC plug-in.
