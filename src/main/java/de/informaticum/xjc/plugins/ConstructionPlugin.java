@@ -206,7 +206,7 @@ extends AssignmentPlugin {
     /**
      * To be used as parameter for {@link CodeModelAnalysis#cloneExpressionFor(JType, JExpression, boolean)}: allows subsequent collection modification.
      */
-    private static final boolean WITH_MODIFIABLE_COLLECTION = false;
+    private static final boolean WITH_MODIFIABLE_COLLECTION = !WITH_UNMODIFIABLE_COLLECTION;
 
     /**
      * To be used as parameter for {@link #accordingAssignment(Entry, JMethod, JExpression, Optional, JExpression)} and
