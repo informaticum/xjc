@@ -160,7 +160,6 @@ extends AssignmentPlugin {
     private static final String SKIP_CONSTRUCTOR = "Skip creation of {} constructor for [{}] because {}.";
     private static final String BECAUSE_CONSTRUCTOR_ALREADY_EXISTS = "such constructor (coincidentally?) already exists";
     private static final String HIDE_CONSTRUCTOR = "Hide {} constructor of [{}].";
-    private static final String SKIP_HIDING_OF_MISSING = "Skip hiding of {} constructor for [{}] because such constructor does not exist.";
     private static final String SKIP_HIDING_OF_SIMILAR = "Skip hiding of {} constructor for [{}] because it is similar to the {} constructor.";
     private static final String ABORT_HIDING_OF = "Abort hiding of {} constructor for [{}] because {}.";
     private static final String BECAUSE_NO_ALTERNATIVE_EXISTS = "there is no alternative to create an instance";
