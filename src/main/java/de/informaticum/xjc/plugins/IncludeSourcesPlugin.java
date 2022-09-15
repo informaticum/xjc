@@ -35,7 +35,7 @@ extends BasePlugin {
     private static final String UNMARK_AST2CM_STUBS = "Unmark each skeletal code-model class.";
 
     private static final String OPTION_NAME = "informaticum-xjc-sources";
-    private static final CommandLineArgument SOURCES_ROOT_FOLDER = new CommandLineArgument("sources-folder", SOURCES_ROOT_FOLDER_DESCRIPTION.text(), "path");
+    private static final CommandLineArgument SOURCES_ROOT_FOLDER = new CommandLineArgument("sources-folder", SOURCES_ROOT_FOLDER_DESCRIPTION.format("path"), "path");
 
     @Override
     public final Entry<String, String> getOptionEntry() {
