@@ -7,6 +7,7 @@ import static de.informaticum.xjc.util.Assertions.fail;
 import static java.nio.file.Files.walkFileTree;
 import static java.util.Arrays.asList;
 import static org.slf4j.LoggerFactory.getLogger;
+import java.io.IOException;
 import java.nio.file.Path;
 import java.util.AbstractMap.SimpleImmutableEntry;
 import java.util.List;
@@ -72,21 +73,36 @@ extends BasePlugin {
                 fail(() -> "The path [" + sourcesDirectory.toAbsolutePath() + "] must be readable.");
             } else {
                 LOG.info(RUN_PARSING, sourcesDirectory);
-                LOG.debug(CREATE_AST2CM_SKELETONS);
-                final var ast2skeleton = new AST2CodeModelSkeleton();
-                final var skeletonWorker = new AstWorker(cu -> ast2skeleton.visit(cu, this.codeModel().rootPackage()));
-                walkFileTree(sourcesDirectory, skeletonWorker);
-                LOG.debug(CREATE_AST2CM_STUBS);
-                final var ast2stub = new AST2CodeModelStub();
-                final var stubWorker = new AstWorker(sourcesDirectory, ALL_AVAILABLE_RUNTIME_CLASSES, cu -> ast2stub.visit(cu, this.codeModel().rootPackage()));
-                walkFileTree(sourcesDirectory, stubWorker);
-                LOG.debug(UNMARK_AST2CM_STUBS);
-                final var ast2unmarker = new AST2CodeModelUnmarker();
-                final var unmarkerWorker = new AstWorker(cu -> ast2unmarker.visit(cu, this.codeModel().rootPackage()));
-                walkFileTree(sourcesDirectory, unmarkerWorker);
+                this.createSkeletons(sourcesDirectory);
+                this.createStubs(sourcesDirectory);
+                this.unmarkSkeletons(sourcesDirectory);
             }
         }
         return true;
+    }
+
+    private final void createSkeletons(final Path sourcesDirectory)
+    throws IOException {
+        LOG.debug(CREATE_AST2CM_SKELETONS);
+        final var ast2skeleton = new AST2CodeModelSkeleton();
+        final var skeletonWorker = new AstWorker(cu -> ast2skeleton.visit(cu, this.codeModel().rootPackage()));
+        walkFileTree(sourcesDirectory, skeletonWorker);
+    }
+
+    private final void createStubs(final Path sourcesDirectory)
+    throws IOException {
+        LOG.debug(CREATE_AST2CM_STUBS);
+        final var ast2stub = new AST2CodeModelStub();
+        final var stubWorker = new AstWorker(sourcesDirectory, ALL_AVAILABLE_RUNTIME_CLASSES, cu -> ast2stub.visit(cu, this.codeModel().rootPackage()));
+        walkFileTree(sourcesDirectory, stubWorker);
+    }
+
+    private final void unmarkSkeletons(final Path sourcesDirectory)
+    throws IOException {
+        LOG.debug(UNMARK_AST2CM_STUBS);
+        final var ast2unmarker = new AST2CodeModelUnmarker();
+        final var unmarkerWorker = new AstWorker(cu -> ast2unmarker.visit(cu, this.codeModel().rootPackage()));
+        walkFileTree(sourcesDirectory, unmarkerWorker);
     }
 
 }
