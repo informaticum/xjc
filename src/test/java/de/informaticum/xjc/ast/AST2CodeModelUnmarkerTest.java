@@ -40,7 +40,7 @@ public class AST2CodeModelUnmarkerTest {
         walkFileTree(root, stubWorker);
 
         final var ast2unmarker = new AST2CodeModelUnmarker();
-        final var unmarkerWorker = new AstWorker(root, ALL_AVAILABLE_RUNTIME_CLASSES, cu -> ast2unmarker.visit(cu, model.rootPackage()));
+        final var unmarkerWorker = new AstWorker(cu -> ast2unmarker.visit(cu, model.rootPackage()));
         walkFileTree(root, unmarkerWorker);
     }
 

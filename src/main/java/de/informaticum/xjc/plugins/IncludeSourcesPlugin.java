@@ -82,7 +82,7 @@ extends BasePlugin {
                 walkFileTree(sourcesDirectory, stubWorker);
                 LOG.debug(UNMARK_AST2CM_STUBS);
                 final var ast2unmarker = new AST2CodeModelUnmarker();
-                final var unmarkerWorker = new AstWorker(sourcesDirectory, ALL_AVAILABLE_RUNTIME_CLASSES, cu -> ast2unmarker.visit(cu, this.codeModel().rootPackage()));
+                final var unmarkerWorker = new AstWorker(cu -> ast2unmarker.visit(cu, this.codeModel().rootPackage()));
                 walkFileTree(sourcesDirectory, unmarkerWorker);
             }
         }
