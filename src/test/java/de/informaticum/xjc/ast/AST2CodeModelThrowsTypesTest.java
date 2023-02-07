@@ -17,6 +17,10 @@ import org.junit.runners.Parameterized;
 import org.junit.runners.Parameterized.Parameter;
 import org.junit.runners.Parameterized.Parameters;
 
+/**
+ * No need to test {@code Exception[]} (arrays of Exception) or generic exception types, because
+ * <a href="https://docs.oracle.com/javase/tutorial/java/generics/restrictions.html#cannotCatch">Java does not support generic sub-types of Throwable</a>.
+ */
 @RunWith(Parameterized.class)
 public class AST2CodeModelThrowsTypesTest {
 
