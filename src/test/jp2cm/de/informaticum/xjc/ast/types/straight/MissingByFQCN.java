@@ -7,9 +7,9 @@ public abstract class MissingByFQCN<X, Y extends de.informaticum.xjc.ast.missing
 extends de.informaticum.xjc.ast.missing.CType<Y>
 implements de.informaticum.xjc.ast.missing.IType<Y>, BiFunction<X, Y, Supplier<? extends Z>> {
 
-    public abstract de.informaticum.xjc.ast.missing.Text[][] someText();
+    public abstract de.informaticum.xjc.ast.missing.Text[][] someText() throws de.informaticum.xjc.ast.missing.Failure;
 
-    public abstract de.informaticum.xjc.ast.missing.String someString();
+    public abstract de.informaticum.xjc.ast.missing.String someString() throws de.informaticum.xjc.ast.missing.Exception;
 
     public abstract de.informaticum.xjc.ast.missing.Foo someFoo();
 
