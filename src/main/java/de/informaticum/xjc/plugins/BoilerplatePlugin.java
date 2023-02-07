@@ -176,13 +176,18 @@ extends AdoptAnnotationsPlugin {
                 assertThat($field.type().elementType().isPrimitive()).isFalse();
                 $hashCodeArgs.arg($Arrays.staticInvoke("deepHashCode").arg($this.ref($field)));
             } else {
-                // collect this non-primitive field as an argument for subsequent Objects#hash(Object...) in any other case
+                // collect this non-primitive field as an argument for subsequent Arrays#hashCode(Object[]) in any other case
                 $straightHashFields.arg($this.ref($field));
             }
         }
-        if ($straightHashFields.listArgs().length > 0) {
-            // invoke Objects#hash(Object...) calculation for non-primitive fields
-            $hashCodeArgs.arg($Objects.staticInvoke("hash").arg($straightHashFields));
+        if ($straightHashFields.listArgs().length == 0) {
+            // if there is no non-primitive field, add nothing
+        } else if ($straightHashFields.listArgs().length == 1) {
+            // invoke/add Objects#hashCode(Object) calculation for single non-primitive fields
+            $hashCodeArgs.arg($Objects.staticInvoke("hashCode").arg($straightHashFields.listArgs()[0]));
+        } else if ($straightHashFields.listArgs().length > 0) {
+            // invoke/add Arrays#hashCode(Object[]) calculation for multiple non-primitive fields
+            $hashCodeArgs.arg($Arrays.staticInvoke("hashCode").arg($straightHashFields));
         }
         if ($hashCodeArgs.listArgs().length == 0) {
             // if there is no hashCode argument at all, calculate the class' hashCode
