@@ -4,8 +4,8 @@ import java.lang.String;
 
 public abstract class ReturnByPackageFQCN {
 
-    public abstract de.informaticum.xjc.ast.types.overrides.String foo();
+    public abstract de.informaticum.xjc.ast.types.overrides.String foo() throws de.informaticum.xjc.ast.types.overrides.Exception;
 
-    public abstract <String> de.informaticum.xjc.ast.types.overrides.String bar();
+    public abstract <String, Exception> de.informaticum.xjc.ast.types.overrides.String bar() throws de.informaticum.xjc.ast.types.overrides.Exception;
 
 }
