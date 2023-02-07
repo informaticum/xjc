@@ -50,7 +50,7 @@ extends BasePlugin {
 
     @Override
     protected final boolean prepareRun()
-    throws SAXException, Exception {
+    throws IOException {
         if (SOURCES_ROOT_FOLDER.isActivated()) {
             final var sourcesDirectory = Path.of(SOURCES_ROOT_FOLDER.getParameterValues().get(0));
             if (!sourcesDirectory.toFile().exists()) {
