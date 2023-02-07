@@ -20,7 +20,6 @@ import de.informaticum.xjc.ast.AST2CodeModelStub;
 import de.informaticum.xjc.ast.AST2CodeModelUnmarker;
 import de.informaticum.xjc.ast.AstWorker;
 import org.slf4j.Logger;
-import org.xml.sax.SAXException;
 
 /**
  * Specific {@linkplain com.sun.tools.xjc.Plugin XJC plug-in} to include further Java sources, i.e., to provide their types within the code model.
@@ -59,7 +58,7 @@ extends BasePlugin {
 
     @Override
     protected final boolean prepareRun()
-    throws SAXException, Exception {
+    throws IOException {
         if (this.optionSourcesRootFolder.isActivated()) {
             final var sourcesDirectory = Path.of(this.optionSourcesRootFolder.getParameterValues().get(0));
             if (!sourcesDirectory.toFile().exists()) {
