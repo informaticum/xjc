@@ -64,7 +64,7 @@ public class CodeModelAnalysisTest {
     throws Exception {
         final var $model = new JCodeModel();
         final var $package = $model._package("my.namespace");
-        $package._class(PUBLIC, "Colors", ENUM);
+        final var $Colors = $package._class(PUBLIC, "Colors", ENUM);
         final var $class = CodeModelAnalysis.getClass($model, "my.namespace.Colors");
         assertThat($class).isInstanceOf(JDefinedClass.class);
     }
@@ -74,8 +74,8 @@ public class CodeModelAnalysisTest {
     throws Exception {
         final var $model = new JCodeModel();
         final var $package = $model._package("my.namespace");
-        final var $Class = $package._class(PUBLIC, "Colors", ENUM);
-        $Class._class(PUBLIC | JMod.STATIC, "Shapes", ENUM);
+        final var $Colors = $package._class(PUBLIC, "Colors", ENUM);
+        final var $Shapes = $Colors._class(PUBLIC | JMod.STATIC, "Shapes", ENUM);
         final var $class = CodeModelAnalysis.getClass($model, "my.namespace.Colors.Shapes");
         assertThat($class).isInstanceOf(JDefinedClass.class);
     }
@@ -85,7 +85,7 @@ public class CodeModelAnalysisTest {
     throws Exception {
         final var $model = new JCodeModel();
         final var $package = $model.rootPackage();
-        $package._class(PUBLIC, "Colors", ENUM);
+        final var $Colors = $package._class(PUBLIC, "Colors", ENUM);
         final var $class = CodeModelAnalysis.getClass($model, "Colors");
         assertThat($class).isInstanceOf(JDefinedClass.class);
     }
@@ -95,8 +95,8 @@ public class CodeModelAnalysisTest {
     throws Exception {
         final var $model = new JCodeModel();
         final var $package = $model.rootPackage();
-        final var $Class = $package._class(PUBLIC, "Colors", ENUM);
-        $Class._class(PUBLIC | JMod.STATIC, "Shapes", ENUM);
+        final var $Colors = $package._class(PUBLIC, "Colors", ENUM);
+        final var $Shapes = $Colors._class(PUBLIC | JMod.STATIC, "Shapes", ENUM);
         final var $class = CodeModelAnalysis.getClass($model, "Colors.Shapes");
         assertThat($class).isInstanceOf(JDefinedClass.class);
     }
