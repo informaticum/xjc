@@ -134,6 +134,16 @@
       <artifactId>jaxb-runtime</artifactId>
       <scope>provided</scope>
     </dependency>
+    <dependency>
+      <!--
+       ! Compiling the generated code within the tests requires an annotation API (e.g., for the @Generated annotation of
+       ! XJC's "-mark-generated" option), since it is no part of Java any longer. Its version 1.3, managed by the CXF BOM, still
+       ! uses the package "javax.annotation".
+       !-->
+      <groupId>jakarta.annotation</groupId>
+      <artifactId>jakarta.annotation-api</artifactId>
+      <scope>test</scope>
+    </dependency>
   </dependencies>
 
   <profiles>
@@ -262,6 +272,7 @@
             <!-- Required at test runtime only (by XJC itself), thus invisible for the bytecode analysis. -->
             <usedDependency>jakarta.activation:jakarta.activation-api</usedDependency>
             <usedDependency>org.glassfish.jaxb:jaxb-runtime</usedDependency>
+            <usedDependency>jakarta.annotation:jakarta.annotation-api</usedDependency>
           </usedDependencies>
         </configuration>
         <executions>

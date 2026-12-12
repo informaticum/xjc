@@ -1,8 +1,12 @@
 package de.informaticum.xjc.plugins;
 
 import static java.util.stream.Collectors.toList;
+import static java.util.stream.Collectors.toSet;
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.catchThrowableOfType;
+import static org.assertj.core.api.Assumptions.assumeThat;
 import java.util.Collection;
+import java.util.regex.Pattern;
 import org.junit.Test;
 import org.junit.runner.RunWith;
 import org.junit.runners.Parameterized;
@@ -20,6 +24,8 @@ import de.informaticum.xjc.testing.SnapshotCase;
 @RunWith(Parameterized.class)
 public class PluginSnapshotTest {
 
+    private static final Pattern DIAGNOSTIC_CODE = Pattern.compile("\\[(compiler\\.err\\.[^\\]]+)\\]");
+
     @Parameters(name = "{0}")
     public static Collection<Object[]> cases() {
         return SnapshotCase.ALL.stream().map(c -> new Object[] { c }).collect(toList());
@@ -32,6 +38,26 @@ public class PluginSnapshotTest {
     public void testGeneratedCodeMatchesApprovedSnapshot() {
         final var result = this.snapshotCase.run();
         Snapshot.assertMatches(this.snapshotCase.name(), Snapshot.render(this.snapshotCase.name(), this.snapshotCase.schemas(), this.snapshotCase.arguments(), result));
+    }
+
+    @Test
+    public void testGeneratedCodeCompiles()
+    throws Exception {
+        final var result = this.snapshotCase.run();
+        assumeThat(result.isSuccessful()).as("XJC run of case '%s' is successful (otherwise see the according proof test)", this.snapshotCase.name()).isTrue();
+        final var knownFailure = SnapshotCase.KNOWN_COMPILE_FAILURES.get(this.snapshotCase.name());
+        if (knownFailure == null) {
+            try (final var compiled = result.compile()) {
+                assertThat(compiled).isNotNull();
+            }
+        } else {
+            // proof of the known bug(s): exactly the expected compiler errors must occur (see SnapshotCase#KNOWN_COMPILE_FAILURES)
+            final var failure = catchThrowableOfType(result::compile, AssertionError.class);
+            assertThat(failure).as("case '%s' is expected to fail compilation because of %s", this.snapshotCase.name(), knownFailure).isNotNull();
+            final var expectedCodes = knownFailure.stream().map(k -> k.substring(k.indexOf(' ') + 1)).collect(toSet());
+            final var actualCodes = DIAGNOSTIC_CODE.matcher(failure.getMessage()).results().map(m -> m.group(1)).collect(toSet());
+            assertThat(actualCodes).as("compiler errors of case '%s'", this.snapshotCase.name()).isEqualTo(expectedCodes);
+        }
     }
 
     @Test

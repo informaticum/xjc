@@ -21,6 +21,7 @@ import java.util.List;
 import java.util.SortedMap;
 import java.util.TreeMap;
 import java.util.stream.Stream;
+import javax.tools.Diagnostic;
 import javax.tools.DiagnosticCollector;
 import javax.tools.JavaFileObject;
 import javax.tools.ToolProvider;
@@ -296,7 +297,8 @@ public final class XjcRunner {
          *
          * @return the compiled classes; to be closed after usage (removes the temporary directories)
          * @throws AssertionError
-         *             if the generated code does not compile (listing all compiler diagnostics)
+         *             if the generated code does not compile (listing all compiler diagnostics, each prefixed by its locale-independent diagnostic code in brackets, e.g.,
+         *             {@code [compiler.err.doesnt.exist]})
          */
         public CompiledClasses compile() {
             try {
@@ -311,7 +313,7 @@ public final class XjcRunner {
                     final var task = compiler.getTask(null, fileManager, diagnostics, compilerOptions, null, fileManager.getJavaFileObjectsFromFiles(javaFiles));
                     if (!task.call()) {
                         // render the diagnostics before deleting the sources, because javac reads the source line to render it ("(source unavailable)" otherwise)
-                        final var message = "Generated code does not compile:\n" + diagnostics.getDiagnostics().stream().map(Object::toString).collect(joining("\n"));
+                        final var message = "Generated code does not compile:\n" + diagnostics.getDiagnostics().stream().map(d -> "[" + codeOf(d) + "] " + d).collect(joining("\n"));
                         deleteRecursively(sourceDir);
                         deleteRecursively(classDir);
                         throw new AssertionError(message);
@@ -322,6 +324,13 @@ public final class XjcRunner {
             } catch (final IOException e) {
                 throw new UncheckedIOException(e);
             }
+        }
+
+        /**
+         * The diagnostic code, independent of the JDK: {@code javac} 11 and 17 name the assignment of a final variable differently than {@code javac} 21 and 25.
+         */
+        private static String codeOf(final Diagnostic<?> diagnostic) {
+            return diagnostic.getCode().replace("cant.assign.val.to.final.var", "cant.assign.val.to.var");
         }
 
     }
