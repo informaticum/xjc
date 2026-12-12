@@ -26,6 +26,7 @@ import javax.tools.DiagnosticCollector;
 import javax.tools.JavaFileObject;
 import javax.tools.ToolProvider;
 import org.xml.sax.InputSource;
+import org.xml.sax.SAXException;
 import org.xml.sax.SAXParseException;
 import com.sun.codemodel.CodeWriter;
 import com.sun.codemodel.JCodeModel;
@@ -37,6 +38,7 @@ import com.sun.tools.xjc.ModelLoader;
 import com.sun.tools.xjc.Options;
 import com.sun.tools.xjc.Plugin;
 import com.sun.tools.xjc.outline.Outline;
+import de.informaticum.xjc.api.BasePlugin;
 import de.informaticum.xjc.api.CommandLineArgument;
 import de.informaticum.xjc.api.PluginWithXjcOptions;
 import de.informaticum.xjc.api.XjcOption;
@@ -137,16 +139,19 @@ public final class XjcRunner {
         final var codeModel = new JCodeModel();
         final var model = ModelLoader.load(options, codeModel, receiver);
         final var outline = model == null ? null : model.generateCode(options, receiver);
-        final var sources = new TreeMap<String, String>();
-        if (outline != null) {
-            final var writer = new InMemoryCodeWriter(sources);
-            try {
-                codeModel.build(writer, writer);
-            } catch (final IOException e) {
-                throw new UncheckedIOException(e);
-            }
-        }
+        final var sources = outline == null ? new TreeMap<String, String>() : render(codeModel);
         return new XjcResult(options, codeModel, outline, sources, receiver.errors, receiver.warnings);
+    }
+
+    private static SortedMap<String, String> render(final JCodeModel codeModel) {
+        final var sources = new TreeMap<String, String>();
+        final var writer = new InMemoryCodeWriter(sources);
+        try {
+            codeModel.build(writer, writer);
+        } catch (final IOException e) {
+            throw new UncheckedIOException(e);
+        }
+        return sources;
     }
 
     /**
@@ -210,6 +215,29 @@ public final class XjcRunner {
         /**
          * @return the XJC options of this run (incl. the active plug-ins)
          */
+        /**
+         * Runs all active informaticum's plug-ins a second time on the already generated (and already modified) code. This simulates a situation where the code the
+         * plug-ins intend to generate already exists (e.g., by another plug-in or by a binding customisation).
+         *
+         * @return the result of the second run (sharing the options, the code model, and the outline with this result)
+         */
+        public XjcResult rerunInformaticumPlugins() {
+            if (this.outline == null) {
+                throw new IllegalStateException("XJC run was not successful");
+            }
+            final var receiver = new CollectingErrorReceiver();
+            for (final var plugin : this.options.activePlugins) {
+                if (plugin instanceof BasePlugin) {
+                    try {
+                        plugin.run(this.outline, this.options, receiver);
+                    } catch (final SAXException e) {
+                        // already reported to the receiver
+                    }
+                }
+            }
+            return new XjcResult(this.options, this.codeModel, this.outline, render(this.codeModel), receiver.errors, receiver.warnings);
+        }
+
         public Options options() {
             return this.options;
         }

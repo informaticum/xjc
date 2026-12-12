@@ -49,6 +49,7 @@ public class ComparatorTest {
         assertThat(JClassComparator.sorted(implClasses)).extracting(c -> c.fullName()).isEqualTo(names);
         assertThat(JClassComparator.sorted((Iterable<com.sun.codemodel.JDefinedClass>) implClasses)).extracting(c -> c.fullName()).isEqualTo(names);
         assertThat(CustomizableOutlineComparator.sorted(List.copyOf(outline.getClasses()))).isEqualTo(sorted);
+        assertThat(CustomizableOutlineComparator.sorted((Iterable<com.sun.tools.xjc.outline.ClassOutline>) List.copyOf(outline.getClasses()))).isEqualTo(sorted);
     }
 
     @Test

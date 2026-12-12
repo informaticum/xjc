@@ -1,6 +1,7 @@
 package de.informaticum.xjc.testing;
 
 import static java.util.Collections.unmodifiableList;
+import static java.util.Map.entry;
 import static java.util.stream.Collectors.toList;
 import java.util.ArrayList;
 import java.util.List;
@@ -40,6 +41,16 @@ public final class SnapshotCase {
      */
     public static final List<String> ELEMENT_CLASSES = List.of("/xsd/elementclasses.xsd");
 
+    /**
+     * Indexed properties, i.e., arrays instead of lists (global binding customisation {@code collectionType="indexed"}).
+     */
+    public static final List<String> INDEXED = List.of("/xsd/indexed.xsd");
+
+    /**
+     * Special cases of the outline analysis (simple content value, class named "Builder"); kept apart from {@link #CATALOGUE} to not change all other cases.
+     */
+    public static final List<String> SPECIAL_CASES = List.of("/xsd/specialcases.xsd");
+
     private static final List<String> ROOT_PACKAGE = List.of("/xsd/rootpackage.xsd");
 
     private static final String BOILERPLATE = "-informaticum-xjc-boilerplate";
@@ -71,17 +82,18 @@ public final class SnapshotCase {
      * Known bugs that make the generated code of a case uncompilable: case name to the exact set of locale-independent {@code javac} diagnostic codes, each prefixed by the
      * a short label of the according bug. When fixing such a bug, the according entries must be removed (and the case must compile).
      */
-    public static final Map<String, Set<String>> KNOWN_COMPILE_FAILURES = Map.of(
-        "mark-generated",                         Set.of("javax-generated compiler.err.doesnt.exist"),
-        "mark-generated-noDate",                  Set.of("javax-generated compiler.err.doesnt.exist"),
-        "all-plugins",                            Set.of("javax-generated compiler.err.doesnt.exist", "final-collection-fields/clone-of-final-fields compiler.err.cant.assign.val.to.var"),
-        "rootpackage-all-plugins",                Set.of("javax-generated compiler.err.doesnt.exist", "final-collection-fields/clone-of-final-fields compiler.err.cant.assign.val.to.var"),
-        "inheritedcollections-all-plugins",       Set.of("javax-generated compiler.err.doesnt.exist", "final-collection-fields/clone-of-final-fields compiler.err.cant.assign.val.to.var"),
-        "elementclasses-all-plugins",             Set.of("javax-generated compiler.err.doesnt.exist", "final-collection-fields/clone-of-final-fields compiler.err.cant.assign.val.to.var"),
-        "mark-generated-Xann",                    Set.of("duplicate-generated compiler.err.duplicate.annotation.missing.container"),
-        "properties-final-fields",                Set.of("final-collection-fields compiler.err.var.not.initialized.in.default.constructor", "final-collection-fields compiler.err.cant.assign.val.to.var"),
-        "globalbindings-properties-final-fields", Set.of("final-collection-fields compiler.err.cant.assign.val.to.var"),
-        "properties-all-but-remove-setters",      Set.of("final-collection-fields compiler.err.cant.assign.val.to.var"));
+    public static final Map<String, Set<String>> KNOWN_COMPILE_FAILURES = Map.ofEntries(
+        entry("mark-generated",                         Set.of("javax-generated compiler.err.doesnt.exist")),
+        entry("mark-generated-noDate",                  Set.of("javax-generated compiler.err.doesnt.exist")),
+        entry("all-plugins",                            Set.of("javax-generated compiler.err.doesnt.exist", "final-collection-fields/clone-of-final-fields compiler.err.cant.assign.val.to.var")),
+        entry("rootpackage-all-plugins",                Set.of("javax-generated compiler.err.doesnt.exist", "final-collection-fields/clone-of-final-fields compiler.err.cant.assign.val.to.var")),
+        entry("inheritedcollections-all-plugins",       Set.of("javax-generated compiler.err.doesnt.exist", "final-collection-fields/clone-of-final-fields compiler.err.cant.assign.val.to.var")),
+        entry("elementclasses-all-plugins",             Set.of("javax-generated compiler.err.doesnt.exist", "final-collection-fields/clone-of-final-fields compiler.err.cant.assign.val.to.var")),
+        entry("mark-generated-Xann",                    Set.of("duplicate-generated compiler.err.duplicate.annotation.missing.container")),
+        entry("properties-final-fields",                Set.of("final-collection-fields compiler.err.var.not.initialized.in.default.constructor", "final-collection-fields compiler.err.cant.assign.val.to.var")),
+        entry("globalbindings-properties-final-fields", Set.of("final-collection-fields compiler.err.cant.assign.val.to.var")),
+        entry("properties-all-but-remove-setters",      Set.of("final-collection-fields compiler.err.cant.assign.val.to.var")),
+        entry("specialcases-all-plugins",               Set.of("javax-generated compiler.err.doesnt.exist", "clone-of-final-fields compiler.err.cant.assign.val.to.var")));
 
     /**
      * All golden-master test cases.
@@ -120,6 +132,13 @@ public final class SnapshotCase {
                                                                 "-construction-copy-constructor", "-construction-builder", o)));
         cases.add(new SnapshotCase("construction-builder-withers", CATALOGUE, CONSTRUCTION, "-construction-builder", "-construction-factory-withers",
                                    "-construction-additional-withers"));
+        // hiding of the default constructor/factory, with the different alternatives (according Javadoc)
+        cases.add(new SnapshotCase("construction-hide-defaults-with-values-constructor", CATALOGUE, CONSTRUCTION, "-construction-hide-default-constructor",
+                                   "-construction-hide-default-factories", "-construction-values-constructor"));
+        cases.add(new SnapshotCase("construction-hide-defaults-with-builder", CATALOGUE, CONSTRUCTION, "-construction-hide-default-constructor",
+                                   "-construction-hide-default-factories", "-construction-builder"));
+        cases.add(new SnapshotCase("construction-hide-defaults-with-values-constructor-and-builder", CATALOGUE, CONSTRUCTION, "-construction-hide-default-constructor",
+                                   "-construction-hide-default-factories", "-construction-values-constructor", "-construction-builder"));
         cases.add(new SnapshotCase("construction-remove-vs-hide-default-factories", CATALOGUE, CONSTRUCTION, "-construction-remove-default-factories",
                                    "-construction-hide-default-factories"));
         cases.add(new SnapshotCase("construction-all", CATALOGUE, concat(CONSTRUCTION, CONSTRUCTION_OPTIONS.stream().filter(o -> !o.equals("-construction-hide-default-factories"))
@@ -147,6 +166,13 @@ public final class SnapshotCase {
         // element classes (element outlines)
         cases.add(new SnapshotCase("elementclasses-baseline", ELEMENT_CLASSES));
         cases.add(new SnapshotCase("elementclasses-all-plugins", ELEMENT_CLASSES, allPluginsAllOptions()));
+        // indexed properties (arrays)
+        cases.add(new SnapshotCase("indexed-baseline", INDEXED));
+        cases.add(new SnapshotCase("indexed-boilerplate-all", INDEXED, concat(BOILERPLATE, BOILERPLATE_OPTIONS)));
+        cases.add(new SnapshotCase("indexed-all-plugins", INDEXED, allPluginsAllOptions()));
+        // special cases of the outline analysis
+        cases.add(new SnapshotCase("specialcases-baseline", SPECIAL_CASES));
+        cases.add(new SnapshotCase("specialcases-all-plugins", SPECIAL_CASES, allPluginsAllOptions()));
         // root package (namespace-less schema)
         cases.add(new SnapshotCase("rootpackage-baseline", ROOT_PACKAGE, "-p", ""));
         cases.add(new SnapshotCase("rootpackage-all-plugins", ROOT_PACKAGE, concat("-p", List.of(""), allPluginsAllOptions())));

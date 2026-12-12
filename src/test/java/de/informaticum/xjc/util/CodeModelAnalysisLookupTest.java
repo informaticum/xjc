@@ -117,6 +117,8 @@ public class CodeModelAnalysisLookupTest {
         assertThat(CodeModelAnalysis.getTypeVariable($Generic, "I")).isEmpty();
         assertThatExceptionOfType(IllegalArgumentException.class).isThrownBy(() -> CodeModelAnalysis.getTypeVariable($method, "class"));
         assertThatExceptionOfType(IllegalArgumentException.class).isThrownBy(() -> CodeModelAnalysis.getTypeVariable($Generic, "not valid"));
+        assertThatExceptionOfType(IllegalArgumentException.class).isThrownBy(() -> CodeModelAnalysis.getTypeVariable($method, "not valid"));
+        assertThatExceptionOfType(IllegalArgumentException.class).isThrownBy(() -> CodeModelAnalysis.getTypeVariable($Generic, "class"));
     }
 
     @Test

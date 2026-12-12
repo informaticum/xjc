@@ -128,12 +128,15 @@ public class CodeModelAnalysisExpressionTest {
         assertThat(isPrimitiveOptionalType(this.model.ref(Optional.class).narrow(String.class))).isFalse();
         assertThat(isOptionalType(this.model.ref(String.class))).isFalse();
         assertThat(deoptionalisedTypeFor(this.model.ref(String.class))).isEmpty();
+        // raw Optional
+        assertThat(deoptionalisedTypeFor(this.model.ref(Optional.class)).map(JType::fullName)).contains("java.lang.Object");
     }
 
     @Test
     public void testTypeParameterAndPecsProducerType() {
         final var $list = this.collectionOf(List.class);
         assertThat(typeParameterOf($list).fullName()).isEqualTo("java.lang.String");
+        assertThat(typeParameterOf(this.model.ref(List.class)).fullName()).isEqualTo("java.lang.Object");
         assertThat(pecsProducerTypeOf($list).fullName()).isEqualTo("java.util.List<? extends java.lang.String>");
         assertThat(pecsProducerTypeOf(this.model.INT).fullName()).isEqualTo("int");
         assertThat(pecsProducerTypeOf(this.model.ref(String.class)).fullName()).isEqualTo("java.lang.String");

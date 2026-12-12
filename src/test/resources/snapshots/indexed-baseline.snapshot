@@ -1,0 +1,260 @@
+# Snapshot of case: indexed-baseline
+# Schemas: /xsd/indexed.xsd
+# XJC arguments: 
+# Successful: true
+=== FILE catalogue/indexed/Indexed.java ===
+
+package catalogue.indexed;
+
+import jakarta.xml.bind.annotation.XmlAccessType;
+import jakarta.xml.bind.annotation.XmlAccessorType;
+import jakarta.xml.bind.annotation.XmlElement;
+import jakarta.xml.bind.annotation.XmlType;
+
+
+/**
+ * <p>Java-Klasse für Indexed complex type.
+ * 
+ * <p>Das folgende Schemafragment gibt den erwarteten Content an, der in dieser Klasse enthalten ist.
+ * 
+ * <pre>
+ * &lt;complexType name="Indexed"&gt;
+ *   &lt;complexContent&gt;
+ *     &lt;restriction base="{http://www.w3.org/2001/XMLSchema}anyType"&gt;
+ *       &lt;sequence&gt;
+ *         &lt;element name="names" type="{http://www.w3.org/2001/XMLSchema}string" maxOccurs="unbounded" minOccurs="0"/&gt;
+ *         &lt;element name="numbers" type="{http://www.w3.org/2001/XMLSchema}int" maxOccurs="unbounded" minOccurs="0"/&gt;
+ *         &lt;element name="label" type="{http://www.w3.org/2001/XMLSchema}string"/&gt;
+ *       &lt;/sequence&gt;
+ *     &lt;/restriction&gt;
+ *   &lt;/complexContent&gt;
+ * &lt;/complexType&gt;
+ * </pre>
+ * 
+ * 
+ */
+@XmlAccessorType(XmlAccessType.FIELD)
+@XmlType(name = "Indexed", propOrder = {
+    "names",
+    "numbers",
+    "label"
+})
+public class Indexed {
+
+    protected String[] names;
+    @XmlElement(type = Integer.class)
+    protected int[] numbers;
+    @XmlElement(required = true)
+    protected String label;
+
+    /**
+     * 
+     * 
+     * @return
+     *     array of
+     *     {@link String }
+     *     
+     */
+    public String[] getNames() {
+        if (this.names == null) {
+            return new String[ 0 ] ;
+        }
+        String[] retVal = new String[this.names.length] ;
+        System.arraycopy(this.names, 0, retVal, 0, this.names.length);
+        return (retVal);
+    }
+
+    /**
+     * 
+     * 
+     * @return
+     *     one of
+     *     {@link String }
+     *     
+     */
+    public String getNames(int idx) {
+        if (this.names == null) {
+            throw new IndexOutOfBoundsException();
+        }
+        return this.names[idx];
+    }
+
+    public int getNamesLength() {
+        if (this.names == null) {
+            return  0;
+        }
+        return this.names.length;
+    }
+
+    /**
+     * 
+     * 
+     * @param values
+     *     allowed objects are
+     *     {@link String }
+     *     
+     */
+    public void setNames(String[] values) {
+        if (values == null) {
+            this.names = null;
+            return ;
+        }
+        int len = values.length;
+        this.names = ((String[]) new String[len] );
+        for (int i = 0; (i<len); i ++) {
+            this.names[i] = values[i];
+        }
+    }
+
+    /**
+     * 
+     * 
+     * @param value
+     *     allowed object is
+     *     {@link String }
+     *     
+     */
+    public String setNames(int idx, String value) {
+        return this.names[idx] = value;
+    }
+
+    /**
+     * 
+     * 
+     * @return
+     *     array of
+     *     {@link Integer }
+     *     
+     */
+    public int[] getNumbers() {
+        if (this.numbers == null) {
+            return new int[ 0 ] ;
+        }
+        int[] retVal = new int[this.numbers.length] ;
+        System.arraycopy(this.numbers, 0, retVal, 0, this.numbers.length);
+        return (retVal);
+    }
+
+    /**
+     * 
+     * 
+     * @return
+     *     one of
+     *     {@link Integer }
+     *     
+     */
+    public int getNumbers(int idx) {
+        if (this.numbers == null) {
+            throw new IndexOutOfBoundsException();
+        }
+        return this.numbers[idx];
+    }
+
+    public int getNumbersLength() {
+        if (this.numbers == null) {
+            return  0;
+        }
+        return this.numbers.length;
+    }
+
+    /**
+     * 
+     * 
+     * @param values
+     *     allowed objects are
+     *     {@link Integer }
+     *     
+     */
+    public void setNumbers(int[] values) {
+        if (values == null) {
+            this.numbers = null;
+            return ;
+        }
+        int len = values.length;
+        this.numbers = ((int[]) new int[len] );
+        for (int i = 0; (i<len); i ++) {
+            this.numbers[i] = new Integer(values[i]);
+        }
+    }
+
+    /**
+     * 
+     * 
+     * @param value
+     *     allowed object is
+     *     {@link Integer }
+     *     
+     */
+    public int setNumbers(int idx, int value) {
+        return this.numbers[idx] = new Integer(value);
+    }
+
+    /**
+     * Ruft den Wert der label-Eigenschaft ab.
+     * 
+     * @return
+     *     possible object is
+     *     {@link String }
+     *     
+     */
+    public String getLabel() {
+        return label;
+    }
+
+    /**
+     * Legt den Wert der label-Eigenschaft fest.
+     * 
+     * @param value
+     *     allowed object is
+     *     {@link String }
+     *     
+     */
+    public void setLabel(String value) {
+        this.label = value;
+    }
+
+}
+=== FILE catalogue/indexed/ObjectFactory.java ===
+
+package catalogue.indexed;
+
+import jakarta.xml.bind.annotation.XmlRegistry;
+
+
+/**
+ * This object contains factory methods for each 
+ * Java content interface and Java element interface 
+ * generated in the catalogue.indexed package. 
+ * <p>An ObjectFactory allows you to programatically 
+ * construct new instances of the Java representation 
+ * for XML content. The Java representation of XML 
+ * content can consist of schema derived interfaces 
+ * and classes representing the binding of schema 
+ * type definitions, element declarations and model 
+ * groups.  Factory methods for each of these are 
+ * provided in this class.
+ * 
+ */
+@XmlRegistry
+public class ObjectFactory {
+
+
+    /**
+     * Create a new ObjectFactory that can be used to create new instances of schema derived classes for package: catalogue.indexed
+     * 
+     */
+    public ObjectFactory() {
+    }
+
+    /**
+     * Create an instance of {@link Indexed }
+     * 
+     */
+    public Indexed createIndexed() {
+        return new Indexed();
+    }
+
+}
+=== FILE catalogue/indexed/package-info.java ===
+@jakarta.xml.bind.annotation.XmlSchema(namespace = "urn:informaticum:xjc:test:indexed", elementFormDefault = jakarta.xml.bind.annotation.XmlNsForm.QUALIFIED)
+package catalogue.indexed;
