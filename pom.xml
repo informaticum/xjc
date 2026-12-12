@@ -227,6 +227,47 @@
                 <goal>report</goal>
               </goals>
             </execution>
+            <execution>
+              <!--
+               ! Runs after the report (same phase, declared later), so the report is available even if the check fails.
+               ! The thresholds are a ratchet: slightly below the current coverage, to be raised manually only (never lowered
+               ! without good reason). The class-level minimum targets branches, because most bugs hide in option combinations.
+               !-->
+              <id>check-coverage</id>
+              <phase>verify</phase>
+              <goals>
+                <goal>check</goal>
+              </goals>
+              <configuration>
+                <rules>
+                  <rule>
+                    <element>BUNDLE</element>
+                    <limits>
+                      <limit>
+                        <counter>LINE</counter>
+                        <value>COVEREDRATIO</value>
+                        <minimum>0.97</minimum>
+                      </limit>
+                      <limit>
+                        <counter>BRANCH</counter>
+                        <value>COVEREDRATIO</value>
+                        <minimum>0.92</minimum>
+                      </limit>
+                    </limits>
+                  </rule>
+                  <rule>
+                    <element>CLASS</element>
+                    <limits>
+                      <limit>
+                        <counter>BRANCH</counter>
+                        <value>COVEREDRATIO</value>
+                        <minimum>0.60</minimum>
+                      </limit>
+                    </limits>
+                  </rule>
+                </rules>
+              </configuration>
+            </execution>
           </executions>
         </plugin>
       </plugins>
