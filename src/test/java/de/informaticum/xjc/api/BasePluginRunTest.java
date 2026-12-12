@@ -213,7 +213,7 @@ public class BasePluginRunTest {
         final var handler = new RecordingErrorHandler();
         final var original = new SAXParseException("original", null);
         plugin.exceptionToThrow = original;
-        final var thrown = catchThrowableOfType(() -> plugin.run(outline, options, handler), SAXParseException.class);
+        final var thrown = catchThrowableOfType(SAXParseException.class, () -> plugin.run(outline, options, handler));
         assertThat(thrown).isSameAs(original);
         assertThat(handler.fatalErrors).isEmpty();
     }
@@ -246,7 +246,7 @@ public class BasePluginRunTest {
         } else {
             plugin.exceptionToThrow = (Exception) cause;
         }
-        final var thrown = catchThrowableOfType(() -> plugin.run(outline, options, handler), SAXParseException.class);
+        final var thrown = catchThrowableOfType(SAXParseException.class, () -> plugin.run(outline, options, handler));
         assertThat(thrown).isNotNull().hasMessage(cause.getMessage());
         if (isError) {
             // an AssertionError is wrapped within a RuntimeException first
@@ -263,7 +263,7 @@ public class BasePluginRunTest {
         final var handler = new RecordingErrorHandler();
         plugin.exceptionToThrow = new IllegalStateException("runtime");
         handler.exceptionToThrow = new IllegalArgumentException("handler gives up");
-        final var thrown = catchThrowableOfType(() -> plugin.run(outline, options, handler), IllegalArgumentException.class);
+        final var thrown = catchThrowableOfType(IllegalArgumentException.class, () -> plugin.run(outline, options, handler));
         assertThat(thrown).isSameAs(handler.exceptionToThrow);
         assertThat(handler.fatalErrors).hasSize(1);
     }

@@ -52,7 +52,7 @@ public class PluginSnapshotTest {
             }
         } else {
             // proof of the known bug(s): exactly the expected compiler errors must occur (see SnapshotCase#KNOWN_COMPILE_FAILURES)
-            final var failure = catchThrowableOfType(result::compile, AssertionError.class);
+            final var failure = catchThrowableOfType(AssertionError.class, result::compile);
             assertThat(failure).as("case '%s' is expected to fail compilation because of %s", this.snapshotCase.name(), knownFailure).isNotNull();
             final var expectedCodes = knownFailure.stream().map(k -> k.substring(k.indexOf(' ') + 1)).collect(toSet());
             final var actualCodes = DIAGNOSTIC_CODE.matcher(failure.getMessage()).results().map(m -> m.group(1)).collect(toSet());
