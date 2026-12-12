@@ -308,7 +308,8 @@ public final class XjcRunner {
                 final var compiler = ToolProvider.getSystemJavaCompiler();
                 final var diagnostics = new DiagnosticCollector<JavaFileObject>();
                 try (final var fileManager = compiler.getStandardFileManager(diagnostics, null, UTF_8)) {
-                    final var compilerOptions = asList("-d", classDir.toString(), "-classpath", System.getProperty("java.class.path"), "-proc:none", "-encoding", "UTF-8");
+                    final var compilerOptions = asList("-d", classDir.toString(), "-classpath", System.getProperty("java.class.path"), "-proc:none", "-encoding", "UTF-8",
+                                                       "-Xmaxerrs", "100000", "-Xmaxwarns", "100000");
                     final var task = compiler.getTask(null, fileManager, diagnostics, compilerOptions, null, fileManager.getJavaFileObjectsFromFiles(javaFiles));
                     if (!task.call()) {
                         // render the diagnostics before deleting the sources, because javac reads the source line to render it ("(source unavailable)" otherwise)

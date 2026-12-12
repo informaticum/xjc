@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+ ! Catalogue schema: collection fields declared by super types, i.e., inherited collection properties (abstract base type with a
+ ! collection, a concrete derived type adding another collection, and a further derived type without own fields).
+ ! Kept apart from the main catalogue (see SnapshotCase#INHERITED_COLLECTIONS).
+ !-->
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+           xmlns:jaxb="https://jakarta.ee/xml/ns/jaxb" jaxb:version="3.0"
+           targetNamespace="urn:informaticum:xjc:test:inheritedcollections"
+           xmlns="urn:informaticum:xjc:test:inheritedcollections"
+           elementFormDefault="qualified">
+
+  <xs:annotation>
+    <xs:appinfo>
+      <jaxb:schemaBindings>
+        <jaxb:package name="catalogue.inheritedcollections"/>
+      </jaxb:schemaBindings>
+    </xs:appinfo>
+  </xs:annotation>
+
+  <xs:complexType name="AbstractContainer" abstract="true">
+    <xs:sequence>
+      <xs:element name="entries" type="xs:string" minOccurs="0" maxOccurs="unbounded"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="Container">
+    <xs:complexContent>
+      <xs:extension base="AbstractContainer">
+        <xs:sequence>
+          <xs:element name="numbers" type="xs:int" minOccurs="0" maxOccurs="unbounded"/>
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+
+  <xs:complexType name="SpecialContainer">
+    <xs:complexContent>
+      <xs:extension base="Container">
+        <xs:sequence/>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+
+</xs:schema>

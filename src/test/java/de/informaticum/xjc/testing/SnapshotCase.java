@@ -30,6 +30,16 @@ public final class SnapshotCase {
     public static final List<String> GLOBAL_BINDINGS = List.of("/xsd/fields.xsd", "/xsd/collections.xsd", "/xsd/inheritance.xsd", "/xsd/nested.xsd", "/xsd/elements.xsd",
                                                                "/xsd/primitives.xsd", "/xsd/globalbindings.xsd");
 
+    /**
+     * Collection properties declared by super types (inherited collections); kept apart from {@link #CATALOGUE} to not change all other cases.
+     */
+    public static final List<String> INHERITED_COLLECTIONS = List.of("/xsd/inheritedcollections.xsd");
+
+    /**
+     * Global elements with an own element class (global binding customisation {@code generateElementClass="true"}), i.e., element outlines.
+     */
+    public static final List<String> ELEMENT_CLASSES = List.of("/xsd/elementclasses.xsd");
+
     private static final List<String> ROOT_PACKAGE = List.of("/xsd/rootpackage.xsd");
 
     private static final String BOILERPLATE = "-informaticum-xjc-boilerplate";
@@ -64,8 +74,10 @@ public final class SnapshotCase {
     public static final Map<String, Set<String>> KNOWN_COMPILE_FAILURES = Map.of(
         "mark-generated",                         Set.of("javax-generated compiler.err.doesnt.exist"),
         "mark-generated-noDate",                  Set.of("javax-generated compiler.err.doesnt.exist"),
-        "all-plugins",                            Set.of("javax-generated compiler.err.doesnt.exist"),
-        "rootpackage-all-plugins",                Set.of("javax-generated compiler.err.doesnt.exist", "final-collection-fields compiler.err.cant.assign.val.to.var"),
+        "all-plugins",                            Set.of("javax-generated compiler.err.doesnt.exist", "final-collection-fields/clone-of-final-fields compiler.err.cant.assign.val.to.var"),
+        "rootpackage-all-plugins",                Set.of("javax-generated compiler.err.doesnt.exist", "final-collection-fields/clone-of-final-fields compiler.err.cant.assign.val.to.var"),
+        "inheritedcollections-all-plugins",       Set.of("javax-generated compiler.err.doesnt.exist", "final-collection-fields/clone-of-final-fields compiler.err.cant.assign.val.to.var"),
+        "elementclasses-all-plugins",             Set.of("javax-generated compiler.err.doesnt.exist", "final-collection-fields/clone-of-final-fields compiler.err.cant.assign.val.to.var"),
         "mark-generated-Xann",                    Set.of("duplicate-generated compiler.err.duplicate.annotation.missing.container"),
         "properties-final-fields",                Set.of("final-collection-fields compiler.err.var.not.initialized.in.default.constructor", "final-collection-fields compiler.err.cant.assign.val.to.var"),
         "globalbindings-properties-final-fields", Set.of("final-collection-fields compiler.err.cant.assign.val.to.var"),
@@ -92,6 +104,9 @@ public final class SnapshotCase {
         cases.add(new SnapshotCase("properties", CATALOGUE, PROPERTIES));
         PROPERTIES_OPTIONS.forEach(o -> cases.add(new SnapshotCase(name(o), CATALOGUE, PROPERTIES, o)));
         GENERAL_OPTIONS.forEach(o -> cases.add(new SnapshotCase("properties" + o, CATALOGUE, PROPERTIES, o)));
+        // collection getter refactorings: straight/optional getters combined with each general option
+        GENERAL_OPTIONS.forEach(o -> cases.add(new SnapshotCase("properties-straight-getters" + o, CATALOGUE, PROPERTIES, "-properties-straight-getters", o)));
+        GENERAL_OPTIONS.forEach(o -> cases.add(new SnapshotCase("properties-optional-getters" + o, CATALOGUE, PROPERTIES, "-properties-optional-getters", o)));
         cases.add(new SnapshotCase("properties-optional-getters-ordefault", CATALOGUE, PROPERTIES, "-properties-optional-getters", "-properties-optional-ordefault"));
         cases.add(new SnapshotCase("properties-remove-setters-vs-setter-options", CATALOGUE, PROPERTIES, "-properties-remove-setters", "-properties-final-setters",
                                    "-properties-collection-setters"));
@@ -124,6 +139,14 @@ public final class SnapshotCase {
                                                                                                                          .filter(o -> !o.equals("-construction-hide-default-factories"))
                                                                                                                          .collect(toList()), GENERAL_OPTIONS)));
         cases.add(new SnapshotCase("globalbindings-all-plugins", GLOBAL_BINDINGS, allPluginsAllOptions()));
+        // inherited collection properties
+        cases.add(new SnapshotCase("inheritedcollections-baseline", INHERITED_COLLECTIONS));
+        cases.add(new SnapshotCase("inheritedcollections-construction-builder-withers", INHERITED_COLLECTIONS, CONSTRUCTION, "-construction-builder",
+                                   "-construction-factory-withers", "-construction-additional-withers"));
+        cases.add(new SnapshotCase("inheritedcollections-all-plugins", INHERITED_COLLECTIONS, allPluginsAllOptions()));
+        // element classes (element outlines)
+        cases.add(new SnapshotCase("elementclasses-baseline", ELEMENT_CLASSES));
+        cases.add(new SnapshotCase("elementclasses-all-plugins", ELEMENT_CLASSES, allPluginsAllOptions()));
         // root package (namespace-less schema)
         cases.add(new SnapshotCase("rootpackage-baseline", ROOT_PACKAGE, "-p", ""));
         cases.add(new SnapshotCase("rootpackage-all-plugins", ROOT_PACKAGE, concat("-p", List.of(""), allPluginsAllOptions())));
