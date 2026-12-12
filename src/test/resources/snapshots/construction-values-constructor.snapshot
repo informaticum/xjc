@@ -1,0 +1,3698 @@
+# Snapshot of case: construction-values-constructor
+# Schemas: /xsd/fields.xsd /xsd/collections.xsd /xsd/inheritance.xsd /xsd/nested.xsd /xsd/elements.xsd /xsd/primitives.xsd
+# XJC arguments: -informaticum-xjc-construction -construction-values-constructor
+# Successful: true
+=== FILE catalogue/collections/Collections.java ===
+
+package catalogue.collections;
+
+import java.io.Serializable;
+import java.util.ArrayList;
+import java.util.List;
+import jakarta.xml.bind.annotation.XmlAccessType;
+import jakarta.xml.bind.annotation.XmlAccessorType;
+import jakarta.xml.bind.annotation.XmlElement;
+import jakarta.xml.bind.annotation.XmlElements;
+import jakarta.xml.bind.annotation.XmlType;
+
+
+/**
+ * <p>Java-Klasse für Collections complex type.
+ * 
+ * <p>Das folgende Schemafragment gibt den erwarteten Content an, der in dieser Klasse enthalten ist.
+ * 
+ * <pre>
+ * &lt;complexType name="Collections"&gt;
+ *   &lt;complexContent&gt;
+ *     &lt;restriction base="{http://www.w3.org/2001/XMLSchema}anyType"&gt;
+ *       &lt;sequence&gt;
+ *         &lt;element name="optionalStrings" type="{http://www.w3.org/2001/XMLSchema}string" maxOccurs="unbounded" minOccurs="0"/&gt;
+ *         &lt;element name="requiredStrings" type="{http://www.w3.org/2001/XMLSchema}string" maxOccurs="unbounded"/&gt;
+ *         &lt;element name="boundedInts" type="{http://www.w3.org/2001/XMLSchema}int" maxOccurs="5" minOccurs="2"/&gt;
+ *         &lt;element name="items" type="{urn:informaticum:xjc:test:collections}Item" maxOccurs="unbounded" minOccurs="0"/&gt;
+ *         &lt;choice maxOccurs="unbounded" minOccurs="0"&gt;
+ *           &lt;element name="text" type="{http://www.w3.org/2001/XMLSchema}string"/&gt;
+ *           &lt;element name="number" type="{http://www.w3.org/2001/XMLSchema}int"/&gt;
+ *         &lt;/choice&gt;
+ *       &lt;/sequence&gt;
+ *     &lt;/restriction&gt;
+ *   &lt;/complexContent&gt;
+ * &lt;/complexType&gt;
+ * </pre>
+ * 
+ * 
+ */
+@XmlAccessorType(XmlAccessType.FIELD)
+@XmlType(name = "Collections", propOrder = {
+    "optionalStrings",
+    "requiredStrings",
+    "boundedInts",
+    "items",
+    "textOrNumber"
+})
+public class Collections {
+
+    protected List<String> optionalStrings;
+    @XmlElement(required = true)
+    protected List<String> requiredStrings;
+    @XmlElement(type = Integer.class)
+    protected List<Integer> boundedInts;
+    protected List<Item> items;
+    @XmlElements({
+        @XmlElement(name = "text", type = String.class),
+        @XmlElement(name = "number", type = Integer.class)
+    })
+    protected List<Serializable> textOrNumber;
+
+    /**
+     * <p>Creates a new instance of this class. In detail, all declared fields are assigned in succession.</p>
+     * 
+     * <ul>
+     * <li>{@link catalogue.collections.Collections#optionalStrings optionalStrings} will be initialised with {@code null}</li>
+     * <li>{@link catalogue.collections.Collections#requiredStrings requiredStrings} will be initialised with {@code null}</li>
+     * <li>{@link catalogue.collections.Collections#boundedInts boundedInts} will be initialised with {@code null}</li>
+     * <li>{@link catalogue.collections.Collections#items items} will be initialised with {@code null}</li>
+     * <li>{@link catalogue.collections.Collections#textOrNumber textOrNumber} will be initialised with {@code null}</li>
+     * </ul>
+     * 
+     */
+    public Collections() {
+        // below fields are assigned with their according initial value
+        this.optionalStrings = null;
+        this.requiredStrings = null;
+        this.boundedInts = null;
+        this.items = null;
+        this.textOrNumber = null;
+    }
+
+    /**
+     * <p>Creates a new instance of this class. In detail, all declared fields are assigned in succession.</p>
+     * 
+     * @param textOrNumber
+     *     new value for {@link catalogue.collections.Collections#textOrNumber textOrNumber} (can be {@code null} because field is optional)
+     * @param requiredStrings
+     *     new value for {@link catalogue.collections.Collections#requiredStrings requiredStrings} (cannot be {@code null} because field is required)
+     * @param boundedInts
+     *     new value for {@link catalogue.collections.Collections#boundedInts boundedInts} (cannot be {@code null} because field is required)
+     * @param optionalStrings
+     *     new value for {@link catalogue.collections.Collections#optionalStrings optionalStrings} (can be {@code null} because field is optional)
+     * @param items
+     *     new value for {@link catalogue.collections.Collections#items items} (can be {@code null} because field is optional)
+     * @throws IllegalArgumentException
+     *     iff a given argument is invalid (e.g., illegally {@code null})
+     */
+    public Collections(final List<String> optionalStrings, final List<String> requiredStrings, final List<Integer> boundedInts, final List<Item> items, final List<Serializable> textOrNumber)
+        throws IllegalArgumentException
+    {
+        // below fields are assigned with their according parameter
+        this.optionalStrings = optionalStrings;
+        if (requiredStrings == null) {
+            throw new IllegalArgumentException("Required field 'requiredStrings' cannot be assigned to null!");
+        } else {
+            this.requiredStrings = requiredStrings;
+        }
+        if (boundedInts == null) {
+            throw new IllegalArgumentException("Required field 'boundedInts' cannot be assigned to null!");
+        } else {
+            this.boundedInts = boundedInts;
+        }
+        this.items = items;
+        this.textOrNumber = textOrNumber;
+    }
+
+    /**
+     * Gets the value of the optionalStrings property.
+     * 
+     * <p>
+     * This accessor method returns a reference to the live list,
+     * not a snapshot. Therefore any modification you make to the
+     * returned list will be present inside the Jakarta XML Binding object.
+     * This is why there is not a <CODE>set</CODE> method for the optionalStrings property.
+     * 
+     * <p>
+     * For example, to add a new item, do as follows:
+     * <pre>
+     *    getOptionalStrings().add(newItem);
+     * </pre>
+     * 
+     * 
+     * <p>
+     * Objects of the following type(s) are allowed in the list
+     * {@link String }
+     * 
+     * 
+     */
+    public List<String> getOptionalStrings() {
+        if (optionalStrings == null) {
+            optionalStrings = new ArrayList<String>();
+        }
+        return this.optionalStrings;
+    }
+
+    /**
+     * Gets the value of the requiredStrings property.
+     * 
+     * <p>
+     * This accessor method returns a reference to the live list,
+     * not a snapshot. Therefore any modification you make to the
+     * returned list will be present inside the Jakarta XML Binding object.
+     * This is why there is not a <CODE>set</CODE> method for the requiredStrings property.
+     * 
+     * <p>
+     * For example, to add a new item, do as follows:
+     * <pre>
+     *    getRequiredStrings().add(newItem);
+     * </pre>
+     * 
+     * 
+     * <p>
+     * Objects of the following type(s) are allowed in the list
+     * {@link String }
+     * 
+     * 
+     */
+    public List<String> getRequiredStrings() {
+        if (requiredStrings == null) {
+            requiredStrings = new ArrayList<String>();
+        }
+        return this.requiredStrings;
+    }
+
+    /**
+     * Gets the value of the boundedInts property.
+     * 
+     * <p>
+     * This accessor method returns a reference to the live list,
+     * not a snapshot. Therefore any modification you make to the
+     * returned list will be present inside the Jakarta XML Binding object.
+     * This is why there is not a <CODE>set</CODE> method for the boundedInts property.
+     * 
+     * <p>
+     * For example, to add a new item, do as follows:
+     * <pre>
+     *    getBoundedInts().add(newItem);
+     * </pre>
+     * 
+     * 
+     * <p>
+     * Objects of the following type(s) are allowed in the list
+     * {@link Integer }
+     * 
+     * 
+     */
+    public List<Integer> getBoundedInts() {
+        if (boundedInts == null) {
+            boundedInts = new ArrayList<Integer>();
+        }
+        return this.boundedInts;
+    }
+
+    /**
+     * Gets the value of the items property.
+     * 
+     * <p>
+     * This accessor method returns a reference to the live list,
+     * not a snapshot. Therefore any modification you make to the
+     * returned list will be present inside the Jakarta XML Binding object.
+     * This is why there is not a <CODE>set</CODE> method for the items property.
+     * 
+     * <p>
+     * For example, to add a new item, do as follows:
+     * <pre>
+     *    getItems().add(newItem);
+     * </pre>
+     * 
+     * 
+     * <p>
+     * Objects of the following type(s) are allowed in the list
+     * {@link Item }
+     * 
+     * 
+     */
+    public List<Item> getItems() {
+        if (items == null) {
+            items = new ArrayList<Item>();
+        }
+        return this.items;
+    }
+
+    /**
+     * Gets the value of the textOrNumber property.
+     * 
+     * <p>
+     * This accessor method returns a reference to the live list,
+     * not a snapshot. Therefore any modification you make to the
+     * returned list will be present inside the Jakarta XML Binding object.
+     * This is why there is not a <CODE>set</CODE> method for the textOrNumber property.
+     * 
+     * <p>
+     * For example, to add a new item, do as follows:
+     * <pre>
+     *    getTextOrNumber().add(newItem);
+     * </pre>
+     * 
+     * 
+     * <p>
+     * Objects of the following type(s) are allowed in the list
+     * {@link Integer }
+     * {@link String }
+     * 
+     * 
+     */
+    public List<Serializable> getTextOrNumber() {
+        if (textOrNumber == null) {
+            textOrNumber = new ArrayList<Serializable>();
+        }
+        return this.textOrNumber;
+    }
+
+}
+=== FILE catalogue/collections/Item.java ===
+
+package catalogue.collections;
+
+import jakarta.xml.bind.annotation.XmlAccessType;
+import jakarta.xml.bind.annotation.XmlAccessorType;
+import jakarta.xml.bind.annotation.XmlElement;
+import jakarta.xml.bind.annotation.XmlType;
+
+
+/**
+ * <p>Java-Klasse für Item complex type.
+ * 
+ * <p>Das folgende Schemafragment gibt den erwarteten Content an, der in dieser Klasse enthalten ist.
+ * 
+ * <pre>
+ * &lt;complexType name="Item"&gt;
+ *   &lt;complexContent&gt;
+ *     &lt;restriction base="{http://www.w3.org/2001/XMLSchema}anyType"&gt;
+ *       &lt;sequence&gt;
+ *         &lt;element name="label" type="{http://www.w3.org/2001/XMLSchema}string"/&gt;
+ *       &lt;/sequence&gt;
+ *     &lt;/restriction&gt;
+ *   &lt;/complexContent&gt;
+ * &lt;/complexType&gt;
+ * </pre>
+ * 
+ * 
+ */
+@XmlAccessorType(XmlAccessType.FIELD)
+@XmlType(name = "Item", propOrder = {
+    "label"
+})
+public class Item {
+
+    @XmlElement(required = true)
+    protected String label;
+
+    /**
+     * <p>Creates a new instance of this class. In detail, all declared fields are assigned in succession.</p>
+     * 
+     * <ul>
+     * <li>{@link catalogue.collections.Item#label label} will be initialised with {@code null}</li>
+     * </ul>
+     * 
+     */
+    public Item() {
+        // below fields are assigned with their according initial value
+        this.label = null;
+    }
+
+    /**
+     * <p>Creates a new instance of this class. In detail, all declared fields are assigned in succession.</p>
+     * 
+     * @param label
+     *     new value for {@link catalogue.collections.Item#label label} (cannot be {@code null} because field is required)
+     * @throws IllegalArgumentException
+     *     iff a given argument is invalid (e.g., illegally {@code null})
+     */
+    public Item(final String label)
+        throws IllegalArgumentException
+    {
+        // below fields are assigned with their according parameter
+        if (label == null) {
+            throw new IllegalArgumentException("Required field 'label' cannot be assigned to null!");
+        } else {
+            this.label = label;
+        }
+    }
+
+    /**
+     * Ruft den Wert der label-Eigenschaft ab.
+     * 
+     * @return
+     *     possible object is
+     *     {@link String }
+     *     
+     */
+    public String getLabel() {
+        return label;
+    }
+
+    /**
+     * Legt den Wert der label-Eigenschaft fest.
+     * 
+     * @param value
+     *     allowed object is
+     *     {@link String }
+     *     
+     */
+    public void setLabel(String value) {
+        this.label = value;
+    }
+
+}
+=== FILE catalogue/collections/ObjectFactory.java ===
+
+package catalogue.collections;
+
+import javax.xml.namespace.QName;
+import jakarta.xml.bind.JAXBElement;
+import jakarta.xml.bind.annotation.XmlElementDecl;
+import jakarta.xml.bind.annotation.XmlRegistry;
+
+
+/**
+ * This object contains factory methods for each 
+ * Java content interface and Java element interface 
+ * generated in the catalogue.collections package. 
+ * <p>An ObjectFactory allows you to programatically 
+ * construct new instances of the Java representation 
+ * for XML content. The Java representation of XML 
+ * content can consist of schema derived interfaces 
+ * and classes representing the binding of schema 
+ * type definitions, element declarations and model 
+ * groups.  Factory methods for each of these are 
+ * provided in this class.
+ * 
+ */
+@XmlRegistry
+public class ObjectFactory {
+
+    private final static QName _Collections_QNAME = new QName("urn:informaticum:xjc:test:collections", "collections");
+
+    /**
+     * Create a new ObjectFactory that can be used to create new instances of schema derived classes for package: catalogue.collections
+     * 
+     */
+    public ObjectFactory() {
+    }
+
+    /**
+     * Create an instance of {@link Collections }
+     * 
+     */
+    public Collections createCollections() {
+        return new Collections();
+    }
+
+    /**
+     * Create an instance of {@link Item }
+     * 
+     */
+    public Item createItem() {
+        return new Item();
+    }
+
+    /**
+     * Create an instance of {@link SingleCollection }
+     * 
+     */
+    public SingleCollection createSingleCollection() {
+        return new SingleCollection();
+    }
+
+    /**
+     * Create an instance of {@link JAXBElement }{@code <}{@link Collections }{@code >}
+     * 
+     * @param value
+     *     Java instance representing xml element's value.
+     * @return
+     *     the new instance of {@link JAXBElement }{@code <}{@link Collections }{@code >}
+     */
+    @XmlElementDecl(namespace = "urn:informaticum:xjc:test:collections", name = "collections")
+    public JAXBElement<Collections> createCollections(Collections value) {
+        return new JAXBElement<Collections>(_Collections_QNAME, Collections.class, null, value);
+    }
+
+}
+=== FILE catalogue/collections/SingleCollection.java ===
+
+package catalogue.collections;
+
+import java.util.ArrayList;
+import java.util.List;
+import jakarta.xml.bind.annotation.XmlAccessType;
+import jakarta.xml.bind.annotation.XmlAccessorType;
+import jakarta.xml.bind.annotation.XmlType;
+
+
+/**
+ * <p>Java-Klasse für SingleCollection complex type.
+ * 
+ * <p>Das folgende Schemafragment gibt den erwarteten Content an, der in dieser Klasse enthalten ist.
+ * 
+ * <pre>
+ * &lt;complexType name="SingleCollection"&gt;
+ *   &lt;complexContent&gt;
+ *     &lt;restriction base="{http://www.w3.org/2001/XMLSchema}anyType"&gt;
+ *       &lt;sequence&gt;
+ *         &lt;element name="values" type="{http://www.w3.org/2001/XMLSchema}string" maxOccurs="unbounded" minOccurs="0"/&gt;
+ *       &lt;/sequence&gt;
+ *     &lt;/restriction&gt;
+ *   &lt;/complexContent&gt;
+ * &lt;/complexType&gt;
+ * </pre>
+ * 
+ * 
+ */
+@XmlAccessorType(XmlAccessType.FIELD)
+@XmlType(name = "SingleCollection", propOrder = {
+    "values"
+})
+public class SingleCollection {
+
+    protected List<String> values;
+
+    /**
+     * <p>Creates a new instance of this class. In detail, all declared fields are assigned in succession.</p>
+     * 
+     * <ul>
+     * <li>{@link catalogue.collections.SingleCollection#values values} will be initialised with {@code null}</li>
+     * </ul>
+     * 
+     */
+    public SingleCollection() {
+        // below fields are assigned with their according initial value
+        this.values = null;
+    }
+
+    /**
+     * <p>Creates a new instance of this class. In detail, all declared fields are assigned in succession.</p>
+     * 
+     * @param values
+     *     new value for {@link catalogue.collections.SingleCollection#values values} (can be {@code null} because field is optional)
+     */
+    public SingleCollection(final List<String> values) {
+        // below fields are assigned with their according parameter
+        this.values = values;
+    }
+
+    /**
+     * Gets the value of the values property.
+     * 
+     * <p>
+     * This accessor method returns a reference to the live list,
+     * not a snapshot. Therefore any modification you make to the
+     * returned list will be present inside the Jakarta XML Binding object.
+     * This is why there is not a <CODE>set</CODE> method for the values property.
+     * 
+     * <p>
+     * For example, to add a new item, do as follows:
+     * <pre>
+     *    getValues().add(newItem);
+     * </pre>
+     * 
+     * 
+     * <p>
+     * Objects of the following type(s) are allowed in the list
+     * {@link String }
+     * 
+     * 
+     */
+    public List<String> getValues() {
+        if (values == null) {
+            values = new ArrayList<String>();
+        }
+        return this.values;
+    }
+
+}
+=== FILE catalogue/collections/package-info.java ===
+@jakarta.xml.bind.annotation.XmlSchema(namespace = "urn:informaticum:xjc:test:collections", elementFormDefault = jakarta.xml.bind.annotation.XmlNsForm.QUALIFIED)
+package catalogue.collections;
+=== FILE catalogue/elements/Address.java ===
+
+package catalogue.elements;
+
+import jakarta.xml.bind.annotation.XmlAccessType;
+import jakarta.xml.bind.annotation.XmlAccessorType;
+import jakarta.xml.bind.annotation.XmlElement;
+import jakarta.xml.bind.annotation.XmlType;
+
+
+/**
+ * <p>Java-Klasse für Address complex type.
+ * 
+ * <p>Das folgende Schemafragment gibt den erwarteten Content an, der in dieser Klasse enthalten ist.
+ * 
+ * <pre>
+ * &lt;complexType name="Address"&gt;
+ *   &lt;complexContent&gt;
+ *     &lt;restriction base="{http://www.w3.org/2001/XMLSchema}anyType"&gt;
+ *       &lt;sequence&gt;
+ *         &lt;element name="street" type="{http://www.w3.org/2001/XMLSchema}string"/&gt;
+ *         &lt;element name="city" type="{http://www.w3.org/2001/XMLSchema}string"/&gt;
+ *       &lt;/sequence&gt;
+ *     &lt;/restriction&gt;
+ *   &lt;/complexContent&gt;
+ * &lt;/complexType&gt;
+ * </pre>
+ * 
+ * 
+ */
+@XmlAccessorType(XmlAccessType.FIELD)
+@XmlType(name = "Address", propOrder = {
+    "street",
+    "city"
+})
+public class Address {
+
+    @XmlElement(required = true)
+    protected String street;
+    @XmlElement(required = true)
+    protected String city;
+
+    /**
+     * <p>Creates a new instance of this class. In detail, all declared fields are assigned in succession.</p>
+     * 
+     * <ul>
+     * <li>{@link catalogue.elements.Address#street street} will be initialised with {@code null}</li>
+     * <li>{@link catalogue.elements.Address#city city} will be initialised with {@code null}</li>
+     * </ul>
+     * 
+     */
+    public Address() {
+        // below fields are assigned with their according initial value
+        this.street = null;
+        this.city = null;
+    }
+
+    /**
+     * <p>Creates a new instance of this class. In detail, all declared fields are assigned in succession.</p>
+     * 
+     * @param city
+     *     new value for {@link catalogue.elements.Address#city city} (cannot be {@code null} because field is required)
+     * @param street
+     *     new value for {@link catalogue.elements.Address#street street} (cannot be {@code null} because field is required)
+     * @throws IllegalArgumentException
+     *     iff a given argument is invalid (e.g., illegally {@code null})
+     */
+    public Address(final String street, final String city)
+        throws IllegalArgumentException
+    {
+        // below fields are assigned with their according parameter
+        if (street == null) {
+            throw new IllegalArgumentException("Required field 'street' cannot be assigned to null!");
+        } else {
+            this.street = street;
+        }
+        if (city == null) {
+            throw new IllegalArgumentException("Required field 'city' cannot be assigned to null!");
+        } else {
+            this.city = city;
+        }
+    }
+
+    /**
+     * Ruft den Wert der street-Eigenschaft ab.
+     * 
+     * @return
+     *     possible object is
+     *     {@link String }
+     *     
+     */
+    public String getStreet() {
+        return street;
+    }
+
+    /**
+     * Legt den Wert der street-Eigenschaft fest.
+     * 
+     * @param value
+     *     allowed object is
+     *     {@link String }
+     *     
+     */
+    public void setStreet(String value) {
+        this.street = value;
+    }
+
+    /**
+     * Ruft den Wert der city-Eigenschaft ab.
+     * 
+     * @return
+     *     possible object is
+     *     {@link String }
+     *     
+     */
+    public String getCity() {
+        return city;
+    }
+
+    /**
+     * Legt den Wert der city-Eigenschaft fest.
+     * 
+     * @param value
+     *     allowed object is
+     *     {@link String }
+     *     
+     */
+    public void setCity(String value) {
+        this.city = value;
+    }
+
+}
+=== FILE catalogue/elements/Customer.java ===
+
+package catalogue.elements;
+
+import java.util.ArrayList;
+import java.util.List;
+import jakarta.xml.bind.JAXBElement;
+import jakarta.xml.bind.annotation.XmlAccessType;
+import jakarta.xml.bind.annotation.XmlAccessorType;
+import jakarta.xml.bind.annotation.XmlElement;
+import jakarta.xml.bind.annotation.XmlElementRef;
+import jakarta.xml.bind.annotation.XmlRootElement;
+import jakarta.xml.bind.annotation.XmlType;
+
+
+/**
+ * <p>Java-Klasse für anonymous complex type.
+ * 
+ * <p>Das folgende Schemafragment gibt den erwarteten Content an, der in dieser Klasse enthalten ist.
+ * 
+ * <pre>
+ * &lt;complexType&gt;
+ *   &lt;complexContent&gt;
+ *     &lt;restriction base="{http://www.w3.org/2001/XMLSchema}anyType"&gt;
+ *       &lt;sequence&gt;
+ *         &lt;element name="name" type="{http://www.w3.org/2001/XMLSchema}string"/&gt;
+ *         &lt;element ref="{urn:informaticum:xjc:test:elements}homeAddress"/&gt;
+ *         &lt;element ref="{urn:informaticum:xjc:test:elements}workAddress" minOccurs="0"/&gt;
+ *         &lt;element ref="{urn:informaticum:xjc:test:elements}comment" maxOccurs="unbounded" minOccurs="0"/&gt;
+ *         &lt;element name="nickname" type="{http://www.w3.org/2001/XMLSchema}string" minOccurs="0"/&gt;
+ *       &lt;/sequence&gt;
+ *     &lt;/restriction&gt;
+ *   &lt;/complexContent&gt;
+ * &lt;/complexType&gt;
+ * </pre>
+ * 
+ * 
+ */
+@XmlAccessorType(XmlAccessType.FIELD)
+@XmlType(name = "", propOrder = {
+    "name",
+    "homeAddress",
+    "workAddress",
+    "comment",
+    "nickname"
+})
+@XmlRootElement(name = "customer")
+public class Customer {
+
+    @XmlElement(required = true)
+    protected String name;
+    @XmlElement(required = true)
+    protected Address homeAddress;
+    protected Address workAddress;
+    protected List<String> comment;
+    @XmlElementRef(name = "nickname", namespace = "urn:informaticum:xjc:test:elements", type = JAXBElement.class, required = false)
+    protected JAXBElement<String> nickname;
+
+    /**
+     * <p>Creates a new instance of this class. In detail, all declared fields are assigned in succession.</p>
+     * 
+     * <ul>
+     * <li>{@link catalogue.elements.Customer#name name} will be initialised with {@code null}</li>
+     * <li>{@link catalogue.elements.Customer#homeAddress homeAddress} will be initialised with {@code null}</li>
+     * <li>{@link catalogue.elements.Customer#workAddress workAddress} will be initialised with {@code null}</li>
+     * <li>{@link catalogue.elements.Customer#comment comment} will be initialised with {@code null}</li>
+     * <li>{@link catalogue.elements.Customer#nickname nickname} will be initialised with {@code null}</li>
+     * </ul>
+     * 
+     */
+    public Customer() {
+        // below fields are assigned with their according initial value
+        this.name = null;
+        this.homeAddress = null;
+        this.workAddress = null;
+        this.comment = null;
+        this.nickname = null;
+    }
+
+    /**
+     * <p>Creates a new instance of this class. In detail, all declared fields are assigned in succession.</p>
+     * 
+     * @param name
+     *     new value for {@link catalogue.elements.Customer#name name} (cannot be {@code null} because field is required)
+     * @param nickname
+     *     new value for {@link catalogue.elements.Customer#nickname nickname} (can be {@code null} because field is optional)
+     * @param comment
+     *     new value for {@link catalogue.elements.Customer#comment comment} (can be {@code null} because field is optional)
+     * @param workAddress
+     *     new value for {@link catalogue.elements.Customer#workAddress workAddress} (can be {@code null} because field is optional)
+     * @param homeAddress
+     *     new value for {@link catalogue.elements.Customer#homeAddress homeAddress} (cannot be {@code null} because field is required)
+     * @throws IllegalArgumentException
+     *     iff a given argument is invalid (e.g., illegally {@code null})
+     */
+    public Customer(final String name, final Address homeAddress, final Address workAddress, final List<String> comment, final JAXBElement<String> nickname)
+        throws IllegalArgumentException
+    {
+        // below fields are assigned with their according parameter
+        if (name == null) {
+            throw new IllegalArgumentException("Required field 'name' cannot be assigned to null!");
+        } else {
+            this.name = name;
+        }
+        if (homeAddress == null) {
+            throw new IllegalArgumentException("Required field 'homeAddress' cannot be assigned to null!");
+        } else {
+            this.homeAddress = homeAddress;
+        }
+        this.workAddress = workAddress;
+        this.comment = comment;
+        this.nickname = nickname;
+    }
+
+    /**
+     * Ruft den Wert der name-Eigenschaft ab.
+     * 
+     * @return
+     *     possible object is
+     *     {@link String }
+     *     
+     */
+    public String getName() {
+        return name;
+    }
+
+    /**
+     * Legt den Wert der name-Eigenschaft fest.
+     * 
+     * @param value
+     *     allowed object is
+     *     {@link String }
+     *     
+     */
+    public void setName(String value) {
+        this.name = value;
+    }
+
+    /**
+     * Ruft den Wert der homeAddress-Eigenschaft ab.
+     * 
+     * @return
+     *     possible object is
+     *     {@link Address }
+     *     
+     */
+    public Address getHomeAddress() {
+        return homeAddress;
+    }
+
+    /**
+     * Legt den Wert der homeAddress-Eigenschaft fest.
+     * 
+     * @param value
+     *     allowed object is
+     *     {@link Address }
+     *     
+     */
+    public void setHomeAddress(Address value) {
+        this.homeAddress = value;
+    }
+
+    /**
+     * Ruft den Wert der workAddress-Eigenschaft ab.
+     * 
+     * @return
+     *     possible object is
+     *     {@link Address }
+     *     
+     */
+    public Address getWorkAddress() {
+        return workAddress;
+    }
+
+    /**
+     * Legt den Wert der workAddress-Eigenschaft fest.
+     * 
+     * @param value
+     *     allowed object is
+     *     {@link Address }
+     *     
+     */
+    public void setWorkAddress(Address value) {
+        this.workAddress = value;
+    }
+
+    /**
+     * Gets the value of the comment property.
+     * 
+     * <p>
+     * This accessor method returns a reference to the live list,
+     * not a snapshot. Therefore any modification you make to the
+     * returned list will be present inside the Jakarta XML Binding object.
+     * This is why there is not a <CODE>set</CODE> method for the comment property.
+     * 
+     * <p>
+     * For example, to add a new item, do as follows:
+     * <pre>
+     *    getComment().add(newItem);
+     * </pre>
+     * 
+     * 
+     * <p>
+     * Objects of the following type(s) are allowed in the list
+     * {@link String }
+     * 
+     * 
+     */
+    public List<String> getComment() {
+        if (comment == null) {
+            comment = new ArrayList<String>();
+        }
+        return this.comment;
+    }
+
+    /**
+     * Ruft den Wert der nickname-Eigenschaft ab.
+     * 
+     * @return
+     *     possible object is
+     *     {@link JAXBElement }{@code <}{@link String }{@code >}
+     *     
+     */
+    public JAXBElement<String> getNickname() {
+        return nickname;
+    }
+
+    /**
+     * Legt den Wert der nickname-Eigenschaft fest.
+     * 
+     * @param value
+     *     allowed object is
+     *     {@link JAXBElement }{@code <}{@link String }{@code >}
+     *     
+     */
+    public void setNickname(JAXBElement<String> value) {
+        this.nickname = value;
+    }
+
+}
+=== FILE catalogue/elements/ObjectFactory.java ===
+
+package catalogue.elements;
+
+import javax.xml.namespace.QName;
+import jakarta.xml.bind.JAXBElement;
+import jakarta.xml.bind.annotation.XmlElementDecl;
+import jakarta.xml.bind.annotation.XmlRegistry;
+
+
+/**
+ * This object contains factory methods for each 
+ * Java content interface and Java element interface 
+ * generated in the catalogue.elements package. 
+ * <p>An ObjectFactory allows you to programatically 
+ * construct new instances of the Java representation 
+ * for XML content. The Java representation of XML 
+ * content can consist of schema derived interfaces 
+ * and classes representing the binding of schema 
+ * type definitions, element declarations and model 
+ * groups.  Factory methods for each of these are 
+ * provided in this class.
+ * 
+ */
+@XmlRegistry
+public class ObjectFactory {
+
+    private final static QName _HomeAddress_QNAME = new QName("urn:informaticum:xjc:test:elements", "homeAddress");
+    private final static QName _WorkAddress_QNAME = new QName("urn:informaticum:xjc:test:elements", "workAddress");
+    private final static QName _Comment_QNAME = new QName("urn:informaticum:xjc:test:elements", "comment");
+    private final static QName _CustomerNickname_QNAME = new QName("urn:informaticum:xjc:test:elements", "nickname");
+
+    /**
+     * Create a new ObjectFactory that can be used to create new instances of schema derived classes for package: catalogue.elements
+     * 
+     */
+    public ObjectFactory() {
+    }
+
+    /**
+     * Create an instance of {@link Address }
+     * 
+     */
+    public Address createAddress() {
+        return new Address();
+    }
+
+    /**
+     * Create an instance of {@link Customer }
+     * 
+     */
+    public Customer createCustomer() {
+        return new Customer();
+    }
+
+    /**
+     * Create an instance of {@link JAXBElement }{@code <}{@link Address }{@code >}
+     * 
+     * @param value
+     *     Java instance representing xml element's value.
+     * @return
+     *     the new instance of {@link JAXBElement }{@code <}{@link Address }{@code >}
+     */
+    @XmlElementDecl(namespace = "urn:informaticum:xjc:test:elements", name = "homeAddress")
+    public JAXBElement<Address> createHomeAddress(Address value) {
+        return new JAXBElement<Address>(_HomeAddress_QNAME, Address.class, null, value);
+    }
+
+    /**
+     * Create an instance of {@link JAXBElement }{@code <}{@link Address }{@code >}
+     * 
+     * @param value
+     *     Java instance representing xml element's value.
+     * @return
+     *     the new instance of {@link JAXBElement }{@code <}{@link Address }{@code >}
+     */
+    @XmlElementDecl(namespace = "urn:informaticum:xjc:test:elements", name = "workAddress")
+    public JAXBElement<Address> createWorkAddress(Address value) {
+        return new JAXBElement<Address>(_WorkAddress_QNAME, Address.class, null, value);
+    }
+
+    /**
+     * Create an instance of {@link JAXBElement }{@code <}{@link String }{@code >}
+     * 
+     * @param value
+     *     Java instance representing xml element's value.
+     * @return
+     *     the new instance of {@link JAXBElement }{@code <}{@link String }{@code >}
+     */
+    @XmlElementDecl(namespace = "urn:informaticum:xjc:test:elements", name = "comment")
+    public JAXBElement<String> createComment(String value) {
+        return new JAXBElement<String>(_Comment_QNAME, String.class, null, value);
+    }
+
+    /**
+     * Create an instance of {@link JAXBElement }{@code <}{@link String }{@code >}
+     * 
+     * @param value
+     *     Java instance representing xml element's value.
+     * @return
+     *     the new instance of {@link JAXBElement }{@code <}{@link String }{@code >}
+     */
+    @XmlElementDecl(namespace = "urn:informaticum:xjc:test:elements", name = "nickname", scope = Customer.class)
+    public JAXBElement<String> createCustomerNickname(String value) {
+        return new JAXBElement<String>(_CustomerNickname_QNAME, String.class, Customer.class, value);
+    }
+
+}
+=== FILE catalogue/elements/package-info.java ===
+@jakarta.xml.bind.annotation.XmlSchema(namespace = "urn:informaticum:xjc:test:elements", elementFormDefault = jakarta.xml.bind.annotation.XmlNsForm.QUALIFIED)
+package catalogue.elements;
+=== FILE catalogue/fields/EmptyType.java ===
+
+package catalogue.fields;
+
+import jakarta.xml.bind.annotation.XmlAccessType;
+import jakarta.xml.bind.annotation.XmlAccessorType;
+import jakarta.xml.bind.annotation.XmlType;
+
+
+/**
+ * <p>Java-Klasse für EmptyType complex type.
+ * 
+ * <p>Das folgende Schemafragment gibt den erwarteten Content an, der in dieser Klasse enthalten ist.
+ * 
+ * <pre>
+ * &lt;complexType name="EmptyType"&gt;
+ *   &lt;complexContent&gt;
+ *     &lt;restriction base="{http://www.w3.org/2001/XMLSchema}anyType"&gt;
+ *       &lt;sequence&gt;
+ *       &lt;/sequence&gt;
+ *     &lt;/restriction&gt;
+ *   &lt;/complexContent&gt;
+ * &lt;/complexType&gt;
+ * </pre>
+ * 
+ * 
+ */
+@XmlAccessorType(XmlAccessType.FIELD)
+@XmlType(name = "EmptyType")
+public class EmptyType {
+
+
+    /**
+     * <p>Creates a new instance of this class. In detail, all declared fields are assigned in succession.</p>
+     * 
+     */
+    public EmptyType() {
+    }
+
+}
+=== FILE catalogue/fields/Fields.java ===
+
+package catalogue.fields;
+
+import java.math.BigDecimal;
+import javax.xml.datatype.XMLGregorianCalendar;
+import jakarta.xml.bind.JAXBElement;
+import jakarta.xml.bind.annotation.XmlAccessType;
+import jakarta.xml.bind.annotation.XmlAccessorType;
+import jakarta.xml.bind.annotation.XmlAttribute;
+import jakarta.xml.bind.annotation.XmlElement;
+import jakarta.xml.bind.annotation.XmlElementRef;
+import jakarta.xml.bind.annotation.XmlSchemaType;
+import jakarta.xml.bind.annotation.XmlType;
+
+
+/**
+ * <p>Java-Klasse für Fields complex type.
+ * 
+ * <p>Das folgende Schemafragment gibt den erwarteten Content an, der in dieser Klasse enthalten ist.
+ * 
+ * <pre>
+ * &lt;complexType name="Fields"&gt;
+ *   &lt;complexContent&gt;
+ *     &lt;restriction base="{http://www.w3.org/2001/XMLSchema}anyType"&gt;
+ *       &lt;sequence&gt;
+ *         &lt;element name="requiredString" type="{http://www.w3.org/2001/XMLSchema}string"/&gt;
+ *         &lt;element name="optionalString" type="{http://www.w3.org/2001/XMLSchema}string" minOccurs="0"/&gt;
+ *         &lt;element name="defaultedString" type="{http://www.w3.org/2001/XMLSchema}string" minOccurs="0"/&gt;
+ *         &lt;element name="requiredInt" type="{http://www.w3.org/2001/XMLSchema}int"/&gt;
+ *         &lt;element name="optionalInt" type="{http://www.w3.org/2001/XMLSchema}int" minOccurs="0"/&gt;
+ *         &lt;element name="defaultedInt" type="{http://www.w3.org/2001/XMLSchema}int" minOccurs="0"/&gt;
+ *         &lt;element name="requiredBoolean" type="{http://www.w3.org/2001/XMLSchema}boolean"/&gt;
+ *         &lt;element name="optionalBoolean" type="{http://www.w3.org/2001/XMLSchema}boolean" minOccurs="0"/&gt;
+ *         &lt;element name="requiredDecimal" type="{http://www.w3.org/2001/XMLSchema}decimal"/&gt;
+ *         &lt;element name="optionalDate" type="{http://www.w3.org/2001/XMLSchema}date" minOccurs="0"/&gt;
+ *         &lt;element name="nillableString" type="{http://www.w3.org/2001/XMLSchema}string"/&gt;
+ *         &lt;element name="optionalNillableString" type="{http://www.w3.org/2001/XMLSchema}string" minOccurs="0"/&gt;
+ *       &lt;/sequence&gt;
+ *       &lt;attribute name="requiredAttribute" use="required" type="{http://www.w3.org/2001/XMLSchema}string" /&gt;
+ *       &lt;attribute name="optionalAttribute" type="{http://www.w3.org/2001/XMLSchema}string" /&gt;
+ *       &lt;attribute name="defaultedAttribute" type="{http://www.w3.org/2001/XMLSchema}long" default="4711" /&gt;
+ *       &lt;attribute name="fixedAttribute" type="{http://www.w3.org/2001/XMLSchema}string" fixed="constant" /&gt;
+ *     &lt;/restriction&gt;
+ *   &lt;/complexContent&gt;
+ * &lt;/complexType&gt;
+ * </pre>
+ * 
+ * 
+ */
+@XmlAccessorType(XmlAccessType.FIELD)
+@XmlType(name = "Fields", propOrder = {
+    "requiredString",
+    "optionalString",
+    "defaultedString",
+    "requiredInt",
+    "optionalInt",
+    "defaultedInt",
+    "requiredBoolean",
+    "optionalBoolean",
+    "requiredDecimal",
+    "optionalDate",
+    "nillableString",
+    "optionalNillableString"
+})
+public class Fields {
+
+    @XmlElement(required = true)
+    protected String requiredString;
+    protected String optionalString;
+    @XmlElement(defaultValue = "Hello World")
+    protected String defaultedString;
+    protected int requiredInt;
+    protected Integer optionalInt;
+    @XmlElement(defaultValue = "42")
+    protected Integer defaultedInt;
+    protected boolean requiredBoolean;
+    protected Boolean optionalBoolean;
+    @XmlElement(required = true)
+    protected BigDecimal requiredDecimal;
+    @XmlSchemaType(name = "date")
+    protected XMLGregorianCalendar optionalDate;
+    @XmlElement(required = true, nillable = true)
+    protected String nillableString;
+    @XmlElementRef(name = "optionalNillableString", namespace = "urn:informaticum:xjc:test:fields", type = JAXBElement.class, required = false)
+    protected JAXBElement<String> optionalNillableString;
+    @XmlAttribute(name = "requiredAttribute", required = true)
+    protected String requiredAttribute;
+    @XmlAttribute(name = "optionalAttribute")
+    protected String optionalAttribute;
+    @XmlAttribute(name = "defaultedAttribute")
+    protected Long defaultedAttribute;
+    @XmlAttribute(name = "fixedAttribute")
+    protected String fixedAttribute;
+
+    /**
+     * <p>Creates a new instance of this class. In detail, all declared fields are assigned in succession.</p>
+     * 
+     * <ul>
+     * <li>{@link catalogue.fields.Fields#requiredString requiredString} will be initialised with {@code null}</li>
+     * <li>{@link catalogue.fields.Fields#optionalString optionalString} will be initialised with {@code null}</li>
+     * <li>{@link catalogue.fields.Fields#defaultedString defaultedString} will be initialised with {@code null}</li>
+     * <li>{@link catalogue.fields.Fields#requiredInt requiredInt} will be initialised with {@code 0}</li>
+     * <li>{@link catalogue.fields.Fields#optionalInt optionalInt} will be initialised with {@code null}</li>
+     * <li>{@link catalogue.fields.Fields#defaultedInt defaultedInt} will be initialised with {@code null}</li>
+     * <li>{@link catalogue.fields.Fields#requiredBoolean requiredBoolean} will be initialised with {@code false}</li>
+     * <li>{@link catalogue.fields.Fields#optionalBoolean optionalBoolean} will be initialised with {@code null}</li>
+     * <li>{@link catalogue.fields.Fields#requiredDecimal requiredDecimal} will be initialised with {@code null}</li>
+     * <li>{@link catalogue.fields.Fields#optionalDate optionalDate} will be initialised with {@code null}</li>
+     * <li>{@link catalogue.fields.Fields#nillableString nillableString} will be initialised with {@code null}</li>
+     * <li>{@link catalogue.fields.Fields#optionalNillableString optionalNillableString} will be initialised with {@code null}</li>
+     * <li>{@link catalogue.fields.Fields#requiredAttribute requiredAttribute} will be initialised with {@code null}</li>
+     * <li>{@link catalogue.fields.Fields#optionalAttribute optionalAttribute} will be initialised with {@code null}</li>
+     * <li>{@link catalogue.fields.Fields#defaultedAttribute defaultedAttribute} will be initialised with {@code 4711L}</li>
+     * <li>{@link catalogue.fields.Fields#fixedAttribute fixedAttribute} will be initialised with {@code "constant"}</li>
+     * </ul>
+     * 
+     */
+    public Fields() {
+        // below fields are assigned with their according initial value
+        this.requiredString = null;
+        this.optionalString = null;
+        this.defaultedString = null;
+        this.requiredInt = 0;
+        this.optionalInt = null;
+        this.defaultedInt = null;
+        this.requiredBoolean = false;
+        this.optionalBoolean = null;
+        this.requiredDecimal = null;
+        this.optionalDate = null;
+        this.nillableString = null;
+        this.optionalNillableString = null;
+        this.requiredAttribute = null;
+        this.optionalAttribute = null;
+        this.defaultedAttribute = 4711L;
+        this.fixedAttribute = "constant";
+    }
+
+    /**
+     * <p>Creates a new instance of this class. In detail, all declared fields are assigned in succession.</p>
+     * 
+     * @param optionalNillableString
+     *     new value for {@link catalogue.fields.Fields#optionalNillableString optionalNillableString} (can be {@code null} because field is optional)
+     * @param optionalAttribute
+     *     new value for {@link catalogue.fields.Fields#optionalAttribute optionalAttribute} (can be {@code null} because field is optional)
+     * @param defaultedInt
+     *     new value for {@link catalogue.fields.Fields#defaultedInt defaultedInt} (can be {@code null} because field is optional)
+     * @param optionalString
+     *     new value for {@link catalogue.fields.Fields#optionalString optionalString} (can be {@code null} because field is optional)
+     * @param optionalBoolean
+     *     new value for {@link catalogue.fields.Fields#optionalBoolean optionalBoolean} (can be {@code null} because field is optional)
+     * @param requiredDecimal
+     *     new value for {@link catalogue.fields.Fields#requiredDecimal requiredDecimal} (cannot be {@code null} because field is required)
+     * @param nillableString
+     *     new value for {@link catalogue.fields.Fields#nillableString nillableString} (cannot be {@code null} because field is required)
+     * @param requiredString
+     *     new value for {@link catalogue.fields.Fields#requiredString requiredString} (cannot be {@code null} because field is required)
+     * @param requiredBoolean
+     *     new value for {@link catalogue.fields.Fields#requiredBoolean requiredBoolean}
+     * @param fixedAttribute
+     *     new value for {@link catalogue.fields.Fields#fixedAttribute fixedAttribute} (can be {@code null} because field is defaulted (using the value {@code "constant"})
+     * @param defaultedString
+     *     new value for {@link catalogue.fields.Fields#defaultedString defaultedString} (can be {@code null} because field is optional)
+     * @param requiredInt
+     *     new value for {@link catalogue.fields.Fields#requiredInt requiredInt}
+     * @param optionalInt
+     *     new value for {@link catalogue.fields.Fields#optionalInt optionalInt} (can be {@code null} because field is optional)
+     * @param defaultedAttribute
+     *     new value for {@link catalogue.fields.Fields#defaultedAttribute defaultedAttribute} (can be {@code null} because field is defaulted (using the value {@code 4711L})
+     * @param optionalDate
+     *     new value for {@link catalogue.fields.Fields#optionalDate optionalDate} (can be {@code null} because field is optional)
+     * @param requiredAttribute
+     *     new value for {@link catalogue.fields.Fields#requiredAttribute requiredAttribute} (cannot be {@code null} because field is required)
+     * @throws IllegalArgumentException
+     *     iff a given argument is invalid (e.g., illegally {@code null})
+     */
+    public Fields(final String requiredString, final String optionalString, final String defaultedString, final int requiredInt, final Integer optionalInt, final Integer defaultedInt, final boolean requiredBoolean, final Boolean optionalBoolean, final BigDecimal requiredDecimal, final XMLGregorianCalendar optionalDate, final String nillableString, final JAXBElement<String> optionalNillableString, final String requiredAttribute, final String optionalAttribute, final Long defaultedAttribute, final String fixedAttribute)
+        throws IllegalArgumentException
+    {
+        // below fields are assigned with their according parameter
+        if (requiredString == null) {
+            throw new IllegalArgumentException("Required field 'requiredString' cannot be assigned to null!");
+        } else {
+            this.requiredString = requiredString;
+        }
+        this.optionalString = optionalString;
+        this.defaultedString = defaultedString;
+        this.requiredInt = requiredInt;
+        this.optionalInt = optionalInt;
+        this.defaultedInt = defaultedInt;
+        this.requiredBoolean = requiredBoolean;
+        this.optionalBoolean = optionalBoolean;
+        if (requiredDecimal == null) {
+            throw new IllegalArgumentException("Required field 'requiredDecimal' cannot be assigned to null!");
+        } else {
+            this.requiredDecimal = requiredDecimal;
+        }
+        this.optionalDate = optionalDate;
+        if (nillableString == null) {
+            throw new IllegalArgumentException("Required field 'nillableString' cannot be assigned to null!");
+        } else {
+            this.nillableString = nillableString;
+        }
+        this.optionalNillableString = optionalNillableString;
+        if (requiredAttribute == null) {
+            throw new IllegalArgumentException("Required field 'requiredAttribute' cannot be assigned to null!");
+        } else {
+            this.requiredAttribute = requiredAttribute;
+        }
+        this.optionalAttribute = optionalAttribute;
+        this.defaultedAttribute = ((defaultedAttribute == null)? 4711L:defaultedAttribute);
+        this.fixedAttribute = ((fixedAttribute == null)?"constant":fixedAttribute);
+    }
+
+    /**
+     * Ruft den Wert der requiredString-Eigenschaft ab.
+     * 
+     * @return
+     *     possible object is
+     *     {@link String }
+     *     
+     */
+    public String getRequiredString() {
+        return requiredString;
+    }
+
+    /**
+     * Legt den Wert der requiredString-Eigenschaft fest.
+     * 
+     * @param value
+     *     allowed object is
+     *     {@link String }
+     *     
+     */
+    public void setRequiredString(String value) {
+        this.requiredString = value;
+    }
+
+    /**
+     * Ruft den Wert der optionalString-Eigenschaft ab.
+     * 
+     * @return
+     *     possible object is
+     *     {@link String }
+     *     
+     */
+    public String getOptionalString() {
+        return optionalString;
+    }
+
+    /**
+     * Legt den Wert der optionalString-Eigenschaft fest.
+     * 
+     * @param value
+     *     allowed object is
+     *     {@link String }
+     *     
+     */
+    public void setOptionalString(String value) {
+        this.optionalString = value;
+    }
+
+    /**
+     * Ruft den Wert der defaultedString-Eigenschaft ab.
+     * 
+     * @return
+     *     possible object is
+     *     {@link String }
+     *     
+     */
+    public String getDefaultedString() {
+        return defaultedString;
+    }
+
+    /**
+     * Legt den Wert der defaultedString-Eigenschaft fest.
+     * 
+     * @param value
+     *     allowed object is
+     *     {@link String }
+     *     
+     */
+    public void setDefaultedString(String value) {
+        this.defaultedString = value;
+    }
+
+    /**
+     * Ruft den Wert der requiredInt-Eigenschaft ab.
+     * 
+     */
+    public int getRequiredInt() {
+        return requiredInt;
+    }
+
+    /**
+     * Legt den Wert der requiredInt-Eigenschaft fest.
+     * 
+     */
+    public void setRequiredInt(int value) {
+        this.requiredInt = value;
+    }
+
+    /**
+     * Ruft den Wert der optionalInt-Eigenschaft ab.
+     * 
+     * @return
+     *     possible object is
+     *     {@link Integer }
+     *     
+     */
+    public Integer getOptionalInt() {
+        return optionalInt;
+    }
+
+    /**
+     * Legt den Wert der optionalInt-Eigenschaft fest.
+     * 
+     * @param value
+     *     allowed object is
+     *     {@link Integer }
+     *     
+     */
+    public void setOptionalInt(Integer value) {
+        this.optionalInt = value;
+    }
+
+    /**
+     * Ruft den Wert der defaultedInt-Eigenschaft ab.
+     * 
+     * @return
+     *     possible object is
+     *     {@link Integer }
+     *     
+     */
+    public Integer getDefaultedInt() {
+        return defaultedInt;
+    }
+
+    /**
+     * Legt den Wert der defaultedInt-Eigenschaft fest.
+     * 
+     * @param value
+     *     allowed object is
+     *     {@link Integer }
+     *     
+     */
+    public void setDefaultedInt(Integer value) {
+        this.defaultedInt = value;
+    }
+
+    /**
+     * Ruft den Wert der requiredBoolean-Eigenschaft ab.
+     * 
+     */
+    public boolean isRequiredBoolean() {
+        return requiredBoolean;
+    }
+
+    /**
+     * Legt den Wert der requiredBoolean-Eigenschaft fest.
+     * 
+     */
+    public void setRequiredBoolean(boolean value) {
+        this.requiredBoolean = value;
+    }
+
+    /**
+     * Ruft den Wert der optionalBoolean-Eigenschaft ab.
+     * 
+     * @return
+     *     possible object is
+     *     {@link Boolean }
+     *     
+     */
+    public Boolean isOptionalBoolean() {
+        return optionalBoolean;
+    }
+
+    /**
+     * Legt den Wert der optionalBoolean-Eigenschaft fest.
+     * 
+     * @param value
+     *     allowed object is
+     *     {@link Boolean }
+     *     
+     */
+    public void setOptionalBoolean(Boolean value) {
+        this.optionalBoolean = value;
+    }
+
+    /**
+     * Ruft den Wert der requiredDecimal-Eigenschaft ab.
+     * 
+     * @return
+     *     possible object is
+     *     {@link BigDecimal }
+     *     
+     */
+    public BigDecimal getRequiredDecimal() {
+        return requiredDecimal;
+    }
+
+    /**
+     * Legt den Wert der requiredDecimal-Eigenschaft fest.
+     * 
+     * @param value
+     *     allowed object is
+     *     {@link BigDecimal }
+     *     
+     */
+    public void setRequiredDecimal(BigDecimal value) {
+        this.requiredDecimal = value;
+    }
+
+    /**
+     * Ruft den Wert der optionalDate-Eigenschaft ab.
+     * 
+     * @return
+     *     possible object is
+     *     {@link XMLGregorianCalendar }
+     *     
+     */
+    public XMLGregorianCalendar getOptionalDate() {
+        return optionalDate;
+    }
+
+    /**
+     * Legt den Wert der optionalDate-Eigenschaft fest.
+     * 
+     * @param value
+     *     allowed object is
+     *     {@link XMLGregorianCalendar }
+     *     
+     */
+    public void setOptionalDate(XMLGregorianCalendar value) {
+        this.optionalDate = value;
+    }
+
+    /**
+     * Ruft den Wert der nillableString-Eigenschaft ab.
+     * 
+     * @return
+     *     possible object is
+     *     {@link String }
+     *     
+     */
+    public String getNillableString() {
+        return nillableString;
+    }
+
+    /**
+     * Legt den Wert der nillableString-Eigenschaft fest.
+     * 
+     * @param value
+     *     allowed object is
+     *     {@link String }
+     *     
+     */
+    public void setNillableString(String value) {
+        this.nillableString = value;
+    }
+
+    /**
+     * Ruft den Wert der optionalNillableString-Eigenschaft ab.
+     * 
+     * @return
+     *     possible object is
+     *     {@link JAXBElement }{@code <}{@link String }{@code >}
+     *     
+     */
+    public JAXBElement<String> getOptionalNillableString() {
+        return optionalNillableString;
+    }
+
+    /**
+     * Legt den Wert der optionalNillableString-Eigenschaft fest.
+     * 
+     * @param value
+     *     allowed object is
+     *     {@link JAXBElement }{@code <}{@link String }{@code >}
+     *     
+     */
+    public void setOptionalNillableString(JAXBElement<String> value) {
+        this.optionalNillableString = value;
+    }
+
+    /**
+     * Ruft den Wert der requiredAttribute-Eigenschaft ab.
+     * 
+     * @return
+     *     possible object is
+     *     {@link String }
+     *     
+     */
+    public String getRequiredAttribute() {
+        return requiredAttribute;
+    }
+
+    /**
+     * Legt den Wert der requiredAttribute-Eigenschaft fest.
+     * 
+     * @param value
+     *     allowed object is
+     *     {@link String }
+     *     
+     */
+    public void setRequiredAttribute(String value) {
+        this.requiredAttribute = value;
+    }
+
+    /**
+     * Ruft den Wert der optionalAttribute-Eigenschaft ab.
+     * 
+     * @return
+     *     possible object is
+     *     {@link String }
+     *     
+     */
+    public String getOptionalAttribute() {
+        return optionalAttribute;
+    }
+
+    /**
+     * Legt den Wert der optionalAttribute-Eigenschaft fest.
+     * 
+     * @param value
+     *     allowed object is
+     *     {@link String }
+     *     
+     */
+    public void setOptionalAttribute(String value) {
+        this.optionalAttribute = value;
+    }
+
+    /**
+     * Ruft den Wert der defaultedAttribute-Eigenschaft ab.
+     * 
+     * @return
+     *     possible object is
+     *     {@link Long }
+     *     
+     */
+    public long getDefaultedAttribute() {
+        if (defaultedAttribute == null) {
+            return  4711L;
+        } else {
+            return defaultedAttribute;
+        }
+    }
+
+    /**
+     * Legt den Wert der defaultedAttribute-Eigenschaft fest.
+     * 
+     * @param value
+     *     allowed object is
+     *     {@link Long }
+     *     
+     */
+    public void setDefaultedAttribute(Long value) {
+        this.defaultedAttribute = value;
+    }
+
+    /**
+     * Ruft den Wert der fixedAttribute-Eigenschaft ab.
+     * 
+     * @return
+     *     possible object is
+     *     {@link String }
+     *     
+     */
+    public String getFixedAttribute() {
+        if (fixedAttribute == null) {
+            return "constant";
+        } else {
+            return fixedAttribute;
+        }
+    }
+
+    /**
+     * Legt den Wert der fixedAttribute-Eigenschaft fest.
+     * 
+     * @param value
+     *     allowed object is
+     *     {@link String }
+     *     
+     */
+    public void setFixedAttribute(String value) {
+        this.fixedAttribute = value;
+    }
+
+}
+=== FILE catalogue/fields/ObjectFactory.java ===
+
+package catalogue.fields;
+
+import javax.xml.namespace.QName;
+import jakarta.xml.bind.JAXBElement;
+import jakarta.xml.bind.annotation.XmlElementDecl;
+import jakarta.xml.bind.annotation.XmlRegistry;
+
+
+/**
+ * This object contains factory methods for each 
+ * Java content interface and Java element interface 
+ * generated in the catalogue.fields package. 
+ * <p>An ObjectFactory allows you to programatically 
+ * construct new instances of the Java representation 
+ * for XML content. The Java representation of XML 
+ * content can consist of schema derived interfaces 
+ * and classes representing the binding of schema 
+ * type definitions, element declarations and model 
+ * groups.  Factory methods for each of these are 
+ * provided in this class.
+ * 
+ */
+@XmlRegistry
+public class ObjectFactory {
+
+    private final static QName _Fields_QNAME = new QName("urn:informaticum:xjc:test:fields", "fields");
+    private final static QName _FieldsOptionalNillableString_QNAME = new QName("urn:informaticum:xjc:test:fields", "optionalNillableString");
+
+    /**
+     * Create a new ObjectFactory that can be used to create new instances of schema derived classes for package: catalogue.fields
+     * 
+     */
+    public ObjectFactory() {
+    }
+
+    /**
+     * Create an instance of {@link Fields }
+     * 
+     */
+    public Fields createFields() {
+        return new Fields();
+    }
+
+    /**
+     * Create an instance of {@link EmptyType }
+     * 
+     */
+    public EmptyType createEmptyType() {
+        return new EmptyType();
+    }
+
+    /**
+     * Create an instance of {@link JAXBElement }{@code <}{@link Fields }{@code >}
+     * 
+     * @param value
+     *     Java instance representing xml element's value.
+     * @return
+     *     the new instance of {@link JAXBElement }{@code <}{@link Fields }{@code >}
+     */
+    @XmlElementDecl(namespace = "urn:informaticum:xjc:test:fields", name = "fields")
+    public JAXBElement<Fields> createFields(Fields value) {
+        return new JAXBElement<Fields>(_Fields_QNAME, Fields.class, null, value);
+    }
+
+    /**
+     * Create an instance of {@link JAXBElement }{@code <}{@link String }{@code >}
+     * 
+     * @param value
+     *     Java instance representing xml element's value.
+     * @return
+     *     the new instance of {@link JAXBElement }{@code <}{@link String }{@code >}
+     */
+    @XmlElementDecl(namespace = "urn:informaticum:xjc:test:fields", name = "optionalNillableString", scope = Fields.class)
+    public JAXBElement<String> createFieldsOptionalNillableString(String value) {
+        return new JAXBElement<String>(_FieldsOptionalNillableString_QNAME, String.class, Fields.class, value);
+    }
+
+}
+=== FILE catalogue/fields/package-info.java ===
+@jakarta.xml.bind.annotation.XmlSchema(namespace = "urn:informaticum:xjc:test:fields", elementFormDefault = jakarta.xml.bind.annotation.XmlNsForm.QUALIFIED)
+package catalogue.fields;
+=== FILE catalogue/inheritance/AbstractBase.java ===
+
+package catalogue.inheritance;
+
+import jakarta.xml.bind.annotation.XmlAccessType;
+import jakarta.xml.bind.annotation.XmlAccessorType;
+import jakarta.xml.bind.annotation.XmlElement;
+import jakarta.xml.bind.annotation.XmlSeeAlso;
+import jakarta.xml.bind.annotation.XmlType;
+
+
+/**
+ * <p>Java-Klasse für AbstractBase complex type.
+ * 
+ * <p>Das folgende Schemafragment gibt den erwarteten Content an, der in dieser Klasse enthalten ist.
+ * 
+ * <pre>
+ * &lt;complexType name="AbstractBase"&gt;
+ *   &lt;complexContent&gt;
+ *     &lt;restriction base="{http://www.w3.org/2001/XMLSchema}anyType"&gt;
+ *       &lt;sequence&gt;
+ *         &lt;element name="id" type="{http://www.w3.org/2001/XMLSchema}string"/&gt;
+ *       &lt;/sequence&gt;
+ *     &lt;/restriction&gt;
+ *   &lt;/complexContent&gt;
+ * &lt;/complexType&gt;
+ * </pre>
+ * 
+ * 
+ */
+@XmlAccessorType(XmlAccessType.FIELD)
+@XmlType(name = "AbstractBase", propOrder = {
+    "id"
+})
+@XmlSeeAlso({
+    Middle.class
+})
+public abstract class AbstractBase {
+
+    @XmlElement(required = true)
+    protected String id;
+
+    /**
+     * <p>Creates a new instance of this class. In detail, all declared fields are assigned in succession.</p>
+     * 
+     * <ul>
+     * <li>{@link catalogue.inheritance.AbstractBase#id id} will be initialised with {@code null}</li>
+     * </ul>
+     * 
+     */
+    public AbstractBase() {
+        // below fields are assigned with their according initial value
+        this.id = null;
+    }
+
+    /**
+     * <p>Creates a new instance of this class. In detail, all declared fields are assigned in succession.</p>
+     * 
+     * @param id
+     *     new value for {@link catalogue.inheritance.AbstractBase#id id} (cannot be {@code null} because field is required)
+     * @throws IllegalArgumentException
+     *     iff a given argument is invalid (e.g., illegally {@code null})
+     */
+    public AbstractBase(final String id)
+        throws IllegalArgumentException
+    {
+        // below fields are assigned with their according parameter
+        if (id == null) {
+            throw new IllegalArgumentException("Required field 'id' cannot be assigned to null!");
+        } else {
+            this.id = id;
+        }
+    }
+
+    /**
+     * Ruft den Wert der id-Eigenschaft ab.
+     * 
+     * @return
+     *     possible object is
+     *     {@link String }
+     *     
+     */
+    public String getId() {
+        return id;
+    }
+
+    /**
+     * Legt den Wert der id-Eigenschaft fest.
+     * 
+     * @param value
+     *     allowed object is
+     *     {@link String }
+     *     
+     */
+    public void setId(String value) {
+        this.id = value;
+    }
+
+}
+=== FILE catalogue/inheritance/DerivedFromFieldless.java ===
+
+package catalogue.inheritance;
+
+import jakarta.xml.bind.annotation.XmlAccessType;
+import jakarta.xml.bind.annotation.XmlAccessorType;
+import jakarta.xml.bind.annotation.XmlElement;
+import jakarta.xml.bind.annotation.XmlType;
+
+
+/**
+ * <p>Java-Klasse für DerivedFromFieldless complex type.
+ * 
+ * <p>Das folgende Schemafragment gibt den erwarteten Content an, der in dieser Klasse enthalten ist.
+ * 
+ * <pre>
+ * &lt;complexType name="DerivedFromFieldless"&gt;
+ *   &lt;complexContent&gt;
+ *     &lt;extension base="{urn:informaticum:xjc:test:inheritance}FieldlessBase"&gt;
+ *       &lt;sequence&gt;
+ *         &lt;element name="value" type="{http://www.w3.org/2001/XMLSchema}string"/&gt;
+ *       &lt;/sequence&gt;
+ *     &lt;/extension&gt;
+ *   &lt;/complexContent&gt;
+ * &lt;/complexType&gt;
+ * </pre>
+ * 
+ * 
+ */
+@XmlAccessorType(XmlAccessType.FIELD)
+@XmlType(name = "DerivedFromFieldless", propOrder = {
+    "value"
+})
+public class DerivedFromFieldless
+    extends FieldlessBase
+{
+
+    @XmlElement(required = true)
+    protected String value;
+
+    /**
+     * <p>Creates a new instance of this class. In detail, the default constructor of the super class is called, and then all declared fields are assigned in succession.</p>
+     * 
+     * <ul>
+     * <li>{@link catalogue.inheritance.DerivedFromFieldless#value value} will be initialised with {@code null}</li>
+     * </ul>
+     * 
+     */
+    public DerivedFromFieldless() {
+        // below fields are assigned with their according initial value
+        this.value = null;
+    }
+
+    /**
+     * <p>Creates a new instance of this class. In detail, the all-values constructor of the super class is called, and then all declared fields are assigned in succession.</p>
+     * 
+     * @param value
+     *     new value for {@link catalogue.inheritance.DerivedFromFieldless#value value} (cannot be {@code null} because field is required)
+     * @throws IllegalArgumentException
+     *     iff a given argument is invalid (e.g., illegally {@code null})
+     */
+    public DerivedFromFieldless(final String value)
+        throws IllegalArgumentException
+    {
+        // below fields are assigned with their according parameter
+        if (value == null) {
+            throw new IllegalArgumentException("Required field 'value' cannot be assigned to null!");
+        } else {
+            this.value = value;
+        }
+    }
+
+    /**
+     * Ruft den Wert der value-Eigenschaft ab.
+     * 
+     * @return
+     *     possible object is
+     *     {@link String }
+     *     
+     */
+    public String getValue() {
+        return value;
+    }
+
+    /**
+     * Legt den Wert der value-Eigenschaft fest.
+     * 
+     * @param value
+     *     allowed object is
+     *     {@link String }
+     *     
+     */
+    public void setValue(String value) {
+        this.value = value;
+    }
+
+}
+=== FILE catalogue/inheritance/FieldlessBase.java ===
+
+package catalogue.inheritance;
+
+import jakarta.xml.bind.annotation.XmlAccessType;
+import jakarta.xml.bind.annotation.XmlAccessorType;
+import jakarta.xml.bind.annotation.XmlSeeAlso;
+import jakarta.xml.bind.annotation.XmlType;
+
+
+/**
+ * <p>Java-Klasse für FieldlessBase complex type.
+ * 
+ * <p>Das folgende Schemafragment gibt den erwarteten Content an, der in dieser Klasse enthalten ist.
+ * 
+ * <pre>
+ * &lt;complexType name="FieldlessBase"&gt;
+ *   &lt;complexContent&gt;
+ *     &lt;restriction base="{http://www.w3.org/2001/XMLSchema}anyType"&gt;
+ *       &lt;sequence&gt;
+ *       &lt;/sequence&gt;
+ *     &lt;/restriction&gt;
+ *   &lt;/complexContent&gt;
+ * &lt;/complexType&gt;
+ * </pre>
+ * 
+ * 
+ */
+@XmlAccessorType(XmlAccessType.FIELD)
+@XmlType(name = "FieldlessBase")
+@XmlSeeAlso({
+    DerivedFromFieldless.class
+})
+public class FieldlessBase {
+
+
+    /**
+     * <p>Creates a new instance of this class. In detail, all declared fields are assigned in succession.</p>
+     * 
+     */
+    public FieldlessBase() {
+    }
+
+}
+=== FILE catalogue/inheritance/FieldlessDerived.java ===
+
+package catalogue.inheritance;
+
+import jakarta.xml.bind.annotation.XmlAccessType;
+import jakarta.xml.bind.annotation.XmlAccessorType;
+import jakarta.xml.bind.annotation.XmlType;
+
+
+/**
+ * <p>Java-Klasse für FieldlessDerived complex type.
+ * 
+ * <p>Das folgende Schemafragment gibt den erwarteten Content an, der in dieser Klasse enthalten ist.
+ * 
+ * <pre>
+ * &lt;complexType name="FieldlessDerived"&gt;
+ *   &lt;complexContent&gt;
+ *     &lt;extension base="{urn:informaticum:xjc:test:inheritance}Middle"&gt;
+ *       &lt;sequence&gt;
+ *       &lt;/sequence&gt;
+ *     &lt;/extension&gt;
+ *   &lt;/complexContent&gt;
+ * &lt;/complexType&gt;
+ * </pre>
+ * 
+ * 
+ */
+@XmlAccessorType(XmlAccessType.FIELD)
+@XmlType(name = "FieldlessDerived")
+public class FieldlessDerived
+    extends Middle
+{
+
+
+    /**
+     * <p>Creates a new instance of this class. In detail, the default constructor of the super class is called, and then all declared fields are assigned in succession.</p>
+     * 
+     */
+    public FieldlessDerived() {
+    }
+
+    /**
+     * <p>Creates a new instance of this class. In detail, the all-values constructor of the super class is called, and then all declared fields are assigned in succession.</p>
+     * 
+     * @param name
+     *     new value for {@link catalogue.inheritance.Middle#name name} (can be {@code null} because field is optional)
+     * @param id
+     *     new value for {@link catalogue.inheritance.AbstractBase#id id} (cannot be {@code null} because field is required)
+     * @throws IllegalArgumentException
+     *     iff a given argument is invalid (e.g., illegally {@code null})
+     */
+    public FieldlessDerived(final String id, final String name)
+        throws IllegalArgumentException
+    {
+        // below fields are assigned via super constructor
+        super(id, name);
+    }
+
+}
+=== FILE catalogue/inheritance/Leaf.java ===
+
+package catalogue.inheritance;
+
+import java.util.ArrayList;
+import java.util.List;
+import jakarta.xml.bind.annotation.XmlAccessType;
+import jakarta.xml.bind.annotation.XmlAccessorType;
+import jakarta.xml.bind.annotation.XmlType;
+
+
+/**
+ * <p>Java-Klasse für Leaf complex type.
+ * 
+ * <p>Das folgende Schemafragment gibt den erwarteten Content an, der in dieser Klasse enthalten ist.
+ * 
+ * <pre>
+ * &lt;complexType name="Leaf"&gt;
+ *   &lt;complexContent&gt;
+ *     &lt;extension base="{urn:informaticum:xjc:test:inheritance}Middle"&gt;
+ *       &lt;sequence&gt;
+ *         &lt;element name="count" type="{http://www.w3.org/2001/XMLSchema}int"/&gt;
+ *         &lt;element name="tags" type="{http://www.w3.org/2001/XMLSchema}string" maxOccurs="unbounded" minOccurs="0"/&gt;
+ *       &lt;/sequence&gt;
+ *     &lt;/extension&gt;
+ *   &lt;/complexContent&gt;
+ * &lt;/complexType&gt;
+ * </pre>
+ * 
+ * 
+ */
+@XmlAccessorType(XmlAccessType.FIELD)
+@XmlType(name = "Leaf", propOrder = {
+    "count",
+    "tags"
+})
+public class Leaf
+    extends Middle
+{
+
+    protected int count;
+    protected List<String> tags;
+
+    /**
+     * <p>Creates a new instance of this class. In detail, the default constructor of the super class is called, and then all declared fields are assigned in succession.</p>
+     * 
+     * <ul>
+     * <li>{@link catalogue.inheritance.Leaf#count count} will be initialised with {@code 0}</li>
+     * <li>{@link catalogue.inheritance.Leaf#tags tags} will be initialised with {@code null}</li>
+     * </ul>
+     * 
+     */
+    public Leaf() {
+        // below fields are assigned with their according initial value
+        this.count = 0;
+        this.tags = null;
+    }
+
+    /**
+     * <p>Creates a new instance of this class. In detail, the all-values constructor of the super class is called, and then all declared fields are assigned in succession.</p>
+     * 
+     * @param name
+     *     new value for {@link catalogue.inheritance.Middle#name name} (can be {@code null} because field is optional)
+     * @param count
+     *     new value for {@link catalogue.inheritance.Leaf#count count}
+     * @param id
+     *     new value for {@link catalogue.inheritance.AbstractBase#id id} (cannot be {@code null} because field is required)
+     * @param tags
+     *     new value for {@link catalogue.inheritance.Leaf#tags tags} (can be {@code null} because field is optional)
+     * @throws IllegalArgumentException
+     *     iff a given argument is invalid (e.g., illegally {@code null})
+     */
+    public Leaf(final String id, final String name, final int count, final List<String> tags)
+        throws IllegalArgumentException
+    {
+        // below fields are assigned via super constructor
+        super(id, name);
+        // below fields are assigned with their according parameter
+        this.count = count;
+        this.tags = tags;
+    }
+
+    /**
+     * Ruft den Wert der count-Eigenschaft ab.
+     * 
+     */
+    public int getCount() {
+        return count;
+    }
+
+    /**
+     * Legt den Wert der count-Eigenschaft fest.
+     * 
+     */
+    public void setCount(int value) {
+        this.count = value;
+    }
+
+    /**
+     * Gets the value of the tags property.
+     * 
+     * <p>
+     * This accessor method returns a reference to the live list,
+     * not a snapshot. Therefore any modification you make to the
+     * returned list will be present inside the Jakarta XML Binding object.
+     * This is why there is not a <CODE>set</CODE> method for the tags property.
+     * 
+     * <p>
+     * For example, to add a new item, do as follows:
+     * <pre>
+     *    getTags().add(newItem);
+     * </pre>
+     * 
+     * 
+     * <p>
+     * Objects of the following type(s) are allowed in the list
+     * {@link String }
+     * 
+     * 
+     */
+    public List<String> getTags() {
+        if (tags == null) {
+            tags = new ArrayList<String>();
+        }
+        return this.tags;
+    }
+
+}
+=== FILE catalogue/inheritance/Middle.java ===
+
+package catalogue.inheritance;
+
+import jakarta.xml.bind.annotation.XmlAccessType;
+import jakarta.xml.bind.annotation.XmlAccessorType;
+import jakarta.xml.bind.annotation.XmlSeeAlso;
+import jakarta.xml.bind.annotation.XmlType;
+
+
+/**
+ * <p>Java-Klasse für Middle complex type.
+ * 
+ * <p>Das folgende Schemafragment gibt den erwarteten Content an, der in dieser Klasse enthalten ist.
+ * 
+ * <pre>
+ * &lt;complexType name="Middle"&gt;
+ *   &lt;complexContent&gt;
+ *     &lt;extension base="{urn:informaticum:xjc:test:inheritance}AbstractBase"&gt;
+ *       &lt;sequence&gt;
+ *         &lt;element name="name" type="{http://www.w3.org/2001/XMLSchema}string" minOccurs="0"/&gt;
+ *       &lt;/sequence&gt;
+ *     &lt;/extension&gt;
+ *   &lt;/complexContent&gt;
+ * &lt;/complexType&gt;
+ * </pre>
+ * 
+ * 
+ */
+@XmlAccessorType(XmlAccessType.FIELD)
+@XmlType(name = "Middle", propOrder = {
+    "name"
+})
+@XmlSeeAlso({
+    Leaf.class,
+    FieldlessDerived.class
+})
+public class Middle
+    extends AbstractBase
+{
+
+    protected String name;
+
+    /**
+     * <p>Creates a new instance of this class. In detail, the default constructor of the super class is called, and then all declared fields are assigned in succession.</p>
+     * 
+     * <ul>
+     * <li>{@link catalogue.inheritance.Middle#name name} will be initialised with {@code null}</li>
+     * </ul>
+     * 
+     */
+    public Middle() {
+        // below fields are assigned with their according initial value
+        this.name = null;
+    }
+
+    /**
+     * <p>Creates a new instance of this class. In detail, the all-values constructor of the super class is called, and then all declared fields are assigned in succession.</p>
+     * 
+     * @param name
+     *     new value for {@link catalogue.inheritance.Middle#name name} (can be {@code null} because field is optional)
+     * @param id
+     *     new value for {@link catalogue.inheritance.AbstractBase#id id} (cannot be {@code null} because field is required)
+     * @throws IllegalArgumentException
+     *     iff a given argument is invalid (e.g., illegally {@code null})
+     */
+    public Middle(final String id, final String name)
+        throws IllegalArgumentException
+    {
+        // below fields are assigned via super constructor
+        super(id);
+        // below fields are assigned with their according parameter
+        this.name = name;
+    }
+
+    /**
+     * Ruft den Wert der name-Eigenschaft ab.
+     * 
+     * @return
+     *     possible object is
+     *     {@link String }
+     *     
+     */
+    public String getName() {
+        return name;
+    }
+
+    /**
+     * Legt den Wert der name-Eigenschaft fest.
+     * 
+     * @param value
+     *     allowed object is
+     *     {@link String }
+     *     
+     */
+    public void setName(String value) {
+        this.name = value;
+    }
+
+}
+=== FILE catalogue/inheritance/ObjectFactory.java ===
+
+package catalogue.inheritance;
+
+import jakarta.xml.bind.annotation.XmlRegistry;
+
+
+/**
+ * This object contains factory methods for each 
+ * Java content interface and Java element interface 
+ * generated in the catalogue.inheritance package. 
+ * <p>An ObjectFactory allows you to programatically 
+ * construct new instances of the Java representation 
+ * for XML content. The Java representation of XML 
+ * content can consist of schema derived interfaces 
+ * and classes representing the binding of schema 
+ * type definitions, element declarations and model 
+ * groups.  Factory methods for each of these are 
+ * provided in this class.
+ * 
+ */
+@XmlRegistry
+public class ObjectFactory {
+
+
+    /**
+     * Create a new ObjectFactory that can be used to create new instances of schema derived classes for package: catalogue.inheritance
+     * 
+     */
+    public ObjectFactory() {
+    }
+
+    /**
+     * Create an instance of {@link Middle }
+     * 
+     */
+    public Middle createMiddle() {
+        return new Middle();
+    }
+
+    /**
+     * Create an instance of {@link Leaf }
+     * 
+     */
+    public Leaf createLeaf() {
+        return new Leaf();
+    }
+
+    /**
+     * Create an instance of {@link FieldlessBase }
+     * 
+     */
+    public FieldlessBase createFieldlessBase() {
+        return new FieldlessBase();
+    }
+
+    /**
+     * Create an instance of {@link DerivedFromFieldless }
+     * 
+     */
+    public DerivedFromFieldless createDerivedFromFieldless() {
+        return new DerivedFromFieldless();
+    }
+
+    /**
+     * Create an instance of {@link FieldlessDerived }
+     * 
+     */
+    public FieldlessDerived createFieldlessDerived() {
+        return new FieldlessDerived();
+    }
+
+}
+=== FILE catalogue/inheritance/package-info.java ===
+@jakarta.xml.bind.annotation.XmlSchema(namespace = "urn:informaticum:xjc:test:inheritance", elementFormDefault = jakarta.xml.bind.annotation.XmlNsForm.QUALIFIED)
+package catalogue.inheritance;
+=== FILE catalogue/nested/Colour.java ===
+
+package catalogue.nested;
+
+import jakarta.xml.bind.annotation.XmlEnum;
+import jakarta.xml.bind.annotation.XmlType;
+
+
+/**
+ * <p>Java-Klasse für Colour.
+ * 
+ * <p>Das folgende Schemafragment gibt den erwarteten Content an, der in dieser Klasse enthalten ist.
+ * <pre>
+ * &lt;simpleType name="Colour"&gt;
+ *   &lt;restriction base="{http://www.w3.org/2001/XMLSchema}string"&gt;
+ *     &lt;enumeration value="RED"/&gt;
+ *     &lt;enumeration value="GREEN"/&gt;
+ *     &lt;enumeration value="BLUE"/&gt;
+ *   &lt;/restriction&gt;
+ * &lt;/simpleType&gt;
+ * </pre>
+ * 
+ */
+@XmlType(name = "Colour")
+@XmlEnum
+public enum Colour {
+
+    RED,
+    GREEN,
+    BLUE;
+
+    public String value() {
+        return name();
+    }
+
+    public static Colour fromValue(String v) {
+        return valueOf(v);
+    }
+
+}
+=== FILE catalogue/nested/ObjectFactory.java ===
+
+package catalogue.nested;
+
+import jakarta.xml.bind.annotation.XmlRegistry;
+
+
+/**
+ * This object contains factory methods for each 
+ * Java content interface and Java element interface 
+ * generated in the catalogue.nested package. 
+ * <p>An ObjectFactory allows you to programatically 
+ * construct new instances of the Java representation 
+ * for XML content. The Java representation of XML 
+ * content can consist of schema derived interfaces 
+ * and classes representing the binding of schema 
+ * type definitions, element declarations and model 
+ * groups.  Factory methods for each of these are 
+ * provided in this class.
+ * 
+ */
+@XmlRegistry
+public class ObjectFactory {
+
+
+    /**
+     * Create a new ObjectFactory that can be used to create new instances of schema derived classes for package: catalogue.nested
+     * 
+     */
+    public ObjectFactory() {
+    }
+
+    /**
+     * Create an instance of {@link Outer }
+     * 
+     */
+    public Outer createOuter() {
+        return new Outer();
+    }
+
+    /**
+     * Create an instance of {@link Outer.Inner }
+     * 
+     */
+    public Outer.Inner createOuterInner() {
+        return new Outer.Inner();
+    }
+
+    /**
+     * Create an instance of {@link Outer.Inners }
+     * 
+     */
+    public Outer.Inners createOuterInners() {
+        return new Outer.Inners();
+    }
+
+    /**
+     * Create an instance of {@link Outer.Inner.Innermost }
+     * 
+     */
+    public Outer.Inner.Innermost createOuterInnerInnermost() {
+        return new Outer.Inner.Innermost();
+    }
+
+}
+=== FILE catalogue/nested/Outer.java ===
+
+package catalogue.nested;
+
+import java.util.ArrayList;
+import java.util.List;
+import jakarta.xml.bind.annotation.XmlAccessType;
+import jakarta.xml.bind.annotation.XmlAccessorType;
+import jakarta.xml.bind.annotation.XmlElement;
+import jakarta.xml.bind.annotation.XmlSchemaType;
+import jakarta.xml.bind.annotation.XmlType;
+
+
+/**
+ * <p>Java-Klasse für Outer complex type.
+ * 
+ * <p>Das folgende Schemafragment gibt den erwarteten Content an, der in dieser Klasse enthalten ist.
+ * 
+ * <pre>
+ * &lt;complexType name="Outer"&gt;
+ *   &lt;complexContent&gt;
+ *     &lt;restriction base="{http://www.w3.org/2001/XMLSchema}anyType"&gt;
+ *       &lt;sequence&gt;
+ *         &lt;element name="colour" type="{urn:informaticum:xjc:test:nested}Colour"/&gt;
+ *         &lt;element name="inner"&gt;
+ *           &lt;complexType&gt;
+ *             &lt;complexContent&gt;
+ *               &lt;restriction base="{http://www.w3.org/2001/XMLSchema}anyType"&gt;
+ *                 &lt;sequence&gt;
+ *                   &lt;element name="text" type="{http://www.w3.org/2001/XMLSchema}string"/&gt;
+ *                   &lt;element name="innermost" minOccurs="0"&gt;
+ *                     &lt;complexType&gt;
+ *                       &lt;complexContent&gt;
+ *                         &lt;restriction base="{http://www.w3.org/2001/XMLSchema}anyType"&gt;
+ *                           &lt;sequence&gt;
+ *                             &lt;element name="flag" type="{http://www.w3.org/2001/XMLSchema}boolean"/&gt;
+ *                           &lt;/sequence&gt;
+ *                         &lt;/restriction&gt;
+ *                       &lt;/complexContent&gt;
+ *                     &lt;/complexType&gt;
+ *                   &lt;/element&gt;
+ *                 &lt;/sequence&gt;
+ *               &lt;/restriction&gt;
+ *             &lt;/complexContent&gt;
+ *           &lt;/complexType&gt;
+ *         &lt;/element&gt;
+ *         &lt;element name="inners" maxOccurs="unbounded" minOccurs="0"&gt;
+ *           &lt;complexType&gt;
+ *             &lt;complexContent&gt;
+ *               &lt;restriction base="{http://www.w3.org/2001/XMLSchema}anyType"&gt;
+ *                 &lt;sequence&gt;
+ *                   &lt;element name="number" type="{http://www.w3.org/2001/XMLSchema}int"/&gt;
+ *                 &lt;/sequence&gt;
+ *               &lt;/restriction&gt;
+ *             &lt;/complexContent&gt;
+ *           &lt;/complexType&gt;
+ *         &lt;/element&gt;
+ *         &lt;element name="size" minOccurs="0"&gt;
+ *           &lt;simpleType&gt;
+ *             &lt;restriction base="{http://www.w3.org/2001/XMLSchema}string"&gt;
+ *               &lt;enumeration value="small"/&gt;
+ *               &lt;enumeration value="large"/&gt;
+ *             &lt;/restriction&gt;
+ *           &lt;/simpleType&gt;
+ *         &lt;/element&gt;
+ *       &lt;/sequence&gt;
+ *     &lt;/restriction&gt;
+ *   &lt;/complexContent&gt;
+ * &lt;/complexType&gt;
+ * </pre>
+ * 
+ * 
+ */
+@XmlAccessorType(XmlAccessType.FIELD)
+@XmlType(name = "Outer", propOrder = {
+    "colour",
+    "inner",
+    "inners",
+    "size"
+})
+public class Outer {
+
+    @XmlElement(required = true)
+    @XmlSchemaType(name = "string")
+    protected Colour colour;
+    @XmlElement(required = true)
+    protected Outer.Inner inner;
+    protected List<Outer.Inners> inners;
+    protected String size;
+
+    /**
+     * <p>Creates a new instance of this class. In detail, all declared fields are assigned in succession.</p>
+     * 
+     * <ul>
+     * <li>{@link catalogue.nested.Outer#colour colour} will be initialised with {@code null}</li>
+     * <li>{@link catalogue.nested.Outer#inner inner} will be initialised with {@code null}</li>
+     * <li>{@link catalogue.nested.Outer#inners inners} will be initialised with {@code null}</li>
+     * <li>{@link catalogue.nested.Outer#size size} will be initialised with {@code null}</li>
+     * </ul>
+     * 
+     */
+    public Outer() {
+        // below fields are assigned with their according initial value
+        this.colour = null;
+        this.inner = null;
+        this.inners = null;
+        this.size = null;
+    }
+
+    /**
+     * <p>Creates a new instance of this class. In detail, all declared fields are assigned in succession.</p>
+     * 
+     * @param colour
+     *     new value for {@link catalogue.nested.Outer#colour colour} (cannot be {@code null} because field is required)
+     * @param inners
+     *     new value for {@link catalogue.nested.Outer#inners inners} (can be {@code null} because field is optional)
+     * @param size
+     *     new value for {@link catalogue.nested.Outer#size size} (can be {@code null} because field is optional)
+     * @param inner
+     *     new value for {@link catalogue.nested.Outer#inner inner} (cannot be {@code null} because field is required)
+     * @throws IllegalArgumentException
+     *     iff a given argument is invalid (e.g., illegally {@code null})
+     */
+    public Outer(final Colour colour, final Outer.Inner inner, final List<Outer.Inners> inners, final String size)
+        throws IllegalArgumentException
+    {
+        // below fields are assigned with their according parameter
+        if (colour == null) {
+            throw new IllegalArgumentException("Required field 'colour' cannot be assigned to null!");
+        } else {
+            this.colour = colour;
+        }
+        if (inner == null) {
+            throw new IllegalArgumentException("Required field 'inner' cannot be assigned to null!");
+        } else {
+            this.inner = inner;
+        }
+        this.inners = inners;
+        this.size = size;
+    }
+
+    /**
+     * Ruft den Wert der colour-Eigenschaft ab.
+     * 
+     * @return
+     *     possible object is
+     *     {@link Colour }
+     *     
+     */
+    public Colour getColour() {
+        return colour;
+    }
+
+    /**
+     * Legt den Wert der colour-Eigenschaft fest.
+     * 
+     * @param value
+     *     allowed object is
+     *     {@link Colour }
+     *     
+     */
+    public void setColour(Colour value) {
+        this.colour = value;
+    }
+
+    /**
+     * Ruft den Wert der inner-Eigenschaft ab.
+     * 
+     * @return
+     *     possible object is
+     *     {@link Outer.Inner }
+     *     
+     */
+    public Outer.Inner getInner() {
+        return inner;
+    }
+
+    /**
+     * Legt den Wert der inner-Eigenschaft fest.
+     * 
+     * @param value
+     *     allowed object is
+     *     {@link Outer.Inner }
+     *     
+     */
+    public void setInner(Outer.Inner value) {
+        this.inner = value;
+    }
+
+    /**
+     * Gets the value of the inners property.
+     * 
+     * <p>
+     * This accessor method returns a reference to the live list,
+     * not a snapshot. Therefore any modification you make to the
+     * returned list will be present inside the Jakarta XML Binding object.
+     * This is why there is not a <CODE>set</CODE> method for the inners property.
+     * 
+     * <p>
+     * For example, to add a new item, do as follows:
+     * <pre>
+     *    getInners().add(newItem);
+     * </pre>
+     * 
+     * 
+     * <p>
+     * Objects of the following type(s) are allowed in the list
+     * {@link Outer.Inners }
+     * 
+     * 
+     */
+    public List<Outer.Inners> getInners() {
+        if (inners == null) {
+            inners = new ArrayList<Outer.Inners>();
+        }
+        return this.inners;
+    }
+
+    /**
+     * Ruft den Wert der size-Eigenschaft ab.
+     * 
+     * @return
+     *     possible object is
+     *     {@link String }
+     *     
+     */
+    public String getSize() {
+        return size;
+    }
+
+    /**
+     * Legt den Wert der size-Eigenschaft fest.
+     * 
+     * @param value
+     *     allowed object is
+     *     {@link String }
+     *     
+     */
+    public void setSize(String value) {
+        this.size = value;
+    }
+
+
+    /**
+     * <p>Java-Klasse für anonymous complex type.
+     * 
+     * <p>Das folgende Schemafragment gibt den erwarteten Content an, der in dieser Klasse enthalten ist.
+     * 
+     * <pre>
+     * &lt;complexType&gt;
+     *   &lt;complexContent&gt;
+     *     &lt;restriction base="{http://www.w3.org/2001/XMLSchema}anyType"&gt;
+     *       &lt;sequence&gt;
+     *         &lt;element name="text" type="{http://www.w3.org/2001/XMLSchema}string"/&gt;
+     *         &lt;element name="innermost" minOccurs="0"&gt;
+     *           &lt;complexType&gt;
+     *             &lt;complexContent&gt;
+     *               &lt;restriction base="{http://www.w3.org/2001/XMLSchema}anyType"&gt;
+     *                 &lt;sequence&gt;
+     *                   &lt;element name="flag" type="{http://www.w3.org/2001/XMLSchema}boolean"/&gt;
+     *                 &lt;/sequence&gt;
+     *               &lt;/restriction&gt;
+     *             &lt;/complexContent&gt;
+     *           &lt;/complexType&gt;
+     *         &lt;/element&gt;
+     *       &lt;/sequence&gt;
+     *     &lt;/restriction&gt;
+     *   &lt;/complexContent&gt;
+     * &lt;/complexType&gt;
+     * </pre>
+     * 
+     * 
+     */
+    @XmlAccessorType(XmlAccessType.FIELD)
+    @XmlType(name = "", propOrder = {
+        "text",
+        "innermost"
+    })
+    public static class Inner {
+
+        @XmlElement(required = true)
+        protected String text;
+        protected Outer.Inner.Innermost innermost;
+
+        /**
+         * <p>Creates a new instance of this class. In detail, all declared fields are assigned in succession.</p>
+         * 
+         * <ul>
+         * <li>{@link catalogue.nested.Outer.Inner#text text} will be initialised with {@code null}</li>
+         * <li>{@link catalogue.nested.Outer.Inner#innermost innermost} will be initialised with {@code null}</li>
+         * </ul>
+         * 
+         */
+        public Inner() {
+            // below fields are assigned with their according initial value
+            this.text = null;
+            this.innermost = null;
+        }
+
+        /**
+         * <p>Creates a new instance of this class. In detail, all declared fields are assigned in succession.</p>
+         * 
+         * @param innermost
+         *     new value for {@link catalogue.nested.Outer.Inner#innermost innermost} (can be {@code null} because field is optional)
+         * @param text
+         *     new value for {@link catalogue.nested.Outer.Inner#text text} (cannot be {@code null} because field is required)
+         * @throws IllegalArgumentException
+         *     iff a given argument is invalid (e.g., illegally {@code null})
+         */
+        public Inner(final String text, final Outer.Inner.Innermost innermost)
+            throws IllegalArgumentException
+        {
+            // below fields are assigned with their according parameter
+            if (text == null) {
+                throw new IllegalArgumentException("Required field 'text' cannot be assigned to null!");
+            } else {
+                this.text = text;
+            }
+            this.innermost = innermost;
+        }
+
+        /**
+         * Ruft den Wert der text-Eigenschaft ab.
+         * 
+         * @return
+         *     possible object is
+         *     {@link String }
+         *     
+         */
+        public String getText() {
+            return text;
+        }
+
+        /**
+         * Legt den Wert der text-Eigenschaft fest.
+         * 
+         * @param value
+         *     allowed object is
+         *     {@link String }
+         *     
+         */
+        public void setText(String value) {
+            this.text = value;
+        }
+
+        /**
+         * Ruft den Wert der innermost-Eigenschaft ab.
+         * 
+         * @return
+         *     possible object is
+         *     {@link Outer.Inner.Innermost }
+         *     
+         */
+        public Outer.Inner.Innermost getInnermost() {
+            return innermost;
+        }
+
+        /**
+         * Legt den Wert der innermost-Eigenschaft fest.
+         * 
+         * @param value
+         *     allowed object is
+         *     {@link Outer.Inner.Innermost }
+         *     
+         */
+        public void setInnermost(Outer.Inner.Innermost value) {
+            this.innermost = value;
+        }
+
+
+        /**
+         * <p>Java-Klasse für anonymous complex type.
+         * 
+         * <p>Das folgende Schemafragment gibt den erwarteten Content an, der in dieser Klasse enthalten ist.
+         * 
+         * <pre>
+         * &lt;complexType&gt;
+         *   &lt;complexContent&gt;
+         *     &lt;restriction base="{http://www.w3.org/2001/XMLSchema}anyType"&gt;
+         *       &lt;sequence&gt;
+         *         &lt;element name="flag" type="{http://www.w3.org/2001/XMLSchema}boolean"/&gt;
+         *       &lt;/sequence&gt;
+         *     &lt;/restriction&gt;
+         *   &lt;/complexContent&gt;
+         * &lt;/complexType&gt;
+         * </pre>
+         * 
+         * 
+         */
+        @XmlAccessorType(XmlAccessType.FIELD)
+        @XmlType(name = "", propOrder = {
+            "flag"
+        })
+        public static class Innermost {
+
+            protected boolean flag;
+
+            /**
+             * <p>Creates a new instance of this class. In detail, all declared fields are assigned in succession.</p>
+             * 
+             * <ul>
+             * <li>{@link catalogue.nested.Outer.Inner.Innermost#flag flag} will be initialised with {@code false}</li>
+             * </ul>
+             * 
+             */
+            public Innermost() {
+                // below fields are assigned with their according initial value
+                this.flag = false;
+            }
+
+            /**
+             * <p>Creates a new instance of this class. In detail, all declared fields are assigned in succession.</p>
+             * 
+             * @param flag
+             *     new value for {@link catalogue.nested.Outer.Inner.Innermost#flag flag}
+             */
+            public Innermost(final boolean flag) {
+                // below fields are assigned with their according parameter
+                this.flag = flag;
+            }
+
+            /**
+             * Ruft den Wert der flag-Eigenschaft ab.
+             * 
+             */
+            public boolean isFlag() {
+                return flag;
+            }
+
+            /**
+             * Legt den Wert der flag-Eigenschaft fest.
+             * 
+             */
+            public void setFlag(boolean value) {
+                this.flag = value;
+            }
+
+        }
+
+    }
+
+
+    /**
+     * <p>Java-Klasse für anonymous complex type.
+     * 
+     * <p>Das folgende Schemafragment gibt den erwarteten Content an, der in dieser Klasse enthalten ist.
+     * 
+     * <pre>
+     * &lt;complexType&gt;
+     *   &lt;complexContent&gt;
+     *     &lt;restriction base="{http://www.w3.org/2001/XMLSchema}anyType"&gt;
+     *       &lt;sequence&gt;
+     *         &lt;element name="number" type="{http://www.w3.org/2001/XMLSchema}int"/&gt;
+     *       &lt;/sequence&gt;
+     *     &lt;/restriction&gt;
+     *   &lt;/complexContent&gt;
+     * &lt;/complexType&gt;
+     * </pre>
+     * 
+     * 
+     */
+    @XmlAccessorType(XmlAccessType.FIELD)
+    @XmlType(name = "", propOrder = {
+        "number"
+    })
+    public static class Inners {
+
+        protected int number;
+
+        /**
+         * <p>Creates a new instance of this class. In detail, all declared fields are assigned in succession.</p>
+         * 
+         * <ul>
+         * <li>{@link catalogue.nested.Outer.Inners#number number} will be initialised with {@code 0}</li>
+         * </ul>
+         * 
+         */
+        public Inners() {
+            // below fields are assigned with their according initial value
+            this.number = 0;
+        }
+
+        /**
+         * <p>Creates a new instance of this class. In detail, all declared fields are assigned in succession.</p>
+         * 
+         * @param number
+         *     new value for {@link catalogue.nested.Outer.Inners#number number}
+         */
+        public Inners(final int number) {
+            // below fields are assigned with their according parameter
+            this.number = number;
+        }
+
+        /**
+         * Ruft den Wert der number-Eigenschaft ab.
+         * 
+         */
+        public int getNumber() {
+            return number;
+        }
+
+        /**
+         * Legt den Wert der number-Eigenschaft fest.
+         * 
+         */
+        public void setNumber(int value) {
+            this.number = value;
+        }
+
+    }
+
+}
+=== FILE catalogue/nested/package-info.java ===
+@jakarta.xml.bind.annotation.XmlSchema(namespace = "urn:informaticum:xjc:test:nested", elementFormDefault = jakarta.xml.bind.annotation.XmlNsForm.QUALIFIED)
+package catalogue.nested;
+=== FILE catalogue/primitives/Binaries.java ===
+
+package catalogue.primitives;
+
+import java.util.ArrayList;
+import java.util.List;
+import jakarta.xml.bind.annotation.XmlAccessType;
+import jakarta.xml.bind.annotation.XmlAccessorType;
+import jakarta.xml.bind.annotation.XmlElement;
+import jakarta.xml.bind.annotation.XmlList;
+import jakarta.xml.bind.annotation.XmlSchemaType;
+import jakarta.xml.bind.annotation.XmlType;
+import jakarta.xml.bind.annotation.adapters.HexBinaryAdapter;
+import jakarta.xml.bind.annotation.adapters.XmlJavaTypeAdapter;
+
+
+/**
+ * <p>Java-Klasse für Binaries complex type.
+ * 
+ * <p>Das folgende Schemafragment gibt den erwarteten Content an, der in dieser Klasse enthalten ist.
+ * 
+ * <pre>
+ * &lt;complexType name="Binaries"&gt;
+ *   &lt;complexContent&gt;
+ *     &lt;restriction base="{http://www.w3.org/2001/XMLSchema}anyType"&gt;
+ *       &lt;sequence&gt;
+ *         &lt;element name="base64" type="{http://www.w3.org/2001/XMLSchema}base64Binary"/&gt;
+ *         &lt;element name="optionalBase64" type="{http://www.w3.org/2001/XMLSchema}base64Binary" minOccurs="0"/&gt;
+ *         &lt;element name="hex" type="{http://www.w3.org/2001/XMLSchema}hexBinary"/&gt;
+ *         &lt;element name="base64s" type="{http://www.w3.org/2001/XMLSchema}base64Binary" maxOccurs="unbounded" minOccurs="0"/&gt;
+ *         &lt;element name="ints" type="{urn:informaticum:xjc:test:primitives}IntList"/&gt;
+ *       &lt;/sequence&gt;
+ *     &lt;/restriction&gt;
+ *   &lt;/complexContent&gt;
+ * &lt;/complexType&gt;
+ * </pre>
+ * 
+ * 
+ */
+@XmlAccessorType(XmlAccessType.FIELD)
+@XmlType(name = "Binaries", propOrder = {
+    "base64",
+    "optionalBase64",
+    "hex",
+    "base64S",
+    "ints"
+})
+public class Binaries {
+
+    @XmlElement(required = true)
+    protected byte[] base64;
+    protected byte[] optionalBase64;
+    @XmlElement(required = true, type = String.class)
+    @XmlJavaTypeAdapter(HexBinaryAdapter.class)
+    @XmlSchemaType(name = "hexBinary")
+    protected byte[] hex;
+    @XmlElement(name = "base64s")
+    protected List<byte[]> base64S;
+    @XmlList
+    @XmlElement(type = Integer.class)
+    protected List<Integer> ints;
+
+    /**
+     * <p>Creates a new instance of this class. In detail, all declared fields are assigned in succession.</p>
+     * 
+     * <ul>
+     * <li>{@link catalogue.primitives.Binaries#base64 base64} will be initialised with {@code null}</li>
+     * <li>{@link catalogue.primitives.Binaries#optionalBase64 optionalBase64} will be initialised with {@code null}</li>
+     * <li>{@link catalogue.primitives.Binaries#hex hex} will be initialised with {@code null}</li>
+     * <li>{@link catalogue.primitives.Binaries#base64S base64S} will be initialised with {@code null}</li>
+     * <li>{@link catalogue.primitives.Binaries#ints ints} will be initialised with {@code null}</li>
+     * </ul>
+     * 
+     */
+    public Binaries() {
+        // below fields are assigned with their according initial value
+        this.base64 = null;
+        this.optionalBase64 = null;
+        this.hex = null;
+        this.base64S = null;
+        this.ints = null;
+    }
+
+    /**
+     * <p>Creates a new instance of this class. In detail, all declared fields are assigned in succession.</p>
+     * 
+     * @param ints
+     *     new value for {@link catalogue.primitives.Binaries#ints ints} (cannot be {@code null} because field is required)
+     * @param optionalBase64
+     *     new value for {@link catalogue.primitives.Binaries#optionalBase64 optionalBase64} (can be {@code null} because field is optional)
+     * @param base64
+     *     new value for {@link catalogue.primitives.Binaries#base64 base64} (cannot be {@code null} because field is required)
+     * @param base64S
+     *     new value for {@link catalogue.primitives.Binaries#base64S base64S} (can be {@code null} because field is optional)
+     * @param hex
+     *     new value for {@link catalogue.primitives.Binaries#hex hex} (cannot be {@code null} because field is required)
+     * @throws IllegalArgumentException
+     *     iff a given argument is invalid (e.g., illegally {@code null})
+     */
+    public Binaries(final byte[] base64, final byte[] optionalBase64, final byte[] hex, final List<byte[]> base64S, final List<Integer> ints)
+        throws IllegalArgumentException
+    {
+        // below fields are assigned with their according parameter
+        if (base64 == null) {
+            throw new IllegalArgumentException("Required field 'base64' cannot be assigned to null!");
+        } else {
+            this.base64 = base64;
+        }
+        this.optionalBase64 = optionalBase64;
+        if (hex == null) {
+            throw new IllegalArgumentException("Required field 'hex' cannot be assigned to null!");
+        } else {
+            this.hex = hex;
+        }
+        this.base64S = base64S;
+        if (ints == null) {
+            throw new IllegalArgumentException("Required field 'ints' cannot be assigned to null!");
+        } else {
+            this.ints = ints;
+        }
+    }
+
+    /**
+     * Ruft den Wert der base64-Eigenschaft ab.
+     * 
+     * @return
+     *     possible object is
+     *     byte[]
+     */
+    public byte[] getBase64() {
+        return base64;
+    }
+
+    /**
+     * Legt den Wert der base64-Eigenschaft fest.
+     * 
+     * @param value
+     *     allowed object is
+     *     byte[]
+     */
+    public void setBase64(byte[] value) {
+        this.base64 = value;
+    }
+
+    /**
+     * Ruft den Wert der optionalBase64-Eigenschaft ab.
+     * 
+     * @return
+     *     possible object is
+     *     byte[]
+     */
+    public byte[] getOptionalBase64() {
+        return optionalBase64;
+    }
+
+    /**
+     * Legt den Wert der optionalBase64-Eigenschaft fest.
+     * 
+     * @param value
+     *     allowed object is
+     *     byte[]
+     */
+    public void setOptionalBase64(byte[] value) {
+        this.optionalBase64 = value;
+    }
+
+    /**
+     * Ruft den Wert der hex-Eigenschaft ab.
+     * 
+     * @return
+     *     possible object is
+     *     {@link String }
+     *     
+     */
+    public byte[] getHex() {
+        return hex;
+    }
+
+    /**
+     * Legt den Wert der hex-Eigenschaft fest.
+     * 
+     * @param value
+     *     allowed object is
+     *     {@link String }
+     *     
+     */
+    public void setHex(byte[] value) {
+        this.hex = value;
+    }
+
+    /**
+     * Gets the value of the base64S property.
+     * 
+     * <p>
+     * This accessor method returns a reference to the live list,
+     * not a snapshot. Therefore any modification you make to the
+     * returned list will be present inside the Jakarta XML Binding object.
+     * This is why there is not a <CODE>set</CODE> method for the base64S property.
+     * 
+     * <p>
+     * For example, to add a new item, do as follows:
+     * <pre>
+     *    getBase64S().add(newItem);
+     * </pre>
+     * 
+     * 
+     * <p>
+     * Objects of the following type(s) are allowed in the list
+     * byte[]
+     * 
+     */
+    public List<byte[]> getBase64S() {
+        if (base64S == null) {
+            base64S = new ArrayList<byte[]>();
+        }
+        return this.base64S;
+    }
+
+    /**
+     * Gets the value of the ints property.
+     * 
+     * <p>
+     * This accessor method returns a reference to the live list,
+     * not a snapshot. Therefore any modification you make to the
+     * returned list will be present inside the Jakarta XML Binding object.
+     * This is why there is not a <CODE>set</CODE> method for the ints property.
+     * 
+     * <p>
+     * For example, to add a new item, do as follows:
+     * <pre>
+     *    getInts().add(newItem);
+     * </pre>
+     * 
+     * 
+     * <p>
+     * Objects of the following type(s) are allowed in the list
+     * {@link Integer }
+     * 
+     * 
+     */
+    public List<Integer> getInts() {
+        if (ints == null) {
+            ints = new ArrayList<Integer>();
+        }
+        return this.ints;
+    }
+
+}
+=== FILE catalogue/primitives/ObjectFactory.java ===
+
+package catalogue.primitives;
+
+import jakarta.xml.bind.annotation.XmlRegistry;
+
+
+/**
+ * This object contains factory methods for each 
+ * Java content interface and Java element interface 
+ * generated in the catalogue.primitives package. 
+ * <p>An ObjectFactory allows you to programatically 
+ * construct new instances of the Java representation 
+ * for XML content. The Java representation of XML 
+ * content can consist of schema derived interfaces 
+ * and classes representing the binding of schema 
+ * type definitions, element declarations and model 
+ * groups.  Factory methods for each of these are 
+ * provided in this class.
+ * 
+ */
+@XmlRegistry
+public class ObjectFactory {
+
+
+    /**
+     * Create a new ObjectFactory that can be used to create new instances of schema derived classes for package: catalogue.primitives
+     * 
+     */
+    public ObjectFactory() {
+    }
+
+    /**
+     * Create an instance of {@link Primitives }
+     * 
+     */
+    public Primitives createPrimitives() {
+        return new Primitives();
+    }
+
+    /**
+     * Create an instance of {@link Binaries }
+     * 
+     */
+    public Binaries createBinaries() {
+        return new Binaries();
+    }
+
+}
+=== FILE catalogue/primitives/Primitives.java ===
+
+package catalogue.primitives;
+
+import jakarta.xml.bind.annotation.XmlAccessType;
+import jakarta.xml.bind.annotation.XmlAccessorType;
+import jakarta.xml.bind.annotation.XmlType;
+
+
+/**
+ * <p>Java-Klasse für Primitives complex type.
+ * 
+ * <p>Das folgende Schemafragment gibt den erwarteten Content an, der in dieser Klasse enthalten ist.
+ * 
+ * <pre>
+ * &lt;complexType name="Primitives"&gt;
+ *   &lt;complexContent&gt;
+ *     &lt;restriction base="{http://www.w3.org/2001/XMLSchema}anyType"&gt;
+ *       &lt;sequence&gt;
+ *         &lt;element name="aBoolean" type="{http://www.w3.org/2001/XMLSchema}boolean"/&gt;
+ *         &lt;element name="aByte" type="{http://www.w3.org/2001/XMLSchema}byte"/&gt;
+ *         &lt;element name="aShort" type="{http://www.w3.org/2001/XMLSchema}short"/&gt;
+ *         &lt;element name="anInt" type="{http://www.w3.org/2001/XMLSchema}int"/&gt;
+ *         &lt;element name="aLong" type="{http://www.w3.org/2001/XMLSchema}long"/&gt;
+ *         &lt;element name="aFloat" type="{http://www.w3.org/2001/XMLSchema}float"/&gt;
+ *         &lt;element name="aDouble" type="{http://www.w3.org/2001/XMLSchema}double"/&gt;
+ *         &lt;element name="optionalBoolean" type="{http://www.w3.org/2001/XMLSchema}boolean" minOccurs="0"/&gt;
+ *         &lt;element name="optionalByte" type="{http://www.w3.org/2001/XMLSchema}byte" minOccurs="0"/&gt;
+ *         &lt;element name="optionalShort" type="{http://www.w3.org/2001/XMLSchema}short" minOccurs="0"/&gt;
+ *         &lt;element name="optionalInt" type="{http://www.w3.org/2001/XMLSchema}int" minOccurs="0"/&gt;
+ *         &lt;element name="optionalLong" type="{http://www.w3.org/2001/XMLSchema}long" minOccurs="0"/&gt;
+ *         &lt;element name="optionalFloat" type="{http://www.w3.org/2001/XMLSchema}float" minOccurs="0"/&gt;
+ *         &lt;element name="optionalDouble" type="{http://www.w3.org/2001/XMLSchema}double" minOccurs="0"/&gt;
+ *       &lt;/sequence&gt;
+ *     &lt;/restriction&gt;
+ *   &lt;/complexContent&gt;
+ * &lt;/complexType&gt;
+ * </pre>
+ * 
+ * 
+ */
+@XmlAccessorType(XmlAccessType.FIELD)
+@XmlType(name = "Primitives", propOrder = {
+    "aBoolean",
+    "aByte",
+    "aShort",
+    "anInt",
+    "aLong",
+    "aFloat",
+    "aDouble",
+    "optionalBoolean",
+    "optionalByte",
+    "optionalShort",
+    "optionalInt",
+    "optionalLong",
+    "optionalFloat",
+    "optionalDouble"
+})
+public class Primitives {
+
+    protected boolean aBoolean;
+    protected byte aByte;
+    protected short aShort;
+    protected int anInt;
+    protected long aLong;
+    protected float aFloat;
+    protected double aDouble;
+    protected Boolean optionalBoolean;
+    protected Byte optionalByte;
+    protected Short optionalShort;
+    protected Integer optionalInt;
+    protected Long optionalLong;
+    protected Float optionalFloat;
+    protected Double optionalDouble;
+
+    /**
+     * <p>Creates a new instance of this class. In detail, all declared fields are assigned in succession.</p>
+     * 
+     * <ul>
+     * <li>{@link catalogue.primitives.Primitives#aBoolean aBoolean} will be initialised with {@code false}</li>
+     * <li>{@link catalogue.primitives.Primitives#aByte aByte} will be initialised with {@code 0}</li>
+     * <li>{@link catalogue.primitives.Primitives#aShort aShort} will be initialised with {@code 0}</li>
+     * <li>{@link catalogue.primitives.Primitives#anInt anInt} will be initialised with {@code 0}</li>
+     * <li>{@link catalogue.primitives.Primitives#aLong aLong} will be initialised with {@code 0L}</li>
+     * <li>{@link catalogue.primitives.Primitives#aFloat aFloat} will be initialised with {@code 0.0F}</li>
+     * <li>{@link catalogue.primitives.Primitives#aDouble aDouble} will be initialised with {@code 0.0D}</li>
+     * <li>{@link catalogue.primitives.Primitives#optionalBoolean optionalBoolean} will be initialised with {@code null}</li>
+     * <li>{@link catalogue.primitives.Primitives#optionalByte optionalByte} will be initialised with {@code null}</li>
+     * <li>{@link catalogue.primitives.Primitives#optionalShort optionalShort} will be initialised with {@code null}</li>
+     * <li>{@link catalogue.primitives.Primitives#optionalInt optionalInt} will be initialised with {@code null}</li>
+     * <li>{@link catalogue.primitives.Primitives#optionalLong optionalLong} will be initialised with {@code null}</li>
+     * <li>{@link catalogue.primitives.Primitives#optionalFloat optionalFloat} will be initialised with {@code null}</li>
+     * <li>{@link catalogue.primitives.Primitives#optionalDouble optionalDouble} will be initialised with {@code null}</li>
+     * </ul>
+     * 
+     */
+    public Primitives() {
+        // below fields are assigned with their according initial value
+        this.aBoolean = false;
+        this.aByte = 0;
+        this.aShort = 0;
+        this.anInt = 0;
+        this.aLong = 0L;
+        this.aFloat = 0.0F;
+        this.aDouble = 0.0D;
+        this.optionalBoolean = null;
+        this.optionalByte = null;
+        this.optionalShort = null;
+        this.optionalInt = null;
+        this.optionalLong = null;
+        this.optionalFloat = null;
+        this.optionalDouble = null;
+    }
+
+    /**
+     * <p>Creates a new instance of this class. In detail, all declared fields are assigned in succession.</p>
+     * 
+     * @param aBoolean
+     *     new value for {@link catalogue.primitives.Primitives#aBoolean aBoolean}
+     * @param optionalLong
+     *     new value for {@link catalogue.primitives.Primitives#optionalLong optionalLong} (can be {@code null} because field is optional)
+     * @param aLong
+     *     new value for {@link catalogue.primitives.Primitives#aLong aLong}
+     * @param anInt
+     *     new value for {@link catalogue.primitives.Primitives#anInt anInt}
+     * @param aFloat
+     *     new value for {@link catalogue.primitives.Primitives#aFloat aFloat}
+     * @param optionalBoolean
+     *     new value for {@link catalogue.primitives.Primitives#optionalBoolean optionalBoolean} (can be {@code null} because field is optional)
+     * @param optionalDouble
+     *     new value for {@link catalogue.primitives.Primitives#optionalDouble optionalDouble} (can be {@code null} because field is optional)
+     * @param aDouble
+     *     new value for {@link catalogue.primitives.Primitives#aDouble aDouble}
+     * @param aShort
+     *     new value for {@link catalogue.primitives.Primitives#aShort aShort}
+     * @param optionalInt
+     *     new value for {@link catalogue.primitives.Primitives#optionalInt optionalInt} (can be {@code null} because field is optional)
+     * @param optionalFloat
+     *     new value for {@link catalogue.primitives.Primitives#optionalFloat optionalFloat} (can be {@code null} because field is optional)
+     * @param optionalShort
+     *     new value for {@link catalogue.primitives.Primitives#optionalShort optionalShort} (can be {@code null} because field is optional)
+     * @param optionalByte
+     *     new value for {@link catalogue.primitives.Primitives#optionalByte optionalByte} (can be {@code null} because field is optional)
+     * @param aByte
+     *     new value for {@link catalogue.primitives.Primitives#aByte aByte}
+     */
+    public Primitives(final boolean aBoolean, final byte aByte, final short aShort, final int anInt, final long aLong, final float aFloat, final double aDouble, final Boolean optionalBoolean, final Byte optionalByte, final Short optionalShort, final Integer optionalInt, final Long optionalLong, final Float optionalFloat, final Double optionalDouble) {
+        // below fields are assigned with their according parameter
+        this.aBoolean = aBoolean;
+        this.aByte = aByte;
+        this.aShort = aShort;
+        this.anInt = anInt;
+        this.aLong = aLong;
+        this.aFloat = aFloat;
+        this.aDouble = aDouble;
+        this.optionalBoolean = optionalBoolean;
+        this.optionalByte = optionalByte;
+        this.optionalShort = optionalShort;
+        this.optionalInt = optionalInt;
+        this.optionalLong = optionalLong;
+        this.optionalFloat = optionalFloat;
+        this.optionalDouble = optionalDouble;
+    }
+
+    /**
+     * Ruft den Wert der aBoolean-Eigenschaft ab.
+     * 
+     */
+    public boolean isABoolean() {
+        return aBoolean;
+    }
+
+    /**
+     * Legt den Wert der aBoolean-Eigenschaft fest.
+     * 
+     */
+    public void setABoolean(boolean value) {
+        this.aBoolean = value;
+    }
+
+    /**
+     * Ruft den Wert der aByte-Eigenschaft ab.
+     * 
+     */
+    public byte getAByte() {
+        return aByte;
+    }
+
+    /**
+     * Legt den Wert der aByte-Eigenschaft fest.
+     * 
+     */
+    public void setAByte(byte value) {
+        this.aByte = value;
+    }
+
+    /**
+     * Ruft den Wert der aShort-Eigenschaft ab.
+     * 
+     */
+    public short getAShort() {
+        return aShort;
+    }
+
+    /**
+     * Legt den Wert der aShort-Eigenschaft fest.
+     * 
+     */
+    public void setAShort(short value) {
+        this.aShort = value;
+    }
+
+    /**
+     * Ruft den Wert der anInt-Eigenschaft ab.
+     * 
+     */
+    public int getAnInt() {
+        return anInt;
+    }
+
+    /**
+     * Legt den Wert der anInt-Eigenschaft fest.
+     * 
+     */
+    public void setAnInt(int value) {
+        this.anInt = value;
+    }
+
+    /**
+     * Ruft den Wert der aLong-Eigenschaft ab.
+     * 
+     */
+    public long getALong() {
+        return aLong;
+    }
+
+    /**
+     * Legt den Wert der aLong-Eigenschaft fest.
+     * 
+     */
+    public void setALong(long value) {
+        this.aLong = value;
+    }
+
+    /**
+     * Ruft den Wert der aFloat-Eigenschaft ab.
+     * 
+     */
+    public float getAFloat() {
+        return aFloat;
+    }
+
+    /**
+     * Legt den Wert der aFloat-Eigenschaft fest.
+     * 
+     */
+    public void setAFloat(float value) {
+        this.aFloat = value;
+    }
+
+    /**
+     * Ruft den Wert der aDouble-Eigenschaft ab.
+     * 
+     */
+    public double getADouble() {
+        return aDouble;
+    }
+
+    /**
+     * Legt den Wert der aDouble-Eigenschaft fest.
+     * 
+     */
+    public void setADouble(double value) {
+        this.aDouble = value;
+    }
+
+    /**
+     * Ruft den Wert der optionalBoolean-Eigenschaft ab.
+     * 
+     * @return
+     *     possible object is
+     *     {@link Boolean }
+     *     
+     */
+    public Boolean isOptionalBoolean() {
+        return optionalBoolean;
+    }
+
+    /**
+     * Legt den Wert der optionalBoolean-Eigenschaft fest.
+     * 
+     * @param value
+     *     allowed object is
+     *     {@link Boolean }
+     *     
+     */
+    public void setOptionalBoolean(Boolean value) {
+        this.optionalBoolean = value;
+    }
+
+    /**
+     * Ruft den Wert der optionalByte-Eigenschaft ab.
+     * 
+     * @return
+     *     possible object is
+     *     {@link Byte }
+     *     
+     */
+    public Byte getOptionalByte() {
+        return optionalByte;
+    }
+
+    /**
+     * Legt den Wert der optionalByte-Eigenschaft fest.
+     * 
+     * @param value
+     *     allowed object is
+     *     {@link Byte }
+     *     
+     */
+    public void setOptionalByte(Byte value) {
+        this.optionalByte = value;
+    }
+
+    /**
+     * Ruft den Wert der optionalShort-Eigenschaft ab.
+     * 
+     * @return
+     *     possible object is
+     *     {@link Short }
+     *     
+     */
+    public Short getOptionalShort() {
+        return optionalShort;
+    }
+
+    /**
+     * Legt den Wert der optionalShort-Eigenschaft fest.
+     * 
+     * @param value
+     *     allowed object is
+     *     {@link Short }
+     *     
+     */
+    public void setOptionalShort(Short value) {
+        this.optionalShort = value;
+    }
+
+    /**
+     * Ruft den Wert der optionalInt-Eigenschaft ab.
+     * 
+     * @return
+     *     possible object is
+     *     {@link Integer }
+     *     
+     */
+    public Integer getOptionalInt() {
+        return optionalInt;
+    }
+
+    /**
+     * Legt den Wert der optionalInt-Eigenschaft fest.
+     * 
+     * @param value
+     *     allowed object is
+     *     {@link Integer }
+     *     
+     */
+    public void setOptionalInt(Integer value) {
+        this.optionalInt = value;
+    }
+
+    /**
+     * Ruft den Wert der optionalLong-Eigenschaft ab.
+     * 
+     * @return
+     *     possible object is
+     *     {@link Long }
+     *     
+     */
+    public Long getOptionalLong() {
+        return optionalLong;
+    }
+
+    /**
+     * Legt den Wert der optionalLong-Eigenschaft fest.
+     * 
+     * @param value
+     *     allowed object is
+     *     {@link Long }
+     *     
+     */
+    public void setOptionalLong(Long value) {
+        this.optionalLong = value;
+    }
+
+    /**
+     * Ruft den Wert der optionalFloat-Eigenschaft ab.
+     * 
+     * @return
+     *     possible object is
+     *     {@link Float }
+     *     
+     */
+    public Float getOptionalFloat() {
+        return optionalFloat;
+    }
+
+    /**
+     * Legt den Wert der optionalFloat-Eigenschaft fest.
+     * 
+     * @param value
+     *     allowed object is
+     *     {@link Float }
+     *     
+     */
+    public void setOptionalFloat(Float value) {
+        this.optionalFloat = value;
+    }
+
+    /**
+     * Ruft den Wert der optionalDouble-Eigenschaft ab.
+     * 
+     * @return
+     *     possible object is
+     *     {@link Double }
+     *     
+     */
+    public Double getOptionalDouble() {
+        return optionalDouble;
+    }
+
+    /**
+     * Legt den Wert der optionalDouble-Eigenschaft fest.
+     * 
+     * @param value
+     *     allowed object is
+     *     {@link Double }
+     *     
+     */
+    public void setOptionalDouble(Double value) {
+        this.optionalDouble = value;
+    }
+
+}
+=== FILE catalogue/primitives/package-info.java ===
+@jakarta.xml.bind.annotation.XmlSchema(namespace = "urn:informaticum:xjc:test:primitives", elementFormDefault = jakarta.xml.bind.annotation.XmlNsForm.QUALIFIED)
+package catalogue.primitives;
