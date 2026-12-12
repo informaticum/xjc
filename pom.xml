@@ -123,6 +123,17 @@
       <version>1.2.2</version><!-- not managed by the CXF 3.6.x BOM; see org.apache.cxf:cxf-parent:3.6.3#cxf.jakarta.activation.version -->
       <scope>test</scope>
     </dependency>
+    <dependency>
+      <!--
+       ! Running XJC in-process with binding customisations (e.g., "jaxb:schemaBindings" within the test schemas) requires
+       ! a Jakarta XML Binding implementation at runtime. In the real execution context it is provided by the according tool.
+       ! Unlike JAXB 3+, the XJC of JAXB 2.3 does not bring the JAXB model ("com.sun.xml.bind.v2.model") and the API
+       ! ("javax.xml.bind") along; both are part of the runtime, thus it is "provided" here.
+       !-->
+      <groupId>org.glassfish.jaxb</groupId>
+      <artifactId>jaxb-runtime</artifactId>
+      <scope>provided</scope>
+    </dependency>
   </dependencies>
 
   <profiles>
@@ -250,6 +261,7 @@
           <usedDependencies>
             <!-- Required at test runtime only (by XJC itself), thus invisible for the bytecode analysis. -->
             <usedDependency>jakarta.activation:jakarta.activation-api</usedDependency>
+            <usedDependency>org.glassfish.jaxb:jaxb-runtime</usedDependency>
           </usedDependencies>
         </configuration>
         <executions>

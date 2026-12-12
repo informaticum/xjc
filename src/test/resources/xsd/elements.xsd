@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+ ! Catalogue schema: global elements with an own class (anonymous type, i.e., @XmlRootElement) and without an own class
+ ! (referring to a named type, i.e., JAXBElement factory method and QName constant in the ObjectFactory), element references,
+ ! and an optional nillable element (mapping to a JAXBElement field).
+ !-->
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+           xmlns:jaxb="http://java.sun.com/xml/ns/jaxb" jaxb:version="2.1"
+           targetNamespace="urn:informaticum:xjc:test:elements"
+           xmlns="urn:informaticum:xjc:test:elements"
+           elementFormDefault="qualified">
+
+  <xs:annotation>
+    <xs:appinfo>
+      <jaxb:schemaBindings>
+        <jaxb:package name="catalogue.elements"/>
+      </jaxb:schemaBindings>
+    </xs:appinfo>
+  </xs:annotation>
+
+  <xs:complexType name="Address">
+    <xs:sequence>
+      <xs:element name="street" type="xs:string"/>
+      <xs:element name="city" type="xs:string"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <!-- global elements without own class (named type) -->
+  <xs:element name="homeAddress" type="Address"/>
+  <xs:element name="workAddress" type="Address"/>
+  <xs:element name="comment" type="xs:string"/>
+
+  <!-- global element with own class (anonymous type) -->
+  <xs:element name="customer">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element name="name" type="xs:string"/>
+        <xs:element ref="homeAddress"/>
+        <xs:element ref="workAddress" minOccurs="0"/>
+        <xs:element ref="comment" minOccurs="0" maxOccurs="unbounded"/>
+        <xs:element name="nickname" type="xs:string" minOccurs="0" nillable="true"/>
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+
+</xs:schema>

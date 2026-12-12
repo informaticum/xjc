@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+ ! Catalogue schema: anonymous complex types (mapping to static nested classes, also nested twice), a named enumeration
+ ! (mapping to a Java enum), and an anonymous enumeration (mapping to String by XJC's default).
+ !-->
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+           xmlns:jaxb="http://java.sun.com/xml/ns/jaxb" jaxb:version="2.1"
+           targetNamespace="urn:informaticum:xjc:test:nested"
+           xmlns="urn:informaticum:xjc:test:nested"
+           elementFormDefault="qualified">
+
+  <xs:annotation>
+    <xs:appinfo>
+      <jaxb:schemaBindings>
+        <jaxb:package name="catalogue.nested"/>
+      </jaxb:schemaBindings>
+    </xs:appinfo>
+  </xs:annotation>
+
+  <xs:simpleType name="Colour">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="RED"/>
+      <xs:enumeration value="GREEN"/>
+      <xs:enumeration value="BLUE"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:complexType name="Outer">
+    <xs:sequence>
+      <xs:element name="colour" type="Colour"/>
+      <xs:element name="inner">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="text" type="xs:string"/>
+            <xs:element name="innermost" minOccurs="0">
+              <xs:complexType>
+                <xs:sequence>
+                  <xs:element name="flag" type="xs:boolean"/>
+                </xs:sequence>
+              </xs:complexType>
+            </xs:element>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="inners" minOccurs="0" maxOccurs="unbounded">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="number" type="xs:int"/>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="size" minOccurs="0">
+        <xs:simpleType>
+          <xs:restriction base="xs:string">
+            <xs:enumeration value="small"/>
+            <xs:enumeration value="large"/>
+          </xs:restriction>
+        </xs:simpleType>
+      </xs:element>
+    </xs:sequence>
+  </xs:complexType>
+
+</xs:schema>

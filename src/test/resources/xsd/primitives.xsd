@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+ ! Catalogue schema: all simple types mapping to Java primitives (required) and their wrappers (optional), binary data
+ ! mapping to byte arrays, and xs:list mapping to a collection.
+ !-->
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+           xmlns:jaxb="http://java.sun.com/xml/ns/jaxb" jaxb:version="2.1"
+           targetNamespace="urn:informaticum:xjc:test:primitives"
+           xmlns="urn:informaticum:xjc:test:primitives"
+           elementFormDefault="qualified">
+
+  <xs:annotation>
+    <xs:appinfo>
+      <jaxb:schemaBindings>
+        <jaxb:package name="catalogue.primitives"/>
+      </jaxb:schemaBindings>
+    </xs:appinfo>
+  </xs:annotation>
+
+  <xs:simpleType name="IntList">
+    <xs:list itemType="xs:int"/>
+  </xs:simpleType>
+
+  <xs:complexType name="Primitives">
+    <xs:sequence>
+      <xs:element name="aBoolean" type="xs:boolean"/>
+      <xs:element name="aByte" type="xs:byte"/>
+      <xs:element name="aShort" type="xs:short"/>
+      <xs:element name="anInt" type="xs:int"/>
+      <xs:element name="aLong" type="xs:long"/>
+      <xs:element name="aFloat" type="xs:float"/>
+      <xs:element name="aDouble" type="xs:double"/>
+      <xs:element name="optionalBoolean" type="xs:boolean" minOccurs="0"/>
+      <xs:element name="optionalByte" type="xs:byte" minOccurs="0"/>
+      <xs:element name="optionalShort" type="xs:short" minOccurs="0"/>
+      <xs:element name="optionalInt" type="xs:int" minOccurs="0"/>
+      <xs:element name="optionalLong" type="xs:long" minOccurs="0"/>
+      <xs:element name="optionalFloat" type="xs:float" minOccurs="0"/>
+      <xs:element name="optionalDouble" type="xs:double" minOccurs="0"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="Binaries">
+    <xs:sequence>
+      <xs:element name="base64" type="xs:base64Binary"/>
+      <xs:element name="optionalBase64" type="xs:base64Binary" minOccurs="0"/>
+      <xs:element name="hex" type="xs:hexBinary"/>
+      <xs:element name="base64s" type="xs:base64Binary" minOccurs="0" maxOccurs="unbounded"/>
+      <xs:element name="ints" type="IntList"/>
+    </xs:sequence>
+  </xs:complexType>
+
+</xs:schema>
