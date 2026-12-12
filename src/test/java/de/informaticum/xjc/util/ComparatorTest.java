@@ -7,6 +7,7 @@ import java.util.List;
 import org.junit.BeforeClass;
 import org.junit.Test;
 import com.sun.codemodel.JClass;
+import com.sun.tools.xjc.outline.ClassOutline;
 import com.sun.tools.xjc.outline.Outline;
 import de.informaticum.xjc.testing.XjcRunner;
 
@@ -51,6 +52,8 @@ public class ComparatorTest {
         assertThat(JClassComparator.sorted(implClasses)).extracting(JClass::fullName).isEqualTo(names);
         assertThat(JClassComparator.sorted((Iterable<com.sun.codemodel.JDefinedClass>) implClasses)).extracting(JClass::fullName).isEqualTo(names);
         assertThat(CustomizableOutlineComparator.sorted(List.copyOf(outline.getClasses()))).isEqualTo(sorted);
+        final Iterable<? extends ClassOutline> classes = List.copyOf(outline.getClasses());
+        assertThat(CustomizableOutlineComparator.sorted(classes)).isEqualTo(sorted);
     }
 
     @Test

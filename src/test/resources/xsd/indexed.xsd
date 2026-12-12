@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+ ! Catalogue schema: indexed properties (global binding collectionType="indexed"), i.e., repeated elements mapped onto arrays
+ ! (incl. arrays with non-primitive element type) instead of lists.
+ ! Kept apart from the main catalogue, because global binding customisations apply to all schemas of an XJC run (see
+ ! SnapshotCase#INDEXED).
+ !-->
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+           xmlns:jaxb="http://java.sun.com/xml/ns/jaxb" jaxb:version="2.1"
+           targetNamespace="urn:informaticum:xjc:test:indexed"
+           xmlns="urn:informaticum:xjc:test:indexed"
+           elementFormDefault="qualified">
+
+  <xs:annotation>
+    <xs:appinfo>
+      <jaxb:globalBindings collectionType="indexed"/>
+      <jaxb:schemaBindings>
+        <jaxb:package name="catalogue.indexed"/>
+      </jaxb:schemaBindings>
+    </xs:appinfo>
+  </xs:annotation>
+
+  <xs:complexType name="Indexed">
+    <xs:sequence>
+      <xs:element name="names" type="xs:string" minOccurs="0" maxOccurs="unbounded"/>
+      <xs:element name="numbers" type="xs:int" minOccurs="0" maxOccurs="unbounded"/>
+      <xs:element name="label" type="xs:string"/>
+    </xs:sequence>
+  </xs:complexType>
+
+</xs:schema>

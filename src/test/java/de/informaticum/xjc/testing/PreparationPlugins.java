@@ -77,4 +77,36 @@ public final class PreparationPlugins {
 
     }
 
+    /**
+     * Adds the methods {@code getOptionalStringOrDefault(String)} to {@code catalogue.fields.Fields} and {@code getOptionalStringsOrEmpty()} to
+     * {@code catalogue.collections.Collections}, i.e., the methods {@code -properties-optional-ordefault} intends to generate.
+     */
+    public static final class OrDefaultGetters
+    extends Plugin {
+
+        @Override
+        public String getOptionName() {
+            return "test-prepare-ordefault-getters";
+        }
+
+        @Override
+        public String getUsage() {
+            return "  -test-prepare-ordefault-getters : (test only)";
+        }
+
+        @Override
+        public boolean run(final Outline outline, final Options options, final ErrorHandler errorHandler) {
+            final var $model = outline.getCodeModel();
+            final var $Fields = definedClass(outline, "catalogue.fields.Fields");
+            final var $orDefault = $Fields.method(PUBLIC, String.class, "getOptionalStringOrDefault");
+            $orDefault.param(String.class, "prepared");
+            $orDefault.body()._return(com.sun.codemodel.JExpr.lit("prepared"));
+            final var $Collections = definedClass(outline, "catalogue.collections.Collections");
+            final var $orEmpty = $Collections.method(PUBLIC, $model.ref(java.util.List.class).narrow(String.class), "getOptionalStringsOrEmpty");
+            $orEmpty.body()._return(com.sun.codemodel.JExpr._null());
+            return true;
+        }
+
+    }
+
 }
