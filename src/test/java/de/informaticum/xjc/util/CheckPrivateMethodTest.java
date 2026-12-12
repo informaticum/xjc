@@ -18,7 +18,7 @@ public class CheckPrivateMethodTest {
     @Parameters(name = "{0}#{1}")
     public static List<Object[]> data() {
         return asList(new Object[][]{
-            {JMethod.class, GETTHROWS_METHOD},
+            {JMethod.class, GETTHROWS_METHOD, "java.util.Set<com.sun.codemodel.JClass>"},
         });
     }
 
@@ -27,6 +27,12 @@ public class CheckPrivateMethodTest {
 
     @Parameter(1)
     public String methodName;
+
+    /**
+     * The (generic) return type of the parameter-less method, as expected by the reflective access (i.e., the type cast) of the XJC-Plugins.
+     */
+    @Parameter(2)
+    public String returnType;
 
     @Test
     public void testDeclaredMethod()
@@ -38,6 +44,16 @@ public class CheckPrivateMethodTest {
         assertThat(isPrivate(field.getModifiers())).withFailMessage("This assertion checks if the %s method of %s is still private. " +
                                                                     "If this fails, the implementation of CodeModelAnalysis most likely should be adopted.", this.methodName, this.clazz)
                                                    .isTrue();
+    }
+
+    @Test
+    public void testDeclaredMethodReturnType()
+    throws Exception {
+        final var method = this.clazz.getDeclaredMethod(this.methodName);
+        assertThat(method.getGenericReturnType().getTypeName()).withFailMessage("This assertion checks if the %s method of %s still returns %s (but it returns %s). "
+                                                                               + "If this fails, the reflective access (type cast) of CodeModelAnalysis must be adopted.",
+                                                                               this.methodName, this.clazz, this.returnType, method.getGenericReturnType().getTypeName())
+                                                               .isEqualTo(this.returnType);
     }
 
 }

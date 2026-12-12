@@ -25,12 +25,12 @@ public class CheckPrivateFieldTest {
     @Parameters(name = "{0}#{1}")
     public static List<Object[]> data() {
         return asList(new Object[][]{
-            {JDocComment.class, ATTHROWS_FIELD},
-            {JDocComment.class, ATPARAMS_FIELD},
-            {JAnnotationUse.class, ANNOTATION_MEMBERS},
-            {JMethod.class, BODY_FIELD},
-            {JMethod.class, JDOC_FIELD},
-            {JMethod.class, OUTER_FIELD},
+            {JDocComment.class, ATTHROWS_FIELD, "java.util.Map<com.sun.codemodel.JClass, com.sun.codemodel.JCommentPart>"},
+            {JDocComment.class, ATPARAMS_FIELD, "java.util.Map<java.lang.String, com.sun.codemodel.JCommentPart>"},
+            {JAnnotationUse.class, ANNOTATION_MEMBERS, "java.util.Map<java.lang.String, com.sun.codemodel.JAnnotationValue>"},
+            {JMethod.class, BODY_FIELD, "com.sun.codemodel.JBlock"},
+            {JMethod.class, JDOC_FIELD, "com.sun.codemodel.JDocComment"},
+            {JMethod.class, OUTER_FIELD, "com.sun.codemodel.JDefinedClass"},
         });
     }
 
@@ -39,6 +39,12 @@ public class CheckPrivateFieldTest {
 
     @Parameter(1)
     public String fieldName;
+
+    /**
+     * The (generic) type of the field, as expected by the reflective access (i.e., the type cast) of the XJC-Plugins.
+     */
+    @Parameter(2)
+    public String fieldType;
 
     @Test
     public void testDeclaredField()
@@ -50,6 +56,16 @@ public class CheckPrivateFieldTest {
         assertThat(isPrivate(field.getModifiers())).withFailMessage("This assertion checks if the %s field of %s is still private. " +
                                                                     "If this fails, the implementation of XJC-Plugins most likely should be adopted.", this.fieldName, this.clazz)
                                                    .isTrue();
+    }
+
+    @Test
+    public void testDeclaredFieldType()
+    throws Exception {
+        final var field = this.clazz.getDeclaredField(this.fieldName);
+        assertThat(field.getGenericType().getTypeName()).withFailMessage("This assertion checks if the %s field of %s still has the type %s (but it is %s). "
+                                                                        + "If this fails, the reflective access (type cast) of the XJC-Plugins must be adopted.",
+                                                                        this.fieldName, this.clazz, this.fieldType, field.getGenericType().getTypeName())
+                                                        .isEqualTo(this.fieldType);
     }
 
 }
