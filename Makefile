@@ -1,7 +1,7 @@
 #!/usr/bin/make -f
 
 .DEFAULT_GOAL := build
-.PHONY: help scan clean build doc install release rebase push git
+.PHONY: help scan clean build coverage doc install release rebase push git
 
 # https://www.thapaliya.com/en/writings/well-documented-makefiles/
 help: ## Shows this help including list of targets
@@ -24,6 +24,9 @@ scan: ## Scans for plugin/property updates
 
 build: ## Runs maven build (no install, no deploy)
 	@mvn -U clean verify
+
+coverage: ## Runs maven build incl. code coverage report (see target/site/jacoco/)
+	@mvn -U clean verify -Dcoverage
 
 doc: ## Runs maven build incl. site goal (no install, no deploy)
 	@mvn -U clean verify site
