@@ -137,6 +137,26 @@
         </plugins>
       </build>
     </profile>
+    <profile>
+      <id>coverage</id>
+      <activation>
+        <property>
+          <!--
+           ! Similar to the "gpg-signing" profile, the existence of this property (e.g., "mvn verify -Dcoverage") is used
+           ! to activate the code coverage measurement. The report can be found in "target/site/jacoco/".
+           !-->
+          <name>coverage</name>
+        </property>
+      </activation>
+      <build>
+        <plugins>
+          <plugin>
+            <groupId>org.jacoco</groupId>
+            <artifactId>jacoco-maven-plugin</artifactId>
+          </plugin>
+        </plugins>
+      </build>
+    </profile>
   </profiles>
 
   <build>
@@ -153,6 +173,27 @@
               <phase>verify</phase>
               <goals>
                 <goal>sign</goal>
+              </goals>
+            </execution>
+          </executions>
+        </plugin>
+        <plugin>
+          <!-- Manage this plug-in only; It will be activated conditionally (by according profile). -->
+          <groupId>org.jacoco</groupId>
+          <artifactId>jacoco-maven-plugin</artifactId>
+          <version>0.8.16</version>
+          <executions>
+            <execution>
+              <id>prepare-coverage-agent</id>
+              <goals>
+                <goal>prepare-agent</goal>
+              </goals>
+            </execution>
+            <execution>
+              <id>report-coverage</id>
+              <phase>verify</phase>
+              <goals>
+                <goal>report</goal>
               </goals>
             </execution>
           </executions>
