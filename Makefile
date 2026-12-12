@@ -17,19 +17,19 @@ push: ## Pushes current git branch incl. git tags
 git: rebase push ## Executes target 'rebase' followed by target 'push'
 
 clean: ## Runs maven clean
-	@mvn -o clean
+	@mvn --offline clean
 
 scan: ## Scans for plugin/property updates
-	@mvn -U versions:display-plugin-updates versions:display-property-updates
+	@mvn --update-snapshots versions:display-plugin-updates versions:display-property-updates
 
 build: ## Runs maven build (no install, no deploy)
-	@mvn -U clean verify
+	@mvn --update-snapshots clean verify
 
 coverage: ## Runs maven build incl. code coverage report (see target/site/jacoco/) and check
-	@mvn -U clean verify -Dcoverage
+	@mvn --update-snapshots clean verify --define coverage
 
 doc: ## Runs maven build incl. site goal (no install, no deploy)
-	@mvn -U clean verify site
+	@mvn --update-snapshots clean verify site
 
 install: ## Runs maven install (into local .m2 folder) (no deploy)
 	@mvn clean install
@@ -38,12 +38,12 @@ release: ## Runs maven OSSRH deploy incl. GPG signing
 	@mvn --settings oss-deploy-settings.xml \
 	     clean \
 	     build-helper:parse-version \
-	     release:prepare -Dresume=false \
-	                     -Dtag=$$\{parsedVersion.majorVersion\}.$$\{parsedVersion.minorVersion\}.$$\{parsedVersion.incrementalVersion\} \
-	                     -DreleaseVersion=$$\{parsedVersion.majorVersion\}.$$\{parsedVersion.minorVersion\}.$$\{parsedVersion.incrementalVersion\} \
-	                     -DpreparationGoals="clean deploy" \
-	                     -Darguments="-DupdateReleaseInfo=true -Dgpg.keyname=FA327F13415EDECE3165321539C57878EC1B23C5" \
-	                     -DdevelopmentVersion=$$\{parsedVersion.majorVersion\}.$$\{parsedVersion.minorVersion\}.$$\{parsedVersion.nextIncrementalVersion\}-SNAPSHOT \
-	                     -DpushChanges=false \
+	     release:prepare --define resume=false \
+	                     --define tag=$$\{parsedVersion.majorVersion\}.$$\{parsedVersion.minorVersion\}.$$\{parsedVersion.incrementalVersion\} \
+	                     --define releaseVersion=$$\{parsedVersion.majorVersion\}.$$\{parsedVersion.minorVersion\}.$$\{parsedVersion.incrementalVersion\} \
+	                     --define preparationGoals="clean deploy" \
+	                     --define arguments="--define updateReleaseInfo=true --define gpg.keyname=FA327F13415EDECE3165321539C57878EC1B23C5" \
+	                     --define developmentVersion=$$\{parsedVersion.majorVersion\}.$$\{parsedVersion.minorVersion\}.$$\{parsedVersion.nextIncrementalVersion\}-SNAPSHOT \
+	                     --define pushChanges=false \
 	     release:clean
 
