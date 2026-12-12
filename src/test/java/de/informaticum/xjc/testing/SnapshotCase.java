@@ -4,6 +4,8 @@ import static java.util.Collections.unmodifiableList;
 import static java.util.stream.Collectors.toList;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
+import java.util.Set;
 import java.util.stream.Stream;
 
 /**
@@ -54,6 +56,20 @@ public final class SnapshotCase {
                                                                      "-construction-copy-constructor", "-construction-clone", "-construction-builder",
                                                                      "-construction-factory-withers", "-construction-additional-withers",
                                                                      "-construction-hide-default-factories", "-construction-remove-default-factories");
+
+    /**
+     * Known bugs that make the generated code of a case uncompilable: case name to the exact set of locale-independent {@code javac} diagnostic codes, each prefixed by the
+     * a short label of the according bug. When fixing such a bug, the according entries must be removed (and the case must compile).
+     */
+    public static final Map<String, Set<String>> KNOWN_COMPILE_FAILURES = Map.of(
+        "mark-generated",                         Set.of("javax-generated compiler.err.doesnt.exist"),
+        "mark-generated-noDate",                  Set.of("javax-generated compiler.err.doesnt.exist"),
+        "all-plugins",                            Set.of("javax-generated compiler.err.doesnt.exist"),
+        "rootpackage-all-plugins",                Set.of("javax-generated compiler.err.doesnt.exist", "final-collection-fields compiler.err.cant.assign.val.to.var"),
+        "mark-generated-Xann",                    Set.of("duplicate-generated compiler.err.duplicate.annotation.missing.container"),
+        "properties-final-fields",                Set.of("final-collection-fields compiler.err.var.not.initialized.in.default.constructor", "final-collection-fields compiler.err.cant.assign.val.to.var"),
+        "globalbindings-properties-final-fields", Set.of("final-collection-fields compiler.err.cant.assign.val.to.var"),
+        "properties-all-but-remove-setters",      Set.of("final-collection-fields compiler.err.cant.assign.val.to.var"));
 
     /**
      * All golden-master test cases.
