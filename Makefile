@@ -17,32 +17,32 @@ push: ## Pushes current git branch incl. git tags
 git: rebase push ## Executes target 'rebase' followed by target 'push'
 
 clean: ## Runs maven clean
-	@mvn --offline clean
+	@mvn --no-transfer-progress --offline clean
 
 scan: ## Scans for plugin/property updates
-	@mvn --update-snapshots versions:display-plugin-updates versions:display-property-updates
+	@mvn --no-transfer-progress --update-snapshots versions:display-plugin-updates versions:display-property-updates
 
 build: ## Runs maven build (no install, no deploy)
-	@mvn --update-snapshots clean verify
+	@mvn --no-transfer-progress --update-snapshots clean verify
 
 coverage: ## Runs maven build incl. code coverage report (see target/site/jacoco/) and check
-	@mvn --update-snapshots clean verify --define coverage
+	@mvn --no-transfer-progress --update-snapshots clean verify --define coverage
 
 doc: ## Runs maven build incl. site goal (no install, no deploy)
-	@mvn --update-snapshots clean verify site
+	@mvn --no-transfer-progress --update-snapshots clean verify site
 
 install: ## Runs maven install (into local .m2 folder) (no deploy)
-	@mvn clean install
+	@mvn --no-transfer-progress clean install
 
 release: ## Runs maven OSSRH deploy incl. GPG signing
-	@mvn --settings oss-deploy-settings.xml \
+	@mvn --no-transfer-progress --settings oss-deploy-settings.xml \
 	     clean \
 	     build-helper:parse-version \
 	     release:prepare --define resume=false \
 	                     --define tag=$$\{parsedVersion.majorVersion\}.$$\{parsedVersion.minorVersion\}.$$\{parsedVersion.incrementalVersion\} \
 	                     --define releaseVersion=$$\{parsedVersion.majorVersion\}.$$\{parsedVersion.minorVersion\}.$$\{parsedVersion.incrementalVersion\} \
 	                     --define preparationGoals="clean deploy" \
-	                     --define arguments="--define updateReleaseInfo=true --define gpg.keyname=FA327F13415EDECE3165321539C57878EC1B23C5" \
+	                     --define arguments="--no-transfer-progress --define updateReleaseInfo=true --define gpg.keyname=FA327F13415EDECE3165321539C57878EC1B23C5" \
 	                     --define developmentVersion=$$\{parsedVersion.majorVersion\}.$$\{parsedVersion.minorVersion\}.$$\{parsedVersion.nextIncrementalVersion\}-SNAPSHOT \
 	                     --define pushChanges=false \
 	     release:clean
