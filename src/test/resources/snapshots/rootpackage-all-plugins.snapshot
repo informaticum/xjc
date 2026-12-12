@@ -1,0 +1,526 @@
+# Snapshot of case: rootpackage-all-plugins
+# Schemas: /xsd/rootpackage.xsd
+# XJC arguments: -p  -informaticum-xjc-trace -informaticum-xjc-reuse -reuse-qnames -informaticum-xjc-boilerplate -boilerplate-equals -boilerplate-hashCode -boilerplate-toString -informaticum-xjc-properties -properties-private-fields -properties-final-fields -properties-straight-getters -properties-optional-getters -properties-optional-ordefault -properties-final-getters -properties-collection-setters -properties-final-setters -informaticum-xjc-construction -construction-default-constructor -construction-hide-default-constructor -construction-basic-constructor -construction-values-constructor -construction-copy-constructor -construction-clone -construction-builder -construction-factory-withers -construction-additional-withers -construction-remove-default-factories -general-initialise-collections -general-unmodifiable-collections -general-defensive-copies -general-pecs-parameters -mark-generated -noDate
+# Successful: true
+=== FILE ObjectFactory.java ===
+import javax.xml.bind.JAXBElement;
+import javax.xml.bind.annotation.XmlElementDecl;
+import javax.xml.bind.annotation.XmlRegistry;
+import javax.xml.namespace.QName;
+
+
+/**
+ * This object contains factory methods for each 
+ * Java content interface and Java element interface 
+ * generated in the  package. 
+ * <p>An ObjectFactory allows you to programatically 
+ * construct new instances of the Java representation 
+ * for XML content. The Java representation of XML 
+ * content can consist of schema derived interfaces 
+ * and classes representing the binding of schema 
+ * type definitions, element declarations and model 
+ * groups.  Factory methods for each of these are 
+ * provided in this class.
+ * 
+ */
+@XmlRegistry
+@javax.annotation.Generated(value = "com.sun.tools.xjc.Driver", comments = "JAXB RI v2.3.5")
+public class ObjectFactory {
+
+    /**
+     * @implNote In order to widen the use of this specific {@link javax.xml.namespace.QName QName instance}, it has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the access modifier is {@code public} now.
+     * 
+     */
+    @javax.annotation.Generated(comments = "In order to widen the use of this specific QName instance, it has been set 'public' by the de.informaticum.xjc.plugins.ReusePlugin during the JAXB/XJC code generating process.")
+    public final static QName _RootLevel_QNAME = new QName("", "rootLevel");
+
+    /**
+     * Create a new ObjectFactory that can be used to create new instances of schema derived classes for package: 
+     * 
+     */
+    public ObjectFactory() {
+    }
+
+    /**
+     * Create an instance of {@link JAXBElement }{@code <}{@link RootLevel }{@code >}
+     * 
+     * @param value
+     *     Java instance representing xml element's value.
+     * @return
+     *     the new instance of {@link JAXBElement }{@code <}{@link RootLevel }{@code >}
+     */
+    @XmlElementDecl(namespace = "", name = "rootLevel")
+    public JAXBElement<RootLevel> createRootLevel(RootLevel value) {
+        return new JAXBElement<RootLevel>(_RootLevel_QNAME, RootLevel.class, null, value);
+    }
+
+}
+=== FILE RootLevel.java ===
+import java.util.Arrays;
+import java.util.Objects;
+import java.util.OptionalInt;
+import java.util.StringJoiner;
+import javax.xml.bind.annotation.XmlAccessType;
+import javax.xml.bind.annotation.XmlAccessorType;
+import javax.xml.bind.annotation.XmlElement;
+import javax.xml.bind.annotation.XmlType;
+
+
+/**
+ * <p>Java-Klasse für RootLevel complex type.
+ * 
+ * <p>Das folgende Schemafragment gibt den erwarteten Content an, der in dieser Klasse enthalten ist.
+ * 
+ * <pre>
+ * &lt;complexType name="RootLevel"&gt;
+ *   &lt;complexContent&gt;
+ *     &lt;restriction base="{http://www.w3.org/2001/XMLSchema}anyType"&gt;
+ *       &lt;sequence&gt;
+ *         &lt;element name="value" type="{http://www.w3.org/2001/XMLSchema}string"/&gt;
+ *         &lt;element name="optionalValue" type="{http://www.w3.org/2001/XMLSchema}int" minOccurs="0"/&gt;
+ *       &lt;/sequence&gt;
+ *     &lt;/restriction&gt;
+ *   &lt;/complexContent&gt;
+ * &lt;/complexType&gt;
+ * </pre>
+ * 
+ * 
+ * @implNote In order to extend the code abilities, this class has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, this class implements {@link java.lang.Cloneable} now.
+ * 
+ */
+@XmlAccessorType(XmlAccessType.FIELD)
+@XmlType(name = "RootLevel", propOrder = {
+    "value",
+    "optionalValue"
+})
+@javax.annotation.Generated(value = "com.sun.tools.xjc.Driver", comments = "JAXB RI v2.3.5")
+public class RootLevel implements Cloneable
+{
+
+    /**
+     * @implNote In order to increase code robustness, this field has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the access modifier is {@code private} now.
+     * 
+     * @implNote In order to increase code robustness, this field has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the {@code final} modifier has been added.
+     * 
+     */
+    @XmlElement(required = true)
+    @javax.annotation.Generated(comments = (("In order to increase code robustness, this field has been set 'private' by the de.informaticum.xjc.plugins.PropertyPlugin during the JAXB/XJC code generating process.")+" In order to increase code robustness, this field has been set 'final' by the de.informaticum.xjc.plugins.PropertyPlugin during the JAXB/XJC code generating process."))
+    @javax.annotation.Generated(value = "com.sun.tools.xjc.Driver", comments = "JAXB RI v2.3.5")
+    private final String value;
+    /**
+     * @implNote In order to increase code robustness, this field has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the access modifier is {@code private} now.
+     * 
+     * @implNote In order to increase code robustness, this field has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the {@code final} modifier has been added.
+     * 
+     */
+    @javax.annotation.Generated(comments = (("In order to increase code robustness, this field has been set 'private' by the de.informaticum.xjc.plugins.PropertyPlugin during the JAXB/XJC code generating process.")+" In order to increase code robustness, this field has been set 'final' by the de.informaticum.xjc.plugins.PropertyPlugin during the JAXB/XJC code generating process."))
+    @javax.annotation.Generated(value = "com.sun.tools.xjc.Driver", comments = "JAXB RI v2.3.5")
+    private final Integer optionalValue;
+
+    /**
+     * <p>Creates a new instance of this class. In detail, all declared fields are assigned in succession.</p>
+     * 
+     * <ul>
+     * <li>{@link RootLevel#value value} will be initialised with {@code null}</li>
+     * <li>{@link RootLevel#optionalValue optionalValue} will be initialised with {@code null}</li>
+     * </ul>
+     * 
+     * @implNote In order to increase code robustness, this constructor has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the access modifier is {@code protected} now. (Note, since JAX-B's reflective instantiation bases on a default constructor, it has not been removed entirely. Likewise, it cannot be set to {@code private} because the similarly kept sub-classes' constructors must have access to this constructor.) In order to create instances of this class, use any other constructor of this class or the {@linkplain RootLevel.Builder embedded builder}.
+     * 
+     */
+    @javax.annotation.Generated(value = "de.informaticum.xjc.plugins.ConstructionPlugin", comments = (("This actual default constructor has been generated by one of the the informaticum's XJC plug-ins during the JAXB/XJC code generating process.")+" In order to increase code robustness, this constructor has been set 'protected' by the de.informaticum.xjc.plugins.ConstructionPlugin during the JAXB/XJC code generating process."))
+    protected RootLevel() {
+        // below fields are assigned with their according initial value
+        this.value = null;
+        this.optionalValue = null;
+    }
+
+    /**
+     * <p>Creates a new instance of this class. In detail, all declared fields are assigned in succession.</p>
+     * 
+     * <ul>
+     * <li>{@link RootLevel#optionalValue optionalValue} will be initialised with {@code null}</li>
+     * </ul>
+     * 
+     * @param value
+     *     new value for {@link RootLevel#value value} (cannot be {@code null} because field is required)
+     * @throws IllegalArgumentException
+     *     iff a given argument is invalid (e.g., illegally {@code null})
+     */
+    @javax.annotation.Generated(value = "de.informaticum.xjc.plugins.ConstructionPlugin", comments = "This actual required-values constructor has been generated by one of the the informaticum's XJC plug-ins during the JAXB/XJC code generating process.")
+    public RootLevel(final String value)
+        throws IllegalArgumentException
+    {
+        // below fields are assigned with their according parameter
+        if (value == null) {
+            throw new IllegalArgumentException("Required field 'value' cannot be assigned to null!");
+        } else {
+            this.value = value;
+        }
+        // below fields are assigned with their according initial value
+        this.optionalValue = null;
+    }
+
+    /**
+     * <p>Creates a new instance of this class. In detail, all declared fields are assigned in succession.</p>
+     * 
+     * @param optionalValue
+     *     new value for {@link RootLevel#optionalValue optionalValue} (can be {@code null} because field is optional)
+     * @param value
+     *     new value for {@link RootLevel#value value} (cannot be {@code null} because field is required)
+     * @throws IllegalArgumentException
+     *     iff a given argument is invalid (e.g., illegally {@code null})
+     */
+    @javax.annotation.Generated(value = "de.informaticum.xjc.plugins.ConstructionPlugin", comments = "This actual all-values constructor has been generated by one of the the informaticum's XJC plug-ins during the JAXB/XJC code generating process.")
+    public RootLevel(final String value, final Integer optionalValue)
+        throws IllegalArgumentException
+    {
+        // below fields are assigned with their according parameter
+        if (value == null) {
+            throw new IllegalArgumentException("Required field 'value' cannot be assigned to null!");
+        } else {
+            this.value = value;
+        }
+        this.optionalValue = optionalValue;
+    }
+
+    /**
+     * <p>Creates a new instance of this class. In detail, all declared fields are assigned in succession.</p>
+     * 
+     * @param blueprint
+     *     the blueprint instance
+     * @throws IllegalArgumentException
+     *     iff the given blueprint instance is {@code null} or any blueprint instance's field is invalid (e.g., {@code null})
+     */
+    @javax.annotation.Generated(value = "de.informaticum.xjc.plugins.ConstructionPlugin", comments = "This actual copy constructor has been generated by one of the the informaticum's XJC plug-ins during the JAXB/XJC code generating process.")
+    public RootLevel(final RootLevel blueprint)
+        throws IllegalArgumentException
+    {
+        if (blueprint == null) {
+            throw new IllegalArgumentException("Required argument 'blueprint' must not be null!");
+        }
+        // below fields are assigned with their according blueprint value
+        if (blueprint.value == null) {
+            throw new IllegalArgumentException("Required field 'value' cannot be assigned to null!");
+        } else {
+            this.value = blueprint.value;
+        }
+        this.optionalValue = blueprint.optionalValue;
+    }
+
+    /**
+     * <p>This method returns the current value of the field {@link RootLevel#value value}; plus notably:</p><ul>
+     * <li>this field represents a required value</li>
+     * <li>this method neither checks for {@code null} value nor it returns an alternative value</li>
+     * <li>hence, your application code either must handle {@code null} values appropriately or must ensure valid (i.e., non-{@code null}) instances at all time (even if unmarshalled from unknown, untrustworthy XML sources)</li>
+     * </ul>
+     * 
+     * @implNote The implementation of this method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process.<br/>For your information, the description of the former implementation was:<blockquote><del>Ruft den Wert der value-Eigenschaft ab.</del></blockquote>
+     * 
+     * @implNote In order to increase code robustness, this getter method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the {@code final} modifier has been added.
+     * 
+     * @return
+     *     the value of field {@link RootLevel#value value}
+     */
+    @javax.annotation.Generated(value = "de.informaticum.xjc.plugins.PropertyPlugin", comments = (("This actual getter method has been generated by one of the the informaticum's XJC plug-ins during the JAXB/XJC code generating process.")+" In order to increase code robustness, this getter method has been set 'final' by the de.informaticum.xjc.plugins.PropertyPlugin during the JAXB/XJC code generating process."))
+    @javax.annotation.Generated(value = "com.sun.tools.xjc.Driver", comments = "JAXB RI v2.3.5")
+    public final String getValue() {
+        return this.value;
+    }
+
+    /**
+     * Legt den Wert der value-Eigenschaft fest.
+     * 
+     * @implNote In order to increase code robustness, this setter method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the {@code final} modifier has been added.
+     * 
+     * @param value
+     *     allowed object is
+     *     {@link String }
+     *     
+     */
+    @javax.annotation.Generated(comments = "In order to increase code robustness, this setter method has been set 'final' by the de.informaticum.xjc.plugins.PropertyPlugin during the JAXB/XJC code generating process.")
+    @javax.annotation.Generated(value = "com.sun.tools.xjc.Driver", comments = "JAXB RI v2.3.5")
+    public final void setValue(String value) {
+        this.value = value;
+    }
+
+    /**
+     * <p>This method returns an optional container of the current value of the field {@link RootLevel#optionalValue optionalValue}; plus notably:</p><ul>
+     * <li>this field represents an optional value</li>
+     * <li>if the current value is {@code null}, an {@linkplain OptionalInt#empty empty OptionalInt} will be returned instead</li>
+     * </ul>
+     * 
+     * @implNote The implementation of this method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process.<br/>For your information, the description of the former implementation was:<blockquote><del>Ruft den Wert der optionalValue-Eigenschaft ab.</del></blockquote>
+     * 
+     * @implNote In order to increase code robustness, this getter method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the {@code final} modifier has been added.
+     * 
+     * @return
+     *     the value of optional field {@link RootLevel#optionalValue optionalValue} (or {@linkplain OptionalInt#empty() empty OptionalInt} if the current value is {@code null})
+     */
+    @javax.annotation.Generated(value = "de.informaticum.xjc.plugins.PropertyPlugin", comments = (("This actual getter method has been generated by one of the the informaticum's XJC plug-ins during the JAXB/XJC code generating process.")+" In order to increase code robustness, this getter method has been set 'final' by the de.informaticum.xjc.plugins.PropertyPlugin during the JAXB/XJC code generating process."))
+    @javax.annotation.Generated(value = "com.sun.tools.xjc.Driver", comments = "JAXB RI v2.3.5")
+    public final OptionalInt getOptionalValue() {
+        return ((this.optionalValue == null)?OptionalInt.empty():OptionalInt.of(this.optionalValue));
+    }
+
+    /**
+     * Legt den Wert der optionalValue-Eigenschaft fest.
+     * 
+     * @implNote In order to increase code robustness, this setter method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the {@code final} modifier has been added.
+     * 
+     * @param value
+     *     allowed object is
+     *     {@link Integer }
+     *     
+     */
+    @javax.annotation.Generated(comments = "In order to increase code robustness, this setter method has been set 'final' by the de.informaticum.xjc.plugins.PropertyPlugin during the JAXB/XJC code generating process.")
+    @javax.annotation.Generated(value = "com.sun.tools.xjc.Driver", comments = "JAXB RI v2.3.5")
+    public final void setOptionalValue(Integer value) {
+        this.optionalValue = value;
+    }
+
+    /**
+     * @implNote This actual {@code equals(Object)} method has been generated by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. It compares each field of {@code this} instance with the according field of the {@code other} instance. Further, the current implementation returns {@code false} at an early stage if the {@code other} instance is not an instance of the same class as {@code this} instance.
+     * 
+     */
+    @Override
+    @javax.annotation.Generated(value = "de.informaticum.xjc.plugins.BoilerplatePlugin", comments = "This actual '#equals(Object)' method has been generated by one of the the informaticum's XJC plug-ins during the JAXB/XJC code generating process. It compares each field of 'this' instance with the according field of the 'other' instance. Further, the current implementation returns 'false' at an early stage if the 'other' instance is not an instance of the same class as 'this' instance.")
+    @javax.annotation.Generated(value = "com.sun.tools.xjc.Driver", comments = "JAXB RI v2.3.5")
+    public boolean equals(final Object other) {
+        if (other == null) {
+            return false;
+        }
+        if (this == other) {
+            return true;
+        }
+        if (!this.getClass().equals(other.getClass())) {
+            return false;
+        }
+        final RootLevel that = ((RootLevel) other);
+        return (Objects.equals(this.value, that.value)&&Objects.equals(this.optionalValue, that.optionalValue));
+    }
+
+    /**
+     * @implNote This actual {@code hashCode()} method has been generated by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. It considers the hash-code of each field of {@code this} instance to compute the overall return result. If there is no field at all, the {@linkplain java.lang.Class#hashCode() hash-code of this instance's class} is returned instead.
+     * 
+     */
+    @Override
+    @javax.annotation.Generated(value = "de.informaticum.xjc.plugins.BoilerplatePlugin", comments = "This actual '#hashCode()' method has been generated by one of the the informaticum's XJC plug-ins during the JAXB/XJC code generating process. It considers the hash-code of each field of 'this' instance to compute the overall return result. If there is no field at all, the {@linkplain java.lang.Class#hashCode() hash-code of this instance's class' is returned instead.")
+    @javax.annotation.Generated(value = "com.sun.tools.xjc.Driver", comments = "JAXB RI v2.3.5")
+    public int hashCode() {
+        return Arrays.hashCode(new Object[] {this.value, this.optionalValue });
+    }
+
+    /**
+     * @implNote This actual {@code toString()} method has been generated by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. It returns a human readable list of all fields of {@code this} instance, each mapping to its own string representation.
+     * 
+     */
+    @Override
+    @javax.annotation.Generated(value = "de.informaticum.xjc.plugins.BoilerplatePlugin", comments = "This actual '#toString()' method has been generated by one of the the informaticum's XJC plug-ins during the JAXB/XJC code generating process. It returns a human readable list of all fields of 'this' instance, each mapping to its own string representation.")
+    @javax.annotation.Generated(value = "com.sun.tools.xjc.Driver", comments = "JAXB RI v2.3.5")
+    public String toString() {
+        return new StringJoiner(", ", "RootLevel[", "]").add(("Value: "+ Objects.toString(this.value))).add(("OptionalValue: "+ Objects.toString(this.optionalValue))).toString();
+    }
+
+    /**
+     * <p>This method returns the result of {@linkplain RootLevel#getOptionalValue()() origin getter method} if this result is not {@code null}. Otherwise this method returns the given {@code defaultValue} value</p>
+     * 
+     * @implNote This method has been generated by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. It is similar to the origin getter method but provides an additional {@code null} fallback behaviour.
+     * 
+     * @param defaultValue
+     *     the value to be returned if the result of {@linkplain RootLevel#getOptionalValue()() origin getter method} is {@code null}
+     * @return
+     *     the result of {@linkplain RootLevel#getOptionalValue()() origin getter method} if not {@code null}; value of {@code defaultValue} otherwise
+     */
+    @javax.annotation.Generated(value = "de.informaticum.xjc.plugins.PropertyPlugin", comments = "This actual get-or-default getter method has been generated by one of the the informaticum's XJC plug-ins during the JAXB/XJC code generating process.")
+    @javax.annotation.Generated(value = "com.sun.tools.xjc.Driver", comments = "JAXB RI v2.3.5")
+    public final int getOptionalValueOrDefault(final int defaultValue) {
+        return this.getOptionalValue().orElse(defaultValue);
+    }
+
+    /**
+     * @implNote This actual {@code clone()} method has been generated by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. It creates a clone of {@code this} instance -- in the best possible manner --, but for some fields the current generic clone method may not return a perfect deep copy but a shallow copy. (For example, multi-dimensional arrays are not cloned because of the way how Java implements array cloning. Similar array/collection clones do not consider its contained elements. Further, {@linkplain java.lang.Cloneable cloneable} fields itself may create only shallow copies of itself.)
+     * 
+     */
+    @Override
+    @javax.annotation.Generated(value = "de.informaticum.xjc.plugins.ConstructionPlugin", comments = "This actual '#clone()' method has been generated by one of the the informaticum's XJC plug-ins during the JAXB/XJC code generating process. It creates a clone of 'this' instance -- in the best possible manner --, but for some fields the current generic clone method may not return a perfect deep copy but a shallow copy.")
+    @javax.annotation.Generated(value = "com.sun.tools.xjc.Driver", comments = "JAXB RI v2.3.5")
+    public RootLevel clone() {
+        try {
+            final RootLevel replica = ((RootLevel) super.clone());
+            replica.value = this.value;
+            replica.optionalValue = this.optionalValue;
+            return replica;
+        } catch (final CloneNotSupportedException bug) {
+            throw new RuntimeException("Seriously?!? Super's #clone() failed, although this class implements the Cloneable interface.", bug);
+        }
+    }
+
+    /**
+     * <p>Returns a new instance of the {@linkplain RootLevel.Builder embedded builder}, with all properties initialised with the current values of {@code this} instance.</p>
+     * 
+     * @implNote This method has been generated by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. The current implementation refers to {@linkplain RootLevel.Builder#Builder(RootLevel) the blueprint constructor} of the embedded builder.
+     * 
+     * @return
+     *     a new instance of the {@linkplain RootLevel.Builder embedded builder}, initialised with the values of {@code this} instance
+     * @throws IllegalArgumentException
+     *     iff {@code this} instance holds any invalid field and, thus, the {@linkplain RootLevel.Builder embedded builder} rejects it
+     */
+    @javax.annotation.Generated(value = "de.informaticum.xjc.plugins.ConstructionPlugin", comments = "This actual '#toBuilder()' method has been generated by one of the the informaticum's XJC plug-ins during the JAXB/XJC code generating process.")
+    @javax.annotation.Generated(value = "com.sun.tools.xjc.Driver", comments = "JAXB RI v2.3.5")
+    public RootLevel.Builder toBuilder()
+        throws IllegalArgumentException
+    {
+        return new RootLevel.Builder(this);
+    }
+
+    /**
+     * <p>Returns a new instance of the {@linkplain RootLevel.Builder embedded builder}, without any builder properties initialisation.</p>
+     * 
+     * @implNote This method has been generated by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. The current implementation refers to {@linkplain RootLevel.Builder#Builder() the default constructor} of the {@linkplain RootLevel.Builder embedded builder}.
+     * 
+     * @return
+     *     a new instance of the {@linkplain RootLevel.Builder embedded builder}, without any properties initialisation
+     */
+    @javax.annotation.Generated(value = "de.informaticum.xjc.plugins.ConstructionPlugin", comments = "This actual '#builder()' method has been generated by one of the the informaticum's XJC plug-ins during the JAXB/XJC code generating process.")
+    @javax.annotation.Generated(value = "com.sun.tools.xjc.Driver", comments = "JAXB RI v2.3.5")
+    public static RootLevel.Builder builder() {
+        return new RootLevel.Builder();
+    }
+
+    /**
+     * <p>Creates and returns a <strong>copy</strong> of {@code this} instance, but with a different value for {@link RootLevel#value value}.</p>
+     * 
+     * @implNote This method has been generated by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. The implementation utilises the {@linkplain RootLevel.Builder embedded builder} and is effectively similar to {@code this.toBuilder().withValue(value).build()}.
+     * 
+     * @param value
+     *     new value for {@link RootLevel#value value} (cannot be {@code null} because field is required)
+     * @return
+     *     a new instance of this class, similar to {@code this} instance but with a single differing field
+     * @throws IllegalArgumentException
+     *     iff a given argument is invalid (e.g., illegally {@code null})
+     */
+    @javax.annotation.Generated(value = "de.informaticum.xjc.plugins.ConstructionPlugin", comments = "This actual '#withXyz(...)' method has been generated by one of the the informaticum's XJC plug-ins during the JAXB/XJC code generating process.")
+    @javax.annotation.Generated(value = "com.sun.tools.xjc.Driver", comments = "JAXB RI v2.3.5")
+    public RootLevel withValue(final String value)
+        throws IllegalArgumentException
+    {
+        return this.toBuilder().withValue(value).build();
+    }
+
+    /**
+     * <p>Creates and returns a <strong>copy</strong> of {@code this} instance, but with a different value for {@link RootLevel#optionalValue optionalValue}.</p>
+     * 
+     * @implNote This method has been generated by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. The implementation utilises the {@linkplain RootLevel.Builder embedded builder} and is effectively similar to {@code this.toBuilder().withOptionalValue(optionalValue).build()}.
+     * 
+     * @param optionalValue
+     *     new value for {@link RootLevel#optionalValue optionalValue} (can be {@code null} because field is optional)
+     * @return
+     *     a new instance of this class, similar to {@code this} instance but with a single differing field
+     */
+    @javax.annotation.Generated(value = "de.informaticum.xjc.plugins.ConstructionPlugin", comments = "This actual '#withXyz(...)' method has been generated by one of the the informaticum's XJC plug-ins during the JAXB/XJC code generating process.")
+    @javax.annotation.Generated(value = "com.sun.tools.xjc.Driver", comments = "JAXB RI v2.3.5")
+    public RootLevel withOptionalValue(final Integer optionalValue) {
+        return this.toBuilder().withOptionalValue(optionalValue).build();
+    }
+
+
+    /**
+     * <p>Builder for {@linkplain RootLevel enclosing class}.</p>
+     * 
+     * @implNote This builder has been generated by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. The current implementation is aware of all declared field of the enclosing class as well as the JAXB-relevant class hierarchy.
+     * 
+     */
+    @javax.annotation.Generated(value = "de.informaticum.xjc.plugins.ConstructionPlugin", comments = "This actual nested builder has been generated by one of the the informaticum's XJC plug-ins during the JAXB/XJC code generating process.")
+    public static class Builder {
+
+        protected String value = null;
+        protected Integer optionalValue = null;
+
+        /**
+         * <p>Creates a new instance of this embedded builder.</p>
+         * 
+         */
+        @javax.annotation.Generated(value = "de.informaticum.xjc.plugins.ConstructionPlugin", comments = "This actual nested builder's default constructor has been generated by one of the the informaticum's XJC plug-ins during the JAXB/XJC code generating process.")
+        protected Builder() {
+        }
+
+        /**
+         * <p>Creates a new instance of this embedded builder, initialised with the values of the blueprint instance.</p>
+         * 
+         * @param blueprint
+         *     the blueprint instance to get all initial values from
+         * @throws IllegalArgumentException
+         *     iff the given blueprint instance is {@code null} or any blueprint instance's field is invalid (e.g., {@code null})
+         */
+        @javax.annotation.Generated(value = "de.informaticum.xjc.plugins.ConstructionPlugin", comments = "This actual nested builder's blueprint constructor has been generated by one of the the informaticum's XJC plug-ins during the JAXB/XJC code generating process.")
+        protected Builder(final RootLevel blueprint)
+            throws IllegalArgumentException
+        {
+            if (blueprint == null) {
+                throw new IllegalArgumentException("Required argument 'blueprint' must not be null!");
+            }
+            if (blueprint.value == null) {
+                throw new IllegalArgumentException("Required field 'value' cannot be assigned to null!");
+            } else {
+                this.value = blueprint.value;
+            }
+            this.optionalValue = blueprint.optionalValue;
+        }
+
+        /**
+         * <p>Returns a new instance of the {@linkplain RootLevel enclosing class}, with all fields initialised with the current values of {@code this} builder instance.</p>
+         * 
+         * @implNote The current implementation refers to the {@linkplain RootLevel#RootLevel(java.lang.String,java.lang.Integer) all-values constructor} of the {@linkplain RootLevel enclosing class}.
+         * 
+         * @return
+         *     a new instance of the {@linkplain RootLevel enclosing class}, initialised with the values of {@code this} instance
+         * @throws IllegalArgumentException
+         *     if thrown by the origin constructor (indicating an insufficient builder preparation)
+         */
+        @javax.annotation.Generated(value = "de.informaticum.xjc.plugins.ConstructionPlugin", comments = "This actual nested builder's '#build()' method has been generated by one of the the informaticum's XJC plug-ins during the JAXB/XJC code generating process.")
+        public RootLevel build()
+            throws IllegalArgumentException
+        {
+            return new RootLevel(this.value, this.optionalValue);
+        }
+
+        /**
+         * <p>Sets the value of {@link RootLevel#value value}.</p>
+         * 
+         * @param value
+         *     new value for {@link RootLevel#value value} (cannot be {@code null} because field is required)
+         * @return
+         *     {@code this} builder instance for fluent API style
+         * @throws IllegalArgumentException
+         *     iff a given argument is invalid (e.g., illegally {@code null})
+         */
+        @javax.annotation.Generated(value = "de.informaticum.xjc.plugins.ConstructionPlugin", comments = "This actual nested builder's '#withXyz(...)' method has been generated by one of the the informaticum's XJC plug-ins during the JAXB/XJC code generating process.")
+        public RootLevel.Builder withValue(final String value)
+            throws IllegalArgumentException
+        {
+            if (value == null) {
+                throw new IllegalArgumentException("Required field 'value' cannot be assigned to null!");
+            } else {
+                this.value = value;
+            }
+            return this;
+        }
+
+        /**
+         * <p>Sets the value of {@link RootLevel#optionalValue optionalValue}.</p>
+         * 
+         * @param optionalValue
+         *     new value for {@link RootLevel#optionalValue optionalValue} (can be {@code null} because field is optional)
+         * @return
+         *     {@code this} builder instance for fluent API style
+         */
+        @javax.annotation.Generated(value = "de.informaticum.xjc.plugins.ConstructionPlugin", comments = "This actual nested builder's '#withXyz(...)' method has been generated by one of the the informaticum's XJC plug-ins during the JAXB/XJC code generating process.")
+        public RootLevel.Builder withOptionalValue(final Integer optionalValue) {
+            this.optionalValue = optionalValue;
+            return this;
+        }
+
+    }
+
+}

@@ -1,0 +1,183 @@
+package de.informaticum.xjc.testing;
+
+import static java.util.Collections.unmodifiableList;
+import static java.util.stream.Collectors.toList;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.stream.Stream;
+
+/**
+ * The catalogue of all golden-master test cases: each plug-in option on its own, plus the relevant option combinations (in particular the ones activating/deactivating
+ * other options). Each case is one single XJC run over all catalogue schemas (see {@link #CATALOGUE}), except the root package cases.
+ */
+public final class SnapshotCase {
+
+    /**
+     * All catalogue schemas with an own package customisation and without global binding customisations; processed together within one single XJC run.
+     *
+     * @implNote The schema {@code globalbindings.xsd} is excluded, because global binding customisations apply to all schemas of an XJC run (and would change the code
+     *           generated for all other schemas, too). It is covered by {@link #GLOBAL_BINDINGS} cases instead.
+     */
+    public static final List<String> CATALOGUE = List.of("/xsd/fields.xsd", "/xsd/collections.xsd", "/xsd/inheritance.xsd", "/xsd/nested.xsd", "/xsd/elements.xsd",
+                                                         "/xsd/primitives.xsd");
+
+    /**
+     * The catalogue schemas combined with the global binding customisations of {@code globalbindings.xsd} (i.e., java.util.Vector as collection type, isSet/unset methods,
+     * fixed attributes as constants); processed together within one single XJC run.
+     */
+    public static final List<String> GLOBAL_BINDINGS = List.of("/xsd/fields.xsd", "/xsd/collections.xsd", "/xsd/inheritance.xsd", "/xsd/nested.xsd", "/xsd/elements.xsd",
+                                                               "/xsd/primitives.xsd", "/xsd/globalbindings.xsd");
+
+    private static final List<String> ROOT_PACKAGE = List.of("/xsd/rootpackage.xsd");
+
+    private static final String BOILERPLATE = "-informaticum-xjc-boilerplate";
+
+    private static final String CONSTRUCTION = "-informaticum-xjc-construction";
+
+    private static final String PROPERTIES = "-informaticum-xjc-properties";
+
+    private static final String REUSE = "-informaticum-xjc-reuse";
+
+    private static final String TRACE = "-informaticum-xjc-trace";
+
+    private static final List<String> GENERAL_OPTIONS = List.of("-general-initialise-collections", "-general-unmodifiable-collections", "-general-defensive-copies",
+                                                                "-general-pecs-parameters");
+
+    private static final List<String> BOILERPLATE_OPTIONS = List.of("-boilerplate-equals", "-boilerplate-hashCode", "-boilerplate-toString");
+
+    private static final List<String> PROPERTIES_OPTIONS = List.of("-properties-private-fields", "-properties-final-fields", "-properties-straight-getters",
+                                                                   "-properties-optional-getters", "-properties-optional-ordefault", "-properties-final-getters",
+                                                                   "-properties-collection-setters", "-properties-final-setters", "-properties-remove-setters");
+
+    private static final List<String> CONSTRUCTION_OPTIONS = List.of("-construction-default-constructor", "-construction-hide-default-constructor",
+                                                                     "-construction-basic-constructor", "-construction-values-constructor",
+                                                                     "-construction-copy-constructor", "-construction-clone", "-construction-builder",
+                                                                     "-construction-factory-withers", "-construction-additional-withers",
+                                                                     "-construction-hide-default-factories", "-construction-remove-default-factories");
+
+    /**
+     * All golden-master test cases.
+     */
+    public static final List<SnapshotCase> ALL;
+
+    static {
+        final var cases = new ArrayList<SnapshotCase>();
+        // plain XJC, for reference
+        cases.add(new SnapshotCase("baseline", CATALOGUE));
+        // trace and reuse plug-ins
+        cases.add(new SnapshotCase("trace", CATALOGUE, TRACE));
+        cases.add(new SnapshotCase("reuse", CATALOGUE, REUSE));
+        cases.add(new SnapshotCase("reuse-qnames", CATALOGUE, REUSE, "-reuse-qnames"));
+        // boilerplate plug-in: activation only, each option on its own, all options
+        cases.add(new SnapshotCase("boilerplate", CATALOGUE, BOILERPLATE));
+        BOILERPLATE_OPTIONS.forEach(o -> cases.add(new SnapshotCase(name(o), CATALOGUE, BOILERPLATE, o)));
+        cases.add(new SnapshotCase("boilerplate-all", CATALOGUE, concat(BOILERPLATE, BOILERPLATE_OPTIONS)));
+        // properties plug-in: activation only, each option on its own, each general option, relevant combinations, all options
+        cases.add(new SnapshotCase("properties", CATALOGUE, PROPERTIES));
+        PROPERTIES_OPTIONS.forEach(o -> cases.add(new SnapshotCase(name(o), CATALOGUE, PROPERTIES, o)));
+        GENERAL_OPTIONS.forEach(o -> cases.add(new SnapshotCase("properties" + o, CATALOGUE, PROPERTIES, o)));
+        cases.add(new SnapshotCase("properties-optional-getters-ordefault", CATALOGUE, PROPERTIES, "-properties-optional-getters", "-properties-optional-ordefault"));
+        cases.add(new SnapshotCase("properties-remove-setters-vs-setter-options", CATALOGUE, PROPERTIES, "-properties-remove-setters", "-properties-final-setters",
+                                   "-properties-collection-setters"));
+        cases.add(new SnapshotCase("properties-collection-setters-general-all", CATALOGUE, concat(PROPERTIES, List.of("-properties-collection-setters"), GENERAL_OPTIONS)));
+        cases.add(new SnapshotCase("properties-all-but-remove-setters", CATALOGUE,
+                                   concat(PROPERTIES, PROPERTIES_OPTIONS.stream().filter(o -> !o.equals("-properties-remove-setters")).collect(toList()), GENERAL_OPTIONS)));
+        // construction plug-in: activation only, each option on its own, each general option, relevant combinations, all options
+        cases.add(new SnapshotCase("construction", CATALOGUE, CONSTRUCTION));
+        CONSTRUCTION_OPTIONS.forEach(o -> cases.add(new SnapshotCase(name(o), CATALOGUE, CONSTRUCTION, o)));
+        GENERAL_OPTIONS.forEach(o -> cases.add(new SnapshotCase("construction" + o, CATALOGUE, CONSTRUCTION, "-construction-values-constructor",
+                                                                "-construction-copy-constructor", "-construction-builder", o)));
+        cases.add(new SnapshotCase("construction-builder-withers", CATALOGUE, CONSTRUCTION, "-construction-builder", "-construction-factory-withers",
+                                   "-construction-additional-withers"));
+        cases.add(new SnapshotCase("construction-remove-vs-hide-default-factories", CATALOGUE, CONSTRUCTION, "-construction-remove-default-factories",
+                                   "-construction-hide-default-factories"));
+        cases.add(new SnapshotCase("construction-all", CATALOGUE, concat(CONSTRUCTION, CONSTRUCTION_OPTIONS.stream().filter(o -> !o.equals("-construction-hide-default-factories"))
+                                                                                                          .collect(toList()), GENERAL_OPTIONS)));
+        // adopted @Generated annotation (cadger arguments of all informaticum's plug-ins)
+        cases.add(new SnapshotCase("mark-generated", CATALOGUE, BOILERPLATE, "-boilerplate-toString", "-mark-generated"));
+        cases.add(new SnapshotCase("mark-generated-noDate", CATALOGUE, BOILERPLATE, "-boilerplate-toString", "-mark-generated", "-noDate"));
+        cases.add(new SnapshotCase("mark-generated-Xann", CATALOGUE, BOILERPLATE, "-boilerplate-toString", "-mark-generated", "-noDate", "-Xann",
+                                   "javax.annotation.Generated"));
+        // all plug-ins together
+        cases.add(new SnapshotCase("all-plugins", CATALOGUE, allPluginsAllOptions()));
+        // global binding customisations (the options "-properties-final-setters" and "-properties-remove-setters" fail there, see PrimitiveSetterOfWrapperFieldTest)
+        cases.add(new SnapshotCase("globalbindings-baseline", GLOBAL_BINDINGS));
+        cases.add(new SnapshotCase("globalbindings-boilerplate-all", GLOBAL_BINDINGS, concat(BOILERPLATE, BOILERPLATE_OPTIONS)));
+        PROPERTIES_OPTIONS.forEach(o -> cases.add(new SnapshotCase("globalbindings-" + name(o), GLOBAL_BINDINGS, PROPERTIES, o)));
+        cases.add(new SnapshotCase("globalbindings-construction-all", GLOBAL_BINDINGS, concat(CONSTRUCTION, CONSTRUCTION_OPTIONS.stream()
+                                                                                                                         .filter(o -> !o.equals("-construction-hide-default-factories"))
+                                                                                                                         .collect(toList()), GENERAL_OPTIONS)));
+        cases.add(new SnapshotCase("globalbindings-all-plugins", GLOBAL_BINDINGS, allPluginsAllOptions()));
+        // root package (namespace-less schema)
+        cases.add(new SnapshotCase("rootpackage-baseline", ROOT_PACKAGE, "-p", ""));
+        cases.add(new SnapshotCase("rootpackage-all-plugins", ROOT_PACKAGE, concat("-p", List.of(""), allPluginsAllOptions())));
+        ALL = unmodifiableList(cases);
+    }
+
+    private final String name;
+
+    private final List<String> schemas;
+
+    private final List<String> arguments;
+
+    private SnapshotCase(final String name, final List<String> schemas, final String... arguments) {
+        this(name, schemas, List.of(arguments));
+    }
+
+    private SnapshotCase(final String name, final List<String> schemas, final List<String> arguments) {
+        this.name = name;
+        this.schemas = schemas;
+        this.arguments = arguments;
+    }
+
+    private static String name(final String option) {
+        return option.substring(1);
+    }
+
+    @SafeVarargs
+    @SuppressWarnings("varargs")
+    private static List<String> concat(final String first, final List<String>... others) {
+        return Stream.concat(Stream.of(first), Stream.of(others).flatMap(List::stream)).collect(toList());
+    }
+
+    private static List<String> allPluginsAllOptions() {
+        return concat(TRACE, List.of(REUSE, "-reuse-qnames", BOILERPLATE), BOILERPLATE_OPTIONS, List.of(PROPERTIES),
+                      PROPERTIES_OPTIONS.stream().filter(o -> !o.equals("-properties-remove-setters")).collect(toList()), List.of(CONSTRUCTION),
+                      CONSTRUCTION_OPTIONS.stream().filter(o -> !o.equals("-construction-hide-default-factories")).collect(toList()), GENERAL_OPTIONS,
+                      List.of("-mark-generated", "-noDate"));
+    }
+
+    /**
+     * @return the name of this case, also the name of its snapshot file
+     */
+    public String name() {
+        return this.name;
+    }
+
+    /**
+     * @return the schemas of this case
+     */
+    public List<String> schemas() {
+        return this.schemas;
+    }
+
+    /**
+     * @return the XJC arguments of this case
+     */
+    public List<String> arguments() {
+        return this.arguments;
+    }
+
+    /**
+     * @return the result of running XJC for this case
+     */
+    public XjcRunner.XjcResult run() {
+        return XjcRunner.forSchemas(this.schemas.toArray(String[]::new)).args(this.arguments.toArray(String[]::new)).run();
+    }
+
+    @Override
+    public String toString() {
+        return this.name;
+    }
+
+}

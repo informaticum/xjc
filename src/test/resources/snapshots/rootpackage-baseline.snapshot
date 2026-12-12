@@ -1,0 +1,146 @@
+# Snapshot of case: rootpackage-baseline
+# Schemas: /xsd/rootpackage.xsd
+# XJC arguments: -p 
+# Successful: true
+=== FILE ObjectFactory.java ===
+import javax.xml.bind.JAXBElement;
+import javax.xml.bind.annotation.XmlElementDecl;
+import javax.xml.bind.annotation.XmlRegistry;
+import javax.xml.namespace.QName;
+
+
+/**
+ * This object contains factory methods for each 
+ * Java content interface and Java element interface 
+ * generated in the  package. 
+ * <p>An ObjectFactory allows you to programatically 
+ * construct new instances of the Java representation 
+ * for XML content. The Java representation of XML 
+ * content can consist of schema derived interfaces 
+ * and classes representing the binding of schema 
+ * type definitions, element declarations and model 
+ * groups.  Factory methods for each of these are 
+ * provided in this class.
+ * 
+ */
+@XmlRegistry
+public class ObjectFactory {
+
+    private final static QName _RootLevel_QNAME = new QName("", "rootLevel");
+
+    /**
+     * Create a new ObjectFactory that can be used to create new instances of schema derived classes for package: 
+     * 
+     */
+    public ObjectFactory() {
+    }
+
+    /**
+     * Create an instance of {@link RootLevel }
+     * 
+     */
+    public RootLevel createRootLevel() {
+        return new RootLevel();
+    }
+
+    /**
+     * Create an instance of {@link JAXBElement }{@code <}{@link RootLevel }{@code >}
+     * 
+     * @param value
+     *     Java instance representing xml element's value.
+     * @return
+     *     the new instance of {@link JAXBElement }{@code <}{@link RootLevel }{@code >}
+     */
+    @XmlElementDecl(namespace = "", name = "rootLevel")
+    public JAXBElement<RootLevel> createRootLevel(RootLevel value) {
+        return new JAXBElement<RootLevel>(_RootLevel_QNAME, RootLevel.class, null, value);
+    }
+
+}
+=== FILE RootLevel.java ===
+import javax.xml.bind.annotation.XmlAccessType;
+import javax.xml.bind.annotation.XmlAccessorType;
+import javax.xml.bind.annotation.XmlElement;
+import javax.xml.bind.annotation.XmlType;
+
+
+/**
+ * <p>Java-Klasse für RootLevel complex type.
+ * 
+ * <p>Das folgende Schemafragment gibt den erwarteten Content an, der in dieser Klasse enthalten ist.
+ * 
+ * <pre>
+ * &lt;complexType name="RootLevel"&gt;
+ *   &lt;complexContent&gt;
+ *     &lt;restriction base="{http://www.w3.org/2001/XMLSchema}anyType"&gt;
+ *       &lt;sequence&gt;
+ *         &lt;element name="value" type="{http://www.w3.org/2001/XMLSchema}string"/&gt;
+ *         &lt;element name="optionalValue" type="{http://www.w3.org/2001/XMLSchema}int" minOccurs="0"/&gt;
+ *       &lt;/sequence&gt;
+ *     &lt;/restriction&gt;
+ *   &lt;/complexContent&gt;
+ * &lt;/complexType&gt;
+ * </pre>
+ * 
+ * 
+ */
+@XmlAccessorType(XmlAccessType.FIELD)
+@XmlType(name = "RootLevel", propOrder = {
+    "value",
+    "optionalValue"
+})
+public class RootLevel {
+
+    @XmlElement(required = true)
+    protected String value;
+    protected Integer optionalValue;
+
+    /**
+     * Ruft den Wert der value-Eigenschaft ab.
+     * 
+     * @return
+     *     possible object is
+     *     {@link String }
+     *     
+     */
+    public String getValue() {
+        return value;
+    }
+
+    /**
+     * Legt den Wert der value-Eigenschaft fest.
+     * 
+     * @param value
+     *     allowed object is
+     *     {@link String }
+     *     
+     */
+    public void setValue(String value) {
+        this.value = value;
+    }
+
+    /**
+     * Ruft den Wert der optionalValue-Eigenschaft ab.
+     * 
+     * @return
+     *     possible object is
+     *     {@link Integer }
+     *     
+     */
+    public Integer getOptionalValue() {
+        return optionalValue;
+    }
+
+    /**
+     * Legt den Wert der optionalValue-Eigenschaft fest.
+     * 
+     * @param value
+     *     allowed object is
+     *     {@link Integer }
+     *     
+     */
+    public void setOptionalValue(Integer value) {
+        this.optionalValue = value;
+    }
+
+}

@@ -60,14 +60,14 @@ import de.informaticum.xjc.api.XjcOption;
  */
 public final class XjcRunner {
 
-    private final String schemaResource;
+    private final List<String> schemaResources;
 
     private final List<String> arguments = new ArrayList<>();
 
     private boolean resetOptionState = true;
 
-    private XjcRunner(final String schemaResource) {
-        this.schemaResource = schemaResource;
+    private XjcRunner(final List<String> schemaResources) {
+        this.schemaResources = schemaResources;
     }
 
     /**
@@ -76,7 +76,16 @@ public final class XjcRunner {
      * @return a new runner for the given schema
      */
     public static XjcRunner forSchema(final String schemaResource) {
-        return new XjcRunner(schemaResource);
+        return new XjcRunner(List.of(schemaResource));
+    }
+
+    /**
+     * @param schemaResources
+     *            absolute paths of several XML schemas within the test classpath, all processed within one single XJC run
+     * @return a new runner for the given schemas
+     */
+    public static XjcRunner forSchemas(final String... schemaResources) {
+        return new XjcRunner(List.of(schemaResources));
     }
 
     /**
@@ -106,14 +115,16 @@ public final class XjcRunner {
      * @return the result of this XJC run
      */
     public XjcResult run() {
-        final var schema = XjcRunner.class.getResource(this.schemaResource);
-        if (schema == null) {
-            throw new IllegalArgumentException("Schema not found in test classpath: " + this.schemaResource);
-        }
         final var options = new Options();
         options.setSchemaLanguage(Language.XMLSCHEMA);
         options.noFileHeader = true;
-        options.addGrammar(new InputSource(schema.toExternalForm()));
+        for (final var schemaResource : this.schemaResources) {
+            final var schema = XjcRunner.class.getResource(schemaResource);
+            if (schema == null) {
+                throw new IllegalArgumentException("Schema not found in test classpath: " + schemaResource);
+            }
+            options.addGrammar(new InputSource(schema.toExternalForm()));
+        }
         if (this.resetOptionState) {
             resetOptionState(options.getAllPlugins());
         }
