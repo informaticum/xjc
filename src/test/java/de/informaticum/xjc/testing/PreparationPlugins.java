@@ -1,0 +1,80 @@
+package de.informaticum.xjc.testing;
+
+import static com.sun.codemodel.JMod.PUBLIC;
+import org.xml.sax.ErrorHandler;
+import com.sun.codemodel.JDefinedClass;
+import com.sun.tools.xjc.Options;
+import com.sun.tools.xjc.Plugin;
+import com.sun.tools.xjc.outline.Outline;
+
+/**
+ * Test-only XJC plug-ins that prepare a specific situation in the generated code before the informaticum's plug-ins run (thus, their options must be listed first). They are
+ * registered in {@code src/test/resources/META-INF/services/com.sun.tools.xjc.Plugin}, i.e., within the test classpath only.
+ */
+public final class PreparationPlugins {
+
+    private PreparationPlugins() {
+        throw new UnsupportedOperationException();
+    }
+
+    private static JDefinedClass definedClass(final Outline outline, final String fullName) {
+        return outline.getClasses().stream().map(c -> c.getImplClass()).filter(c -> c.fullName().equals(fullName)).findFirst()
+                      .orElseThrow(() -> new IllegalStateException("No such generated class: " + fullName));
+    }
+
+    /**
+     * Adds a setter {@code setOptionalStrings(List<String>)} to {@code catalogue.collections.Collections}.
+     */
+    public static final class CollectionSetter
+    extends Plugin {
+
+        @Override
+        public String getOptionName() {
+            return "test-prepare-collection-setter";
+        }
+
+        @Override
+        public String getUsage() {
+            return "  -test-prepare-collection-setter : (test only)";
+        }
+
+        @Override
+        public boolean run(final Outline outline, final Options options, final ErrorHandler errorHandler) {
+            final var $Collections = definedClass(outline, "catalogue.collections.Collections");
+            final var $field = $Collections.fields().get("optionalStrings");
+            final var $setter = $Collections.method(PUBLIC, void.class, "setOptionalStrings");
+            final var $param = $setter.param($field.type(), "value");
+            $setter.body().assign($field, $param);
+            return true;
+        }
+
+    }
+
+    /**
+     * Changes the getter {@code getOptionalString()} of {@code catalogue.fields.Fields} to return {@code Optional<String>}.
+     */
+    public static final class OptionalGetter
+    extends Plugin {
+
+        @Override
+        public String getOptionName() {
+            return "test-prepare-optional-getter";
+        }
+
+        @Override
+        public String getUsage() {
+            return "  -test-prepare-optional-getter : (test only)";
+        }
+
+        @Override
+        public boolean run(final Outline outline, final Options options, final ErrorHandler errorHandler) {
+            final var $Fields = definedClass(outline, "catalogue.fields.Fields");
+            final var $model = outline.getCodeModel();
+            final var $getter = $Fields.getMethod("getOptionalString", new com.sun.codemodel.JType[0]);
+            $getter.type($model.ref(java.util.Optional.class).narrow(String.class));
+            return true;
+        }
+
+    }
+
+}
