@@ -1,0 +1,422 @@
+package de.informaticum.xjc.testing;
+
+import static java.nio.charset.StandardCharsets.UTF_8;
+import static java.util.Arrays.asList;
+import static java.util.Collections.unmodifiableList;
+import static java.util.Collections.unmodifiableSortedMap;
+import static java.util.stream.Collectors.joining;
+import static java.util.stream.Collectors.toList;
+import java.io.ByteArrayOutputStream;
+import java.io.IOException;
+import java.io.OutputStream;
+import java.io.UncheckedIOException;
+import java.lang.reflect.Field;
+import java.net.URL;
+import java.net.URLClassLoader;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.util.ArrayList;
+import java.util.Comparator;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.SortedMap;
+import java.util.TreeMap;
+import java.util.stream.Stream;
+import javax.tools.DiagnosticCollector;
+import javax.tools.JavaFileObject;
+import javax.tools.ToolProvider;
+import org.xml.sax.InputSource;
+import org.xml.sax.SAXParseException;
+import com.sun.codemodel.CodeWriter;
+import com.sun.codemodel.JCodeModel;
+import com.sun.codemodel.JPackage;
+import com.sun.tools.xjc.BadCommandLineException;
+import com.sun.tools.xjc.ErrorReceiver;
+import com.sun.tools.xjc.Language;
+import com.sun.tools.xjc.ModelLoader;
+import com.sun.tools.xjc.Options;
+import com.sun.tools.xjc.Plugin;
+import com.sun.tools.xjc.outline.Outline;
+import de.informaticum.xjc.api.CommandLineArgument;
+import de.informaticum.xjc.api.PluginWithXjcOptions;
+import de.informaticum.xjc.api.XjcOption;
+
+/**
+ * Test helper that runs XJC in-process against an XML schema (from the test classpath) with arbitrary XJC arguments, including the informaticum's plug-ins (found via
+ * {@code META-INF/services}). The result provides the generated sources (in memory), the {@link Outline}, all reported errors/warnings, and the ability to compile the
+ * generated code and to load the compiled classes.
+ * <p>
+ * Usage:
+ *
+ * <pre>
+ * final var result = XjcRunner.forSchema("/xsd/smoke.xsd").args("-p", "smoke", "-informaticum-xjc-boilerplate", "-boilerplate-equals").run();
+ * assertThat(result.source("smoke/Person.java")).contains("public boolean equals(");
+ * try (final var compiled = result.compile()) {
+ *     final var personClass = compiled.loadClass("smoke.Person");
+ * }
+ * </pre>
+ *
+ * @implNote The informaticum's plug-ins keep the activation state of their XJC options in static fields. Thus, by default, this runner resets all these options
+ *           before each run in order to isolate subsequent runs within the same JVM. Use {@link #keepOptionState()} to observe the original behaviour.
+ */
+public final class XjcRunner {
+
+    private final String schemaResource;
+
+    private final List<String> arguments = new ArrayList<>();
+
+    private boolean resetOptionState = true;
+
+    private XjcRunner(final String schemaResource) {
+        this.schemaResource = schemaResource;
+    }
+
+    /**
+     * @param schemaResource
+     *            absolute path of the XML schema within the test classpath, e.g., {@code "/xsd/smoke.xsd"}
+     * @return a new runner for the given schema
+     */
+    public static XjcRunner forSchema(final String schemaResource) {
+        return new XjcRunner(schemaResource);
+    }
+
+    /**
+     * @param xjcArguments
+     *            further XJC arguments (e.g., {@code "-p", "my.pakkage"} or plug-in options)
+     * @return this runner
+     */
+    public XjcRunner args(final String... xjcArguments) {
+        this.arguments.addAll(asList(xjcArguments));
+        return this;
+    }
+
+    /**
+     * Do not reset the (static) activation state of the plug-ins' XJC options before running. Intended only for tests documenting that the activation state leaks into subsequent runs.
+     *
+     * @return this runner
+     */
+    public XjcRunner keepOptionState() {
+        this.resetOptionState = false;
+        return this;
+    }
+
+    /**
+     * Runs XJC: parses the arguments, loads the model, generates the code (incl. running all activated plug-ins), and renders all sources in memory.
+     *
+     * @return the result of this XJC run
+     */
+    public XjcResult run() {
+        final var schema = XjcRunner.class.getResource(this.schemaResource);
+        if (schema == null) {
+            throw new IllegalArgumentException("Schema not found in test classpath: " + this.schemaResource);
+        }
+        final var options = new Options();
+        options.setSchemaLanguage(Language.XMLSCHEMA);
+        options.noFileHeader = true;
+        options.addGrammar(new InputSource(schema.toExternalForm()));
+        if (this.resetOptionState) {
+            resetOptionState(options.getAllPlugins());
+        }
+        try {
+            options.parseArguments(this.arguments.toArray(String[]::new));
+        } catch (final BadCommandLineException bad) {
+            throw new IllegalArgumentException("Invalid XJC arguments " + this.arguments + ": " + bad.getMessage(), bad);
+        }
+        final var receiver = new CollectingErrorReceiver();
+        final var codeModel = new JCodeModel();
+        final var model = ModelLoader.load(options, codeModel, receiver);
+        final var outline = model == null ? null : model.generateCode(options, receiver);
+        final var sources = new TreeMap<String, String>();
+        if (outline != null) {
+            final var writer = new InMemoryCodeWriter(sources);
+            try {
+                codeModel.build(writer, writer);
+            } catch (final IOException e) {
+                throw new UncheckedIOException(e);
+            }
+        }
+        return new XjcResult(options, codeModel, outline, sources, receiver.errors, receiver.warnings);
+    }
+
+    /**
+     * Resets the activation state (and the parameter values) of all XJC options of all informaticum's plug-ins.
+     *
+     * @param plugins
+     *            the plug-ins to reset
+     */
+    private static void resetOptionState(final List<? extends Plugin> plugins) {
+        for (final var plugin : plugins) {
+            if (plugin instanceof PluginWithXjcOptions) {
+                final var informaticum = (PluginWithXjcOptions) plugin;
+                Stream.concat(informaticum.getPluginArguments().stream(), informaticum.getCadgerArguments().stream()).forEach(XjcRunner::reset);
+            }
+        }
+    }
+
+    @SuppressWarnings("unchecked")
+    private static void reset(final XjcOption option) {
+        if (option instanceof CommandLineArgument) {
+            try {
+                final Field activated = CommandLineArgument.class.getDeclaredField("activated");
+                activated.setAccessible(true);
+                activated.setBoolean(option, false);
+                final Field parameters = CommandLineArgument.class.getDeclaredField("optionParameters");
+                parameters.setAccessible(true);
+                ((LinkedHashMap<String, String>) parameters.get(option)).replaceAll((name, value) -> null);
+            } catch (final ReflectiveOperationException e) {
+                throw new IllegalStateException("Cannot reset XJC option " + option, e);
+            }
+        }
+    }
+
+    /**
+     * The result of a single XJC run.
+     */
+    public static final class XjcResult {
+
+        private final Options options;
+
+        private final JCodeModel codeModel;
+
+        private final Outline outline;
+
+        private final SortedMap<String, String> sources;
+
+        private final List<SAXParseException> errors;
+
+        private final List<SAXParseException> warnings;
+
+        private XjcResult(final Options options, final JCodeModel codeModel, final Outline outline, final SortedMap<String, String> sources, final List<SAXParseException> errors,
+                          final List<SAXParseException> warnings) {
+            this.options = options;
+            this.codeModel = codeModel;
+            this.outline = outline;
+            this.sources = unmodifiableSortedMap(sources);
+            this.errors = unmodifiableList(errors);
+            this.warnings = unmodifiableList(warnings);
+        }
+
+        /**
+         * @return the XJC options of this run (incl. the active plug-ins)
+         */
+        public Options options() {
+            return this.options;
+        }
+
+        /**
+         * @return the code model of this run
+         */
+        public JCodeModel codeModel() {
+            return this.codeModel;
+        }
+
+        /**
+         * @return the outline of this run, or {@code null} if the model could not be loaded or the code generation failed (see {@link #errors()})
+         */
+        public Outline outline() {
+            return this.outline;
+        }
+
+        /**
+         * @return all generated files, keyed by their relative path (e.g., {@code "smoke/Person.java"}), sorted by path
+         */
+        public SortedMap<String, String> sources() {
+            return this.sources;
+        }
+
+        /**
+         * @param relativePath
+         *            the relative path of a generated file, e.g., {@code "smoke/Person.java"}
+         * @return the content of that generated file
+         * @throws IllegalArgumentException
+         *             if no such file has been generated
+         */
+        public String source(final String relativePath) {
+            final var source = this.sources.get(relativePath);
+            if (source == null) {
+                throw new IllegalArgumentException("No such generated file: " + relativePath + "; generated files are: " + this.sources.keySet());
+            }
+            return source;
+        }
+
+        /**
+         * @return all errors (incl. fatal errors) reported during this run
+         */
+        public List<SAXParseException> errors() {
+            return this.errors;
+        }
+
+        /**
+         * @return all warnings reported during this run
+         */
+        public List<SAXParseException> warnings() {
+            return this.warnings;
+        }
+
+        /**
+         * @return {@code true} if the code generation succeeded without any error
+         */
+        public boolean isSuccessful() {
+            return this.outline != null && this.errors.isEmpty();
+        }
+
+        /**
+         * Writes all generated files into the given directory.
+         *
+         * @param directory
+         *            the target directory
+         * @throws UncheckedIOException
+         *             if writing fails
+         */
+        public void writeTo(final Path directory) {
+            this.sources.forEach((path, content) -> {
+                try {
+                    final var file = directory.resolve(path);
+                    Files.createDirectories(file.getParent());
+                    Files.writeString(file, content, UTF_8);
+                } catch (final IOException e) {
+                    throw new UncheckedIOException(e);
+                }
+            });
+        }
+
+        /**
+         * Compiles all generated Java sources (using the current test classpath) and returns a class loader for the compiled classes.
+         *
+         * @return the compiled classes; to be closed after usage (removes the temporary directories)
+         * @throws AssertionError
+         *             if the generated code does not compile (listing all compiler diagnostics)
+         */
+        public CompiledClasses compile() {
+            try {
+                final var sourceDir = Files.createTempDirectory("xjc-runner-sources");
+                final var classDir = Files.createTempDirectory("xjc-runner-classes");
+                this.writeTo(sourceDir);
+                final var javaFiles = this.sources.keySet().stream().filter(p -> p.endsWith(".java")).map(sourceDir::resolve).map(Path::toFile).collect(toList());
+                final var compiler = ToolProvider.getSystemJavaCompiler();
+                final var diagnostics = new DiagnosticCollector<JavaFileObject>();
+                try (final var fileManager = compiler.getStandardFileManager(diagnostics, null, UTF_8)) {
+                    final var compilerOptions = asList("-d", classDir.toString(), "-classpath", System.getProperty("java.class.path"), "-proc:none", "-encoding", "UTF-8");
+                    final var task = compiler.getTask(null, fileManager, diagnostics, compilerOptions, null, fileManager.getJavaFileObjectsFromFiles(javaFiles));
+                    if (!task.call()) {
+                        // render the diagnostics before deleting the sources, because javac reads the source line to render it ("(source unavailable)" otherwise)
+                        final var message = "Generated code does not compile:\n" + diagnostics.getDiagnostics().stream().map(Object::toString).collect(joining("\n"));
+                        deleteRecursively(sourceDir);
+                        deleteRecursively(classDir);
+                        throw new AssertionError(message);
+                    }
+                }
+                deleteRecursively(sourceDir);
+                return new CompiledClasses(classDir);
+            } catch (final IOException e) {
+                throw new UncheckedIOException(e);
+            }
+        }
+
+    }
+
+    /**
+     * The compiled classes of an XJC run, loadable by a dedicated class loader.
+     */
+    public static final class CompiledClasses
+    implements AutoCloseable {
+
+        private final Path classDir;
+
+        private final URLClassLoader classLoader;
+
+        private CompiledClasses(final Path classDir)
+        throws IOException {
+            this.classDir = classDir;
+            this.classLoader = new URLClassLoader(new URL[] { classDir.toUri().toURL() }, XjcRunner.class.getClassLoader());
+        }
+
+        /**
+         * @param className
+         *            the fully-qualified name of a generated class
+         * @return the compiled class
+         * @throws ClassNotFoundException
+         *             if no such class has been generated
+         */
+        public Class<?> loadClass(final String className)
+        throws ClassNotFoundException {
+            return this.classLoader.loadClass(className);
+        }
+
+        @Override
+        public void close()
+        throws IOException {
+            this.classLoader.close();
+            deleteRecursively(this.classDir);
+        }
+
+    }
+
+    private static void deleteRecursively(final Path directory)
+    throws IOException {
+        try (final var paths = Files.walk(directory)) {
+            for (final var path : paths.sorted(Comparator.reverseOrder()).collect(toList())) {
+                Files.deleteIfExists(path);
+            }
+        }
+    }
+
+    private static final class CollectingErrorReceiver
+    extends ErrorReceiver {
+
+        private final List<SAXParseException> errors = new ArrayList<>();
+
+        private final List<SAXParseException> warnings = new ArrayList<>();
+
+        @Override
+        public void error(final SAXParseException exception) {
+            this.errors.add(exception);
+        }
+
+        @Override
+        public void fatalError(final SAXParseException exception) {
+            this.errors.add(exception);
+        }
+
+        @Override
+        public void warning(final SAXParseException exception) {
+            this.warnings.add(exception);
+        }
+
+        @Override
+        public void info(final SAXParseException exception) {
+            // ignore
+        }
+
+    }
+
+    private static final class InMemoryCodeWriter
+    extends CodeWriter {
+
+        private final SortedMap<String, String> sources;
+
+        private InMemoryCodeWriter(final SortedMap<String, String> sources) {
+            this.sources = sources;
+        }
+
+        @Override
+        public OutputStream openBinary(final JPackage pakkage, final String fileName) {
+            final var path = (pakkage.isUnnamed() ? "" : pakkage.name().replace('.', '/') + "/") + fileName;
+            return new ByteArrayOutputStream() {
+                @Override
+                public void close()
+                throws IOException {
+                    super.close();
+                    InMemoryCodeWriter.this.sources.put(path, this.toString(UTF_8));
+                }
+            };
+        }
+
+        @Override
+        public void close() {
+            // nothing to do
+        }
+
+    }
+
+}

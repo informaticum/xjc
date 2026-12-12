@@ -113,6 +113,15 @@
       <artifactId>junit</artifactId>
       <scope>test</scope>
     </dependency>
+    <dependency>
+      <!--
+       ! Running XJC in-process within the tests (see XjcRunner) requires the Jakarta Activation API at runtime. In the
+       ! real execution context (e.g., CXF code generation) it is provided by the according tool.
+       !-->
+      <groupId>jakarta.activation</groupId>
+      <artifactId>jakarta.activation-api</artifactId>
+      <scope>test</scope>
+    </dependency>
   </dependencies>
 
   <profiles>
@@ -237,6 +246,10 @@
         <configuration>
           <!-- Do not fail, because everything is managed. Just give a little information. -->
           <failOnWarning>false</failOnWarning>
+          <usedDependencies>
+            <!-- Required at test runtime only (by XJC itself), thus invisible for the bytecode analysis. -->
+            <usedDependency>jakarta.activation:jakarta.activation-api</usedDependency>
+          </usedDependencies>
         </configuration>
         <executions>
           <execution>

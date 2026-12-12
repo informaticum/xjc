@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+ ! Minimal schema for smoke-testing the XjcRunner test infrastructure. The actual XSD catalogue for the plug-in tests is
+ ! located in the same folder.
+ !-->
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+           targetNamespace="urn:informaticum:xjc:test:smoke"
+           xmlns="urn:informaticum:xjc:test:smoke"
+           elementFormDefault="qualified">
+
+  <xs:element name="person" type="Person"/>
+
+  <xs:complexType name="Person">
+    <xs:sequence>
+      <xs:element name="name" type="xs:string"/>
+      <xs:element name="age" type="xs:int"/>
+      <xs:element name="nickname" type="xs:string" maxOccurs="unbounded" minOccurs="0"/>
+    </xs:sequence>
+  </xs:complexType>
+
+</xs:schema>
