@@ -25,7 +25,7 @@ scan: ## Scans for plugin/property updates
 build: ## Runs maven build (no install, no deploy)
 	@mvn -U clean verify
 
-coverage: ## Runs maven build incl. code coverage report (see target/site/jacoco/)
+coverage: ## Runs maven build incl. code coverage report (see target/site/jacoco/) and check
 	@mvn -U clean verify -Dcoverage
 
 doc: ## Runs maven build incl. site goal (no install, no deploy)
