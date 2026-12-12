@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+ ! Catalogue schema: global binding customisations that change the generated code in ways the plug-ins have to deal with,
+ ! i.e., a non-default collection type (java.util.Vector), isSet/unset methods, and fixed attributes as constants.
+ !-->
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+           xmlns:jaxb="https://jakarta.ee/xml/ns/jaxb" jaxb:version="3.0"
+           targetNamespace="urn:informaticum:xjc:test:globalbindings"
+           xmlns="urn:informaticum:xjc:test:globalbindings"
+           elementFormDefault="qualified">
+
+  <xs:annotation>
+    <xs:appinfo>
+      <jaxb:globalBindings collectionType="java.util.Vector"
+                           generateIsSetMethod="true"
+                           fixedAttributeAsConstantProperty="true"/>
+      <jaxb:schemaBindings>
+        <jaxb:package name="catalogue.globalbindings"/>
+      </jaxb:schemaBindings>
+    </xs:appinfo>
+  </xs:annotation>
+
+  <xs:complexType name="Customised">
+    <xs:sequence>
+      <xs:element name="name" type="xs:string"/>
+      <xs:element name="optionalCount" type="xs:int" minOccurs="0"/>
+      <xs:element name="values" type="xs:string" minOccurs="0" maxOccurs="unbounded"/>
+    </xs:sequence>
+    <xs:attribute name="version" type="xs:string" fixed="1.0"/>
+  </xs:complexType>
+
+</xs:schema>

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+ ! Catalogue schema: a schema without target namespace and without package customisation. The package of the generated
+ ! code is chosen by XJC's default or, in the tests, by the "-p" argument (e.g., an empty package name for the root
+ ! package).
+ !-->
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+           elementFormDefault="qualified">
+
+  <xs:element name="rootLevel" type="RootLevel"/>
+
+  <xs:complexType name="RootLevel">
+    <xs:sequence>
+      <xs:element name="value" type="xs:string"/>
+      <xs:element name="optionalValue" type="xs:int" minOccurs="0"/>
+    </xs:sequence>
+  </xs:complexType>
+
+</xs:schema>

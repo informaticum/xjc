@@ -122,6 +122,15 @@
       <artifactId>jakarta.activation-api</artifactId>
       <scope>test</scope>
     </dependency>
+    <dependency>
+      <!--
+       ! Running XJC in-process with binding customisations (e.g., "jaxb:schemaBindings" within the test schemas) requires
+       ! a Jakarta XML Binding implementation at runtime. In the real execution context it is provided by the according tool.
+       !-->
+      <groupId>org.glassfish.jaxb</groupId>
+      <artifactId>jaxb-runtime</artifactId>
+      <scope>test</scope>
+    </dependency>
   </dependencies>
 
   <profiles>
@@ -249,6 +258,7 @@
           <usedDependencies>
             <!-- Required at test runtime only (by XJC itself), thus invisible for the bytecode analysis. -->
             <usedDependency>jakarta.activation:jakarta.activation-api</usedDependency>
+            <usedDependency>org.glassfish.jaxb:jaxb-runtime</usedDependency>
           </usedDependencies>
         </configuration>
         <executions>

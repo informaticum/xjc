@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+ ! Catalogue schema: multi-valued fields (collections) of simple types, of complex types, with lower bounds, and as
+ ! repeated choice (mapping to a heterogeneous collection).
+ !-->
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+           xmlns:jaxb="https://jakarta.ee/xml/ns/jaxb" jaxb:version="3.0"
+           targetNamespace="urn:informaticum:xjc:test:collections"
+           xmlns="urn:informaticum:xjc:test:collections"
+           elementFormDefault="qualified">
+
+  <xs:annotation>
+    <xs:appinfo>
+      <jaxb:schemaBindings>
+        <jaxb:package name="catalogue.collections"/>
+      </jaxb:schemaBindings>
+    </xs:appinfo>
+  </xs:annotation>
+
+  <xs:element name="collections" type="Collections"/>
+
+  <xs:complexType name="Item">
+    <xs:sequence>
+      <xs:element name="label" type="xs:string"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="Collections">
+    <xs:sequence>
+      <xs:element name="optionalStrings" type="xs:string" minOccurs="0" maxOccurs="unbounded"/>
+      <xs:element name="requiredStrings" type="xs:string" minOccurs="1" maxOccurs="unbounded"/>
+      <xs:element name="boundedInts" type="xs:int" minOccurs="2" maxOccurs="5"/>
+      <xs:element name="items" type="Item" minOccurs="0" maxOccurs="unbounded"/>
+      <xs:choice minOccurs="0" maxOccurs="unbounded">
+        <xs:element name="text" type="xs:string"/>
+        <xs:element name="number" type="xs:int"/>
+      </xs:choice>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="SingleCollection">
+    <xs:sequence>
+      <xs:element name="values" type="xs:string" minOccurs="0" maxOccurs="unbounded"/>
+    </xs:sequence>
+  </xs:complexType>
+
+</xs:schema>

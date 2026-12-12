@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+ ! Catalogue schema: single-valued fields that are required, optional, defaulted, fixed, or nillable (as elements and as
+ ! attributes), with simple types mapping to Java primitives, wrappers, and other common Java types.
+ !-->
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+           xmlns:jaxb="https://jakarta.ee/xml/ns/jaxb" jaxb:version="3.0"
+           targetNamespace="urn:informaticum:xjc:test:fields"
+           xmlns="urn:informaticum:xjc:test:fields"
+           elementFormDefault="qualified">
+
+  <xs:annotation>
+    <xs:appinfo>
+      <jaxb:schemaBindings>
+        <jaxb:package name="catalogue.fields"/>
+      </jaxb:schemaBindings>
+    </xs:appinfo>
+  </xs:annotation>
+
+  <xs:element name="fields" type="Fields"/>
+
+  <xs:complexType name="Fields">
+    <xs:sequence>
+      <xs:element name="requiredString" type="xs:string"/>
+      <xs:element name="optionalString" type="xs:string" minOccurs="0"/>
+      <xs:element name="defaultedString" type="xs:string" minOccurs="0" default="Hello World"/>
+      <xs:element name="requiredInt" type="xs:int"/>
+      <xs:element name="optionalInt" type="xs:int" minOccurs="0"/>
+      <xs:element name="defaultedInt" type="xs:int" minOccurs="0" default="42"/>
+      <xs:element name="requiredBoolean" type="xs:boolean"/>
+      <xs:element name="optionalBoolean" type="xs:boolean" minOccurs="0"/>
+      <xs:element name="requiredDecimal" type="xs:decimal"/>
+      <xs:element name="optionalDate" type="xs:date" minOccurs="0"/>
+      <xs:element name="nillableString" type="xs:string" nillable="true"/>
+      <xs:element name="optionalNillableString" type="xs:string" minOccurs="0" nillable="true"/>
+    </xs:sequence>
+    <xs:attribute name="requiredAttribute" type="xs:string" use="required"/>
+    <xs:attribute name="optionalAttribute" type="xs:string"/>
+    <xs:attribute name="defaultedAttribute" type="xs:long" default="4711"/>
+    <xs:attribute name="fixedAttribute" type="xs:string" fixed="constant"/>
+  </xs:complexType>
+
+  <xs:complexType name="EmptyType">
+    <xs:sequence/>
+  </xs:complexType>
+
+</xs:schema>

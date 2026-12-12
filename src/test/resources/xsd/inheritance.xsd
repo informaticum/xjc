@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+ ! Catalogue schema: type hierarchies via xs:extension, with an abstract base type, a base type without own fields, and a
+ ! three-level chain (incl. a collection field in a derived type).
+ !-->
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+           xmlns:jaxb="https://jakarta.ee/xml/ns/jaxb" jaxb:version="3.0"
+           targetNamespace="urn:informaticum:xjc:test:inheritance"
+           xmlns="urn:informaticum:xjc:test:inheritance"
+           elementFormDefault="qualified">
+
+  <xs:annotation>
+    <xs:appinfo>
+      <jaxb:schemaBindings>
+        <jaxb:package name="catalogue.inheritance"/>
+      </jaxb:schemaBindings>
+    </xs:appinfo>
+  </xs:annotation>
+
+  <xs:complexType name="AbstractBase" abstract="true">
+    <xs:sequence>
+      <xs:element name="id" type="xs:string"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="Middle">
+    <xs:complexContent>
+      <xs:extension base="AbstractBase">
+        <xs:sequence>
+          <xs:element name="name" type="xs:string" minOccurs="0"/>
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+
+  <xs:complexType name="Leaf">
+    <xs:complexContent>
+      <xs:extension base="Middle">
+        <xs:sequence>
+          <xs:element name="count" type="xs:int"/>
+          <xs:element name="tags" type="xs:string" minOccurs="0" maxOccurs="unbounded"/>
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+
+  <xs:complexType name="FieldlessBase">
+    <xs:sequence/>
+  </xs:complexType>
+
+  <xs:complexType name="DerivedFromFieldless">
+    <xs:complexContent>
+      <xs:extension base="FieldlessBase">
+        <xs:sequence>
+          <xs:element name="value" type="xs:string"/>
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+
+  <xs:complexType name="FieldlessDerived">
+    <xs:complexContent>
+      <xs:extension base="Middle">
+        <xs:sequence/>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+
+</xs:schema>
