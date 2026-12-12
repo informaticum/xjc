@@ -150,6 +150,15 @@ public final class XjcRunner {
      * @return the result of this XJC run
      */
     public XjcResult run() {
+        return generate(this.parse());
+    }
+
+    /**
+     * Only parses the arguments, i.e., the first part of {@link #run()}. Thus, several XJC runs may be interleaved.
+     *
+     * @return the options to be used by {@link #generate(Options)}
+     */
+    public Options parse() {
         final var options = new Options();
         options.setSchemaLanguage(Language.XMLSCHEMA);
         options.noFileHeader = true;
@@ -173,6 +182,17 @@ public final class XjcRunner {
         } catch (final BadCommandLineException bad) {
             throw new IllegalArgumentException("Invalid XJC arguments " + this.arguments + " " + this.lateArguments + ": " + bad.getMessage(), bad);
         }
+        return options;
+    }
+
+    /**
+     * Loads the model, generates the code (incl. running all activated plug-ins), and renders all sources in memory, i.e., the second part of {@link #run()}.
+     *
+     * @param options
+     *            the options as returned by {@link #parse()}
+     * @return the result of this XJC run
+     */
+    public static XjcResult generate(final Options options) {
         final var receiver = new CollectingErrorReceiver();
         final var codeModel = new JCodeModel();
         final var model = ModelLoader.load(options, codeModel, receiver);
