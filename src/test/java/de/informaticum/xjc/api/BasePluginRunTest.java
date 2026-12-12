@@ -177,6 +177,27 @@ public class BasePluginRunTest {
     }
 
     @Test
+    public void testElementsWithOwnClassAreVisitedAsElements()
+    throws Exception {
+        final var result = XjcRunner.forSchema("/xsd/elementclasses.xsd").run();
+        assertThat(result.isSuccessful()).isTrue();
+        final var plugin = new RecordingPlugin() {
+            @Override
+            protected boolean prepareRun() {
+                this.calls.add("prepare");
+                return true;
+            }
+        };
+        assertThat(plugin.run(result.outline(), result.options(), new RecordingErrorHandler())).isTrue();
+        // elements with own class (i.e., element outlines) are visited as elements after the classes, in order of appearance (not sorted)
+        assertThat(plugin.calls).containsSubsequence("class catalogue.elementclasses.Shape", "element catalogue.elementclasses.Origin",
+                                                     "element catalogue.elementclasses.Label");
+        assertThat(plugin.calls.stream().filter(c -> c.startsWith("element "))).containsExactly("element catalogue.elementclasses.Origin",
+                                                                                                "element catalogue.elementclasses.Label");
+        assertThat(plugin.calls.stream().filter(c -> c.startsWith("elementInfo "))).isEmpty();
+    }
+
+    @Test
     public void testResultIsCombinationOfAllSubResults()
     throws Exception {
         final var plugin = new RecordingPlugin();

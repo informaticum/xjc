@@ -2,6 +2,7 @@ package de.informaticum.xjc.testing;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import org.junit.Test;
+import com.sun.tools.xjc.model.CElementInfo;
 import de.informaticum.xjc.testing.XjcRunner.XjcResult;
 
 /**
@@ -61,6 +62,15 @@ public class XsdCatalogueTest {
     }
 
     @Test
+    public void testInheritedCollections() {
+        final var result = plainXjc("inheritedcollections.xsd");
+        assertThat(result.source("catalogue/inheritedcollections/AbstractContainer.java")).contains("public abstract class AbstractContainer")
+                                                                                       .contains("protected List<String> entries;");
+        assertThat(result.source("catalogue/inheritedcollections/Container.java")).contains("extends AbstractContainer").contains("protected List<Integer> numbers;");
+        assertThat(result.source("catalogue/inheritedcollections/SpecialContainer.java")).contains("extends Container").doesNotContain("protected ");
+    }
+
+    @Test
     public void testNested() {
         final var result = plainXjc("nested.xsd");
         assertThat(result.source("catalogue/nested/Colour.java")).contains("public enum Colour");
@@ -80,6 +90,15 @@ public class XsdCatalogueTest {
         assertThat(result.source("catalogue/elements/Address.java")).doesNotContain("@XmlRootElement");
         assertThat(result.source("catalogue/elements/ObjectFactory.java")).contains("private final static QName _HomeAddress_QNAME", "private final static QName _Comment_QNAME")
                                                                           .contains("public JAXBElement<Address> createHomeAddress(Address value)");
+    }
+
+    @Test
+    public void testElementClasses() {
+        final var result = plainXjc("elementclasses.xsd");
+        assertThat(result.source("catalogue/elementclasses/Origin.java")).contains("public class Origin", "extends JAXBElement<Point>");
+        assertThat(result.source("catalogue/elementclasses/Label.java")).contains("public class Label", "extends JAXBElement<String>");
+        assertThat(result.source("catalogue/elementclasses/Shape.java")).contains("@XmlRootElement(name = \"shape\")");
+        assertThat(result.outline().getModel().getAllElements()).filteredOn(CElementInfo::hasClass).hasSize(2);
     }
 
     @Test

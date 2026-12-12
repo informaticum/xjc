@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+ ! Catalogue schema: global elements with an own element class (global binding generateElementClass="true"), i.e., classes
+ ! extending JAXBElement that are represented by element outlines instead of class outlines.
+ ! Kept apart from the main catalogue, because global binding customisations apply to all schemas of an XJC run (see
+ ! SnapshotCase#ELEMENT_CLASSES).
+ !-->
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+           xmlns:jaxb="http://java.sun.com/xml/ns/jaxb" jaxb:version="2.1"
+           targetNamespace="urn:informaticum:xjc:test:elementclasses"
+           xmlns="urn:informaticum:xjc:test:elementclasses"
+           elementFormDefault="qualified">
+
+  <xs:annotation>
+    <xs:appinfo>
+      <jaxb:globalBindings generateElementClass="true"/>
+      <jaxb:schemaBindings>
+        <jaxb:package name="catalogue.elementclasses"/>
+      </jaxb:schemaBindings>
+    </xs:appinfo>
+  </xs:annotation>
+
+  <xs:complexType name="Point">
+    <xs:sequence>
+      <xs:element name="x" type="xs:int"/>
+      <xs:element name="y" type="xs:int"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <!-- global elements with own element class (named type) -->
+  <xs:element name="origin" type="Point"/>
+  <xs:element name="label" type="xs:string"/>
+
+  <!-- global element with own class (anonymous type) -->
+  <xs:element name="shape">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element ref="origin"/>
+        <xs:element ref="label" minOccurs="0" maxOccurs="unbounded"/>
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+
+</xs:schema>
