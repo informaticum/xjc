@@ -53,10 +53,10 @@ implements InterfaceCandidate {
             LOG.debug(SUCCEEDED_COMPLIANCE_OF_WITH, $Class.fullName(), this.name());
             return true;
         } else if ($Class.isAssignableFrom(this.$Candidate)) {
-            LOG.debug(FAILED_COMPLIANCE_OF_WITH, $Class.fullName(), this.name(), "revers hierarchy");
+            LOG.debug(FAILED_COMPLIANCE_OF_WITH, $Class.fullName(), this.name(), "reverse hierarchy");
             return false;
         } else if (this.$Candidate.methods().stream().anyMatch(not(m -> hasCompliantMethod($Class, m)))) {
-            LOG.debug(FAILED_COMPLIANCE_OF_WITH, $Class.fullName(), this.name(), "at leats one method missmatches");
+            LOG.debug(FAILED_COMPLIANCE_OF_WITH, $Class.fullName(), this.name(), "at least one method mismatches");
             return false;
         } else {
             for (final var superInterface : iterableOf(this.$Candidate._implements())) {
@@ -82,8 +82,8 @@ implements InterfaceCandidate {
         final var candidate = getMethod($Class, method.name(), method.listParams());
         LOG.trace("According method is present?: {}", candidate.isPresent());
         final var covariant = candidate.filter(mth -> {
-            LOG.trace("Covaraince check -- type of method of interface candidate?: {}", method.type());
-            LOG.trace("Covaraince check -- type of actual method?: {}", mth.type());
+            LOG.trace("Covariance check -- type of method of interface candidate?: {}", method.type());
+            LOG.trace("Covariance check -- type of actual method?: {}", mth.type());
             return method.type().boxify().isAssignableFrom(mth.type().boxify());
         });
         LOG.trace("According covariance is present?: {}", covariant.isPresent());
