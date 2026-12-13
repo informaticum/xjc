@@ -16,10 +16,12 @@ import com.github.javaparser.ast.body.AnnotationDeclaration;
 import com.github.javaparser.ast.body.AnnotationMemberDeclaration;
 import com.github.javaparser.ast.body.CallableDeclaration;
 import com.github.javaparser.ast.body.ClassOrInterfaceDeclaration;
+import com.github.javaparser.ast.body.CompactConstructorDeclaration;
 import com.github.javaparser.ast.body.ConstructorDeclaration;
 import com.github.javaparser.ast.body.EnumConstantDeclaration;
 import com.github.javaparser.ast.body.EnumDeclaration;
 import com.github.javaparser.ast.body.FieldDeclaration;
+import com.github.javaparser.ast.body.InitializerDeclaration;
 import com.github.javaparser.ast.body.MethodDeclaration;
 import com.github.javaparser.ast.body.RecordDeclaration;
 import com.github.javaparser.ast.body.TypeDeclaration;
@@ -245,7 +247,7 @@ implements SkeletalMarker {
             addParameters($constructor, declaration);
             addThrows($constructor, declaration);
         });
-        super.visit(declaration, $container);
+        // deliberately not descending into the body, see below
     }
 
     /**
@@ -276,7 +278,7 @@ implements SkeletalMarker {
             addReturnType($method, declaration); /* set return-type AFTER adding the type-parameters */
             addThrows($method, declaration);
         });
-        super.visit(declaration, $container);
+        // deliberately not descending into the body, see below
     }
 
     /**
@@ -375,6 +377,20 @@ implements SkeletalMarker {
 
     private static final String label(final CallableDeclaration<?> declaration) {
         return declaration.isConstructorDeclaration() ? "constructor" : "method";
+    }
+
+    /*
+     * Bodies (incl. initial values and the class bodies of enum constants) are deliberately not considered. Thus, this visitor does not descend into them; otherwise, anonymous
+     * and local classes (and their members) would be taken as members of the enclosing type.
+     */
+    @Override
+    public final void visit(final CompactConstructorDeclaration declaration, final JClassContainer $container) {
+        // deliberately not descending into bodies, see above
+    }
+
+    @Override
+    public final void visit(final InitializerDeclaration declaration, final JClassContainer $container) {
+        // deliberately not descending into bodies, see above
     }
 
 }

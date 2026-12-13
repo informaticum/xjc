@@ -126,24 +126,26 @@ public class IncludeSourcesPluginTest {
     }
 
     /**
-     * Proof of a known flaw: The stub visitor visits the bodies of methods and constructors. Thus, the methods of an anonymous class within a method body are added to the enclosing
-     * class, and a local class is created as nested class of the enclosing class.
-     * <p>
-     * This test is green as long as the bug exists. When fixing it, it must be rewritten to prove that bodies do not contribute to the stubs.
+     * Regression test of a fixed flaw: The visitors descended into the bodies of methods and constructors. Thus, the methods of an anonymous class within a method body were
+     * added to the enclosing class, and a local class was created as nested class of the enclosing class. Now, bodies do not contribute to the stubs.
      */
     @Test
-    public void bodiesContributeToTheStubs()
+    public void testBodiesDoNotContributeToTheStubs()
     throws IOException {
         final var root = this.folder.getRoot().toPath();
         final var pkg = Files.createDirectories(root.resolve("catalogue/sources"));
         Files.writeString(pkg.resolve("Holder.java"), "package catalogue.sources; public class Holder {\n"
                                                     + "    public Runnable make() { return new Runnable() { public void run() {} public void leaked(String s) {} }; }\n"
                                                     + "    public void local() { class Local { void inner() {} } }\n"
+                                                    + "    private final Object field = new Object() { class Hidden {} };\n"
+                                                    + "    static { class Static {} }\n"
                                                     + "}");
         final var result = runWithSources(root.toString());
+        assertThat(result.isSuccessful()).isTrue();
         final var $Holder = definedClass(result, "catalogue.sources.Holder");
-        assertThat($Holder.methods()).extracting(JMethod::name).containsExactly("make", "run", "leaked", "local");
-        assertThat($Holder.classes()).toIterable().extracting(JClass::name).containsExactly("Local");
+        assertThat($Holder.methods()).extracting(JMethod::name).containsExactly("make", "local");
+        assertThat($Holder.classes()).toIterable().isEmpty();
+        assertThat($Holder.fields()).containsOnlyKeys("field");
     }
 
     @Test
