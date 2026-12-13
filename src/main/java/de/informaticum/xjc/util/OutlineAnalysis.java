@@ -531,8 +531,7 @@ public enum OutlineAnalysis {
      * @return the specific value constructor if it exists
      */
     public static final Optional<JMethod> getConstructor(final ClassOutline clazz, final Class<?>... argumentTypes) {
-        final var $types = stream(argumentTypes).map(clazz.parent().getCodeModel()::_ref).toArray(JType[]::new);
-        return CodeModelAnalysis.getConstructor(clazz.getImplClass(), $types);
+        return CodeModelAnalysis.getConstructor(clazz.getImplClass(), argumentTypes);
     }
 
     /**
@@ -545,8 +544,7 @@ public enum OutlineAnalysis {
      * @return the specific value constructor if it exists
      */
     public static final Optional<JMethod> getConstructor(final ClassOutline clazz, final JVar... $argumentTypes) {
-        final var $types = stream($argumentTypes).map(JVar::type).toArray(JType[]::new);
-        return CodeModelAnalysis.getConstructor(clazz.getImplClass(), $types);
+        return CodeModelAnalysis.getConstructor(clazz.getImplClass(), $argumentTypes);
     }
 
     /**
@@ -572,8 +570,7 @@ public enum OutlineAnalysis {
      * @return the specific value constructor if it exists
      */
     public static final Optional<JMethod> getConstructor(final ClassOutline clazz, final LinkedHashMap<? extends FieldOutline, ? extends JFieldVar> properties) {
-        final var $types = properties.values().stream().map(JFieldVar::type).toArray(JType[]::new);
-        return CodeModelAnalysis.getConstructor(clazz.getImplClass(), $types);
+        return CodeModelAnalysis.getConstructor(clazz.getImplClass(), properties.values());
     }
 
     /**
@@ -630,8 +627,7 @@ public enum OutlineAnalysis {
      * @return the specific method if it exists
      */
     public static final Optional<JMethod> getMethod(final ClassOutline clazz, final String name, final Class<?>... argumentTypes) {
-        final var $types = stream(argumentTypes).map(clazz.parent().getCodeModel()::_ref).toArray(JType[]::new);
-        return CodeModelAnalysis.getMethod(clazz.getImplClass(), name, $types);
+        return CodeModelAnalysis.getMethod(clazz.getImplClass(), name, argumentTypes);
     }
 
     /**
@@ -646,8 +642,7 @@ public enum OutlineAnalysis {
      * @return the specific method if it exists
      */
     public static final Optional<JMethod> getMethod(final ClassOutline clazz, final String name, final JVar... $argumentTypes) {
-        final var $types = stream($argumentTypes).map(JVar::type).toArray(JType[]::new);
-        return CodeModelAnalysis.getMethod(clazz.getImplClass(), name, $types);
+        return CodeModelAnalysis.getMethod(clazz.getImplClass(), name, $argumentTypes);
     }
 
     /**
@@ -677,8 +672,7 @@ public enum OutlineAnalysis {
      * @return the specific method if it exists
      */
     public static final Optional<JMethod> getMethod(final ClassOutline clazz, final String name, final LinkedHashMap<? extends FieldOutline, ? extends JFieldVar> properties) {
-        final var $types = properties.values().stream().map(JFieldVar::type).toArray(JType[]::new);
-        return CodeModelAnalysis.getMethod(clazz.getImplClass(), name, $types);
+        return CodeModelAnalysis.getMethod(clazz.getImplClass(), name, properties.values());
     }
 
     /**
