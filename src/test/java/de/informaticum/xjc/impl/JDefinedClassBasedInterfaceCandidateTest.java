@@ -1,6 +1,7 @@
 package de.informaticum.xjc.impl;
 
 import static com.sun.codemodel.ClassType.INTERFACE;
+import static com.sun.codemodel.JMod.PRIVATE;
 import static com.sun.codemodel.JMod.PUBLIC;
 import static com.sun.codemodel.JMod.STATIC;
 import static org.assertj.core.api.Assertions.assertThat;
@@ -15,7 +16,7 @@ import com.sun.codemodel.JDefinedClass;
  * Tests of {@link JDefinedClassBasedInterfaceCandidate}, i.e., of interface candidates defined in the code model (such as the hidden classes created by the
  * {@code IncludeSourcesPlugin}).
  * <p>
- * The test named {@code draft_*} proves a known flaw of the draft. It is green as long as the flaw exists. When fixing it, it must be rewritten to prove the fix.
+ * The test named {@code draft_*} proves the fix of a flaw of the draft.
  */
 public class JDefinedClassBasedInterfaceCandidateTest {
 
@@ -137,12 +138,13 @@ public class JDefinedClassBasedInterfaceCandidateTest {
     }
 
     @Test
-    public void draft_staticMethodIsConsideredMandatory()
+    public void draft_staticAndPrivateMethodsAreNotMandatory()
     throws Exception {
         final var $HasNameAndStaticFactory = this.anInterface("HasNameAndStaticFactory");
         $HasNameAndStaticFactory.method(PUBLIC, String.class, "getName");
         $HasNameAndStaticFactory.method(PUBLIC | STATIC, String.class, "defaultName");
-        assertThat(new JDefinedClassBasedInterfaceCandidate($HasNameAndStaticFactory).isCompliedBy(this.$Person)).isFalse();
+        $HasNameAndStaticFactory.method(PRIVATE, String.class, "helper");
+        assertThat(new JDefinedClassBasedInterfaceCandidate($HasNameAndStaticFactory).isCompliedBy(this.$Person)).isTrue();
     }
 
 }

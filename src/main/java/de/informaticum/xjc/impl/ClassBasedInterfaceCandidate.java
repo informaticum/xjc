@@ -1,6 +1,7 @@
 package de.informaticum.xjc.impl;
 
 import static de.informaticum.xjc.util.CodeModelAnalysis.getMethod;
+import static java.lang.reflect.Modifier.isAbstract;
 import static java.util.Arrays.stream;
 import static java.util.function.Predicate.not;
 import static org.slf4j.LoggerFactory.getLogger;
@@ -55,7 +56,7 @@ implements InterfaceCandidate {
         if ($Candidate.isAssignableFrom($Class)) {
             LOG.debug(SUCCEEDED_COMPLIANCE_OF_WITH, $Class.fullName(), this.name());
             return true;
-        } else if (stream(this.candidate.getDeclaredMethods()).anyMatch(not(m -> hasCompliantMethod($Class, m)))) {
+        } else if (stream(this.candidate.getDeclaredMethods()).filter(ClassBasedInterfaceCandidate::isMandatory).anyMatch(not(m -> hasCompliantMethod($Class, m)))) {
             LOG.debug(FAILED_COMPLIANCE_OF_WITH, $Class.fullName(), this.name(), "at least one method mismatches");
             return false;
         } else {
@@ -69,6 +70,16 @@ implements InterfaceCandidate {
             LOG.debug(SUCCEEDED_COMPLIANCE_OF_WITH, $Class.fullName(), this.name());
             return true;
         }
+    }
+
+    /**
+     * @param method
+     *            a method declared by the interface candidate
+     * @return {@code true} iff the method must be implemented by each compliant class, i.e., it is {@code abstract} (in contrast to {@code static}, {@code default}, and
+     *         {@code private} methods, which are not abstract)
+     */
+    private static final boolean isMandatory(final Method method) {
+        return isAbstract(method.getModifiers());
     }
 
     private static final boolean hasCompliantMethod(final JDefinedClass $Class, final Method method) {
