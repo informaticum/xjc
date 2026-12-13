@@ -1,8 +1,8 @@
 package de.informaticum.xjc.api;
 
 import static org.assertj.core.api.Assertions.assertThat;
-import org.junit.Test;
 import de.informaticum.xjc.testing.XjcRunner;
+import org.junit.Test;
 
 /**
  * Proof of a known flaw: The informaticum's plug-ins keep the activation state of their XJC options in static fields, which are never reset. Thus, within the same JVM (e.g.,

@@ -2,8 +2,8 @@ package de.informaticum.xjc.plugins;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import java.util.Arrays;
-import org.junit.Test;
 import de.informaticum.xjc.testing.XjcRunner;
+import org.junit.Test;
 
 /**
  * Proof of a known gap: A getter that already returns {@code Optional} is not considered by {@code -properties-optional-getters}; an assertion aborts the whole XJC

@@ -3,13 +3,13 @@ package de.informaticum.xjc.plugins;
 import static org.assertj.core.api.Assertions.assertThat;
 import java.util.ArrayList;
 import java.util.List;
-import org.junit.Test;
 import de.informaticum.xjc.api.ResourceBundleEntry;
 import de.informaticum.xjc.api.i18n.PluginWithXjcOptionsMessages;
 import de.informaticum.xjc.plugins.i18n.AssignmentPluginMessages;
 import de.informaticum.xjc.plugins.i18n.BoilerplatePluginMessages;
 import de.informaticum.xjc.plugins.i18n.ConstructionPluginMessages;
 import de.informaticum.xjc.plugins.i18n.PropertyPluginMessages;
+import org.junit.Test;
 
 /**
  * Proof of the textual defects (typos, inconsistent key, unbalanced Javadoc markup) that are visible at runtime. (The superfluous call in {@code PluginWithXjcOptions#getUsage()} has no observable effect; its output is

@@ -4,8 +4,8 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatExceptionOfType;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import java.util.List;
-import org.junit.Test;
 import com.sun.tools.xjc.Plugin;
+import org.junit.Test;
 
 /**
  * Smoke tests for the {@link XjcRunner} test infrastructure itself.

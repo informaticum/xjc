@@ -2,9 +2,9 @@ package de.informaticum.xjc.plugins;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import java.util.Arrays;
-import org.junit.Test;
 import de.informaticum.xjc.testing.XjcRunner;
 import de.informaticum.xjc.testing.XjcRunner.XjcResult;
+import org.junit.Test;
 
 /**
  * Proof of a known flaw: With the global binding customisation {@code generateIsSetMethod="true"}, XJC generates a wrapper type field (e.g., {@code Long}) but primitive type

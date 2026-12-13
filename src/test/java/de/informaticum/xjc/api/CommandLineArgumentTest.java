@@ -3,9 +3,9 @@ package de.informaticum.xjc.api;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatExceptionOfType;
 import java.util.List;
-import org.junit.Test;
 import com.sun.tools.xjc.BadCommandLineException;
 import com.sun.tools.xjc.Options;
+import org.junit.Test;
 
 public class CommandLineArgumentTest {
 

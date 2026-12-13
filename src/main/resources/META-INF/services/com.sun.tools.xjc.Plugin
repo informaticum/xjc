@@ -1,3 +1,4 @@
+de.informaticum.xjc.plugins.AutoInterfacesPlugin
 de.informaticum.xjc.plugins.BoilerplatePlugin
 de.informaticum.xjc.plugins.ConstructionPlugin
 de.informaticum.xjc.plugins.PropertyPlugin

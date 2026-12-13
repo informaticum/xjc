@@ -1,11 +1,11 @@
 package de.informaticum.xjc.testing;
 
 import static com.sun.codemodel.JMod.PUBLIC;
-import org.xml.sax.ErrorHandler;
 import com.sun.codemodel.JDefinedClass;
 import com.sun.tools.xjc.Options;
 import com.sun.tools.xjc.Plugin;
 import com.sun.tools.xjc.outline.Outline;
+import org.xml.sax.ErrorHandler;
 
 /**
  * Test-only XJC plug-ins that prepare a specific situation in the generated code before the informaticum's plug-ins run (thus, their options must be listed first). They are

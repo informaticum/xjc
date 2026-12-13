@@ -1,10 +1,10 @@
 package de.informaticum.xjc.api;
 
 import static org.assertj.core.api.Assertions.assertThat;
-import org.junit.Test;
 import com.sun.tools.xjc.Options;
 import com.sun.tools.xjc.outline.Outline;
 import de.informaticum.xjc.testing.XjcRunner;
+import org.junit.Test;
 
 /**
  * Tests the default methods of {@link InitialisedOutline} and {@link XjcOption} that are not covered elsewhere.

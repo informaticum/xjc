@@ -3,11 +3,11 @@ package de.informaticum.xjc.util;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatExceptionOfType;
 import java.util.Arrays;
-import org.junit.Test;
 import com.sun.tools.xjc.outline.ClassOutline;
 import com.sun.tools.xjc.outline.FieldOutline;
 import com.sun.tools.xjc.outline.Outline;
 import de.informaticum.xjc.testing.XjcRunner;
+import org.junit.Test;
 
 /**
  * Tests {@link OutlineAnalysis} on special cases: introspection-compliant getter names, value properties (simple content), a class named "Builder", and Java fields

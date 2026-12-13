@@ -1,9 +1,9 @@
 package de.informaticum.xjc.plugins;
 
 import static org.assertj.core.api.Assertions.assertThat;
-import org.junit.Test;
 import de.informaticum.xjc.testing.XjcRunner;
 import de.informaticum.xjc.testing.XjcRunner.XjcResult;
+import org.junit.Test;
 
 /**
  * Proof of a known flaw: Indexed properties (global binding customisation {@code collectionType="indexed"}) are collection properties mapped onto arrays. Several options do not
