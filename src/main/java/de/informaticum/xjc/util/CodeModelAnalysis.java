@@ -679,17 +679,14 @@ public enum CodeModelAnalysis {
     private static JDefinedClass find(final JPackage $package, final String[] hierarchyNesting) {
         assert $package != null;
         assert hierarchyNesting != null;
+        assert hierarchyNesting.length > 0;
         final var nesting = new ArrayList<>(of(hierarchyNesting));
-        if (nesting.isEmpty()) {
+        final var hit = $package._getClass(nesting.get(0));
+        if (hit == null) {
             return null;
         } else {
-            final var hit = $package._getClass(nesting.get(0));
-            if (hit == null) {
-                return null;
-            } else {
-                nesting.remove(0);
-                return find(hit, nesting);
-            }
+            nesting.remove(0);
+            return find(hit, nesting);
         }
     }
 
