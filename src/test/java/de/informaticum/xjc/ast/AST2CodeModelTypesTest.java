@@ -1,6 +1,7 @@
 package de.informaticum.xjc.ast;
 
 import static com.sun.codemodel.ClassType.CLASS;
+import static com.sun.codemodel.ClassType.ENUM;
 import static com.sun.codemodel.ClassType.INTERFACE;
 import static de.informaticum.xjc.ast.AstWorker.ALL_AVAILABLE_RUNTIME_CLASSES;
 import static java.nio.file.Files.walkFileTree;
@@ -27,6 +28,27 @@ public class AST2CodeModelTypesTest {
         return asList(new Object[][]{ //
             {"de.informaticum.xjc.ast.foreign.String", CLASS}, //
             {"de.informaticum.xjc.ast.foreign.Text", CLASS}, //
+            {"de.informaticum.xjc.ast.hierarchy.bar.CBar", CLASS}, //
+            {"de.informaticum.xjc.ast.hierarchy.bar.CBarWithIFoo", CLASS}, //
+            {"de.informaticum.xjc.ast.hierarchy.bar.IBar", INTERFACE}, //
+            {"de.informaticum.xjc.ast.hierarchy.foo.CFoo", CLASS}, //
+            {"de.informaticum.xjc.ast.hierarchy.foo.CFooWithIBar", CLASS}, //
+            {"de.informaticum.xjc.ast.hierarchy.foo.IFoo", INTERFACE}, //
+            {"de.informaticum.xjc.ast.hierarchy.foobar.CFooBar", CLASS}, //
+            {"de.informaticum.xjc.ast.hierarchy.foobar.IFooBar", INTERFACE}, //
+            {"de.informaticum.xjc.ast.hierarchy.somepackage.ClassByArrayListAndIFoo", CLASS}, //
+            {"de.informaticum.xjc.ast.hierarchy.somepackage.ClassByCBar", CLASS}, //
+            {"de.informaticum.xjc.ast.hierarchy.somepackage.ClassByCFoo", CLASS}, //
+            {"de.informaticum.xjc.ast.hierarchy.somepackage.ClassByCFooBar", CLASS}, //
+            {"de.informaticum.xjc.ast.hierarchy.somepackage.ClassByIBar", CLASS}, //
+            {"de.informaticum.xjc.ast.hierarchy.somepackage.ClassByIFoo", CLASS}, //
+            {"de.informaticum.xjc.ast.hierarchy.somepackage.ClassByIFooAndCloseable", CLASS}, //
+            {"de.informaticum.xjc.ast.hierarchy.somepackage.ClassByIFooAndIBar", CLASS}, //
+            {"de.informaticum.xjc.ast.hierarchy.somepackage.ClassByIFooBar", CLASS}, //
+            {"de.informaticum.xjc.ast.hierarchy.somepackage.EnumByIBar", ENUM}, //
+            {"de.informaticum.xjc.ast.hierarchy.unresolvable.ClassByIFooAndMissingIBar", CLASS}, //
+            {"de.informaticum.xjc.ast.hierarchy.unresolvable.ClassByIFooAndMissingIBarWithUnusedImport", CLASS}, //
+            {"de.informaticum.xjc.ast.hierarchy.unresolvable.ClassByMissingCFooBar", CLASS}, //
             {"de.informaticum.xjc.ast.types.arrays.PrimitvesOneDimensionalArrays", CLASS}, //
             {"de.informaticum.xjc.ast.types.arrays.PrimitvesTwoDimensionalArrays", CLASS}, //
             {"de.informaticum.xjc.ast.types.generics.CWithTypeParameters", CLASS}, //
