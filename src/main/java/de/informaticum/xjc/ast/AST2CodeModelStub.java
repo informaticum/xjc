@@ -103,7 +103,6 @@ implements SkeletalMarker {
     @Override
     public final void visit(final ClassOrInterfaceDeclaration declaration, final JClassContainer $container) {
         LOG.trace("Visit class/interface type [{}].", declaration.getNameAsString());
-        declaration.getTypeParameters();
         final var $AstBasedCodeModelClass = lookupCodeModelClass($container, declaration);
         this.findSkeletonMarker($AstBasedCodeModelClass).ifPresent($irrelevant -> {
             addTypeParameters($AstBasedCodeModelClass, $AstBasedCodeModelClass.binaryName(), declaration, AST2CodeModelUtil::correspondingType);
