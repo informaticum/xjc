@@ -2,6 +2,7 @@ package de.informaticum.xjc.impl;
 
 import static de.informaticum.xjc.impl.ClassBasedInterfaceCandidate.ADDITIONAL_CHECK_COMPLIANCE_OF_WITH_SUPER;
 import static de.informaticum.xjc.impl.ClassBasedInterfaceCandidate.ADD_INTERFACE_TO;
+import static de.informaticum.xjc.impl.ClassBasedInterfaceCandidate.ALREADY_IMPLEMENTED;
 import static de.informaticum.xjc.impl.ClassBasedInterfaceCandidate.CHECK_COMPLIANCE_OF_WITH;
 import static de.informaticum.xjc.impl.ClassBasedInterfaceCandidate.FAILED_COMPLIANCE_OF_WITH;
 import static de.informaticum.xjc.impl.ClassBasedInterfaceCandidate.SUCCEEDED_COMPLIANCE_OF_WITH;
@@ -116,11 +117,16 @@ implements InterfaceCandidate {
 
     @Override
     public final void addInterfaceInto(final JDefinedClass $Target) {
-        LOG.info(ADD_INTERFACE_TO, this.name(), $Target.fullName());
-        $Target._implements(this.$Candidate);
+        if (this.$Candidate.isAssignableFrom($Target)) {
+            // already implemented, e.g., by a super class or by a sub-interface added before
+            LOG.debug(ALREADY_IMPLEMENTED, this.name(), $Target.fullName());
+        } else {
+            LOG.info(ADD_INTERFACE_TO, this.name(), $Target.fullName());
+            $Target._implements(this.$Candidate);
+            // Parent interfaces of this interface (already added to the target) are not removed on purpose: they are redundant but harmless, and they may stem from
+            // somewhere else (e.g., the schema's bindings or another plug-in).
+        }
         // TODO: Add @Generated onto each overridden method
-        // TODO: Do not add if any candidate's sub-interface is already present
-        // TODO: Remove any candidate's parent interface
     }
 
 }

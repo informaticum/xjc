@@ -30,6 +30,7 @@ implements InterfaceCandidate {
     static final String SUCCEEDED_COMPLIANCE_OF_WITH = "Class [{}] has been identified to comply with [{}].";
     static final String FAILED_COMPLIANCE_OF_WITH = "Class [{}] does not comply with [{}] because {}.";
     static final String ADD_INTERFACE_TO = "Add interface [{}] to [{}].";
+    static final String ALREADY_IMPLEMENTED = "Skip adding interface [{}] to [{}] (because already implemented).";
 
     private final Class<?> candidate;
 
@@ -101,11 +102,16 @@ implements InterfaceCandidate {
 
     @Override
     public final void addInterfaceInto(final JDefinedClass $Target) {
-        LOG.info(ADD_INTERFACE_TO, this.name(), $Target.fullName());
-        $Target._implements(this.candidate);
+        if ($Target.owner().ref(this.candidate).isAssignableFrom($Target)) {
+            // already implemented, e.g., by a super class or by a sub-interface added before
+            LOG.debug(ALREADY_IMPLEMENTED, this.name(), $Target.fullName());
+        } else {
+            LOG.info(ADD_INTERFACE_TO, this.name(), $Target.fullName());
+            $Target._implements(this.candidate);
+            // Parent interfaces of this interface (already added to the target) are not removed on purpose: they are redundant but harmless, and they may stem from
+            // somewhere else (e.g., the schema's bindings or another plug-in).
+        }
         // TODO: Add @Generated onto each overridden method
-        // TODO: Do not add if any candidate's sub-interface is already present
-        // TODO: Remove any candidate's parent interface
     }
 
 }

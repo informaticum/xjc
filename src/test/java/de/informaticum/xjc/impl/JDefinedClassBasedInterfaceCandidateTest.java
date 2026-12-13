@@ -138,6 +138,15 @@ public class JDefinedClassBasedInterfaceCandidateTest {
     }
 
     @Test
+    public void doesNotAddTheInterfaceIfAlreadyImplemented()
+    throws Exception {
+        final var $HasNameAndAge = this.anInterface("HasNameAndAge", this.$HasName);
+        this.$Person._implements($HasNameAndAge);
+        new JDefinedClassBasedInterfaceCandidate(this.$HasName).addInterfaceInto(this.$Person);
+        assertThat(this.$Person._implements()).toIterable().containsExactly($HasNameAndAge);
+    }
+
+    @Test
     public void draft_staticAndPrivateMethodsAreNotMandatory()
     throws Exception {
         final var $HasNameAndStaticFactory = this.anInterface("HasNameAndStaticFactory");

@@ -40,4 +40,13 @@ public class ClassBasedInterfaceCandidateTest {
         assertThat($Person._implements()).toIterable().containsExactly(model.ref(HasName.class));
     }
 
+    @Test
+    public void doesNotAddTheInterfaceIfAlreadyImplemented()
+    throws Exception {
+        final var model = new JCodeModel();
+        final var $Person = model._class("test.Person")._implements(HasNameAndAge.class);
+        new ClassBasedInterfaceCandidate(HasName.class).addInterfaceInto($Person);
+        assertThat($Person._implements()).toIterable().containsExactly(model.ref(HasNameAndAge.class));
+    }
+
 }
