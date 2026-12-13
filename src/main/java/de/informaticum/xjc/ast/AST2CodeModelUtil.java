@@ -358,7 +358,15 @@ public enum AST2CodeModelUtil {
                                                               // But use CodeModelAnalysis#getDefinedClass lookup only! CodeModelAnalysis#getClass always returns a result and
                                                               // that result may be false-positive.
                                                               final var sibling = CodeModelAnalysis.getDefinedClass($model, prefix + sqcn).map($Class -> (JClass) $Class);
-                                                              return sibling.orElseGet(() -> CodeModelAnalysis.getClass($model, sqcn));
+                                                              // Otherwise, the type cannot be resolved at all, so its fully qualified name must be guessed:
+                                                              // - A simple name (without any dot) denotes a type of the own package, since a type of a named
+                                                              //   package cannot refer to a type of the unnamed package. Within the unnamed package, the prefix is empty.
+                                                              //   On-demand imports ("import x.*;") are deliberately not considered: The own package takes precedence
+                                                              //   over them, and as the type exists nowhere, its actual package cannot be told anyway.
+                                                              // - A name with dots is taken as fully qualified name. Without an according import declaration, it cannot
+                                                              //   be told whether it denotes a type of some package or a nested type of the own package.
+                                                              final var fqcn = sqcn.contains(".") ? sqcn : prefix + sqcn;
+                                                              return sibling.orElseGet(() -> CodeModelAnalysis.getClass($model, fqcn));
                                                           });
         final var genericArgs = type.getTypeArguments();
         if (genericArgs != null && genericArgs.isPresent() && genericArgs.get().isNonEmpty()) {
