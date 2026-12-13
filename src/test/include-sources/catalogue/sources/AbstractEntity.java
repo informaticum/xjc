@@ -1,0 +1,33 @@
+package catalogue.sources;
+
+import java.util.List;
+
+/**
+ * Hand-written base class, available as Java source file only (for the end-to-end test of the IncludeSourcesPlugin).
+ */
+public abstract class AbstractEntity<K extends Comparable<K>>
+implements Identifiable {
+
+    private final String id;
+
+    protected AbstractEntity(final String id) {
+        this.id = id;
+    }
+
+    @Override
+    public String getId() {
+        return this.id;
+    }
+
+    public abstract K key();
+
+    public abstract List<? super K> keys();
+
+    public void validate()
+    throws EntityException {
+        if (this.id == null) {
+            throw new EntityException("missing id");
+        }
+    }
+
+}
