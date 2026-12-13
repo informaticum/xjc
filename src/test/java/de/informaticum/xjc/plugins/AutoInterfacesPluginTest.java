@@ -141,11 +141,12 @@ public class AutoInterfacesPluginTest {
     }
 
     @Test
-    public void draft_withoutCandidatesNothingIsAddedAndNothingIsReported() {
-        // the plug-in only logs NO_SERVICE (a misleading text, referring to the unfinished service-loader approach) for each class, but reports no XJC warning
+    public void draft_withoutCandidatesNothingIsAddedButAWarningIsReported() {
         final var result = XjcRunner.forSchema(SMOKE).args("-p", "smoke", "-informaticum-xjc-autointerfaces").run();
         assertThat(result.isSuccessful()).isTrue();
-        assertThat(result.warnings()).isEmpty();
+        assertThat(result.warnings()).extracting(Throwable::getMessage)
+                                     .containsExactly("The XJC plug-in [-informaticum-xjc-autointerfaces] is activated, but no interface candidates are given "
+                                                      + "(option [-autointerfaces-candidates]). Thus, no interface will be added.");
         assertThat(interfacesOf(result, PERSON)).isEmpty();
     }
 
