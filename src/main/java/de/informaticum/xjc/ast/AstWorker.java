@@ -17,7 +17,6 @@ import com.github.javaparser.ParseProblemException;
 import com.github.javaparser.ParserConfiguration;
 import com.github.javaparser.ast.CompilationUnit;
 import com.github.javaparser.symbolsolver.JavaSymbolSolver;
-import com.github.javaparser.symbolsolver.resolution.typesolvers.CombinedTypeSolver;
 import com.github.javaparser.symbolsolver.resolution.typesolvers.JavaParserTypeSolver;
 import com.github.javaparser.symbolsolver.resolution.typesolvers.ReflectionTypeSolver;
 import org.slf4j.Logger;
@@ -69,8 +68,8 @@ implements FileVisitor<Path> {
     }
 
     /**
-     * @implNote Delegates to {@link #AstWorker(JavaSymbolSolver, Consumer)} by creating a new {@link JavaSymbolSolver} instance based on either all {@code java}/{@code javax}
-     *           classes or all available runtime classes.
+     * @implNote Delegates to {@link #AstWorker(JavaSymbolSolver, Consumer)} by creating a new {@link JavaSymbolSolver} instance (with a {@link TracingTypeSolver}) based on
+     *           either all {@code java}/{@code javax} classes or all available runtime classes.
      * @param jreRange
      *            the range of runtime classes to be used to resolve java symbols and types (either {@link #JAVA_AND_JAVAX_CLASSES_ONLY} or {@link #ALL_AVAILABLE_RUNTIME_CLASSES})
      * @param action
@@ -79,12 +78,12 @@ implements FileVisitor<Path> {
      * @see #AstWorker(Path, boolean, Consumer)
      */
     public AstWorker(final boolean jreRange, final Consumer<? super CompilationUnit> action) {
-        this(new JavaSymbolSolver(new ReflectionTypeSolver(jreRange)), action);
+        this(new JavaSymbolSolver(new TracingTypeSolver(new ReflectionTypeSolver(jreRange))), action);
     }
 
     /**
-     * @implNote Delegates to {@link #AstWorker(JavaSymbolSolver, Consumer)} by creating a new {@link JavaSymbolSolver} instance based on the source files within the given
-     *           directory.
+     * @implNote Delegates to {@link #AstWorker(JavaSymbolSolver, Consumer)} by creating a new {@link JavaSymbolSolver} instance (with a {@link TracingTypeSolver}) based on
+     *           the source files within the given directory.
      * @param sources
      *            the directory of source files to be used to resolve java symbols and types
      * @param action
@@ -93,12 +92,12 @@ implements FileVisitor<Path> {
      * @see #AstWorker(Path, boolean, Consumer)
      */
     public AstWorker(final Path sources, final Consumer<? super CompilationUnit> action) {
-        this(new JavaSymbolSolver(new JavaParserTypeSolver(sources)), action);
+        this(new JavaSymbolSolver(new TracingTypeSolver(new JavaParserTypeSolver(sources))), action);
     }
 
     /**
-     * @implNote Delegates to {@link #AstWorker(JavaSymbolSolver, Consumer)} by creating a new {@link JavaSymbolSolver} instance based on the source files within the given
-     *           directory plus either all {@code java}/{@code javax} classes or all available runtime classes.
+     * @implNote Delegates to {@link #AstWorker(JavaSymbolSolver, Consumer)} by creating a new {@link JavaSymbolSolver} instance (with a {@link TracingTypeSolver}) based on
+     *           the source files within the given directory plus either all {@code java}/{@code javax} classes or all available runtime classes.
      * @param sources
      *            the directory of source files to be used to resolve java symbols and types
      * @param jreRange
@@ -109,7 +108,7 @@ implements FileVisitor<Path> {
      * @see #AstWorker(boolean, Consumer)
      */
     public AstWorker(final Path sources, final boolean jreRange, final Consumer<? super CompilationUnit> action) {
-        this(new JavaSymbolSolver(new CombinedTypeSolver(new JavaParserTypeSolver(sources), new ReflectionTypeSolver(jreRange))), action);
+        this(new JavaSymbolSolver(new TracingTypeSolver(new JavaParserTypeSolver(sources), new ReflectionTypeSolver(jreRange))), action);
     }
 
     /**
