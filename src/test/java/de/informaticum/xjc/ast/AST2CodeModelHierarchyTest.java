@@ -49,6 +49,12 @@ public class AST2CodeModelHierarchyTest {
             {"foo.CFooWithIBar", P + "foo.CFoo", list(P + "bar.IBar")}, //
             {"foobar.IFooBar", OBJECT, list(P + "foo.IFoo", P + "bar.IBar")}, //
             {"foobar.CFooBar", OBJECT, list(P + "foobar.IFooBar")}, //
+            {"foobar.IFooBarFullyQualified", OBJECT, list(P + "foo.IFoo", P + "bar.IBar")}, //
+            {"nested.CBarWithFourNested", OBJECT, list(P + "bar.IBar")}, //
+            {"nested.CBarWithFourNested.EBar", OBJECT, list(P + "bar.IBar")}, //
+            {"nested.CBarWithFourNested.EFooBar", OBJECT, list(P + "foo.IFoo", P + "bar.IBar")}, //
+            {"nested.CBarWithFourNested.IOther", OBJECT, list(P + "foo.IFoo", P + "bar.IBar")}, //
+            {"nested.CBarWithFourNested.EOther", OBJECT, list(P + "nested.CBarWithFourNested.IOther")}, //
             {"somepackage.ClassByCBar", P + "bar.CBar", list()}, //
             {"somepackage.ClassByCFoo", P + "foo.CFoo", list()}, //
             {"somepackage.ClassByCFooBar", P + "foobar.CFooBar", list()}, //

@@ -28,6 +28,12 @@ public class AST2CodeModelTypesTest {
         return asList(new Object[][]{ //
             {"de.informaticum.xjc.ast.foreign.String", CLASS}, //
             {"de.informaticum.xjc.ast.foreign.Text", CLASS}, //
+            {"de.informaticum.xjc.ast.hierarchy.foobar.IFooBarFullyQualified", INTERFACE}, //
+            {"de.informaticum.xjc.ast.hierarchy.nested.CBarWithFourNested", CLASS}, //
+            {"de.informaticum.xjc.ast.hierarchy.nested.CBarWithFourNested.EBar", ENUM}, //
+            {"de.informaticum.xjc.ast.hierarchy.nested.CBarWithFourNested.EFooBar", ENUM}, //
+            {"de.informaticum.xjc.ast.hierarchy.nested.CBarWithFourNested.EOther", ENUM}, //
+            {"de.informaticum.xjc.ast.hierarchy.nested.CBarWithFourNested.IOther", INTERFACE}, //
             {"de.informaticum.xjc.ast.hierarchy.bar.CBar", CLASS}, //
             {"de.informaticum.xjc.ast.hierarchy.bar.CBarWithIFoo", CLASS}, //
             {"de.informaticum.xjc.ast.hierarchy.bar.IBar", INTERFACE}, //
