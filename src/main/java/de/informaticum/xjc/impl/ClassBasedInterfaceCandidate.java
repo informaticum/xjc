@@ -1,13 +1,14 @@
 package de.informaticum.xjc.impl;
 
-import static de.informaticum.xjc.util.CodeModelAnalysis.getMethod;
+import static de.informaticum.xjc.impl.Compliance.findImplementation;
+import static de.informaticum.xjc.impl.Compliance.isCompliantReturnType;
 import static java.lang.reflect.Modifier.isAbstract;
 import static java.util.Arrays.stream;
 import static java.util.function.Predicate.not;
 import static org.slf4j.LoggerFactory.getLogger;
 import java.lang.reflect.Method;
-import java.lang.reflect.Parameter;
 import com.sun.codemodel.JDefinedClass;
+import com.sun.codemodel.JType;
 import de.informaticum.xjc.api.InterfaceCandidate;
 import org.slf4j.Logger;
 
@@ -91,8 +92,9 @@ implements InterfaceCandidate {
     }
 
     private static final boolean hasCompliantMethod(final JDefinedClass $Class, final Method method) {
-        final var candidate = getMethod($Class, method.getName(), stream(method.getParameters()).map(Parameter::getType).toArray(Class[]::new));
-        final var covariant = candidate.filter(mth -> Compliance.isCompliantReturnType($Class.owner()._ref(method.getReturnType()), mth.type()));
+        final var $parameters = stream(method.getParameterTypes()).map($Class.owner()::_ref).toArray(JType[]::new);
+        final var candidate = findImplementation($Class, method.getName(), $parameters);
+        final var covariant = candidate.filter(impl -> isCompliantReturnType($Class.owner()._ref(method.getReturnType()), impl.returnType));
         // TODO: Check exception types
         return covariant.isPresent();
     }
