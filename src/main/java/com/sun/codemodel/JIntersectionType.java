@@ -92,11 +92,13 @@ extends JClass {
         return false;
     }
 
-    // TODO: Compare to behaviour of JTypeVar#substituteParams(...) and add some JUnit tests.
+    /**
+     * @implNote Similar to {@link com.sun.codemodel.JTypeWildcard}, this method returns {@code this} if no bound changes by the substitution.
+     */
     @Override
     protected JClass substituteParams(final JTypeVar[] variables, final List<JClass> bindings) {
         final var nb = this.bounds.stream().map(b -> b.substituteParams(variables, bindings)).collect(toList());
-        if (nb.equals(bindings)) {
+        if (nb.equals(this.bounds)) {
             return this;
         } else {
             return new JIntersectionType(nb);
