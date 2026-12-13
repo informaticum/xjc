@@ -28,6 +28,11 @@ public class AST2CodeModelTypesTest {
         return asList(new Object[][]{ //
             {"de.informaticum.xjc.ast.foreign.String", CLASS}, //
             {"de.informaticum.xjc.ast.foreign.Text", CLASS}, //
+            {"de.informaticum.xjc.ast.glob.UseGlobImport", CLASS}, //
+            {"de.informaticum.xjc.ast.glob.UseMissingGlobImport", CLASS}, //
+            {"de.informaticum.xjc.ast.glob.sub.SomeEnumA", ENUM}, //
+            {"de.informaticum.xjc.ast.glob.sub.SomeEnumB", ENUM}, //
+            {"de.informaticum.xjc.ast.glob.sub.SomeEnumC", ENUM}, //
             {"de.informaticum.xjc.ast.hierarchy.foobar.IFooBarFullyQualified", INTERFACE}, //
             {"de.informaticum.xjc.ast.hierarchy.nested.CBarWithFourNested", CLASS}, //
             {"de.informaticum.xjc.ast.hierarchy.nested.CBarWithFourNested.EBar", ENUM}, //
@@ -36,6 +41,7 @@ public class AST2CodeModelTypesTest {
             {"de.informaticum.xjc.ast.hierarchy.nested.CBarWithFourNested.IOther", INTERFACE}, //
             {"de.informaticum.xjc.ast.javalang.ImportingJavaLangFanboy", CLASS}, //
             {"de.informaticum.xjc.ast.javalang.PureJavaLangFanboy", CLASS}, //
+            {"TypeInDefaultPackage", CLASS}, //
             {"de.informaticum.xjc.ast.hierarchy.bar.CBar", CLASS}, //
             {"de.informaticum.xjc.ast.hierarchy.bar.CBarWithIFoo", CLASS}, //
             {"de.informaticum.xjc.ast.hierarchy.bar.IBar", INTERFACE}, //
