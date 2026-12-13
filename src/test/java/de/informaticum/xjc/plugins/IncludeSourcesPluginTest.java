@@ -125,6 +125,27 @@ public class IncludeSourcesPluginTest {
         assertThat(result.codeModel()._getClass("catalogue.sources.Identifiable")).isNull();
     }
 
+    /**
+     * Proof of a known flaw: The stub visitor visits the bodies of methods and constructors. Thus, the methods of an anonymous class within a method body are added to the enclosing
+     * class, and a local class is created as nested class of the enclosing class.
+     * <p>
+     * This test is green as long as the bug exists. When fixing it, it must be rewritten to prove that bodies do not contribute to the stubs.
+     */
+    @Test
+    public void bodiesContributeToTheStubs()
+    throws IOException {
+        final var root = this.folder.getRoot().toPath();
+        final var pkg = Files.createDirectories(root.resolve("catalogue/sources"));
+        Files.writeString(pkg.resolve("Holder.java"), "package catalogue.sources; public class Holder {\n"
+                                                    + "    public Runnable make() { return new Runnable() { public void run() {} public void leaked(String s) {} }; }\n"
+                                                    + "    public void local() { class Local { void inner() {} } }\n"
+                                                    + "}");
+        final var result = runWithSources(root.toString());
+        final var $Holder = definedClass(result, "catalogue.sources.Holder");
+        assertThat($Holder.methods()).extracting(JMethod::name).containsExactly("make", "run", "leaked", "local");
+        assertThat($Holder.classes()).toIterable().extracting(JClass::name).containsExactly("Local");
+    }
+
     @Test
     public void testUnparsableSourceIsReportedAsWarning()
     throws IOException {
