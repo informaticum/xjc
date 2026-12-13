@@ -394,10 +394,12 @@ public enum AST2CodeModelUtil {
     private static final <SCOPE> JClass correspondingType(final SCOPE $scope, final ResolvedWildcard type,
                                                           final Function<? super SCOPE, ? extends JCodeModel> modelOf,
                                                           final BiFunction<? super SCOPE, ? super ResolvedType, ? extends JType> correspondingTypeFor) {
-        if (type.isLowerBounded()) {
+        if (type.isUpperBounded()) {
+            // "? extends X" (note: javaparser's ResolvedWildcard#isUpperBounded() means "extends")
             final var $bound = correspondingTypeFor.apply($scope, type.getBoundedType());
             return $bound.boxify().wildcard();
-        } else if (type.isUpperBounded()) {
+        } else if (type.isLowerBounded()) {
+            // "? super X" (note: javaparser's ResolvedWildcard#isLowerBounded() means "super")
             final var $bound = correspondingTypeFor.apply($scope, type.getBoundedType());
             return new JTypeSuperWildcard($bound.boxify());
         } else {

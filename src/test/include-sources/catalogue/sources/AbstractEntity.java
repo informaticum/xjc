@@ -23,6 +23,11 @@ implements Identifiable {
 
     public abstract List<? super K> keys();
 
+    public abstract List<? extends K> otherKeys();
+
+    // refers to a type that is not available (neither as source nor at runtime), i.e., the unresolved mapping is used
+    public abstract List<? super Unavailable> unavailables();
+
     public void validate()
     throws EntityException {
         if (this.id == null) {

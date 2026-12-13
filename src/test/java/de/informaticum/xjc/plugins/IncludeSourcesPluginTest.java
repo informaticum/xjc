@@ -73,17 +73,19 @@ public class IncludeSourcesPluginTest {
     }
 
     /**
-     * Proof of a known flaw: A resolved lower-bounded wildcard ({@code ? super K}) is mapped onto an upper-bounded wildcard ({@code ? extends K}) and vice versa, because
-     * {@code AST2CodeModelUtil} swaps {@code ResolvedWildcard.isLowerBounded()} ({@code super}) and {@code isUpperBounded()} ({@code extends}).
-     * <p>
-     * This test is green as long as the bug exists. When fixing it, it must be rewritten to prove that {@code ? super K} is mapped correctly.
+     * Regression test of a fixed flaw: A resolved lower-bounded wildcard ({@code ? super K}) was mapped onto an upper-bounded wildcard ({@code ? extends K}) and vice versa,
+     * because {@code AST2CodeModelUtil} swapped {@code ResolvedWildcard.isLowerBounded()} ({@code super}) and {@code isUpperBounded()} ({@code extends}).
      */
     @Test
-    public void lowerBoundedWildcardBecomesUpperBounded() {
+    public void testWildcardBounds() {
         final var result = runWithSources(SOURCES_FOLDER);
         final var $AbstractEntity = definedClass(result, "catalogue.sources.AbstractEntity");
         // source: public abstract List<? super K> keys();
-        assertThat(method($AbstractEntity, "keys").type().fullName()).isEqualTo("java.util.List<? extends K>");
+        assertThat(method($AbstractEntity, "keys").type().fullName()).isEqualTo("java.util.List<? super K>");
+        // source: public abstract List<? extends K> otherKeys();
+        assertThat(method($AbstractEntity, "otherKeys").type().fullName()).isEqualTo("java.util.List<? extends K>");
+        // source: public abstract List<? super Unavailable> unavailables(); (Unavailable cannot be resolved)
+        assertThat(method($AbstractEntity, "unavailables").type().fullName()).startsWith("java.util.List<? super ").endsWith("Unavailable>");
     }
 
     @Test
