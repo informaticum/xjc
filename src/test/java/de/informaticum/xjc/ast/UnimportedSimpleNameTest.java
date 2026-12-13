@@ -18,7 +18,9 @@ import org.junit.Test;
  * simple name is taken as fully qualified name. A type of a named package cannot refer to a type of the unnamed package at all; without an on-demand import, the only candidate
  * is a type of the same package.
  * <p>
- * The test source is {@code de.informaticum.xjc.ast.parameters.unresolvable.ConsumesUnimportedText}, whose method {@code someMethod} consumes and returns {@code Text}.
+ * The test source is {@code de.informaticum.xjc.ast.parameters.unresolvable.ConsumesUnimportedText}, whose method {@code someMethod} consumes and returns {@code Text}. The
+ * same happens with an on-demand import of a package that does not exist ({@code de.informaticum.xjc.ast.glob.UseMissingGlobImport}); there, both the own package and the
+ * imported package are candidates.
  */
 public class UnimportedSimpleNameTest {
 
@@ -45,6 +47,13 @@ public class UnimportedSimpleNameTest {
     @Test
     public void unimportedParameterTypeIsMappedOntoUnnamedPackage() {
         assertThat($method.params().get(0).type().fullName()).isEqualTo("Text").isNotEqualTo(UNRESOLVABLE + "Text");
+    }
+
+    @Test
+    public void typeOfMissingGlobImportIsMappedOntoUnnamedPackage() {
+        final var $Class = (JDefinedClass) CodeModelAnalysis.getClass(model, "de.informaticum.xjc.ast.glob.UseMissingGlobImport");
+        final var $type = CodeModelAnalysis.getMethod($Class, "getMissing").orElseThrow().type();
+        assertThat($type.fullName()).isEqualTo("SomeMissingType");
     }
 
     @Test
