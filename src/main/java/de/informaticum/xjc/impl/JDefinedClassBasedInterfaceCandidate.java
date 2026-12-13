@@ -5,6 +5,8 @@ import static de.informaticum.xjc.impl.ClassBasedInterfaceCandidate.ADD_INTERFAC
 import static de.informaticum.xjc.impl.ClassBasedInterfaceCandidate.CHECK_COMPLIANCE_OF_WITH;
 import static de.informaticum.xjc.impl.ClassBasedInterfaceCandidate.FAILED_COMPLIANCE_OF_WITH;
 import static de.informaticum.xjc.impl.ClassBasedInterfaceCandidate.SUCCEEDED_COMPLIANCE_OF_WITH;
+import static com.sun.codemodel.JMod.PRIVATE;
+import static com.sun.codemodel.JMod.STATIC;
 import static de.informaticum.xjc.util.CodeModelAnalysis.getMethod;
 import static de.informaticum.xjc.util.IterationUtil.iterableOf;
 import static java.util.function.Predicate.not;
@@ -63,7 +65,7 @@ implements InterfaceCandidate {
         } else if ($Class.isAssignableFrom(this.$Candidate)) {
             LOG.debug(FAILED_COMPLIANCE_OF_WITH, $Class.fullName(), this.name(), "reverse hierarchy");
             return false;
-        } else if (this.$Candidate.methods().stream().anyMatch(not(m -> hasCompliantMethod($Class, m)))) {
+        } else if (this.$Candidate.methods().stream().filter(JDefinedClassBasedInterfaceCandidate::isMandatory).anyMatch(not(m -> hasCompliantMethod($Class, m)))) {
             LOG.debug(FAILED_COMPLIANCE_OF_WITH, $Class.fullName(), this.name(), "at least one method mismatches");
             return false;
         } else {
@@ -83,6 +85,18 @@ implements InterfaceCandidate {
             LOG.debug(SUCCEEDED_COMPLIANCE_OF_WITH, $Class.fullName(), this.name());
             return true;
         }
+    }
+
+    /**
+     * @param $method
+     *            a method declared by the interface candidate
+     * @return {@code true} iff the method must be implemented by each compliant class, i.e., it is neither {@code static} nor {@code private}
+     * @implNote {@code default} methods cannot be excluded here: the code model knows no {@code default} modifier, so a {@code default} method of an interface
+     *           cannot be distinguished from an abstract one. Thus, such interface candidates are only identified if the generated class (re-)implements the
+     *           {@code default} methods too.
+     */
+    private static final boolean isMandatory(final JMethod $method) {
+        return ($method.mods().getValue() & (STATIC | PRIVATE)) == 0;
     }
 
     private static final boolean hasCompliantMethod(final JDefinedClass $Class, final JMethod method) {

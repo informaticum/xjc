@@ -22,7 +22,8 @@ import de.informaticum.xjc.testing.interfaces.NameSetter;
  * Functional tests of the {@link AutoInterfacesPlugin} with interface candidates given by {@code -autointerfaces-candidates} (resolved as runtime classes, see
  * {@link de.informaticum.xjc.impl.ClassBasedInterfaceCandidate}).
  * <p>
- * The tests named {@code draft_*} prove known flaws of the draft. They are green as long as the flaw exists. When fixing them, they must be rewritten to prove the fix.
+ * The tests named {@code draft_*} concern known flaws of the draft. The ones proving the fix are named after the fixed behaviour; the remaining ones prove a flaw
+ * still existing (green as long as the flaw exists) and must be rewritten to prove the fix.
  */
 public class AutoInterfacesPluginTest {
 
@@ -146,15 +147,17 @@ public class AutoInterfacesPluginTest {
     }
 
     @Test
-    public void draft_staticMethodIsConsideredMandatory() {
+    public void draft_staticMethodIsNotMandatory() {
         final var result = runSmoke(HasNameAndStaticFactory.class.getName());
-        assertThat(interfacesOf(result, PERSON)).isEmpty();
+        assertThat(interfacesOf(result, PERSON)).containsExactly(HasNameAndStaticFactory.class.getName());
+        assertCompiles(result);
     }
 
     @Test
-    public void draft_defaultMethodIsConsideredMandatory() {
+    public void draft_defaultMethodIsNotMandatory() {
         final var result = runSmoke(HasNameAndDefaultGreeting.class.getName());
-        assertThat(interfacesOf(result, PERSON)).isEmpty();
+        assertThat(interfacesOf(result, PERSON)).containsExactly(HasNameAndDefaultGreeting.class.getName());
+        assertCompiles(result);
     }
 
     @Test
