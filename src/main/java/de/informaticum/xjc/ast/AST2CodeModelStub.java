@@ -42,7 +42,16 @@ import org.slf4j.Logger;
  *
  * @implNote This visitor does not support {@code code-model record} types, because this is missing in the {@linkplain ClassType current code-model API}. As an
  *           {@linkplain AST2CodeModelSkeleton#visit(RecordDeclaration, JClassContainer) intermediate solution}, AST {@code record}s causes the creation of an according
- *           {@linkplain ClassType#CLASS code-model class}.
+ *           {@linkplain ClassType#CLASS code-model class}. * @implNote The stubs provide type information only (type parameters, super types, constructor and method signatures). The following Java elements are deliberately
+ *           not considered:
+ *           <ul>
+ *           <li>bodies of methods, constructors, and initialiser blocks; thus, also all types that only occur within bodies (e.g., union types of {@code catch} clauses,
+ *           {@code var} types of local variables, lambda expressions)</li>
+ *           <li>module declarations ({@code module-info.java}), because they declare no types</li>
+ *           <li>the modifiers {@code strictfp}, {@code transitive}, {@code sealed}, and {@code non-sealed} (see {@link AST2CodeModelUtil#correspondingModifier(com.github.javaparser.ast.Modifier)})</li>
+ *           </ul>
+ *           Not yet considered (but intended): fields, enum constants, and the elements of annotation types; and the {@code default} modifier of interface methods, which the
+ *           code-model cannot represent.
  */
 public final class AST2CodeModelStub
 extends VoidVisitorAdapter<JClassContainer>
