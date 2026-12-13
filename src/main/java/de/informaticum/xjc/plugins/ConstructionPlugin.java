@@ -108,6 +108,8 @@ import static de.informaticum.xjc.util.CodeRetrofit.COPY_JAVADOC;
 import static de.informaticum.xjc.util.CodeRetrofit.javadocSection;
 import static de.informaticum.xjc.util.CodeRetrofit.relayParamDoc;
 import static de.informaticum.xjc.util.CodeRetrofit.relayThrows;
+import static de.informaticum.xjc.util.Lenience.LENIENT;
+import static de.informaticum.xjc.util.Lenience.LENIENT_BREAKPOINT_MESSAGE;
 import static de.informaticum.xjc.util.OutlineAnalysis.filter;
 import static de.informaticum.xjc.util.OutlineAnalysis.fullNameOf;
 import static de.informaticum.xjc.util.OutlineAnalysis.generatedPropertiesOf;
@@ -163,6 +165,7 @@ extends AssignmentPlugin {
     private static final String SKIP_HIDING_OF_SIMILAR = "Skip hiding of {} constructor for [{}] because it is similar to the {} constructor.";
     private static final String ABORT_HIDING_OF = "Abort hiding of {} constructor for [{}] because {}.";
     private static final String BECAUSE_NO_ALTERNATIVE_EXISTS = "there is no alternative to create an instance";
+    private static final String UNEXPECTED_BUILDER_WITHOUT_CONSTRUCTOR = "Unexpectedly, there is a builder but no other constructor (with parameters) for class [{}].";
     private static final String ADD_INTERFACE = "Add [{}] interface extension for [{}].";
     private static final String SKIP_INTERFACE = "Skip [{}] interface extension for [{}] because interface is already implemented.";
     private static final String GENERATE_NESTED_BUILDER = "Generate nested builder class for [{}].";
@@ -399,14 +402,22 @@ extends AssignmentPlugin {
         } else {
             LOG.info(HIDE_CONSTRUCTOR, defoult, fullNameOf(clazz));
             this.appendGeneratedAnnotation(enclosingClass($defCtor), $defCtor, PROTECTED_CONSTRUCTOR_COMMENT.format(ConstructionPlugin.class.getName()));
-            if (anyOtherConstructorExists && $Builder.isPresent()) {
-                javadocSection($defCtor).append(PROTECTED_CONSTRUCTOR_IMPLNOTE.text()).append(ALTERNATIVE_INSTANTIATION.format(javadocNameOf($Builder.get())));
-            } else if (anyOtherConstructorExists) {
-                javadocSection($defCtor).append(PROTECTED_CONSTRUCTOR_IMPLNOTE.text()).append(ALTERNATIVE_CONSTRUCTORS.text());
-            } else if ($Builder.isPresent()) {
-                javadocSection($defCtor).append(PROTECTED_CONSTRUCTOR_IMPLNOTE.text()).append(ALTERNATIVE_BUILDER.format(javadocNameOf($Builder.get())));
+            if (anyOtherConstructorExists) {
+                if ($Builder.isPresent()) {
+                    javadocSection($defCtor).append(PROTECTED_CONSTRUCTOR_IMPLNOTE.text()).append(ALTERNATIVE_INSTANTIATION.format(javadocNameOf($Builder.get())));
+                } else {
+                    javadocSection($defCtor).append(PROTECTED_CONSTRUCTOR_IMPLNOTE.text()).append(ALTERNATIVE_CONSTRUCTORS.text());
+                }
             } else {
-                javadocSection($defCtor).append(PROTECTED_CONSTRUCTOR_IMPLNOTE.text());
+                // Unreachable:
+                // (a) Without any other constructor and without builder, hiding has been aborted above.
+                // (b) A builder is generated from the all-values constructor only, which either
+                // (b.1) has no parameters, so hiding has been skipped above, or
+                // (b.2) has parameters, so it is itself such "other constructor".
+                LOG.error(UNEXPECTED_BUILDER_WITHOUT_CONSTRUCTOR, fullNameOf(clazz));
+                if (!LENIENT) {
+                    assertThat(anyOtherConstructorExists).withFailMessage(LENIENT_BREAKPOINT_MESSAGE).isTrue();
+                }
             }
             $defCtor.mods().setProtected();
         }
