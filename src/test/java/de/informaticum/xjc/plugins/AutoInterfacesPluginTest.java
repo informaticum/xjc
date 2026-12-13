@@ -10,20 +10,26 @@ import org.junit.Test;
 import com.sun.codemodel.JClass;
 import de.informaticum.xjc.testing.XjcRunner;
 import de.informaticum.xjc.testing.XjcRunner.XjcResult;
+import de.informaticum.xjc.testing.interfaces.GenericMethod;
 import de.informaticum.xjc.testing.interfaces.HasName;
 import de.informaticum.xjc.testing.interfaces.HasNameAndAge;
 import de.informaticum.xjc.testing.interfaces.HasNameAndDefaultGreeting;
 import de.informaticum.xjc.testing.interfaces.HasNameAndStaticFactory;
 import de.informaticum.xjc.testing.interfaces.HasNickname;
+import de.informaticum.xjc.testing.interfaces.HasNicknames;
+import de.informaticum.xjc.testing.interfaces.HasNicknamesOfSuperType;
 import de.informaticum.xjc.testing.interfaces.HasText;
+import de.informaticum.xjc.testing.interfaces.InconsistentGetters;
 import de.informaticum.xjc.testing.interfaces.NameSetter;
+import de.informaticum.xjc.testing.interfaces.NamedSetter;
+import de.informaticum.xjc.testing.interfaces.UnboundMarker;
+import de.informaticum.xjc.testing.interfaces.ValueGetter;
 
 /**
  * Functional tests of the {@link AutoInterfacesPlugin} with interface candidates given by {@code -autointerfaces-candidates} (resolved as runtime classes, see
  * {@link de.informaticum.xjc.impl.ClassBasedInterfaceCandidate}).
  * <p>
- * The tests named {@code draft_*} concern known flaws of the draft. The ones proving the fix are named after the fixed behaviour; the remaining ones prove a flaw
- * still existing (green as long as the flaw exists) and must be rewritten to prove the fix.
+ * The tests named {@code draft_*} prove the fixes of the flaws of the draft.
  */
 public class AutoInterfacesPluginTest {
 
@@ -165,16 +171,39 @@ public class AutoInterfacesPluginTest {
     }
 
     @Test
-    public void draft_typeVariableIsErasedToObject() {
-        // Person#setName(String) complies with NameSetter<String>#setName(T), but the candidate only looks for setName(Object)
+    public void draft_typeParameterIsBoundByParameterType() {
         final var result = runSmoke(NameSetter.class.getName());
+        assertThat(interfacesOf(result, PERSON)).containsExactly(NameSetter.class.getName() + "<java.lang.String>");
+        assertThat(result.source("smoke/Person.java")).contains("implements NameSetter<String>");
+        assertCompiles(result);
+    }
+
+    @Test
+    public void draft_typeParameterIsBoundByReturnType() {
+        final var result = runSmoke(ValueGetter.class.getName());
+        assertThat(interfacesOf(result, PERSON)).containsExactly(ValueGetter.class.getName() + "<java.lang.String>");
+        assertCompiles(result);
+    }
+
+    @Test
+    public void draft_parameterisedReturnTypeComplies() {
+        final var result = runSmoke(HasNickname.class.getName() + "," + HasNicknames.class.getName());
+        assertThat(interfacesOf(result, PERSON)).containsExactlyInAnyOrder(HasNickname.class.getName(), HasNicknames.class.getName());
+        assertCompiles(result);
+    }
+
+    @Test
+    public void draft_undecidableTypeArgumentsAreNotComplied() {
+        final var result = runSmoke(UnboundMarker.class.getName() + "," + InconsistentGetters.class.getName());
+        assertThat(result.isSuccessful()).isTrue();
         assertThat(interfacesOf(result, PERSON)).isEmpty();
     }
 
     @Test
-    public void draft_parameterisedReturnTypeIsNotAssignableFromRawType() {
-        // Person#getNickname() returns List<String>, exactly as HasNickname#getNickname() does
-        final var result = runSmoke(HasNickname.class.getName());
+    public void draft_unsupportedSignaturesAreNotComplied() {
+        // methods with own type parameters, parameterised super interfaces, and lower bounded wildcards are not supported (yet)
+        final var result = runSmoke(GenericMethod.class.getName() + "," + NamedSetter.class.getName() + "," + HasNicknamesOfSuperType.class.getName());
+        assertThat(result.isSuccessful()).isTrue();
         assertThat(interfacesOf(result, PERSON)).isEmpty();
     }
 

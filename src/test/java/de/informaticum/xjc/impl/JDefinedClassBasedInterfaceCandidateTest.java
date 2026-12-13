@@ -169,4 +169,36 @@ public class JDefinedClassBasedInterfaceCandidateTest {
         assertThat(new JDefinedClassBasedInterfaceCandidate($HasNameThrowing).isCompliedBy($Thrower)).isTrue();
     }
 
+    @Test
+    public void draft_genericInterfaceIsAddedWithTypeArguments()
+    throws Exception {
+        final var $NameSetter = this.anInterface("NameSetter");
+        final var $T = $NameSetter.generify("T");
+        $NameSetter.method(PUBLIC, void.class, "setName").param($T, "value");
+        this.$Person.method(PUBLIC, void.class, "setName").param(String.class, "name");
+        final var candidate = new JDefinedClassBasedInterfaceCandidate($NameSetter);
+        assertThat(candidate.isCompliedBy(this.$Person)).isTrue();
+        candidate.addInterfaceInto(this.$Person);
+        assertThat(this.$Person._implements()).toIterable().extracting(i -> i.fullName()).containsExactly("test.NameSetter<java.lang.String>");
+        assertThat(candidate.isCompliedBy(this.$Person)).as("already implemented").isTrue();
+    }
+
+    @Test
+    public void draft_unsupportedSignaturesAreNotComplied()
+    throws Exception {
+        final var $GenericMethod = this.anInterface("GenericMethod");
+        final var $getName = $GenericMethod.method(PUBLIC, String.class, "getName");
+        $getName.generify("F");
+        assertThat(new JDefinedClassBasedInterfaceCandidate($GenericMethod).isCompliedBy(this.$Person)).isFalse();
+        final var $Getter = this.anInterface("Getter");
+        final var $T = $Getter.generify("T");
+        $Getter.method(PUBLIC, $T, "getName");
+        final var $NamedGetter = this.anInterface("NamedGetter");
+        final var $U = $NamedGetter.generify("U");
+        $NamedGetter._implements($Getter.narrow($U));
+        $NamedGetter.method(PUBLIC, $U, "getName");
+        assertThat(new JDefinedClassBasedInterfaceCandidate($Getter).isCompliedBy(this.$Person)).isTrue();
+        assertThat(new JDefinedClassBasedInterfaceCandidate($NamedGetter).isCompliedBy(this.$Person)).as("parameterised super interface").isFalse();
+    }
+
 }
