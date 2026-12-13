@@ -142,8 +142,6 @@ public class AutoInterfacesPluginTest {
 
     @Test
     public void draft_withoutCandidatesNothingIsAddedButAWarningIsReported() {
-        // besides the general warning on a plug-in without any of its own options, the plug-in only logs NO_SERVICE (a misleading text, referring to the unfinished
-        // service-loader approach) for each class
         final var result = XjcRunner.forSchema(SMOKE).args("-p", "smoke", "-informaticum-xjc-autointerfaces").run();
         assertThat(result.isSuccessful()).isTrue();
         assertThat(result.warnings()).extracting(Throwable::getMessage)
