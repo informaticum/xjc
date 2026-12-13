@@ -2,8 +2,12 @@ package de.informaticum.xjc.plugins;
 
 import static java.util.stream.Collectors.toList;
 import static org.assertj.core.api.Assertions.assertThat;
+import java.io.IOException;
+import java.nio.file.Files;
 import java.util.Arrays;
+import org.junit.Rule;
 import org.junit.Test;
+import org.junit.rules.TemporaryFolder;
 import com.sun.codemodel.ClassType;
 import com.sun.codemodel.JClass;
 import com.sun.codemodel.JDefinedClass;
@@ -19,6 +23,9 @@ import de.informaticum.xjc.util.CodeModelAnalysis;
  * {@code src/test/include-sources/} (not compiled, available as source files only) must become hidden, fully-stubbed code-model classes.
  */
 public class IncludeSourcesPluginTest {
+
+    @Rule
+    public final TemporaryFolder folder = new TemporaryFolder();
 
     private static final String SOURCES_FOLDER = "src/test/include-sources";
 
@@ -100,6 +107,23 @@ public class IncludeSourcesPluginTest {
         final var result = XjcRunner.forSchema("/xsd/smoke.xsd").args("-informaticum-xjc-sources").run();
         assertThat(result.isSuccessful()).isTrue();
         assertThat(result.codeModel()._getClass("catalogue.sources.Identifiable")).isNull();
+    }
+
+    @Test
+    public void testUnparsableSourceIsReportedAsWarning()
+    throws IOException {
+        final var root = this.folder.getRoot().toPath();
+        final var pkg = Files.createDirectories(root.resolve("catalogue/sources"));
+        Files.writeString(pkg.resolve("Valid.java"), "package catalogue.sources; public interface Valid {}");
+        final var broken = Files.writeString(pkg.resolve("Broken.java"), "package catalogue.sources; this is no Java");
+        final var result = runWithSources(root.toString());
+        // the run goes on, the valid source is included ...
+        assertThat(result.isSuccessful()).isTrue();
+        assertThat(result.codeModel()._getClass("catalogue.sources.Valid")).isNotNull();
+        // ... and the unparsable source is reported exactly once as warning
+        assertThat(result.warnings()).hasSize(1);
+        assertThat(result.warnings().get(0).getSystemId()).isEqualTo(broken.toUri().toString());
+        assertThat(result.warnings().get(0).getMessage()).contains("Broken.java", "cannot be parsed");
     }
 
     @Test

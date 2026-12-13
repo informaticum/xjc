@@ -1,6 +1,7 @@
 package de.informaticum.xjc.ast;
 
 import static java.nio.file.FileVisitResult.CONTINUE;
+import static java.util.Collections.unmodifiableMap;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.slf4j.LoggerFactory.getLogger;
 import java.io.IOException;
@@ -8,6 +9,8 @@ import java.nio.file.FileVisitResult;
 import java.nio.file.FileVisitor;
 import java.nio.file.Path;
 import java.nio.file.attribute.BasicFileAttributes;
+import java.util.LinkedHashMap;
+import java.util.Map;
 import java.util.function.Consumer;
 import com.github.javaparser.JavaParser;
 import com.github.javaparser.ParseProblemException;
@@ -49,6 +52,8 @@ implements FileVisitor<Path> {
     private final JavaParser parser;
 
     private final Consumer<? super CompilationUnit> action;
+
+    private final Map<Path, String> failures = new LinkedHashMap<>();
 
     /**
      * @implNote Delegates to {@link #AstWorker(JavaParser, Consumer)} by creating a new default {@link JavaParser} instance without any further configuration.
@@ -130,6 +135,14 @@ implements FileVisitor<Path> {
     }
 
     /**
+     * @return the Java source files that could not be parsed (e.g., because of syntax errors or language features beyond the parser's language level), each with the
+     *         according problem description, in order of their visit
+     */
+    public final Map<Path, String> getFailures() {
+        return unmodifiableMap(this.failures);
+    }
+
+    /**
      * @return always {@link FileVisitResult#CONTINUE}
      */
     @Override
@@ -168,9 +181,11 @@ implements FileVisitor<Path> {
                     compilation.getResult().ifPresent(ast -> this.action.accept(ast));
                 } else {
                     LOG.error("Failed to parse Java source file [{}] because of {}", file, compilation.getProblems());
+                    this.failures.put(file, compilation.getProblems().toString());
                 }
             } catch (final IOException | ParseProblemException any) {
                 LOG.error("Failed to parse Java source file [{}]", file, any);
+                this.failures.put(file, String.valueOf(any));
             }
         } else {
             LOG.trace("Skip file [{}]", file);

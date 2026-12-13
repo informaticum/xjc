@@ -3,6 +3,7 @@ package de.informaticum.xjc.plugins;
 import static de.informaticum.xjc.ast.AstWorker.ALL_AVAILABLE_RUNTIME_CLASSES;
 import static de.informaticum.xjc.plugins.i18n.IncludeSourcesPluginMessages.OPTION_DESCRIPTION;
 import static de.informaticum.xjc.plugins.i18n.IncludeSourcesPluginMessages.SOURCES_ROOT_FOLDER_DESCRIPTION;
+import static java.lang.String.format;
 import static java.nio.file.Files.walkFileTree;
 import static java.util.Arrays.asList;
 import static org.assertj.core.api.Assertions.assertThat;
@@ -21,6 +22,7 @@ import de.informaticum.xjc.ast.AST2CodeModelUnmarker;
 import de.informaticum.xjc.ast.AstWorker;
 import org.slf4j.Logger;
 import org.xml.sax.SAXException;
+import org.xml.sax.SAXParseException;
 
 public final class IncludeSourcesPlugin
 extends BasePlugin {
@@ -34,6 +36,7 @@ extends BasePlugin {
     private static final String CREATE_AST2CM_SKELETONS = "Define a skeletal code-model class for each parsed type.";
     private static final String CREATE_AST2CM_STUBS = "Amend stub components into each skeletal code-model class.";
     private static final String UNMARK_AST2CM_STUBS = "Unmark each skeletal code-model class.";
+    private static final String UNPARSABLE_SOURCE = "Java source file [%s] cannot be parsed and is ignored: %s";
 
     private static final String OPTION_NAME = "informaticum-xjc-sources";
     private static final CommandLineArgument SOURCES_ROOT_FOLDER = new CommandLineArgument("sources-folder", SOURCES_ROOT_FOLDER_DESCRIPTION.format("path"), "path");
@@ -50,7 +53,7 @@ extends BasePlugin {
 
     @Override
     protected final boolean prepareRun()
-    throws IOException {
+    throws IOException, SAXException {
         if (SOURCES_ROOT_FOLDER.isActivated()) {
             final var sourcesDirectory = Path.of(SOURCES_ROOT_FOLDER.getParameterValues().get(0));
             if (!sourcesDirectory.toFile().exists()) {
@@ -73,11 +76,16 @@ extends BasePlugin {
     }
 
     private final void createSkeletons(final Path sourcesDirectory)
-    throws IOException {
+    throws IOException, SAXException {
         LOG.debug(CREATE_AST2CM_SKELETONS);
         final var ast2skeleton = new AST2CodeModelSkeleton();
         final var skeletonWorker = new AstWorker(cu -> ast2skeleton.visit(cu, this.codeModel().rootPackage()));
         walkFileTree(sourcesDirectory, skeletonWorker);
+        // report each unparsable source file once (all further passes skip the same files)
+        for (final var failure : skeletonWorker.getFailures().entrySet()) {
+            final var file = failure.getKey();
+            this.errorHandler().warning(new SAXParseException(format(UNPARSABLE_SOURCE, file, failure.getValue()), null, file.toUri().toString(), -1, -1));
+        }
     }
 
     private final void createStubs(final Path sourcesDirectory)
