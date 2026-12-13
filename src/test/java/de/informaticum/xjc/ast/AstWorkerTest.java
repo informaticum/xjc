@@ -53,6 +53,8 @@ public class AstWorkerTest {
         // file vanished after scanning
         assertThat(worker.visitFile(root.resolve("Vanished.java"), attributes)).isEqualTo(CONTINUE);
         assertThat(parsed).isEmpty();
+        // both failures are recorded (for reporting by the plug-in)
+        assertThat(worker.getFailures()).containsOnlyKeys(broken, root.resolve("Vanished.java"));
     }
 
     @Test
