@@ -59,7 +59,7 @@ public class AST2CodeModelParameterTypesTest {
             {"InterfaceConsumesImportedText", DEFINED, DEFINED, P + "custom.Text"}, //
             {"unresolvable.ConsumesMissingFQText", DIRECT, DIRECT, P + "missing.Text"}, //
             {"unresolvable.ConsumesMissingImportedText", DIRECT, DIRECT, P + "missing.Text"}, //
-            {"unresolvable.ConsumesUnimportedText", DIRECT, DIRECT, "Text"}, // known flaw, see UnimportedSimpleNameTest
+            {"unresolvable.ConsumesUnimportedText", DIRECT, DIRECT, P + "unresolvable.Text"}, //
             {"unresolvable.EnumConsumesMissingImportedText", DIRECT, DIRECT, P + "missing.Text"}, //
             {"unresolvable.InterfaceConsumesMissingImportedText", DIRECT, DIRECT, P + "missing.Text"}, //
         });

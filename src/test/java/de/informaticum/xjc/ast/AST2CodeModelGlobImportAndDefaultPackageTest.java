@@ -16,8 +16,8 @@ import org.junit.Test;
  * Tests the resolution of type names by on-demand ({@code .*}) imports ({@code de.informaticum.xjc.ast.glob.UseGlobImport}) and within the unnamed package
  * ({@code TypeInDefaultPackage}).
  * <p>
- * Within the unnamed package, an unresolvable simple type name is correctly mapped onto the unnamed package; a fix must retain this. An unresolvable type name of an
- * on-demand import of a named package is covered by {@link UnimportedSimpleNameTest}.
+ * Within the unnamed package, an unresolvable simple type name is correctly mapped onto the unnamed package, i.e., the fix retains the simple name there. An
+ * unresolvable type name of an on-demand import of a named package is covered by {@link UnresolvableSimpleNameTest}.
  */
 public class AST2CodeModelGlobImportAndDefaultPackageTest {
 
