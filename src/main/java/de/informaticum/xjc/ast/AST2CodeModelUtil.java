@@ -86,12 +86,20 @@ public enum AST2CodeModelUtil {
             case VOLATILE:
                 return JMod.VOLATILE;
             case DEFAULT:
-                // TODO: Return "default" modifier
-            case TRANSITIVE:
-                // TODO: Return "transitive" modifier
+                // Not representable: The code-model has no "default" modifier. Thus, a default method of an interface currently cannot be distinguished from an abstract one.
+                return JMod.NONE;
             case STRICTFP:
-                // TODO: Return "strictfp" modifier
+                // Deliberately ignored: "strictfp" has no effect since Java 17 (all floating-point operations are strict), and the code-model has no such modifier.
+                return JMod.NONE;
+            case TRANSITIVE:
+                // Deliberately ignored: "transitive" only occurs in module declarations ("requires transitive ..." in module-info.java), never at types or members.
+                return JMod.NONE;
+            case SEALED:
+            case NON_SEALED:
+                // Deliberately ignored: The code-model has no such modifiers, and the permitted subtypes are irrelevant for the type information provided by the stubs.
+                return JMod.NONE;
             default:
+                // any keyword unknown to this mapping (e.g., of a future Java version)
                 return JMod.NONE;
         }
     }
