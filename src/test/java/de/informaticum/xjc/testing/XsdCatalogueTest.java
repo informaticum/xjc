@@ -1,8 +1,8 @@
 package de.informaticum.xjc.testing;
 
 import static org.assertj.core.api.Assertions.assertThat;
-import org.junit.Test;
 import de.informaticum.xjc.testing.XjcRunner.XjcResult;
+import org.junit.Test;
 
 /**
  * Guards the XSD catalogue (see {@code src/test/resources/xsd/}) used by the plug-in tests: Each schema must be processed by plain XJC (i.e., without any informaticum's

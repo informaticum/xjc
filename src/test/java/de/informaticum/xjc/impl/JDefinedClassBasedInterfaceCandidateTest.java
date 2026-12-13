@@ -9,10 +9,10 @@ import static org.assertj.core.api.Assertions.assertThatIllegalArgumentException
 import java.io.FileNotFoundException;
 import java.io.IOException;
 import java.time.LocalDate;
-import org.junit.Before;
-import org.junit.Test;
 import com.sun.codemodel.JCodeModel;
 import com.sun.codemodel.JDefinedClass;
+import org.junit.Before;
+import org.junit.Test;
 
 /**
  * Tests of {@link JDefinedClassBasedInterfaceCandidate}, i.e., of interface candidates defined in the code model (such as the hidden classes created by the

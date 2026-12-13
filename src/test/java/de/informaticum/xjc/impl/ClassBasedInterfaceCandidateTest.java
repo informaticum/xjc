@@ -4,12 +4,12 @@ import static com.sun.codemodel.JMod.PUBLIC;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatIllegalArgumentException;
 import java.io.FileNotFoundException;
-import org.junit.Test;
 import com.sun.codemodel.JCodeModel;
 import de.informaticum.xjc.testing.interfaces.HasName;
 import de.informaticum.xjc.testing.interfaces.HasNameAndAge;
 import de.informaticum.xjc.testing.interfaces.HasNameThrowingIOException;
 import de.informaticum.xjc.testing.interfaces.NamesGetter;
+import org.junit.Test;
 
 /**
  * Unit tests of {@link ClassBasedInterfaceCandidate}; the functional tests are part of {@link de.informaticum.xjc.plugins.AutoInterfacesPluginTest}.

@@ -1,8 +1,8 @@
 package de.informaticum.xjc.plugins;
 
 import static org.assertj.core.api.Assertions.assertThat;
-import org.junit.Test;
 import de.informaticum.xjc.testing.XjcRunner;
+import org.junit.Test;
 
 /**
  * Proof of a known flaw: {@code PropertyPlugin#generateCollectionSetters(ClassOutline)} uses {@code return} instead of {@code continue} if a setter of a collection field already

@@ -6,7 +6,6 @@ import java.io.IOException;
 import java.io.UncheckedIOException;
 import java.util.ArrayList;
 import java.util.List;
-import org.junit.Test;
 import com.sun.codemodel.JClass;
 import de.informaticum.xjc.testing.XjcRunner;
 import de.informaticum.xjc.testing.XjcRunner.XjcResult;
@@ -24,6 +23,7 @@ import de.informaticum.xjc.testing.interfaces.NameSetter;
 import de.informaticum.xjc.testing.interfaces.NamedSetter;
 import de.informaticum.xjc.testing.interfaces.UnboundMarker;
 import de.informaticum.xjc.testing.interfaces.ValueGetter;
+import org.junit.Test;
 
 /**
  * Functional tests of the {@link AutoInterfacesPlugin} with interface candidates given by {@code -autointerfaces-candidates} (resolved as runtime classes, see

@@ -25,9 +25,6 @@ import java.util.stream.Stream;
 import javax.tools.DiagnosticCollector;
 import javax.tools.JavaFileObject;
 import javax.tools.ToolProvider;
-import org.xml.sax.InputSource;
-import org.xml.sax.SAXException;
-import org.xml.sax.SAXParseException;
 import com.sun.codemodel.CodeWriter;
 import com.sun.codemodel.JCodeModel;
 import com.sun.codemodel.JPackage;
@@ -42,6 +39,9 @@ import de.informaticum.xjc.api.BasePlugin;
 import de.informaticum.xjc.api.CommandLineArgument;
 import de.informaticum.xjc.api.PluginWithXjcOptions;
 import de.informaticum.xjc.api.XjcOption;
+import org.xml.sax.InputSource;
+import org.xml.sax.SAXException;
+import org.xml.sax.SAXParseException;
 
 /**
  * Test helper that runs XJC in-process against an XML schema (from the test classpath) with arbitrary XJC arguments, including the informaticum's plug-ins (found via

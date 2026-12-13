@@ -4,11 +4,11 @@ import static com.sun.codemodel.ClassType.INTERFACE;
 import static com.sun.codemodel.JMod.PUBLIC;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatIllegalArgumentException;
-import org.junit.Test;
 import com.sun.codemodel.JCodeModel;
 import de.informaticum.xjc.impl.ClassBasedInterfaceCandidate;
 import de.informaticum.xjc.impl.JDefinedClassBasedInterfaceCandidate;
 import de.informaticum.xjc.testing.interfaces.HasName;
+import org.junit.Test;
 
 public class InterfaceCandidateTest {
 

@@ -5,10 +5,10 @@ import static org.assertj.core.api.Assertions.assertThat;
 import java.util.AbstractMap.SimpleImmutableEntry;
 import java.util.List;
 import java.util.Map.Entry;
-import org.junit.Test;
-import org.xml.sax.ErrorHandler;
 import com.sun.tools.xjc.Options;
 import com.sun.tools.xjc.outline.Outline;
+import org.junit.Test;
+import org.xml.sax.ErrorHandler;
 
 public class PluginWithXjcOptionsTest {
 

@@ -4,8 +4,8 @@ import static de.informaticum.xjc.testing.GeneratedCode.call;
 import static org.assertj.core.api.Assertions.assertThat;
 import java.util.ArrayList;
 import java.util.List;
-import org.junit.Test;
 import de.informaticum.xjc.testing.GeneratedCode;
+import org.junit.Test;
 
 /**
  * Proof of a known flaw: With {@code -general-defensive-copies} alone, assignments of collections create a copy ({@code new ArrayList<>(value)}). In combination with

@@ -12,13 +12,13 @@ import static org.assertj.core.api.Assertions.assertThatExceptionOfType;
 import java.io.IOException;
 import java.util.List;
 import java.util.Optional;
-import org.junit.Before;
-import org.junit.Test;
 import com.sun.codemodel.JClassAlreadyExistsException;
 import com.sun.codemodel.JCodeModel;
 import com.sun.codemodel.JDefinedClass;
 import com.sun.codemodel.JMethod;
 import com.sun.codemodel.JVar;
+import org.junit.Before;
+import org.junit.Test;
 
 /**
  * Tests the lookup and analysis methods of {@link CodeModelAnalysis} for constructors, methods, type variables, modifiers, thrown exceptions, and Javadoc (partly based on

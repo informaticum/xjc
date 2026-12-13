@@ -4,12 +4,12 @@ import static com.sun.codemodel.JMod.PUBLIC;
 import static java.lang.String.format;
 import static org.assertj.core.api.Assertions.assertThat;
 import java.io.IOException;
-import org.junit.Before;
-import org.junit.Test;
 import com.sun.codemodel.JClassAlreadyExistsException;
 import com.sun.codemodel.JCodeModel;
 import com.sun.codemodel.JDefinedClass;
 import com.sun.codemodel.JMethod;
+import org.junit.Before;
+import org.junit.Test;
 
 /**
  * Tests {@link CodeRetrofit}: Javadoc helpers, body erasure, relaying of thrown exceptions and parameter Javadoc, and copying of annotations (partly based on reflective access

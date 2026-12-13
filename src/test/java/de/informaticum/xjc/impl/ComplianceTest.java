@@ -13,12 +13,12 @@ import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.List;
-import org.junit.Before;
-import org.junit.Test;
 import com.sun.codemodel.JCodeModel;
 import com.sun.codemodel.JDefinedClass;
 import de.informaticum.xjc.impl.Compliance.Signature;
 import de.informaticum.xjc.testing.interfaces.NamedBase;
+import org.junit.Before;
+import org.junit.Test;
 
 public class ComplianceTest {
 

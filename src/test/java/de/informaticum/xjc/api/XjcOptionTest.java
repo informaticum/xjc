@@ -4,14 +4,14 @@ import static org.assertj.core.api.Assertions.assertThat;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
-import org.junit.BeforeClass;
-import org.junit.Test;
 import com.sun.codemodel.JCodeModel;
 import com.sun.codemodel.JType;
 import com.sun.tools.xjc.Options;
 import com.sun.tools.xjc.outline.ClassOutline;
 import com.sun.tools.xjc.outline.PackageOutline;
 import de.informaticum.xjc.testing.XjcRunner;
+import org.junit.BeforeClass;
+import org.junit.Test;
 
 /**
  * Tests all variants of {@link XjcOption#doOnActivation(Runnable)} for both an activated and a deactivated option.

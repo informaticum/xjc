@@ -4,12 +4,12 @@ import static java.util.stream.Collectors.toMap;
 import static org.assertj.core.api.Assertions.assertThat;
 import java.util.Map;
 import java.util.function.Function;
-import org.junit.BeforeClass;
-import org.junit.Test;
 import com.sun.tools.xjc.outline.ClassOutline;
 import com.sun.tools.xjc.outline.FieldOutline;
 import com.sun.tools.xjc.outline.Outline;
 import de.informaticum.xjc.testing.XjcRunner;
+import org.junit.BeforeClass;
+import org.junit.Test;
 
 /**
  * Tests {@link OutlineAnalysis} on real outlines of the XSD catalogue: name guessing, required/optional analysis, default values, property/getter/setter lookup.

@@ -3,10 +3,10 @@ package de.informaticum.xjc.util;
 import static org.assertj.core.api.Assertions.assertThat;
 import java.util.ArrayList;
 import java.util.List;
-import org.junit.BeforeClass;
-import org.junit.Test;
 import com.sun.tools.xjc.outline.Outline;
 import de.informaticum.xjc.testing.XjcRunner;
+import org.junit.BeforeClass;
+import org.junit.Test;
 
 /**
  * Tests {@link JClassComparator}, {@link CustomizableOutlineComparator}, and {@link PackageOutlineComparator}, which define the processing order of {@code BasePlugin#run()}.

@@ -2,8 +2,8 @@ package de.informaticum.xjc.plugins;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatExceptionOfType;
-import org.junit.Test;
 import de.informaticum.xjc.testing.XjcRunner;
+import org.junit.Test;
 
 /**
  * Proof of a known flaw: With {@code -mark-generated}, the informaticum's plug-ins annotate their generated code with the legacy {@code javax.annotation.Generated}, whereas XJC

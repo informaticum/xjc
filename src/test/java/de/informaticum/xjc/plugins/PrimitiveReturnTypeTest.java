@@ -4,11 +4,11 @@ import static com.sun.codemodel.ClassType.INTERFACE;
 import static com.sun.codemodel.JMod.PUBLIC;
 import static de.informaticum.xjc.plugins.AutoInterfacesPluginTest.interfacesOf;
 import static org.assertj.core.api.Assertions.assertThat;
-import org.junit.Test;
 import com.sun.codemodel.JCodeModel;
 import de.informaticum.xjc.api.InterfaceCandidate;
 import de.informaticum.xjc.testing.XjcRunner;
 import de.informaticum.xjc.testing.interfaces.HasAgeAsNumber;
+import org.junit.Test;
 
 /**
  * Proof of the fix of a known flaw: The interface candidates of the {@link AutoInterfacesPlugin} compared return types after boxing them. Thus, a primitive return type (e.g.,

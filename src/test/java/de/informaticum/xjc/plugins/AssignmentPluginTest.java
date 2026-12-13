@@ -8,15 +8,15 @@ import static org.assertj.core.api.Assertions.assertThat;
 import java.util.AbstractMap.SimpleImmutableEntry;
 import java.util.Map.Entry;
 import java.util.Optional;
-import org.junit.BeforeClass;
-import org.junit.Test;
 import com.sun.codemodel.JExpression;
 import com.sun.codemodel.JFieldVar;
 import com.sun.codemodel.JMethod;
 import com.sun.tools.xjc.outline.ClassOutline;
 import com.sun.tools.xjc.outline.FieldOutline;
-import de.informaticum.xjc.util.OutlineAnalysis;
 import de.informaticum.xjc.testing.XjcRunner;
+import de.informaticum.xjc.util.OutlineAnalysis;
+import org.junit.BeforeClass;
+import org.junit.Test;
 
 /**
  * Tests the assignment logic of {@link AssignmentPlugin} directly, incl. the cases the informaticum's plug-ins currently never use (i.e., assigning a {@code null} literal).

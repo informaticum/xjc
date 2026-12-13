@@ -1,10 +1,9 @@
 package de.informaticum.xjc.impl;
 
-import static com.sun.codemodel.JMod.PUBLIC;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatIllegalArgumentException;
-import org.junit.Test;
 import com.sun.codemodel.JCodeModel;
+import org.junit.Test;
 
 public class NoopInterfaceCandidateTest {
 

@@ -6,13 +6,13 @@ import static de.informaticum.xjc.plugins.AutoInterfacesPluginTest.interfacesOf;
 import static org.assertj.core.api.Assertions.assertThat;
 import java.io.IOException;
 import java.io.UncheckedIOException;
-import org.junit.Test;
 import com.sun.codemodel.JCodeModel;
 import de.informaticum.xjc.api.InterfaceCandidate;
 import de.informaticum.xjc.testing.XjcRunner;
 import de.informaticum.xjc.testing.XjcRunner.XjcResult;
 import de.informaticum.xjc.testing.interfaces.HasNameAndCount;
 import de.informaticum.xjc.testing.interfaces.HasNameAndEquals;
+import org.junit.Test;
 
 /**
  * Proof of the fix of a known flaw: The interface candidates of the {@link AutoInterfacesPlugin} only looked for methods declared by the generated class itself. Methods inherited
