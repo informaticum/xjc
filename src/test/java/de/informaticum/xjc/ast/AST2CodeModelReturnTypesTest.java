@@ -39,7 +39,6 @@ public class AST2CodeModelReturnTypesTest {
             {"de.informaticum.xjc.ast.types.arrays.PrimitvesTwoDimensionalArrays", "returnIntArray", "com.sun.codemodel.JArrayClass", "com.sun.codemodel.JPrimitiveType", "int"}, //
             {"de.informaticum.xjc.ast.types.arrays.PrimitvesTwoDimensionalArrays", "returnLongArray", "com.sun.codemodel.JArrayClass", "com.sun.codemodel.JPrimitiveType", "long"}, //
             {"de.informaticum.xjc.ast.types.arrays.PrimitvesTwoDimensionalArrays", "returnShortArray", "com.sun.codemodel.JArrayClass", "com.sun.codemodel.JPrimitiveType", "short"}, //
-// TODO:      {"de.informaticum.xjc.ast.types.generics.CWithTypeParameters", CLASS}, //
             {"de.informaticum.xjc.ast.types.generics.CWithTypeParameters.Nested", "returnSomeI", "com.sun.codemodel.JTypeVar", "com.sun.codemodel.JTypeVar", "I"}, //
             {"de.informaticum.xjc.ast.types.generics.CWithTypeParameters.Nested", "returnSomeN", "com.sun.codemodel.JTypeVar", "com.sun.codemodel.JTypeVar", "N"}, //
             {"de.informaticum.xjc.ast.types.generics.CWithTypeParameters.Nested", "returnSomeX", "com.sun.codemodel.JTypeVar", "com.sun.codemodel.JTypeVar", "X"}, //
