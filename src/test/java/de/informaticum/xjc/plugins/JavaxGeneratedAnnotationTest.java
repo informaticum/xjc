@@ -20,7 +20,7 @@ public class JavaxGeneratedAnnotationTest {
         assertThat(result.isSuccessful()).isTrue();
         assertThat(result.source("catalogue/collections/Item.java")).contains("@jakarta.annotation.Generated(value = \"com.sun.tools.xjc.Driver\"")
                                                                     .contains("@javax.annotation.Generated(value = \"de.informaticum.xjc.plugins.BoilerplatePlugin\"");
-        assertThatExceptionOfType(AssertionError.class).isThrownBy(result::compile).withMessageContaining("[compiler.err.doesnt.exist]")
+        assertThatExceptionOfType(AssertionError.class).isThrownBy(result::compile).withMessageContaining("[compiler.err.cant.resolve.location]")
                                                                                      .withMessageContaining("javax.annotation");
     }
 
