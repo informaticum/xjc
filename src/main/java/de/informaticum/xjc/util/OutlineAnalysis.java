@@ -181,7 +181,7 @@ public enum OutlineAnalysis {
                  * einen deklarierten Default-Value gibt -- aber gleichzeitig keine Java-Repräsentation von diesem
                  * Default-Value. 
                  */
-                LOG.error(MISSING_JAVA_DEFAULT_VALUE, field.parent().getImplClass().fullName(), property.getName(false), $default);
+                LOG.error(MISSING_JAVA_DEFAULT_VALUE, fullNameOf(field.parent()), property.getName(false), $default);
                 if (!LENIENT) {
                     assertThat($default).withFailMessage(LENIENT_BREAKPOINT_MESSAGE).isNotNull();
                 }
@@ -414,14 +414,14 @@ public enum OutlineAnalysis {
             final var name = field.getPropertyInfo().getName(false);
             final var $field = clazz.getImplClass().fields().get(name);
             if ($field == null) {
-                LOG.warn("There is no according Java field in class [{}] for declared outline field [{}].", clazz.getImplClass().fullName(), name);
+                LOG.warn("There is no according Java field in class [{}] for declared outline field [{}].", fullNameOf(clazz), name);
             }
             properties.put(field, $field);
         }
         if ((clazz.getImplClass().fields().size() - properties.size()) != 0) {
             final var $fields = new HashMap<>(clazz.getImplClass().fields());
             $fields.values().removeAll(properties.values());
-            LOG.warn("Java class [{}] contains fields that are not caused by declared outline fields: {}", clazz.getImplClass().fullName(), $fields.keySet());
+            LOG.warn("Java class [{}] contains fields that are not caused by declared outline fields: {}", fullNameOf(clazz), $fields.keySet());
         }
         return properties;
     }
@@ -720,7 +720,7 @@ public enum OutlineAnalysis {
                 ).isTrue();
                 getters.put(field, new SimpleImmutableEntry<>($field, $getter));
             } else {
-                LOG.error("Unexpectedly, there is no getter method [#{}()] for declared field {} of class [{}].", getterName, $field.name(), clazz.getImplClass().fullName());
+                LOG.error("Unexpectedly, there is no getter method [#{}()] for declared field {} of class [{}].", getterName, $field.name(), fullNameOf(clazz));
                 if (!LENIENT) {
                     assertThat($getterLookup).withFailMessage(LENIENT_BREAKPOINT_MESSAGE).isNotEmpty();
                 }
@@ -750,9 +750,9 @@ public enum OutlineAnalysis {
                 assertThat($setter.type()).isEqualByComparingTo(clazz.getImplClass().owner().VOID);
                 setters.put(field, new SimpleImmutableEntry<>($field, $setter));
             } else if (field.getPropertyInfo().isCollection()) {
-                LOG.info("Expectedly, there is no setter method [{}#{}({})] for declared collection field [{}].", clazz.getImplClass().fullName(), setterName, $field.type(), $field.name());
+                LOG.info("Expectedly, there is no setter method [{}#{}({})] for declared collection field [{}].", fullNameOf(clazz), setterName, $field.type(), $field.name());
             } else {
-                LOG.error("Unexpectedly, there is no setter method [{}#{}({})] for declared field [{}].", clazz.getImplClass().fullName(), setterName, $field.type(), $field.name());
+                LOG.error("Unexpectedly, there is no setter method [{}#{}({})] for declared field [{}].", fullNameOf(clazz), setterName, $field.type(), $field.name());
                 if (!LENIENT) {
                     assertThat($setterLookup).withFailMessage(LENIENT_BREAKPOINT_MESSAGE).isNotEmpty();
                 }
