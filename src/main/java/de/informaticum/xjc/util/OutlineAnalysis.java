@@ -436,7 +436,7 @@ public enum OutlineAnalysis {
      *
      * @param clazz
      *            the class to analyse
-     * @return a map of all declared properties (each with its according field-outline and the generated field-variable)
+     * @return a map of all declared properties (each with its according field-outline and the generated field-variable, empty map if {@code clazz} is {@code null})
      */
     public static final LinkedHashMap<FieldOutline, JFieldVar> generatedPropertiesOf(final ClassOutline clazz) {
         final var properties = declaredPropertiesOf(clazz);
@@ -469,7 +469,7 @@ public enum OutlineAnalysis {
      *
      * @param clazz
      *            the class to analyse
-     * @return a map of all declared and all super properties (each with its according field-outline and the generated field-variable)
+     * @return a map of all declared and all super properties (each with its according field-outline and the generated field-variable, empty map if {@code clazz} is {@code null})
      */
     public static final LinkedHashMap<FieldOutline, JFieldVar> superAndGeneratedPropertiesOf(final ClassOutline clazz) {
         final var properties = superAndDeclaredPropertiesOf(clazz);
