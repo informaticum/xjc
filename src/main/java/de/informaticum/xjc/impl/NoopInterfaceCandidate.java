@@ -20,7 +20,7 @@ import org.slf4j.Logger;
 public final class NoopInterfaceCandidate
 implements InterfaceCandidate {
 
-    private static final Logger LOG = getLogger(ClassBasedInterfaceCandidate.class);
+    private static final Logger LOG = getLogger(NoopInterfaceCandidate.class);
     private static final String SKIP_CHECK_COMPLIANCE_OF_WITH = "Skip checking compliance of [{}] with [{}] (because of NOOP mode).";
     private static final String SKIP_ADD_INTERFACE_TO = "Skip adding interface [{}] to [{}] (because of NOOP mode).";
 

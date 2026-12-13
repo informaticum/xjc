@@ -58,14 +58,13 @@ implements InterfaceCandidate {
     public final boolean isCompliedBy(final JDefinedClass $Class) {
         LOG.trace(CHECK_COMPLIANCE_OF_WITH, $Class.fullName(), this.name());
         final var $Candidate = $Class.owner().ref(this.candidate);
+        // Unlike JDefinedClassBasedInterfaceCandidate, there is no check for a reverse hierarchy here: a runtime class never is a sub-type of a class defined in the code
+        // model, i.e., $Class.isAssignableFrom($Candidate) is always false.
         if ($Candidate.isAssignableFrom($Class)) {
             LOG.debug(SUCCEEDED_COMPLIANCE_OF_WITH, $Class.fullName(), this.name());
             return true;
-        } else if ($Class.isAssignableFrom($Candidate)) {
-            LOG.debug(FAILED_COMPLIANCE_OF_WITH, $Class.fullName(), this.name(), "revers hierarchy");
-            return false;
         } else if (stream(this.candidate.getDeclaredMethods()).anyMatch(not(m -> hasCompliantMethod($Class, m)))) {
-            LOG.debug(FAILED_COMPLIANCE_OF_WITH, $Class.fullName(), this.name(), "at leats one method missmatches");
+            LOG.debug(FAILED_COMPLIANCE_OF_WITH, $Class.fullName(), this.name(), "at least one method mismatches");
             return false;
         } else {
             for (final var superInterface : this.candidate.getInterfaces()) {

@@ -50,15 +50,13 @@ extends BasePlugin {
 
 //    private static final ServiceLoader<InterfaceCandidatesService> BASE_TYPE_SOURCES = ServiceLoader.load(InterfaceCandidatesService.class);
 
+    /**
+     * @implNote There is no need to descend into the nested classes here: XJC provides a separate {@link ClassOutline} for each nested class anyway.
+     */
     @Override
     protected final boolean runClass(final ClassOutline clazz) {
-        this.runClass(clazz.getImplClass());
+        this.attachApplicableInterfaces(clazz.getImplClass());
         return true;
-    }
-
-    private final void runClass(final JDefinedClass implClass) {
-        this.attachApplicableInterfaces(implClass);
-        implClass.classes().forEachRemaining(this::runClass);
     }
 
     private final void attachApplicableInterfaces(final JDefinedClass implClass) {
