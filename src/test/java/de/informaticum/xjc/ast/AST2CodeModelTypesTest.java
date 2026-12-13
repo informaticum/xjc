@@ -49,6 +49,31 @@ public class AST2CodeModelTypesTest {
             {"de.informaticum.xjc.ast.hierarchy.unresolvable.ClassByIFooAndMissingIBar", CLASS}, //
             {"de.informaticum.xjc.ast.hierarchy.unresolvable.ClassByIFooAndMissingIBarWithUnusedImport", CLASS}, //
             {"de.informaticum.xjc.ast.hierarchy.unresolvable.ClassByMissingCFooBar", CLASS}, //
+            {"de.informaticum.xjc.ast.parameters.ConsumesCustomInnerString", CLASS}, //
+            {"de.informaticum.xjc.ast.parameters.ConsumesCustomInnerString.String", CLASS}, //
+            {"de.informaticum.xjc.ast.parameters.ConsumesCustomString", CLASS}, //
+            {"de.informaticum.xjc.ast.parameters.ConsumesFQInner", CLASS}, //
+            {"de.informaticum.xjc.ast.parameters.ConsumesFQInner.Inner", ENUM}, //
+            {"de.informaticum.xjc.ast.parameters.ConsumesFQText", CLASS}, //
+            {"de.informaticum.xjc.ast.parameters.ConsumesImportedJavaLangString", CLASS}, //
+            {"de.informaticum.xjc.ast.parameters.ConsumesImportedOid", CLASS}, //
+            {"de.informaticum.xjc.ast.parameters.ConsumesInner", CLASS}, //
+            {"de.informaticum.xjc.ast.parameters.ConsumesInner.Inner", ENUM}, //
+            {"de.informaticum.xjc.ast.parameters.ConsumesJavaLangString", CLASS}, //
+            {"de.informaticum.xjc.ast.parameters.ConsumesNested", CLASS}, //
+            {"de.informaticum.xjc.ast.parameters.ConsumesOid", CLASS}, //
+            {"de.informaticum.xjc.ast.parameters.ConsumesOidMatrix", CLASS}, //
+            {"de.informaticum.xjc.ast.parameters.ConsumesString", CLASS}, //
+            {"de.informaticum.xjc.ast.parameters.EnumConsumesImportedText", ENUM}, //
+            {"de.informaticum.xjc.ast.parameters.InterfaceConsumesImportedText", INTERFACE}, //
+            {"de.informaticum.xjc.ast.parameters.custom.String", CLASS}, //
+            {"de.informaticum.xjc.ast.parameters.custom.Text", ENUM}, //
+            {"de.informaticum.xjc.ast.parameters.custom.Text.Letter", ENUM}, //
+            {"de.informaticum.xjc.ast.parameters.unresolvable.ConsumesMissingFQText", CLASS}, //
+            {"de.informaticum.xjc.ast.parameters.unresolvable.ConsumesMissingImportedText", CLASS}, //
+            {"de.informaticum.xjc.ast.parameters.unresolvable.ConsumesUnimportedText", CLASS}, //
+            {"de.informaticum.xjc.ast.parameters.unresolvable.EnumConsumesMissingImportedText", ENUM}, //
+            {"de.informaticum.xjc.ast.parameters.unresolvable.InterfaceConsumesMissingImportedText", INTERFACE}, //
             {"de.informaticum.xjc.ast.types.arrays.PrimitvesOneDimensionalArrays", CLASS}, //
             {"de.informaticum.xjc.ast.types.arrays.PrimitvesTwoDimensionalArrays", CLASS}, //
             {"de.informaticum.xjc.ast.types.generics.CWithTypeParameters", CLASS}, //
