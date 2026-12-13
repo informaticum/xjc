@@ -5,8 +5,11 @@ import static com.sun.codemodel.JMod.PUBLIC;
 import static com.sun.codemodel.JMod.STATIC;
 import static de.informaticum.xjc.impl.Compliance.findImplementation;
 import static de.informaticum.xjc.impl.Compliance.isCompliantReturnType;
+import static de.informaticum.xjc.impl.Compliance.isCompliantThrows;
 import static org.assertj.core.api.Assertions.assertThat;
+import java.io.FileNotFoundException;
 import java.io.IOException;
+import java.util.List;
 import org.junit.Before;
 import org.junit.Test;
 import com.sun.codemodel.JCodeModel;
@@ -97,6 +100,24 @@ public class ComplianceTest {
     public void unknownSuperClassIsNotAnalysable() {
         this.$Person._extends(this.model.ref("no.such.Base"));
         assertThat(findImplementation(this.$Person, "equals", this.model.ref(Object.class))).isEmpty();
+    }
+
+    @Test
+    public void throwsClauses()
+    throws Exception {
+        final var m = this.model;
+        final var $IO = m.ref(IOException.class);
+        final var $FileNotFound = m.ref(FileNotFoundException.class);
+        final var $Custom = m._class("test.CustomException")._extends(IOException.class);
+        final var $Unknown = m.ref("no.such.UnknownException");
+        assertThat(isCompliantThrows(List.of(), List.of())).isTrue();
+        assertThat(isCompliantThrows(List.of(), List.of($IO))).isFalse();
+        assertThat(isCompliantThrows(List.of($IO), List.of($FileNotFound, $Custom))).isTrue();
+        assertThat(isCompliantThrows(List.of($FileNotFound), List.of($IO))).isFalse();
+        assertThat(isCompliantThrows(List.of(m.ref(Exception.class)), List.of($IO))).isTrue();
+        assertThat(isCompliantThrows(List.of(), List.of(m.ref(IllegalStateException.class), m.ref(AssertionError.class)))).as("unchecked").isTrue();
+        assertThat(isCompliantThrows(List.of(), List.of($Unknown))).as("unknown is considered checked").isFalse();
+        assertThat(isCompliantThrows(List.of($Unknown), List.of($Unknown))).isTrue();
     }
 
 }

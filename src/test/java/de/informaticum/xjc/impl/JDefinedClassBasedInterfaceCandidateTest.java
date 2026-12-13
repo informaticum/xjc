@@ -6,6 +6,8 @@ import static com.sun.codemodel.JMod.PUBLIC;
 import static com.sun.codemodel.JMod.STATIC;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatIllegalArgumentException;
+import java.io.FileNotFoundException;
+import java.io.IOException;
 import java.time.LocalDate;
 import org.junit.Before;
 import org.junit.Test;
@@ -154,6 +156,17 @@ public class JDefinedClassBasedInterfaceCandidateTest {
         $HasNameAndStaticFactory.method(PUBLIC | STATIC, String.class, "defaultName");
         $HasNameAndStaticFactory.method(PRIVATE, String.class, "helper");
         assertThat(new JDefinedClassBasedInterfaceCandidate($HasNameAndStaticFactory).isCompliedBy(this.$Person)).isTrue();
+    }
+
+    @Test
+    public void draft_checkedExceptionsMustBeDeclaredByTheInterface()
+    throws Exception {
+        final var $Thrower = this.model._class("test.Thrower");
+        $Thrower.method(PUBLIC, String.class, "getName")._throws(FileNotFoundException.class);
+        assertThat(new JDefinedClassBasedInterfaceCandidate(this.$HasName).isCompliedBy($Thrower)).isFalse();
+        final var $HasNameThrowing = this.anInterface("HasNameThrowing");
+        $HasNameThrowing.method(PUBLIC, String.class, "getName")._throws(IOException.class);
+        assertThat(new JDefinedClassBasedInterfaceCandidate($HasNameThrowing).isCompliedBy($Thrower)).isTrue();
     }
 
 }

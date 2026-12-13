@@ -2,9 +2,11 @@ package de.informaticum.xjc.impl;
 
 import static de.informaticum.xjc.impl.Compliance.findImplementation;
 import static de.informaticum.xjc.impl.Compliance.isCompliantReturnType;
+import static de.informaticum.xjc.impl.Compliance.isCompliantThrows;
 import static java.lang.reflect.Modifier.isAbstract;
 import static java.util.Arrays.stream;
 import static java.util.function.Predicate.not;
+import static java.util.stream.Collectors.toList;
 import static org.slf4j.LoggerFactory.getLogger;
 import java.lang.reflect.Method;
 import com.sun.codemodel.JDefinedClass;
@@ -96,8 +98,8 @@ implements InterfaceCandidate {
         final var $parameters = stream(method.getParameterTypes()).map($Class.owner()::_ref).toArray(JType[]::new);
         final var candidate = findImplementation($Class, method.getName(), $parameters);
         final var covariant = candidate.filter(impl -> isCompliantReturnType($Class.owner()._ref(method.getReturnType()), impl.returnType));
-        // TODO: Check exception types
-        return covariant.isPresent();
+        final var $allowed = stream(method.getExceptionTypes()).map($Class.owner()::ref).collect(toList());
+        return covariant.filter(impl -> isCompliantThrows($allowed, impl.thrown)).isPresent();
     }
 
     @Override
