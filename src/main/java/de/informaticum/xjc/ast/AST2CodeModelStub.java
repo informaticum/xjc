@@ -13,10 +13,13 @@ import java.util.function.BiFunction;
 import com.github.javaparser.ast.CompilationUnit;
 import com.github.javaparser.ast.PackageDeclaration;
 import com.github.javaparser.ast.body.AnnotationDeclaration;
+import com.github.javaparser.ast.body.AnnotationMemberDeclaration;
 import com.github.javaparser.ast.body.CallableDeclaration;
 import com.github.javaparser.ast.body.ClassOrInterfaceDeclaration;
 import com.github.javaparser.ast.body.ConstructorDeclaration;
+import com.github.javaparser.ast.body.EnumConstantDeclaration;
 import com.github.javaparser.ast.body.EnumDeclaration;
+import com.github.javaparser.ast.body.FieldDeclaration;
 import com.github.javaparser.ast.body.MethodDeclaration;
 import com.github.javaparser.ast.body.RecordDeclaration;
 import com.github.javaparser.ast.body.TypeDeclaration;
@@ -50,8 +53,8 @@ import org.slf4j.Logger;
  *           <li>module declarations ({@code module-info.java}), because they declare no types</li>
  *           <li>the modifiers {@code strictfp}, {@code transitive}, {@code sealed}, and {@code non-sealed} (see {@link AST2CodeModelUtil#correspondingModifier(com.github.javaparser.ast.Modifier)})</li>
  *           </ul>
- *           Not yet considered (but intended): fields, enum constants, and the elements of annotation types; and the {@code default} modifier of interface methods, which the
- *           code-model cannot represent.
+ *           Not yet considered (but intended): the {@code default} modifier of interface methods, which the code-model cannot represent. Fields, enum constants, and the
+ *           elements of annotation types are added without their initial or default values.
  */
 public final class AST2CodeModelStub
 extends VoidVisitorAdapter<JClassContainer>
@@ -274,6 +277,71 @@ implements SkeletalMarker {
             addThrows($method, declaration);
         });
         super.visit(declaration, $container);
+    }
+
+    /**
+     * Based on the declared AST {@code field}(s) this method adds the according {@linkplain JDefinedClass#field(int, JType, String) code-model field(s)} (one for each declared
+     * variable, e.g., {@code int a, b[];}) into the according skeletal {@linkplain JDefinedClass type}, without any initial value.
+     *
+     * @implNote This method does not visit the initial values, because they are deliberately not considered (as all bodies). Note, the fields are added with their declared
+     *           modifiers only, i.e., without the implicit modifiers of interface fields ({@code public static final}).
+     * @param declaration
+     *            the given AST field declaration
+     * @param $container
+     *            the target code-model type container
+     */
+    @Override
+    public final void visit(final FieldDeclaration declaration, final JClassContainer $container) {
+        LOG.trace("Visit field declaration [{}].", declaration.getVariables());
+        assertThat($container).isInstanceOf(JDefinedClass.class);
+        final var $AstBasedCodeModelClass = (JDefinedClass) $container;
+        this.findSkeletonMarker($AstBasedCodeModelClass).ifPresent($irrelevant -> {
+            for (final var variable : declaration.getVariables()) {
+                LOG.debug("Add field [{}] into [{}],", variable.getNameAsString(), $AstBasedCodeModelClass.binaryName());
+                $AstBasedCodeModelClass.field(correspondingModifiers(declaration), correspondingType($AstBasedCodeModelClass, variable.getType()), variable.getNameAsString());
+            }
+        });
+    }
+
+    /**
+     * Based on the declared AST {@code enum} constant this method adds the according {@linkplain JDefinedClass#enumConstant(String) code-model enum constant} into the according
+     * skeletal {@linkplain ClassType#ENUM enum}.
+     *
+     * @implNote This method does not visit the constant's arguments and class body, because they are deliberately not considered (as all bodies).
+     * @param declaration
+     *            the given AST enum constant declaration
+     * @param $container
+     *            the target code-model type container
+     */
+    @Override
+    public final void visit(final EnumConstantDeclaration declaration, final JClassContainer $container) {
+        LOG.trace("Visit enum constant declaration [{}].", declaration.getNameAsString());
+        assertThat($container).isInstanceOf(JDefinedClass.class);
+        final var $AstBasedCodeModelEnum = (JDefinedClass) $container;
+        this.findSkeletonMarker($AstBasedCodeModelEnum).ifPresent($irrelevant -> {
+            LOG.debug("Add enum constant [{}] into [{}],", declaration.getNameAsString(), $AstBasedCodeModelEnum.binaryName());
+            $AstBasedCodeModelEnum.enumConstant(declaration.getNameAsString());
+        });
+    }
+
+    /**
+     * Based on the declared AST annotation element this method adds the according {@linkplain JDefinedClass#method(int, JType, String) code-model method} into the according
+     * skeletal {@linkplain ClassType#ANNOTATION_TYPE_DECL annotation type}, without its default value.
+     *
+     * @param declaration
+     *            the given AST annotation member declaration
+     * @param $container
+     *            the target code-model type container
+     */
+    @Override
+    public final void visit(final AnnotationMemberDeclaration declaration, final JClassContainer $container) {
+        LOG.trace("Visit annotation member declaration [{}].", declaration.getNameAsString());
+        assertThat($container).isInstanceOf(JDefinedClass.class);
+        final var $AstBasedCodeModelAnnotation = (JDefinedClass) $container;
+        this.findSkeletonMarker($AstBasedCodeModelAnnotation).ifPresent($irrelevant -> {
+            LOG.debug("Add annotation element [{}] into [{}],", declaration.getNameAsString(), $AstBasedCodeModelAnnotation.binaryName());
+            $AstBasedCodeModelAnnotation.method(correspondingModifiers(declaration), correspondingType($AstBasedCodeModelAnnotation, declaration.getType()), declaration.getNameAsString());
+        });
     }
 
     private static final JMethod addConstructor(final JDefinedClass $AstBasedCodeModelClass, final ConstructorDeclaration declaration) {

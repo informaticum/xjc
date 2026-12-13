@@ -76,7 +76,23 @@ public class IncludeSourcesPluginTest {
         assertThat(method($AbstractEntity, "validate").type().fullName()).isEqualTo("void");
         assertThat(Arrays.stream(method($AbstractEntity, "validate").listParams())).isEmpty();
         assertThat(CodeModelAnalysis.allThrows(method($AbstractEntity, "validate")).stream().map(JType::fullName).collect(toList())).containsExactly("catalogue.sources.EntityException");
-        assertThat($AbstractEntity.fields()).isEmpty();
+        // fields (without initial values), enum constants, and annotation elements
+        assertThat($AbstractEntity.fields()).containsOnlyKeys("MAX", "id", "count", "counts");
+        assertThat($AbstractEntity.fields().get("MAX").type().fullName()).isEqualTo("int");
+        assertThat($AbstractEntity.fields().get("MAX").mods().getValue()).isEqualTo(JMod.PUBLIC | JMod.STATIC | JMod.FINAL);
+        assertThat($AbstractEntity.fields().get("id").type().fullName()).isEqualTo("java.lang.String");
+        assertThat($AbstractEntity.fields().get("id").mods().getValue()).isEqualTo(JMod.PRIVATE | JMod.FINAL);
+        assertThat($AbstractEntity.fields().get("counts").type().fullName()).isEqualTo("int[]");
+        assertThat($Identifiable.fields()).containsOnlyKeys("PREFIX");
+        final var $Status = definedClass(result, "catalogue.sources.Status");
+        assertThat($Status.getClassType()).isEqualTo(ClassType.ENUM);
+        assertThat($Status.enumConstants()).containsOnlyKeys("ACTIVE", "INACTIVE");
+        // the method of the constant's class body is not added to the enum
+        assertThat($Status.methods()).extracting(JMethod::name).containsExactly("isFinal");
+        final var $Audited = definedClass(result, "catalogue.sources.Audited");
+        assertThat($Audited.getClassType()).isEqualTo(ClassType.ANNOTATION_TYPE_DECL);
+        assertThat(method($Audited, "value").type().fullName()).isEqualTo("java.lang.String");
+        assertThat(method($Audited, "level").type().fullName()).isEqualTo("int");
     }
 
     /**

@@ -8,7 +8,11 @@ import java.util.List;
 public abstract class AbstractEntity<K extends Comparable<K>>
 implements Identifiable {
 
+    public static final int MAX = 10;
+
     private final String id;
+
+    protected int count, counts[];
 
     protected AbstractEntity(final String id) {
         this.id = id;

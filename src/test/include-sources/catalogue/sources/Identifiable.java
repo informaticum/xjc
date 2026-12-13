@@ -5,6 +5,8 @@ package catalogue.sources;
  */
 public interface Identifiable {
 
+    String PREFIX = "id-";
+
     String getId();
 
 }
