@@ -7,7 +7,8 @@ import static de.informaticum.xjc.impl.ClassBasedInterfaceCandidate.FAILED_COMPL
 import static de.informaticum.xjc.impl.ClassBasedInterfaceCandidate.SUCCEEDED_COMPLIANCE_OF_WITH;
 import static com.sun.codemodel.JMod.PRIVATE;
 import static com.sun.codemodel.JMod.STATIC;
-import static de.informaticum.xjc.util.CodeModelAnalysis.getMethod;
+import static de.informaticum.xjc.impl.Compliance.findImplementation;
+import static de.informaticum.xjc.impl.Compliance.isCompliantReturnType;
 import static de.informaticum.xjc.util.IterationUtil.iterableOf;
 import static java.util.function.Predicate.not;
 import static org.slf4j.LoggerFactory.getLogger;
@@ -93,12 +94,12 @@ implements InterfaceCandidate {
 
     private static final boolean hasCompliantMethod(final JDefinedClass $Class, final JMethod method) {
         LOG.trace("Check method {}", method.name());
-        final var candidate = getMethod($Class, method.name(), method.listParams());
+        final var candidate = findImplementation($Class, method.name(), method.listParamTypes());
         LOG.trace("According method is present?: {}", candidate.isPresent());
-        final var covariant = candidate.filter(mth -> {
+        final var covariant = candidate.filter(impl -> {
             LOG.trace("Covariance check -- type of method of interface candidate?: {}", method.type());
-            LOG.trace("Covariance check -- type of actual method?: {}", mth.type());
-            return Compliance.isCompliantReturnType(method.type(), mth.type());
+            LOG.trace("Covariance check -- type of actual method?: {}", impl.returnType);
+            return isCompliantReturnType(method.type(), impl.returnType);
         });
         LOG.trace("According covariance is present?: {}", covariant.isPresent());
         // TODO: Check exception types
