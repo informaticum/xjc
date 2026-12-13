@@ -504,7 +504,7 @@
             <ignoreVersions>
               <ignoreVersion>
                 <type>regex</type>
-                <version>(?i).*[-_\.](alpha|beta|rc|m|ea)[-_\.]?\d?.*</version>
+                <version>(?i).*[-_\.](alpha|beta|rc|cr|m|milestone|ea|preview|pre|dev)([-_\.+\d].*)?</version>
               </ignoreVersion>
             </ignoreVersions>
           </ruleSet>
