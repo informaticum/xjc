@@ -1,17 +1,29 @@
 package de.informaticum.xjc.impl;
 
-import static de.informaticum.xjc.impl.Compliance.findImplementation;
-import static de.informaticum.xjc.impl.Compliance.isCompliantReturnType;
-import static de.informaticum.xjc.impl.Compliance.isCompliantThrows;
+import static de.informaticum.xjc.impl.Compliance.bindTypeArguments;
+import static de.informaticum.xjc.impl.Compliance.isSubType;
 import static java.lang.reflect.Modifier.isAbstract;
-import static java.util.Arrays.stream;
-import static java.util.function.Predicate.not;
-import static java.util.stream.Collectors.toList;
+import static java.util.Arrays.asList;
 import static org.slf4j.LoggerFactory.getLogger;
+import java.lang.reflect.GenericArrayType;
 import java.lang.reflect.Method;
+import java.lang.reflect.ParameterizedType;
+import java.lang.reflect.Type;
+import java.lang.reflect.TypeVariable;
+import java.lang.reflect.WildcardType;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.Optional;
+import com.sun.codemodel.JClass;
+import com.sun.codemodel.JCodeModel;
 import com.sun.codemodel.JDefinedClass;
 import com.sun.codemodel.JType;
+import com.sun.codemodel.JTypeVar;
 import de.informaticum.xjc.api.InterfaceCandidate;
+import de.informaticum.xjc.impl.Compliance.Signature;
+import de.informaticum.xjc.impl.Compliance.UnsupportedSignatureException;
 import org.slf4j.Logger;
 
 /**
@@ -33,6 +45,7 @@ implements InterfaceCandidate {
     static final String FAILED_COMPLIANCE_OF_WITH = "Class [{}] does not comply with [{}] because {}.";
     static final String ADD_INTERFACE_TO = "Add interface [{}] to [{}].";
     static final String ALREADY_IMPLEMENTED = "Skip adding interface [{}] to [{}] (because already implemented).";
+    static final String PARAMETERISED_SUPER_INTERFACE = "parameterised super interfaces are not supported (yet)";
 
     private final Class<?> candidate;
 
@@ -62,26 +75,59 @@ implements InterfaceCandidate {
     @Override
     public final boolean isCompliedBy(final JDefinedClass $Class) {
         LOG.trace(CHECK_COMPLIANCE_OF_WITH, $Class.fullName(), this.name());
-        final var $Candidate = $Class.owner().ref(this.candidate);
         // Unlike JDefinedClassBasedInterfaceCandidate, there is no check for a reverse hierarchy here: a runtime class never is a sub-type of a class defined in the code
-        // model, i.e., $Class.isAssignableFrom($Candidate) is always false.
-        if ($Candidate.isAssignableFrom($Class)) {
+        // model.
+        if (isSubType($Class, $Class.owner().ref(this.candidate))) {
             LOG.debug(SUCCEEDED_COMPLIANCE_OF_WITH, $Class.fullName(), this.name());
             return true;
-        } else if (stream(this.candidate.getDeclaredMethods()).filter(ClassBasedInterfaceCandidate::isMandatory).anyMatch(not(m -> hasCompliantMethod($Class, m)))) {
-            LOG.debug(FAILED_COMPLIANCE_OF_WITH, $Class.fullName(), this.name(), "at least one method mismatches");
-            return false;
         } else {
-            for (final var superInterface : this.candidate.getInterfaces()) {
-                LOG.debug(ADDITIONAL_CHECK_COMPLIANCE_OF_WITH_SUPER, $Class.fullName(), superInterface.getName(), this.name());
-                if (!InterfaceCandidate.of(superInterface).isCompliedBy($Class)) {
-                    LOG.debug(FAILED_COMPLIANCE_OF_WITH, $Class.fullName(), this.name(), "super interface failed");
-                    return false;
+            return this.typeArgumentsFor($Class).isPresent();
+        }
+    }
+
+    /**
+     * @return the type arguments of this interface candidate (empty if not generic) if the given class complies with this interface candidate, or nothing otherwise
+     */
+    private final Optional<List<JClass>> typeArgumentsFor(final JDefinedClass $Class) {
+        final var $model = $Class.owner();
+        final var $scratch = new JCodeModel().anonymousClass(Object.class);
+        final var $typeParameters = new HashMap<TypeVariable<?>, JTypeVar>();
+        for (final var typeParameter : this.candidate.getTypeParameters()) {
+            $typeParameters.put(typeParameter, $scratch.generify(typeParameter.getName()));
+        }
+        final var signatures = new ArrayList<Signature>();
+        try {
+            for (final var method : this.candidate.getDeclaredMethods()) {
+                if (isMandatory(method)) {
+                    signatures.add(signature(method, $model, $typeParameters));
                 }
             }
-            LOG.debug(SUCCEEDED_COMPLIANCE_OF_WITH, $Class.fullName(), this.name());
-            return true;
+        } catch (final UnsupportedSignatureException unsupported) {
+            LOG.debug(FAILED_COMPLIANCE_OF_WITH, $Class.fullName(), this.name(), unsupported.getMessage());
+            return Optional.empty();
         }
+        final var $order = new ArrayList<JTypeVar>();
+        for (final var typeParameter : this.candidate.getTypeParameters()) {
+            $order.add($typeParameters.get(typeParameter));
+        }
+        final var arguments = bindTypeArguments($Class, $order, signatures);
+        if (arguments.isEmpty()) {
+            LOG.debug(FAILED_COMPLIANCE_OF_WITH, $Class.fullName(), this.name(), "at least one method mismatches");
+            return Optional.empty();
+        }
+        for (final var superInterface : this.candidate.getGenericInterfaces()) {
+            if (!(superInterface instanceof Class)) {
+                LOG.debug(FAILED_COMPLIANCE_OF_WITH, $Class.fullName(), this.name(), PARAMETERISED_SUPER_INTERFACE);
+                return Optional.empty();
+            }
+            LOG.debug(ADDITIONAL_CHECK_COMPLIANCE_OF_WITH_SUPER, $Class.fullName(), superInterface.getTypeName(), this.name());
+            if (!InterfaceCandidate.of((Class<?>) superInterface).isCompliedBy($Class)) {
+                LOG.debug(FAILED_COMPLIANCE_OF_WITH, $Class.fullName(), this.name(), "super interface failed");
+                return Optional.empty();
+            }
+        }
+        LOG.debug(SUCCEEDED_COMPLIANCE_OF_WITH, $Class.fullName(), this.name());
+        return arguments;
     }
 
     /**
@@ -94,22 +140,58 @@ implements InterfaceCandidate {
         return isAbstract(method.getModifiers());
     }
 
-    private static final boolean hasCompliantMethod(final JDefinedClass $Class, final Method method) {
-        final var $parameters = stream(method.getParameterTypes()).map($Class.owner()::_ref).toArray(JType[]::new);
-        final var candidate = findImplementation($Class, method.getName(), $parameters);
-        final var covariant = candidate.filter(impl -> isCompliantReturnType($Class.owner()._ref(method.getReturnType()), impl.returnType));
-        final var $allowed = stream(method.getExceptionTypes()).map($Class.owner()::ref).collect(toList());
-        return covariant.filter(impl -> isCompliantThrows($allowed, impl.thrown)).isPresent();
+    private static final Signature signature(final Method method, final JCodeModel $model, final Map<TypeVariable<?>, JTypeVar> $typeParameters)
+    throws UnsupportedSignatureException {
+        final var $parameters = new ArrayList<JType>();
+        for (final var parameter : method.getGenericParameterTypes()) {
+            $parameters.add(convert(parameter, $model, $typeParameters));
+        }
+        final var $thrown = new ArrayList<JClass>();
+        for (final var thrown : method.getGenericExceptionTypes()) {
+            $thrown.add((JClass) convert(thrown, $model, $typeParameters));
+        }
+        return new Signature(method.getName(), convert(method.getGenericReturnType(), $model, $typeParameters), $parameters, $thrown);
+    }
+
+    private static final JType convert(final Type type, final JCodeModel $model, final Map<TypeVariable<?>, JTypeVar> $typeParameters)
+    throws UnsupportedSignatureException {
+        if (type instanceof Class) {
+            return $model._ref((Class<?>) type);
+        } else if (type instanceof ParameterizedType) {
+            final var parameterised = (ParameterizedType) type;
+            final var $arguments = new ArrayList<JClass>();
+            for (final var argument : parameterised.getActualTypeArguments()) {
+                $arguments.add((JClass) convert(argument, $model, $typeParameters));
+            }
+            return ((JClass) convert(parameterised.getRawType(), $model, $typeParameters)).narrow($arguments);
+        } else if (type instanceof TypeVariable) {
+            final var $typeParameter = $typeParameters.get(type);
+            if ($typeParameter == null) {
+                // i.e., a type parameter of the method itself
+                throw new UnsupportedSignatureException("methods with own type parameters (here [" + type + "]) are not supported (yet)");
+            }
+            return $typeParameter;
+        } else if (type instanceof WildcardType) {
+            final var wildcard = (WildcardType) type;
+            if (wildcard.getLowerBounds().length > 0) {
+                throw new UnsupportedSignatureException("lower bounded wildcard [" + type + "] is not supported (yet)");
+            }
+            return ((JClass) convert(wildcard.getUpperBounds()[0], $model, $typeParameters)).wildcard();
+        } else {
+            return convert(((GenericArrayType) type).getGenericComponentType(), $model, $typeParameters).array();
+        }
     }
 
     @Override
     public final void addInterfaceInto(final JDefinedClass $Target) {
-        if ($Target.owner().ref(this.candidate).isAssignableFrom($Target)) {
+        final var $Candidate = $Target.owner().ref(this.candidate);
+        if (isSubType($Target, $Candidate)) {
             // already implemented, e.g., by a super class or by a sub-interface added before
             LOG.debug(ALREADY_IMPLEMENTED, this.name(), $Target.fullName());
         } else {
             LOG.info(ADD_INTERFACE_TO, this.name(), $Target.fullName());
-            $Target._implements(this.candidate);
+            final var $arguments = this.typeArgumentsFor($Target).orElse(asList());
+            $Target._implements($arguments.isEmpty() ? $Candidate : $Candidate.narrow($arguments));
             // Parent interfaces of this interface (already added to the target) are not removed on purpose: they are redundant but harmless, and they may stem from
             // somewhere else (e.g., the schema's bindings or another plug-in).
         }

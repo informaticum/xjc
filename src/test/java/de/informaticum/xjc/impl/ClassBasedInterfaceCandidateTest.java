@@ -9,6 +9,7 @@ import com.sun.codemodel.JCodeModel;
 import de.informaticum.xjc.testing.interfaces.HasName;
 import de.informaticum.xjc.testing.interfaces.HasNameAndAge;
 import de.informaticum.xjc.testing.interfaces.HasNameThrowingIOException;
+import de.informaticum.xjc.testing.interfaces.NamesGetter;
 
 /**
  * Unit tests of {@link ClassBasedInterfaceCandidate}; the functional tests are part of {@link de.informaticum.xjc.plugins.AutoInterfacesPluginTest}.
@@ -59,6 +60,18 @@ public class ClassBasedInterfaceCandidateTest {
         $Thrower.method(PUBLIC, String.class, "getName")._throws(FileNotFoundException.class);
         assertThat(new ClassBasedInterfaceCandidate(HasName.class).isCompliedBy($Thrower)).isFalse();
         assertThat(new ClassBasedInterfaceCandidate(HasNameThrowingIOException.class).isCompliedBy($Thrower)).isTrue();
+    }
+
+    @Test
+    public void draft_genericArrayTypeIsBound()
+    throws Exception {
+        final var model = new JCodeModel();
+        final var $Person = model._class("test.Person");
+        $Person.method(PUBLIC, String[].class, "getNames");
+        final var candidate = new ClassBasedInterfaceCandidate(NamesGetter.class);
+        assertThat(candidate.isCompliedBy($Person)).isTrue();
+        candidate.addInterfaceInto($Person);
+        assertThat($Person._implements()).toIterable().extracting(i -> i.fullName()).containsExactly(NamesGetter.class.getName() + "<java.lang.String>");
     }
 
 }
