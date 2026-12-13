@@ -26,10 +26,6 @@ implements SkeletalMarker {
 
     private static final Logger LOG = getLogger(AST2CodeModelUnmarker.class);
 
-    public static final boolean HIDE_SKELETON_CLASS_FILES = true;
-
-    public static final boolean GENERATE_SKELETON_CLASS_FILES = !HIDE_SKELETON_CLASS_FILES;
-
     /**
      * Creates a new instance of this class.
      */
