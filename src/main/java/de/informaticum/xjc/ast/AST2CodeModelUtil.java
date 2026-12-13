@@ -285,8 +285,9 @@ public enum AST2CodeModelUtil {
      * Helper method to run {@link Type#resolve()} but considers existing import statements to be used in preference over fallback resolving, even if such import may not have been
      * resolved successfully (e.g. imported type is part of some external jar-file/3rd-party library but is not part of the current class path setup).
      *
-     * @see JavaParserFacade#convertClassOrInterfaceTypeToUsage(ClassOrInterfaceType, Context) Converting a {@code ClassOrInterfaceType} into a {@code ResolvedType} using the given {@code Context} 
-     * @see CompilationUnitContext#solveType(String) Cascading resolve behaviour of {@code CompilationUnitContext}
+     * @see com.github.javaparser.symbolsolver.javaparsermodel.JavaParserFacade#convertToUsage(Type) Converting a {@code Type} into a {@code ResolvedType}
+     * @see com.github.javaparser.symbolsolver.javaparsermodel.contexts.CompilationUnitContext#solveType(String, java.util.List) Cascading resolve behaviour of
+     *      {@code CompilationUnitContext}
      */
     private static final ResolvedType resolveWithImportPrecedence(final Type type)
     throws UnsolvedSymbolException {
