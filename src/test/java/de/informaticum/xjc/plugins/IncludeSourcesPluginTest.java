@@ -1,0 +1,117 @@
+package de.informaticum.xjc.plugins;
+
+import static java.util.stream.Collectors.toList;
+import static org.assertj.core.api.Assertions.assertThat;
+import java.util.Arrays;
+import org.junit.Test;
+import com.sun.codemodel.ClassType;
+import com.sun.codemodel.JClass;
+import com.sun.codemodel.JDefinedClass;
+import com.sun.codemodel.JMethod;
+import com.sun.codemodel.JMod;
+import com.sun.codemodel.JType;
+import de.informaticum.xjc.testing.XjcRunner;
+import de.informaticum.xjc.testing.XjcRunner.XjcResult;
+import de.informaticum.xjc.util.CodeModelAnalysis;
+
+/**
+ * End-to-end test of the {@link IncludeSourcesPlugin}: XJC runs with the plug-in against a test schema, and the hand-written Java sources in
+ * {@code src/test/include-sources/} (not compiled, available as source files only) must become hidden, fully-stubbed code-model classes.
+ */
+public class IncludeSourcesPluginTest {
+
+    private static final String SOURCES_FOLDER = "src/test/include-sources";
+
+    private static XjcResult runWithSources(final String folder) {
+        return XjcRunner.forSchema("/xsd/smoke.xsd").args("-informaticum-xjc-sources", "-sources-folder", folder).run();
+    }
+
+    private static JDefinedClass definedClass(final XjcResult result, final String fullName) {
+        final var $Class = result.codeModel()._getClass(fullName);
+        assertThat($Class).as("code-model class %s", fullName).isNotNull();
+        return $Class;
+    }
+
+    private static JMethod method(final JDefinedClass $Class, final String name) {
+        return $Class.methods().stream().filter(m -> m.name().equals(name)).findFirst().orElseThrow();
+    }
+
+    @Test
+    public void testSourceTypesBecomeHiddenCodeModelClasses() {
+        final var result = runWithSources(SOURCES_FOLDER);
+        assertThat(result.errors()).isEmpty();
+        assertThat(result.isSuccessful()).isTrue();
+        final var $Identifiable = definedClass(result, "catalogue.sources.Identifiable");
+        final var $AbstractEntity = definedClass(result, "catalogue.sources.AbstractEntity");
+        final var $EntityException = definedClass(result, "catalogue.sources.EntityException");
+        // hidden: no Java file is generated for them ...
+        assertThat($Identifiable.isHidden()).isTrue();
+        assertThat($AbstractEntity.isHidden()).isTrue();
+        assertThat($EntityException.isHidden()).isTrue();
+        assertThat(result.sources().keySet()).noneMatch(path -> path.startsWith("catalogue/sources/"));
+        // ... and unmarked: the temporary skeleton marker has been removed
+        assertThat($Identifiable.annotations()).isEmpty();
+        assertThat($AbstractEntity.annotations()).isEmpty();
+        // type kinds, modifiers, and super types
+        assertThat($Identifiable.getClassType()).isEqualTo(ClassType.INTERFACE);
+        assertThat($AbstractEntity.getClassType()).isEqualTo(ClassType.CLASS);
+        assertThat($AbstractEntity.mods().getValue() & JMod.ABSTRACT).isNotZero();
+        assertThat($EntityException._extends().fullName()).isEqualTo("java.lang.Exception");
+        assertThat($AbstractEntity._implements()).toIterable().containsExactly($Identifiable);
+        assertThat($Identifiable.isAssignableFrom($AbstractEntity)).isTrue();
+        // type parameters
+        assertThat($AbstractEntity.typeParams()).extracting(JClass::name).containsExactly("K");
+        assertThat($AbstractEntity.typeParams()[0]._extends().fullName()).isEqualTo("java.lang.Comparable<K>");
+        // constructors and method signatures, but no fields
+        assertThat(CodeModelAnalysis.getConstructor($AbstractEntity, $AbstractEntity.owner().ref(String.class))).isPresent();
+        assertThat(method($Identifiable, "getId").type().fullName()).isEqualTo("java.lang.String");
+        assertThat(method($AbstractEntity, "key").type()).isSameAs($AbstractEntity.typeParams()[0]);
+        assertThat(method($AbstractEntity, "validate").type().fullName()).isEqualTo("void");
+        assertThat(Arrays.stream(method($AbstractEntity, "validate").listParams())).isEmpty();
+        assertThat(CodeModelAnalysis.allThrows(method($AbstractEntity, "validate")).stream().map(JType::fullName).collect(toList())).containsExactly("catalogue.sources.EntityException");
+        assertThat($AbstractEntity.fields()).isEmpty();
+    }
+
+    /**
+     * Proof of a known flaw: A resolved lower-bounded wildcard ({@code ? super K}) is mapped onto an upper-bounded wildcard ({@code ? extends K}) and vice versa, because
+     * {@code AST2CodeModelUtil} swaps {@code ResolvedWildcard.isLowerBounded()} ({@code super}) and {@code isUpperBounded()} ({@code extends}).
+     * <p>
+     * This test is green as long as the bug exists. When fixing it, it must be rewritten to prove that {@code ? super K} is mapped correctly.
+     */
+    @Test
+    public void lowerBoundedWildcardBecomesUpperBounded() {
+        final var result = runWithSources(SOURCES_FOLDER);
+        final var $AbstractEntity = definedClass(result, "catalogue.sources.AbstractEntity");
+        // source: public abstract List<? super K> keys();
+        assertThat(method($AbstractEntity, "keys").type().fullName()).isEqualTo("java.util.List<? extends K>");
+    }
+
+    @Test
+    public void testGeneratedCodeIsUnchanged() {
+        final var withSources = runWithSources(SOURCES_FOLDER);
+        final var without = XjcRunner.forSchema("/xsd/smoke.xsd").run();
+        assertThat(withSources.sources()).isEqualTo(without.sources());
+    }
+
+    @Test
+    public void testWithoutSourcesFolderNothingIsIncluded() {
+        final var result = XjcRunner.forSchema("/xsd/smoke.xsd").args("-informaticum-xjc-sources").run();
+        assertThat(result.isSuccessful()).isTrue();
+        assertThat(result.codeModel()._getClass("catalogue.sources.Identifiable")).isNull();
+    }
+
+    @Test
+    public void testSourcesPathBeingAFileAbortsTheRun() {
+        final var result = runWithSources(SOURCES_FOLDER + "/catalogue/sources/Identifiable.java");
+        assertThat(result.isSuccessful()).isFalse();
+        assertThat(result.errors()).hasSize(1);
+    }
+
+    @Test
+    public void testMissingSourcesFolderAbortsTheRun() {
+        final var result = runWithSources("src/test/no-such-folder");
+        assertThat(result.isSuccessful()).isFalse();
+        assertThat(result.errors()).hasSize(1);
+    }
+
+}
