@@ -41,6 +41,7 @@ public enum OutlineAnalysis {
 
     private static final Logger LOG = getLogger(OutlineAnalysis.class);
     private static final String MISSING_JAVA_DEFAULT_VALUE = "Lexical Java representation of the existing XSD default value for [{}#{}] is [{}]!";
+    private static final String UNKNOWN_PROPERTY_KIND = "Unexpectedly, the property [{}#{}] is of unknown kind [{}]!";
 
     /**
      * Returns the fully-qualified name of the given {@linkplain PackageOutline package}.
@@ -101,6 +102,11 @@ public enum OutlineAnalysis {
             // return ((CValuePropertyInfo) property).isRequired();
             return false;
         } else {
+            // Unreachable for XJC itself: The four kinds above are (at the moment) the only (final) sub-classes of CPropertyInfo created by XJC.
+            LOG.error(UNKNOWN_PROPERTY_KIND, fullNameOf(field.parent()), property.getName(false), property.getClass().getName());
+            if (!LENIENT) {
+                assertThat(property).withFailMessage(LENIENT_BREAKPOINT_MESSAGE).isInstanceOfAny(CElementPropertyInfo.class, CReferencePropertyInfo.class, CAttributePropertyInfo.class, CValuePropertyInfo.class);
+            }
             return false;
         }
     }
