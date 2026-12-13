@@ -73,7 +73,7 @@ implements InterfaceCandidate {
 
     private static final boolean hasCompliantMethod(final JDefinedClass $Class, final Method method) {
         final var candidate = getMethod($Class, method.getName(), stream(method.getParameters()).map(Parameter::getType).toArray(Class[]::new));
-        final var covariant = candidate.filter(mth -> $Class.owner()._ref(method.getReturnType()).boxify().isAssignableFrom(mth.type().boxify()));
+        final var covariant = candidate.filter(mth -> Compliance.isCompliantReturnType($Class.owner()._ref(method.getReturnType()), mth.type()));
         // TODO: Check exception types
         return covariant.isPresent();
     }

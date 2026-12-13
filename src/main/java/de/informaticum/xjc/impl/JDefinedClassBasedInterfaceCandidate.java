@@ -84,7 +84,7 @@ implements InterfaceCandidate {
         final var covariant = candidate.filter(mth -> {
             LOG.trace("Covariance check -- type of method of interface candidate?: {}", method.type());
             LOG.trace("Covariance check -- type of actual method?: {}", mth.type());
-            return method.type().boxify().isAssignableFrom(mth.type().boxify());
+            return Compliance.isCompliantReturnType(method.type(), mth.type());
         });
         LOG.trace("According covariance is present?: {}", covariant.isPresent());
         // TODO: Check exception types
