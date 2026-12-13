@@ -34,6 +34,8 @@ public class AST2CodeModelTypesTest {
             {"de.informaticum.xjc.ast.hierarchy.nested.CBarWithFourNested.EFooBar", ENUM}, //
             {"de.informaticum.xjc.ast.hierarchy.nested.CBarWithFourNested.EOther", ENUM}, //
             {"de.informaticum.xjc.ast.hierarchy.nested.CBarWithFourNested.IOther", INTERFACE}, //
+            {"de.informaticum.xjc.ast.javalang.ImportingJavaLangFanboy", CLASS}, //
+            {"de.informaticum.xjc.ast.javalang.PureJavaLangFanboy", CLASS}, //
             {"de.informaticum.xjc.ast.hierarchy.bar.CBar", CLASS}, //
             {"de.informaticum.xjc.ast.hierarchy.bar.CBarWithIFoo", CLASS}, //
             {"de.informaticum.xjc.ast.hierarchy.bar.IBar", INTERFACE}, //
