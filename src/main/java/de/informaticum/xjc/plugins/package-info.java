@@ -5,7 +5,8 @@
  * <li>{@link de.informaticum.xjc.plugins.ReusePlugin},</li>
  * <li>{@link de.informaticum.xjc.plugins.BoilerplatePlugin},</li>
  * <li>{@link de.informaticum.xjc.plugins.PropertyPlugin},</li>
- * <li>{@link de.informaticum.xjc.plugins.ConstructionPlugin}.</li>
+ * <li>{@link de.informaticum.xjc.plugins.ConstructionPlugin},</li>
+ * <li>{@link de.informaticum.xjc.plugins.AutoInterfacesPlugin}.</li>
  * </ul>
  */
 package de.informaticum.xjc.plugins;

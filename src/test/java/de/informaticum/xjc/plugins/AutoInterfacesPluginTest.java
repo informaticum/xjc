@@ -1,0 +1,171 @@
+package de.informaticum.xjc.plugins;
+
+import static de.informaticum.xjc.util.IterationUtil.iterableOf;
+import static org.assertj.core.api.Assertions.assertThat;
+import java.io.IOException;
+import java.io.UncheckedIOException;
+import java.util.ArrayList;
+import java.util.List;
+import org.junit.Test;
+import com.sun.codemodel.JClass;
+import de.informaticum.xjc.testing.XjcRunner;
+import de.informaticum.xjc.testing.XjcRunner.XjcResult;
+import de.informaticum.xjc.testing.interfaces.HasName;
+import de.informaticum.xjc.testing.interfaces.HasNameAndAge;
+import de.informaticum.xjc.testing.interfaces.HasNameAndDefaultGreeting;
+import de.informaticum.xjc.testing.interfaces.HasNameAndStaticFactory;
+import de.informaticum.xjc.testing.interfaces.HasNickname;
+import de.informaticum.xjc.testing.interfaces.HasText;
+import de.informaticum.xjc.testing.interfaces.NameSetter;
+
+/**
+ * Functional tests of the {@link AutoInterfacesPlugin} with interface candidates given by {@code -autointerfaces-candidates} (resolved as runtime classes, see
+ * {@link de.informaticum.xjc.impl.ClassBasedInterfaceCandidate}).
+ * <p>
+ * The tests named {@code draft_*} prove known flaws of the draft. They are green as long as the flaw exists. When fixing them, they must be rewritten to prove the fix.
+ */
+public class AutoInterfacesPluginTest {
+
+    private static final String SMOKE = "/xsd/smoke.xsd";
+    private static final String PERSON = "smoke.Person";
+
+    private static XjcResult runSmoke(final String candidates) {
+        return XjcRunner.forSchema(SMOKE).args("-p", "smoke", "-informaticum-xjc-autointerfaces", "-autointerfaces-candidates", candidates).run();
+    }
+
+    static List<String> interfacesOf(final XjcResult result, final String fqcn) {
+        final var $Class = result.outline().getClasses().stream().map(c -> c.getImplClass()).filter(c -> c.fullName().equals(fqcn)).findFirst().orElseThrow();
+        final var names = new ArrayList<String>();
+        for (final JClass $Interface : iterableOf($Class._implements())) {
+            names.add($Interface.fullName());
+        }
+        return names;
+    }
+
+    private static void assertCompiles(final XjcResult result) {
+        try (final var compiled = result.compile()) {
+            assertThat(compiled).isNotNull();
+        } catch (final IOException e) {
+            throw new UncheckedIOException(e);
+        }
+    }
+
+    @Test
+    public void addsCompliantInterface() {
+        final var result = runSmoke(HasName.class.getName());
+        assertThat(result.isSuccessful()).isTrue();
+        assertThat(interfacesOf(result, PERSON)).containsExactly(HasName.class.getName());
+        assertThat(result.source("smoke/Person.java")).contains("implements HasName");
+        assertCompiles(result);
+    }
+
+    @Test
+    public void addsInterfaceCompliedByIncludingItsSuperInterface() {
+        final var result = runSmoke(HasNameAndAge.class.getName());
+        assertThat(interfacesOf(result, PERSON)).containsExactly(HasNameAndAge.class.getName());
+        assertCompiles(result);
+    }
+
+    @Test
+    public void addsInterfaceWithCovariantReturnType() {
+        final var result = runSmoke("de.informaticum.xjc.testing.interfaces.HasNameAsCharSequence");
+        assertThat(interfacesOf(result, PERSON)).containsExactly("de.informaticum.xjc.testing.interfaces.HasNameAsCharSequence");
+        assertCompiles(result);
+    }
+
+    @Test
+    public void skipsInterfaceWithIncompatibleReturnType() {
+        final var result = runSmoke("de.informaticum.xjc.testing.interfaces.HasNameAsInteger");
+        assertThat(result.isSuccessful()).isTrue();
+        assertThat(interfacesOf(result, PERSON)).isEmpty();
+    }
+
+    @Test
+    public void skipsInterfaceWithMissingMethodInSuperInterface() {
+        final var result = runSmoke("de.informaticum.xjc.testing.interfaces.HasNameAndBirthday, de.informaticum.xjc.testing.interfaces.HasBirthdayAndName");
+        assertThat(result.isSuccessful()).isTrue();
+        assertThat(interfacesOf(result, PERSON)).isEmpty();
+    }
+
+    @Test
+    public void handlesSeveralCommaSeparatedCandidates() {
+        final var result = runSmoke(" " + HasName.class.getName() + " , de.informaticum.xjc.testing.interfaces.HasNameAsInteger," + HasNameAndAge.class.getName());
+        assertThat(interfacesOf(result, PERSON)).containsExactlyInAnyOrder(HasName.class.getName(), HasNameAndAge.class.getName());
+        assertCompiles(result);
+    }
+
+    @Test
+    public void skipsUnknownCandidate() {
+        final var result = runSmoke("no.such.Interface");
+        assertThat(result.isSuccessful()).isTrue();
+        assertThat(result.errors()).isEmpty();
+        assertThat(interfacesOf(result, PERSON)).isEmpty();
+    }
+
+    @Test
+    public void reportsCandidateThatIsNoInterface() {
+        final var result = runSmoke(String.class.getName());
+        assertThat(result.isSuccessful()).isFalse();
+        assertThat(result.errors()).extracting(Throwable::getMessage).containsExactly("The given generated class must represent an interface!");
+    }
+
+    @Test
+    public void reportsBlankCandidate() {
+        final var result = runSmoke(" ");
+        assertThat(result.isSuccessful()).isFalse();
+        assertThat(result.errors()).extracting(Throwable::getMessage).containsExactly("The given FQCN [] must be not blank!");
+    }
+
+    @Test
+    public void addsInterfaceToNestedClass() {
+        final var result = XjcRunner.forSchema("/xsd/nested.xsd").args("-informaticum-xjc-autointerfaces", "-autointerfaces-candidates", HasText.class.getName()).run();
+        assertThat(interfacesOf(result, "catalogue.nested.Outer.Inner")).containsExactly(HasText.class.getName());
+        assertThat(interfacesOf(result, "catalogue.nested.Outer")).isEmpty();
+        assertCompiles(result);
+    }
+
+    @Test
+    public void addsInterfaceToSubClassAgainEvenIfAlreadyInheritedFromSuperClass() {
+        // TODO in ClassBasedInterfaceCandidate#addInterfaceInto: "Do not add if any candidate's sub-interface is already present"
+        final var result = XjcRunner.forSchema("/xsd/inheritance.xsd").args("-informaticum-xjc-autointerfaces", "-autointerfaces-candidates", HasName.class.getName()).run();
+        assertThat(interfacesOf(result, "catalogue.inheritance.Middle")).containsExactly(HasName.class.getName());
+        assertThat(interfacesOf(result, "catalogue.inheritance.Leaf")).containsExactly(HasName.class.getName());
+        assertCompiles(result);
+    }
+
+    @Test
+    public void draft_withoutCandidatesNothingIsAddedAndNothingIsReported() {
+        // the plug-in only logs NO_SERVICE (a misleading text, referring to the unfinished service-loader approach) for each class, but reports no XJC warning
+        final var result = XjcRunner.forSchema(SMOKE).args("-p", "smoke", "-informaticum-xjc-autointerfaces").run();
+        assertThat(result.isSuccessful()).isTrue();
+        assertThat(result.warnings()).isEmpty();
+        assertThat(interfacesOf(result, PERSON)).isEmpty();
+    }
+
+    @Test
+    public void draft_staticMethodIsConsideredMandatory() {
+        final var result = runSmoke(HasNameAndStaticFactory.class.getName());
+        assertThat(interfacesOf(result, PERSON)).isEmpty();
+    }
+
+    @Test
+    public void draft_defaultMethodIsConsideredMandatory() {
+        final var result = runSmoke(HasNameAndDefaultGreeting.class.getName());
+        assertThat(interfacesOf(result, PERSON)).isEmpty();
+    }
+
+    @Test
+    public void draft_typeVariableIsErasedToObject() {
+        // Person#setName(String) complies with NameSetter<String>#setName(T), but the candidate only looks for setName(Object)
+        final var result = runSmoke(NameSetter.class.getName());
+        assertThat(interfacesOf(result, PERSON)).isEmpty();
+    }
+
+    @Test
+    public void draft_parameterisedReturnTypeIsNotAssignableFromRawType() {
+        // Person#getNickname() returns List<String>, exactly as HasNickname#getNickname() does
+        final var result = runSmoke(HasNickname.class.getName());
+        assertThat(interfacesOf(result, PERSON)).isEmpty();
+    }
+
+}

@@ -1,0 +1,91 @@
+package de.informaticum.xjc.impl;
+
+import static de.informaticum.xjc.util.CodeModelAnalysis.getMethod;
+import static java.util.Arrays.stream;
+import static java.util.function.Predicate.not;
+import static org.slf4j.LoggerFactory.getLogger;
+import java.lang.reflect.Method;
+import java.lang.reflect.Parameter;
+import com.sun.codemodel.JDefinedClass;
+import de.informaticum.xjc.api.InterfaceCandidate;
+import org.slf4j.Logger;
+
+/**
+ * An {@linkplain InterfaceCandidate interface candidate} is either:
+ * <ul>
+ * <li><strong>a resolvable JRE class, put into {@link ClassBasedInterfaceCandidate}.</strong> Since all methods, in/out types, and super classes/interfaces are well known it
+ * provides a full implementation of {@link #isCompliedBy(JDefinedClass)} and {@link #addInterfaceInto(JDefinedClass)};</li>
+ * <li>a code-model defined class put into {@link JDefinedClassBasedInterfaceCandidate};</li>
+ * <li>anything else (without some knowledge about the interface API) put into {@link NoopInterfaceCandidate};</li>
+ * </ul>
+ */
+public final class ClassBasedInterfaceCandidate
+implements InterfaceCandidate {
+
+    private static final Logger LOG = getLogger(ClassBasedInterfaceCandidate.class);
+    static final String CHECK_COMPLIANCE_OF_WITH = "Check compliance of [{}] with [{}].";
+    static final String ADDITIONAL_CHECK_COMPLIANCE_OF_WITH_SUPER = "Additionally, check compliance of [{}] with [{}] (a super interface of [{}]).";
+    static final String SUCCEEDED_COMPLIANCE_OF_WITH = "Class [{}] has been identified to comply with [{}].";
+    static final String FAILED_COMPLIANCE_OF_WITH = "Class [{}] does not comply with [{}] because {}.";
+    static final String ADD_INTERFACE_TO = "Add interface [{}] to [{}].";
+
+    private final Class<?> candidate;
+
+    public ClassBasedInterfaceCandidate(final Class<?> candidate) {
+        if (candidate == null) {
+            throw new IllegalArgumentException("The given generated class must be not null!");
+        }
+        if (!candidate.isInterface()) {
+            throw new IllegalArgumentException("The given generated class must represent an interface!");
+        }
+        this.candidate = candidate;
+    }
+
+    @Override
+    public final String name() {
+        return this.candidate.getName();
+    }
+
+    @Override
+    public final boolean isCompliedBy(final JDefinedClass $Class) {
+        LOG.trace(CHECK_COMPLIANCE_OF_WITH, $Class.fullName(), this.name());
+        final var $Candidate = $Class.owner().ref(this.candidate);
+        if ($Candidate.isAssignableFrom($Class)) {
+            LOG.debug(SUCCEEDED_COMPLIANCE_OF_WITH, $Class.fullName(), this.name());
+            return true;
+        } else if ($Class.isAssignableFrom($Candidate)) {
+            LOG.debug(FAILED_COMPLIANCE_OF_WITH, $Class.fullName(), this.name(), "revers hierarchy");
+            return false;
+        } else if (stream(this.candidate.getDeclaredMethods()).anyMatch(not(m -> hasCompliantMethod($Class, m)))) {
+            LOG.debug(FAILED_COMPLIANCE_OF_WITH, $Class.fullName(), this.name(), "at leats one method missmatches");
+            return false;
+        } else {
+            for (final var superInterface : this.candidate.getInterfaces()) {
+                LOG.debug(ADDITIONAL_CHECK_COMPLIANCE_OF_WITH_SUPER, $Class.fullName(), superInterface.getName(), this.name());
+                if (!InterfaceCandidate.of(superInterface).isCompliedBy($Class)) {
+                    LOG.debug(FAILED_COMPLIANCE_OF_WITH, $Class.fullName(), this.name(), "super interface failed");
+                    return false;
+                }
+            }
+            LOG.debug(SUCCEEDED_COMPLIANCE_OF_WITH, $Class.fullName(), this.name());
+            return true;
+        }
+    }
+
+    private static final boolean hasCompliantMethod(final JDefinedClass $Class, final Method method) {
+        final var candidate = getMethod($Class, method.getName(), stream(method.getParameters()).map(Parameter::getType).toArray(Class[]::new));
+        final var covariant = candidate.filter(mth -> $Class.owner()._ref(method.getReturnType()).boxify().isAssignableFrom(mth.type().boxify()));
+        // TODO: Check exception types
+        return covariant.isPresent();
+    }
+
+    @Override
+    public final void addInterfaceInto(final JDefinedClass $Target) {
+        LOG.info(ADD_INTERFACE_TO, this.name(), $Target.fullName());
+        $Target._implements(this.candidate);
+        // TODO: Add @Generated onto each overridden method
+        // TODO: Do not add if any candidate's sub-interface is already present
+        // TODO: Remove any candidate's parent interface
+    }
+
+}
