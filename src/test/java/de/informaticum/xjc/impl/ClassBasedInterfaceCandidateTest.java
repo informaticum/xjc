@@ -1,0 +1,43 @@
+package de.informaticum.xjc.impl;
+
+import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.assertThatIllegalArgumentException;
+import org.junit.Test;
+import com.sun.codemodel.JCodeModel;
+import de.informaticum.xjc.testing.interfaces.HasName;
+import de.informaticum.xjc.testing.interfaces.HasNameAndAge;
+
+/**
+ * Unit tests of {@link ClassBasedInterfaceCandidate}; the functional tests are part of {@link de.informaticum.xjc.plugins.AutoInterfacesPluginTest}.
+ */
+public class ClassBasedInterfaceCandidateTest {
+
+    @Test
+    public void rejectsNullAndNonInterfaces() {
+        assertThatIllegalArgumentException().isThrownBy(() -> new ClassBasedInterfaceCandidate(null)).withMessage("The given generated class must be not null!");
+        assertThatIllegalArgumentException().isThrownBy(() -> new ClassBasedInterfaceCandidate(String.class))
+                                            .withMessage("The given generated class must represent an interface!");
+    }
+
+    @Test
+    public void nameIsBinaryName() {
+        assertThat(new ClassBasedInterfaceCandidate(HasName.class).name()).isEqualTo("de.informaticum.xjc.testing.interfaces.HasName");
+    }
+
+    @Test
+    public void classAlreadyImplementingTheInterfaceComplies()
+    throws Exception {
+        final var $Person = new JCodeModel()._class("test.Person")._implements(HasNameAndAge.class);
+        assertThat(new ClassBasedInterfaceCandidate(HasName.class).isCompliedBy($Person)).isTrue();
+    }
+
+    @Test
+    public void addsTheInterface()
+    throws Exception {
+        final var model = new JCodeModel();
+        final var $Person = model._class("test.Person");
+        new ClassBasedInterfaceCandidate(HasName.class).addInterfaceInto($Person);
+        assertThat($Person._implements()).toIterable().containsExactly(model.ref(HasName.class));
+    }
+
+}
