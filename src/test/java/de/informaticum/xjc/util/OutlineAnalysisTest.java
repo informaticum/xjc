@@ -118,6 +118,13 @@ public class OutlineAnalysisTest {
     }
 
     @Test
+    public void testPropertiesOfNullClassAreEmpty() {
+        // null is allowed and results in an empty map, see the Javadoc of both methods
+        assertThat(OutlineAnalysis.generatedPropertiesOf(null)).isEmpty();
+        assertThat(OutlineAnalysis.superAndGeneratedPropertiesOf(null)).isEmpty();
+    }
+
+    @Test
     public void testConstructorAndMethodLookup() {
         final var item = clazz("catalogue.collections.Item");
         // plain XJC declares no explicit constructor (the implicit default constructor is not part of the code model)
