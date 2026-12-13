@@ -12,6 +12,7 @@ import static java.util.stream.Collectors.toList;
 import static org.slf4j.LoggerFactory.getLogger;
 import java.lang.reflect.Method;
 import java.util.ArrayList;
+import java.util.Collection;
 import java.util.List;
 import java.util.Optional;
 import com.sun.codemodel.JClass;
@@ -68,6 +69,36 @@ final class Compliance {
         } else {
             return ((JClass) $Expected).isAssignableFrom((JClass) $Actual);
         }
+    }
+
+    /**
+     * Checks whether a method's actual {@code throws} clause is compliant with the {@code throws} clause of the method of the interface candidate, i.e., each checked
+     * exception thrown by the actual method is a sub-type of an exception thrown by the method of the interface candidate. Unchecked exceptions (sub-types of
+     * {@link RuntimeException} or {@link Error}) are not considered.
+     *
+     * @implNote An exception type, whose super classes are unknown (neither defined in the code model nor loadable), is considered as a checked exception.
+     * @param $expected
+     *            the exceptions thrown by the method of the interface candidate
+     * @param $actual
+     *            the exceptions thrown by the method of the generated class
+     * @return {@code true} iff the actual {@code throws} clause is compliant
+     */
+    static boolean isCompliantThrows(final Collection<? extends JClass> $expected, final Collection<? extends JClass> $actual) {
+        return $actual.stream().allMatch($thrown -> isUnchecked($thrown) || $expected.stream().anyMatch($allowed -> isSubClass($thrown, $allowed)));
+    }
+
+    private static boolean isUnchecked(final JClass $exception) {
+        return isSubClass($exception, $exception.owner().ref(RuntimeException.class)) || isSubClass($exception, $exception.owner().ref(Error.class));
+    }
+
+    private static boolean isSubClass(final JClass $Sub, final JClass $Super) {
+        final var name = $Super.erasure().fullName();
+        for (var $Current = $Sub; $Current != null; $Current = $Current._extends()) {
+            if ($Current.erasure().fullName().equals(name)) {
+                return true;
+            }
+        }
+        return false;
     }
 
     /**

@@ -10,6 +10,8 @@ import static com.sun.codemodel.JMod.PRIVATE;
 import static com.sun.codemodel.JMod.STATIC;
 import static de.informaticum.xjc.impl.Compliance.findImplementation;
 import static de.informaticum.xjc.impl.Compliance.isCompliantReturnType;
+import static de.informaticum.xjc.impl.Compliance.isCompliantThrows;
+import static de.informaticum.xjc.util.CodeModelAnalysis.allThrows;
 import static de.informaticum.xjc.util.IterationUtil.iterableOf;
 import static java.util.function.Predicate.not;
 import static org.slf4j.LoggerFactory.getLogger;
@@ -103,8 +105,7 @@ implements InterfaceCandidate {
             return isCompliantReturnType(method.type(), impl.returnType);
         });
         LOG.trace("According covariance is present?: {}", covariant.isPresent());
-        // TODO: Check exception types
-        return covariant.isPresent();
+        return covariant.filter(impl -> isCompliantThrows(allThrows(method), impl.thrown)).isPresent();
     }
 
     @Override

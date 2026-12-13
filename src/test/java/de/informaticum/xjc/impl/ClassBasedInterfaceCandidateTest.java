@@ -3,10 +3,12 @@ package de.informaticum.xjc.impl;
 import static com.sun.codemodel.JMod.PUBLIC;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatIllegalArgumentException;
+import java.io.FileNotFoundException;
 import org.junit.Test;
 import com.sun.codemodel.JCodeModel;
 import de.informaticum.xjc.testing.interfaces.HasName;
 import de.informaticum.xjc.testing.interfaces.HasNameAndAge;
+import de.informaticum.xjc.testing.interfaces.HasNameThrowingIOException;
 
 /**
  * Unit tests of {@link ClassBasedInterfaceCandidate}; the functional tests are part of {@link de.informaticum.xjc.plugins.AutoInterfacesPluginTest}.
@@ -48,6 +50,15 @@ public class ClassBasedInterfaceCandidateTest {
         final var $Person = model._class("test.Person")._implements(HasNameAndAge.class);
         new ClassBasedInterfaceCandidate(HasName.class).addInterfaceInto($Person);
         assertThat($Person._implements()).toIterable().containsExactly(model.ref(HasNameAndAge.class));
+    }
+
+    @Test
+    public void draft_checkedExceptionsMustBeDeclaredByTheInterface()
+    throws Exception {
+        final var $Thrower = new JCodeModel()._class("test.Thrower");
+        $Thrower.method(PUBLIC, String.class, "getName")._throws(FileNotFoundException.class);
+        assertThat(new ClassBasedInterfaceCandidate(HasName.class).isCompliedBy($Thrower)).isFalse();
+        assertThat(new ClassBasedInterfaceCandidate(HasNameThrowingIOException.class).isCompliedBy($Thrower)).isTrue();
     }
 
 }
