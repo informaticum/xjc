@@ -126,11 +126,17 @@ public class AutoInterfacesPluginTest {
     }
 
     @Test
-    public void addsInterfaceToSubClassAgainEvenIfAlreadyInheritedFromSuperClass() {
-        // TODO in ClassBasedInterfaceCandidate#addInterfaceInto: "Do not add if any candidate's sub-interface is already present"
+    public void draft_doesNotAddInterfaceToSubClassIfAlreadyInheritedFromSuperClass() {
         final var result = XjcRunner.forSchema("/xsd/inheritance.xsd").args("-informaticum-xjc-autointerfaces", "-autointerfaces-candidates", HasName.class.getName()).run();
         assertThat(interfacesOf(result, "catalogue.inheritance.Middle")).containsExactly(HasName.class.getName());
-        assertThat(interfacesOf(result, "catalogue.inheritance.Leaf")).containsExactly(HasName.class.getName());
+        assertThat(interfacesOf(result, "catalogue.inheritance.Leaf")).isEmpty();
+        assertCompiles(result);
+    }
+
+    @Test
+    public void draft_doesNotAddInterfaceIfSubInterfaceIsAlreadyAdded() {
+        final var result = runSmoke(HasNameAndAge.class.getName() + "," + HasName.class.getName());
+        assertThat(interfacesOf(result, PERSON)).containsExactly(HasNameAndAge.class.getName());
         assertCompiles(result);
     }
 
