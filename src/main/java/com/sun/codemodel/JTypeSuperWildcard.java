@@ -1,5 +1,6 @@
 package com.sun.codemodel;
 
+import java.util.Collections;
 import java.util.Iterator;
 import java.util.List;
 
@@ -34,25 +35,19 @@ extends JClass {
     }
 
     /**
-     * Returns the class bound of this variable.
-     * <p>
-     * If no bound is given, this method returns {@link Object}.
+     * Returns the upper class bound of this wildcard, which is always {@link Object}: The bound of {@code ? super X} is the lower bound {@code X}.
      */
     @Override
     public final JClass _extends() {
-        if (this.bound != null) {
-            return this.bound;
-        } else {
-            return this.owner().ref(Object.class);
-        }
+        return this.owner().ref(Object.class);
     }
 
     /**
-     * Returns the interface bounds of this variable.
+     * Returns the upper interface bounds of this wildcard, which are always none: The bound of {@code ? super X} is the lower bound {@code X}.
      */
     @Override
     public final Iterator<JClass> _implements() {
-        return this.bound._implements();
+        return Collections.emptyIterator();
     }
 
     @Override
@@ -77,10 +72,7 @@ extends JClass {
 
     @Override
     public final void generate(final JFormatter f) {
-        if (this.bound._extends() == null) {
-            f.p("?"); // instead of "? super Object"
-        } else {
-            f.p("? super").g(this.bound);
-        }
+        // unlike "? extends Object", "? super Object" is not equivalent to "?"
+        f.p("? super").g(this.bound);
     }
 }

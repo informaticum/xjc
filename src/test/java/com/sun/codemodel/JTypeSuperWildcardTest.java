@@ -27,19 +27,31 @@ public class JTypeSuperWildcardTest {
     }
 
     /**
-     * Proof of a bug: The class was derived from {@link JTypeWildcard} ({@code ? extends X}) and treats the lower bound {@code X} of {@code ? super X} like an upper bound.
-     * {@link JTypeSuperWildcard#_extends()} returns {@code X} (instead of {@link Object}), {@link JTypeSuperWildcard#_implements()} returns the interfaces of {@code X} (instead of
-     * none), and {@code ? super Object} is generated as {@code ?} (correct for {@code ? extends Object} only).
-     * <p>
-     * This test is green as long as the bug exists. When fixing it, it must be rewritten to prove the correct bounds.
+     * Regression test of the fixed bug: The class was derived from {@link JTypeWildcard} ({@code ? extends X}) and treated the lower bound {@code X} of {@code ? super X} like an
+     * upper bound. The upper bounds of {@code ? super X} are {@link Object} and no interfaces, and {@code ? super Object} must not be generated as {@code ?}.
      */
     @Test
-    public void bug_lowerBoundIsTreatedAsUpperBound() {
+    public void testLowerBoundIsNoUpperBound() {
         final var $ArrayList = this.model.ref(ArrayList.class);
         final var wildcard = new JTypeSuperWildcard($ArrayList);
-        assertThat(wildcard._extends()).isSameAs($ArrayList);
-        assertThat(wildcard._implements()).toIterable().isNotEmpty();
-        assertThat(generated(new JTypeSuperWildcard(this.model.ref(Object.class)))).isEqualTo("?");
+        assertThat(wildcard._extends()).isEqualTo(this.model.ref(Object.class));
+        assertThat(wildcard._implements()).toIterable().isEmpty();
+        assertThat(generated(new JTypeSuperWildcard(this.model.ref(Object.class)))).isEqualTo("? super java.lang.Object");
+    }
+
+    @Test
+    public void testFurtherProperties()
+    throws JClassAlreadyExistsException {
+        final var $Generic = this.model._class("my.Generic");
+        final var $T = $Generic.generify("T");
+        final var wildcard = new JTypeSuperWildcard($T);
+        assertThat(wildcard._package()).isNull();
+        assertThat(wildcard.isInterface()).isFalse();
+        assertThat(wildcard.isAbstract()).isFalse();
+        final var $String = this.model.ref(String.class);
+        assertThat(wildcard.substituteParams(new JTypeVar[] { $T }, java.util.List.of($String)).fullName()).isEqualTo("? super java.lang.String");
+        final var $U = $Generic.generify("U");
+        assertThat(wildcard.substituteParams(new JTypeVar[] { $U }, java.util.List.of($String))).isSameAs(wildcard);
     }
 
 }
