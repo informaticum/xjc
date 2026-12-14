@@ -30,9 +30,9 @@ public class MessagesTest {
     }
 
     @Test
-    public void duplicatedArticleInGeneratedComments() {
-        assertThat(allEntries()).filteredOn(e -> e.bundle().getString(e.name()).contains("the the")).hasSizeGreaterThan(20)
-                                .contains(BoilerplatePluginMessages.EQUALS_COMMENT, BoilerplatePluginMessages.HASHCODE_COMMENT, BoilerplatePluginMessages.TOSTRING_COMMENT);
+    public void testNoDuplicatedArticleInGeneratedComments() {
+        assertThat(allEntries()).filteredOn(e -> e.bundle().getString(e.name()).contains("the the")).isEmpty();
+        assertThat(BoilerplatePluginMessages.EQUALS_COMMENT.text()).contains("one of the informaticum's XJC plug-ins");
     }
 
     @Test
