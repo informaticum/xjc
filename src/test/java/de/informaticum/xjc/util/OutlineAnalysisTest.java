@@ -1,5 +1,6 @@
 package de.informaticum.xjc.util;
 
+import static de.informaticum.xjc.testing.XjcRunner.classOutline;
 import static java.util.stream.Collectors.toMap;
 import static org.assertj.core.api.Assertions.assertThat;
 import java.util.Map;
@@ -8,7 +9,6 @@ import org.junit.BeforeClass;
 import org.junit.Test;
 import com.sun.codemodel.JFieldVar;
 import com.sun.codemodel.JVar;
-import com.sun.tools.xjc.outline.ClassOutline;
 import com.sun.tools.xjc.outline.FieldOutline;
 import com.sun.tools.xjc.outline.Outline;
 import de.informaticum.xjc.testing.XjcRunner;
@@ -27,17 +27,13 @@ public class OutlineAnalysisTest {
         outline = result.outline();
     }
 
-    private static ClassOutline clazz(final String fullName) {
-        return outline.getClasses().stream().filter(c -> OutlineAnalysis.fullNameOf(c).equals(fullName)).findFirst().orElseThrow();
-    }
-
     private static Map<String, FieldOutline> fields(final String fullName) {
-        return Map.copyOf(java.util.Arrays.stream(clazz(fullName).getDeclaredFields()).collect(toMap(f -> f.getPropertyInfo().getName(false), Function.identity())));
+        return Map.copyOf(java.util.Arrays.stream(classOutline(outline, fullName).getDeclaredFields()).collect(toMap(f -> f.getPropertyInfo().getName(false), Function.identity())));
     }
 
     @Test
     public void testNames() {
-        final var clazz = clazz("catalogue.fields.Fields");
+        final var clazz = classOutline(outline, "catalogue.fields.Fields");
         assertThat(OutlineAnalysis.fullNameOf(clazz)).isEqualTo("catalogue.fields.Fields");
         assertThat(OutlineAnalysis.fullNameOf(clazz._package())).isEqualTo("catalogue.fields");
         assertThat(OutlineAnalysis.guessFactoryName(clazz)).isEqualTo("createFields");
@@ -106,14 +102,14 @@ public class OutlineAnalysisTest {
 
     @Test
     public void testPropertiesGettersSetters() {
-        final var leaf = clazz("catalogue.inheritance.Leaf");
+        final var leaf = classOutline(outline, "catalogue.inheritance.Leaf");
         assertThat(OutlineAnalysis.generatedPropertiesOf(leaf).values()).extracting(JFieldVar::name).containsExactly("count", "tags");
         assertThat(OutlineAnalysis.superAndGeneratedPropertiesOf(leaf).values()).extracting(JFieldVar::name).containsExactly("id", "name", "count", "tags");
         assertThat(OutlineAnalysis.generatedGettersOf(leaf).values()).extracting(e -> e.getValue().name()).containsExactly("getCount", "getTags");
         // collection fields have no setter
         assertThat(OutlineAnalysis.generatedSettersOf(leaf).values()).extracting(e -> e.getValue().name()).containsExactly("setCount");
-        assertThat(OutlineAnalysis.generatedPropertiesOf(clazz("catalogue.inheritance.FieldlessDerived"))).isEmpty();
-        assertThat(OutlineAnalysis.superAndGeneratedPropertiesOf(clazz("catalogue.inheritance.FieldlessDerived"))).hasSize(2);
+        assertThat(OutlineAnalysis.generatedPropertiesOf(classOutline(outline, "catalogue.inheritance.FieldlessDerived"))).isEmpty();
+        assertThat(OutlineAnalysis.superAndGeneratedPropertiesOf(classOutline(outline, "catalogue.inheritance.FieldlessDerived"))).hasSize(2);
         assertThat(OutlineAnalysis.filter(OutlineAnalysis.superAndGeneratedPropertiesOf(leaf), f -> f.getPropertyInfo().isCollection()).values())
             .extracting(JFieldVar::name).containsExactly("tags");
     }
@@ -127,7 +123,7 @@ public class OutlineAnalysisTest {
 
     @Test
     public void testConstructorAndMethodLookup() {
-        final var item = clazz("catalogue.collections.Item");
+        final var item = classOutline(outline, "catalogue.collections.Item");
         // plain XJC declares no explicit constructor (the implicit default constructor is not part of the code model)
         assertThat(OutlineAnalysis.getConstructor(item)).isEmpty();
         assertThat(OutlineAnalysis.getConstructors(item, c -> true)).isEmpty();
@@ -147,9 +143,9 @@ public class OutlineAnalysisTest {
         assertThat(OutlineAnalysis.getMethod(item, "setLabel", Integer.class)).isEmpty();
         assertThat(OutlineAnalysis.getMethods(item, m -> m.name().startsWith("get"))).hasSize(1);
         // lookup by generated class as argument type
-        final var address = clazz("catalogue.elements.Address");
-        assertThat(OutlineAnalysis.getMethod(clazz("catalogue.elements.Customer"), "setHomeAddress", address)).isPresent();
-        assertThat(OutlineAnalysis.getConstructor(clazz("catalogue.elements.Customer"), address)).isEmpty();
+        final var address = classOutline(outline, "catalogue.elements.Address");
+        assertThat(OutlineAnalysis.getMethod(classOutline(outline, "catalogue.elements.Customer"), "setHomeAddress", address)).isPresent();
+        assertThat(OutlineAnalysis.getConstructor(classOutline(outline, "catalogue.elements.Customer"), address)).isEmpty();
         assertThat(OutlineAnalysis.getEmbeddedClass(item, "Nested")).isEmpty();
     }
 

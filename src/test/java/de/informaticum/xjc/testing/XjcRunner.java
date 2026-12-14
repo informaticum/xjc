@@ -1,5 +1,6 @@
 package de.informaticum.xjc.testing;
 
+import static de.informaticum.xjc.util.OutlineAnalysis.fullNameOf;
 import static java.nio.charset.StandardCharsets.UTF_8;
 import static java.util.Arrays.asList;
 import static java.util.Collections.unmodifiableList;
@@ -37,6 +38,7 @@ import com.sun.tools.xjc.Language;
 import com.sun.tools.xjc.ModelLoader;
 import com.sun.tools.xjc.Options;
 import com.sun.tools.xjc.Plugin;
+import com.sun.tools.xjc.outline.ClassOutline;
 import com.sun.tools.xjc.outline.Outline;
 import de.informaticum.xjc.api.BasePlugin;
 import de.informaticum.xjc.api.CommandLineArgument;
@@ -89,6 +91,20 @@ public final class XjcRunner {
      */
     public static XjcRunner forSchemas(final String... schemaResources) {
         return new XjcRunner(List.of(schemaResources));
+    }
+
+    /**
+     * @param outline
+     *            the outline of an XJC run
+     * @param fullName
+     *            the fully-qualified name of the requested class
+     * @return the according class outline
+     * @throws IllegalStateException
+     *             if there is no such class outline
+     */
+    public static ClassOutline classOutline(final Outline outline, final String fullName) {
+        return outline.getClasses().stream().filter(c -> fullNameOf(c).equals(fullName)).findFirst()
+                      .orElseThrow(() -> new IllegalStateException("No such generated class: " + fullName));
     }
 
     /**

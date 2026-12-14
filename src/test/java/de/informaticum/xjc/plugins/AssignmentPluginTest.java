@@ -3,6 +3,7 @@ package de.informaticum.xjc.plugins;
 import static com.sun.codemodel.JExpr._null;
 import static com.sun.codemodel.JExpr.lit;
 import static com.sun.codemodel.JMod.PUBLIC;
+import static de.informaticum.xjc.testing.XjcRunner.classOutline;
 import static de.informaticum.xjc.util.CodeModelAnalysis.render;
 import static org.assertj.core.api.Assertions.assertThat;
 import java.util.AbstractMap.SimpleImmutableEntry;
@@ -27,7 +28,7 @@ public class AssignmentPluginTest {
     @BeforeClass
     public static void loadOutline() {
         final var outline = XjcRunner.forSchema("/xsd/fields.xsd").run().outline();
-        fields = outline.getClasses().stream().filter(c -> c.getImplClass().name().equals("Fields")).findFirst().orElseThrow();
+        fields = classOutline(outline, "catalogue.fields.Fields");
     }
 
     private static Entry<FieldOutline, JFieldVar> property(final String name) {
