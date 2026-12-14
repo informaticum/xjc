@@ -92,7 +92,6 @@ extends Plugin {
                 return arg.getArgument() + (argNames.isBlank() ? "" : " " + argNames);
             }).collect(joining(", ")));
             usage.append(format("%n"));
-            this.getCadgerArguments();
         }
         return usage.toString();
     }
