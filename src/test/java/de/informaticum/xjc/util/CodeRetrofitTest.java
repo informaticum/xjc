@@ -69,6 +69,11 @@ public class CodeRetrofitTest {
         CodeRetrofit.relayThrows(this.$origin, this.$caller);
         assertThat(CodeModelAnalysis.allThrows(this.$caller)).containsExactly($IOException);
         assertThat(CodeModelAnalysis.allJavadocThrows(this.$caller)).isEmpty();
+        // without Javadoc, explicitly by a null reason
+        final var $silent = this.$Foo.method(PUBLIC, void.class, "silent");
+        CodeRetrofit.relayThrows(this.$origin, $silent, null);
+        assertThat(CodeModelAnalysis.allThrows($silent)).containsExactly($IOException);
+        assertThat(CodeModelAnalysis.allJavadocThrows($silent)).isEmpty();
         // with copied Javadoc
         final var $copier = this.$Foo.method(PUBLIC, void.class, "copier");
         CodeRetrofit.relayThrows(this.$origin, $copier, CodeRetrofit.COPY_JAVADOC);

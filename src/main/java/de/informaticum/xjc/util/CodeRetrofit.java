@@ -126,7 +126,7 @@ public enum CodeRetrofit {
 
     /**
      * Adds {@linkplain de.informaticum.xjc.util.CodeModelAnalysis#allThrows(JMethod) all thrown exception types} of the origin method/constructor into the calling
-     * method/constructor.
+     * method/constructor, without any Javadoc message.
      *
      * @param $origin
      *            the origin method/constructor
@@ -138,6 +138,9 @@ public enum CodeRetrofit {
         relayThrows($origin, $caller, null);
     }
 
+    /**
+     * Marker reason for {@link #relayThrows(JMethod, JMethod, String)} to copy the origin Javadoc message.
+     */
     public static final String COPY_JAVADOC = "###-Copy-Javadoc-Marker-###";
 
     /**
@@ -149,7 +152,8 @@ public enum CodeRetrofit {
      * @param $caller
      *            the calling method/constructor
      * @param reason
-     *            the Javadoc message to append for each relayed exception type (may be {@code null} to copy the origin Javadoc message)
+     *            the Javadoc message to append for each relayed exception type ({@link #COPY_JAVADOC} to copy the origin Javadoc message; may be {@code null} to append
+     *            no Javadoc message)
      */
     public static final void relayThrows(final JMethod $origin, final JMethod $caller, final String reason) {
         final var javadocThrows = allJavadocThrows($origin);
