@@ -42,6 +42,7 @@ import java.util.Set;
 import java.util.SortedSet;
 import java.util.TreeSet;
 import java.util.function.Predicate;
+import java.util.function.Supplier;
 import javax.lang.model.SourceVersion;
 import com.sun.codemodel.JClass;
 import com.sun.codemodel.JCodeModel;
@@ -338,6 +339,71 @@ public enum CodeModelAnalysis {
     }
 
     /**
+     * The supported collection kinds, each with the according JDK factories and implementation types used within the generated code. Each factory is also anchored by a
+     * check (a method reference resp. lambda that is executed on usage), so a modified JDK factory is noticed at compile time resp. run time.
+     */
+    private static enum CollectionKind {
+        // the order matters: the kinds are declared from the most specific to the most general one, and the first assignable kind wins
+        NAVIGABLE_SET(NavigableSet.class,
+                      "emptyNavigableSet", Collections::emptyNavigableSet,
+                      TreeSet.class, TreeSet::new, () -> new TreeSet<>(emptySortedSet()),
+                      "unmodifiableNavigableSet", () -> unmodifiableNavigableSet(emptyNavigableSet())),
+        SORTED_SET(SortedSet.class,
+                   "emptySortedSet", Collections::emptySortedSet,
+                   TreeSet.class, TreeSet::new, () -> new TreeSet<>(emptySortedSet()),
+                   "unmodifiableSortedSet", () -> unmodifiableSortedSet(emptySortedSet())),
+        SET(Set.class,
+            "emptySet", Collections::emptySet,
+            HashSet.class, HashSet::new, () -> new HashSet<>(emptySet()),
+            "unmodifiableSet", () -> unmodifiableSet(emptySet())),
+        LIST(List.class,
+             "emptyList", Collections::emptyList,
+             ArrayList.class, ArrayList::new, () -> new ArrayList<>(emptyList()),
+             "unmodifiableList", () -> unmodifiableList(emptyList())),
+        COLLECTION(Collection.class,
+                   "emptyList", Collections::emptyList,
+                   ArrayList.class, ArrayList::new, () -> new ArrayList<>(emptyList()),
+                   "unmodifiableCollection", () -> unmodifiableCollection(emptyList()));
+        // TODO: Handle <a href="https://docs.oracle.com/javase/tutorial/jaxb/intro/custom.html">jxb:globalBindings collectionType="java.util.Vector"</a> accordingly
+
+        private final Class<?> interfaceType;
+        private final String emptyImmutableFactory;
+        private final Supplier<? extends Collection<?>> emptyImmutableCheck;
+        private final Class<?> modifiableType;
+        private final Supplier<? extends Collection<?>> modifiableCheck;
+        private final Supplier<? extends Collection<?>> copyCheck;
+        private final String unmodifiableViewFactory;
+        private final Supplier<? extends Collection<?>> unmodifiableViewCheck;
+
+        private CollectionKind(final Class<?> interfaceType,
+                               final String emptyImmutableFactory, final Supplier<? extends Collection<?>> emptyImmutableCheck,
+                               final Class<?> modifiableType, final Supplier<? extends Collection<?>> modifiableCheck, final Supplier<? extends Collection<?>> copyCheck,
+                               final String unmodifiableViewFactory, final Supplier<? extends Collection<?>> unmodifiableViewCheck) {
+            this.interfaceType = interfaceType;
+            this.emptyImmutableFactory = emptyImmutableFactory;
+            this.emptyImmutableCheck = emptyImmutableCheck;
+            this.modifiableType = modifiableType;
+            this.modifiableCheck = modifiableCheck;
+            this.copyCheck = copyCheck;
+            this.unmodifiableViewFactory = unmodifiableViewFactory;
+            this.unmodifiableViewCheck = unmodifiableViewCheck;
+        }
+
+    }
+
+    /**
+     * @param $type
+     *            the type to analyse
+     * @return the most specific collection kind the given type is assignable to (empty if the type is not a collection type)
+     */
+    private static final Optional<CollectionKind> collectionKindOf(final JType $type) {
+        final var $model = $type.owner();
+        final var $Raw = $type.boxify().erasure();
+        // TODO: Optional<T> instead of IllegalArgumentException within the according factory methods
+        return stream(CollectionKind.values()).filter(kind -> $model.ref(kind.interfaceType).isAssignableFrom($Raw)).findFirst();
+    }
+
+    /**
      * Checks whether or not a given {@linkplain JType type} represents a {@link Collection} type.
      * 
      * @param $type
@@ -345,9 +411,7 @@ public enum CodeModelAnalysis {
      * @return {@code true} iff the give type is assignable to {@link Collection}
      */
     public static final boolean isCollectionType(final JType $type) {
-        final var $model = $type.owner();
-        final var $Raw = $type.boxify().erasure();
-        return $model.ref(Collection.class).isAssignableFrom($Raw);
+        return collectionKindOf($type).isPresent();
     }
 
     /**
@@ -401,29 +465,9 @@ public enum CodeModelAnalysis {
      */
     public static final JInvocation emptyImmutableInstanceOf(final JType $type)
     throws IllegalArgumentException {
-        final var $model = $type.owner();
-        final var $Collections = $model.ref(Collections.class);
-        final var $Raw = $type.boxify().erasure();
-        if ($model.ref(NavigableSet.class).isAssignableFrom($Raw)) {
-            assertThat(emptyNavigableSet()).withFailMessage(UNEXPECTED_MODIFICATION).isEmpty();
-            return $Collections.staticInvoke("emptyNavigableSet");
-        } else if ($model.ref(SortedSet.class).isAssignableFrom($Raw)) {
-            assertThat(emptySortedSet()).withFailMessage(UNEXPECTED_MODIFICATION).isEmpty();
-            return $Collections.staticInvoke("emptySortedSet");
-        } else if ($model.ref(Set.class).isAssignableFrom($Raw)) {
-            assertThat(emptySet()).withFailMessage(UNEXPECTED_MODIFICATION).isEmpty();
-            return $Collections.staticInvoke("emptySet");
-        } else if ($model.ref(List.class).isAssignableFrom($Raw)) {
-            assertThat(emptyList()).withFailMessage(UNEXPECTED_MODIFICATION).isEmpty();
-            return $Collections.staticInvoke("emptyList");
-        } else if ($model.ref(Collection.class).isAssignableFrom($Raw)) {
-            assertThat(emptyList()).withFailMessage(UNEXPECTED_MODIFICATION).isEmpty();
-            return $Collections.staticInvoke("emptyList");
-        } else {
-            // TODO: Optional<T> instead of IllegalArgumentException
-            throw new IllegalArgumentException("There is no empty-collection instance of type " + $type);
-        }
-        // TODO: Handle <a href="https://docs.oracle.com/javase/tutorial/jaxb/intro/custom.html">jxb:globalBindings collectionType="java.util.Vector</a> accordingly
+        final var kind = collectionKindOf($type).orElseThrow(() -> new IllegalArgumentException("There is no empty-collection instance of type " + $type));
+        assertThat(kind.emptyImmutableCheck.get()).withFailMessage(UNEXPECTED_MODIFICATION).isEmpty();
+        return $type.owner().ref(Collections.class).staticInvoke(kind.emptyImmutableFactory);
     }
 
     /**
@@ -435,28 +479,9 @@ public enum CodeModelAnalysis {
      */
     public static final JInvocation emptyModifiableInstanceOf(final JType $type)
     throws IllegalArgumentException {
-        final var model = $type.owner();
-        final var $Raw = $type.boxify().erasure();
-        if (model.ref(NavigableSet.class).isAssignableFrom($Raw)) {
-            assertThat(new TreeSet<>()).withFailMessage(UNEXPECTED_MODIFICATION).isEmpty();
-            return _new(model.ref(TreeSet.class).narrow(DIAMOND));
-        } else if (model.ref(SortedSet.class).isAssignableFrom($Raw)) {
-            assertThat(new TreeSet<>()).withFailMessage(UNEXPECTED_MODIFICATION).isEmpty();
-            return _new(model.ref(TreeSet.class).narrow(DIAMOND));
-        } else if (model.ref(Set.class).isAssignableFrom($Raw)) {
-            assertThat(new HashSet<>()).withFailMessage(UNEXPECTED_MODIFICATION).isEmpty();
-            return _new(model.ref(HashSet.class).narrow(DIAMOND));
-        } else if (model.ref(List.class).isAssignableFrom($Raw)) {
-            assertThat(new ArrayList<>()).withFailMessage(UNEXPECTED_MODIFICATION).isEmpty();
-            return _new(model.ref(ArrayList.class).narrow(DIAMOND));
-        } else if (model.ref(Collection.class).isAssignableFrom($Raw)) {
-            assertThat(new ArrayList<>()).withFailMessage(UNEXPECTED_MODIFICATION).isEmpty();
-            return _new(model.ref(ArrayList.class).narrow(DIAMOND));
-        } else {
-            // TODO: Optional<T> instead of IllegalArgumentException
-            throw new IllegalArgumentException("There is no default-collection instance of type " + $type);
-        }
-        // TODO: Handle <a href="https://docs.oracle.com/javase/tutorial/jaxb/intro/custom.html">jxb:globalBindings collectionType="java.util.Vector</a> accordingly
+        final var kind = collectionKindOf($type).orElseThrow(() -> new IllegalArgumentException("There is no default-collection instance of type " + $type));
+        assertThat(kind.modifiableCheck.get()).withFailMessage(UNEXPECTED_MODIFICATION).isEmpty();
+        return _new($type.owner().ref(kind.modifiableType).narrow(DIAMOND));
     }
 
     /**
@@ -468,28 +493,9 @@ public enum CodeModelAnalysis {
      */
     public static final JInvocation copyFactoryFor(final JType $type)
     throws IllegalArgumentException {
-        final var model = $type.owner();
-        final var $Raw = $type.boxify().erasure();
-        if (model.ref(NavigableSet.class).isAssignableFrom($Raw)) {
-            assertThat(new TreeSet<>(emptySortedSet())).withFailMessage(UNEXPECTED_MODIFICATION).isEmpty();
-            return _new(model.ref(TreeSet.class).narrow(DIAMOND));
-        } else if (model.ref(SortedSet.class).isAssignableFrom($Raw)) {
-            assertThat(new TreeSet<>(emptySortedSet())).withFailMessage(UNEXPECTED_MODIFICATION).isEmpty();
-            return _new(model.ref(TreeSet.class).narrow(DIAMOND));
-        } else if (model.ref(Set.class).isAssignableFrom($Raw)) {
-            assertThat(new HashSet<>(emptySet())).withFailMessage(UNEXPECTED_MODIFICATION).isEmpty();
-            return _new(model.ref(HashSet.class).narrow(DIAMOND));
-        } else if (model.ref(List.class).isAssignableFrom($Raw)) {
-            assertThat(new ArrayList<>(emptyList())).withFailMessage(UNEXPECTED_MODIFICATION).isEmpty();
-            return _new(model.ref(ArrayList.class).narrow(DIAMOND));
-        } else if (model.ref(Collection.class).isAssignableFrom($Raw)) {
-            assertThat(new ArrayList<>(emptyList())).withFailMessage(UNEXPECTED_MODIFICATION).isEmpty();
-            return _new(model.ref(ArrayList.class).narrow(DIAMOND));
-        } else {
-            // TODO: Optional<T> instead of IllegalArgumentException
-            throw new IllegalArgumentException("There is no copy-collection factory for type " + $type);
-        }
-        // TODO: Handle <a href="https://docs.oracle.com/javase/tutorial/jaxb/intro/custom.html">jxb:globalBindings collectionType="java.util.Vector</a> accordingly
+        final var kind = collectionKindOf($type).orElseThrow(() -> new IllegalArgumentException("There is no copy-collection factory for type " + $type));
+        assertThat(kind.copyCheck.get()).withFailMessage(UNEXPECTED_MODIFICATION).isEmpty();
+        return _new($type.owner().ref(kind.modifiableType).narrow(DIAMOND));
     }
 
     /**
@@ -501,29 +507,9 @@ public enum CodeModelAnalysis {
      */
     public static final JInvocation unmodifiableViewFactoryFor(final JType $type)
     throws IllegalArgumentException {
-        final var model = $type.owner();
-        final var $Collections = model.ref(Collections.class);
-        final var $Raw = $type.boxify().erasure();
-        if (model.ref(NavigableSet.class).isAssignableFrom($Raw)) {
-            assertThat(unmodifiableNavigableSet(emptyNavigableSet())).withFailMessage(UNEXPECTED_MODIFICATION).isEmpty();
-            return $Collections.staticInvoke("unmodifiableNavigableSet");
-        } else if (model.ref(SortedSet.class).isAssignableFrom($Raw)) {
-            assertThat(unmodifiableSortedSet(emptySortedSet())).withFailMessage(UNEXPECTED_MODIFICATION).isEmpty();
-            return $Collections.staticInvoke("unmodifiableSortedSet");
-        } else if (model.ref(Set.class).isAssignableFrom($Raw)) {
-            assertThat(unmodifiableSet(emptySet())).withFailMessage(UNEXPECTED_MODIFICATION).isEmpty();
-            return $Collections.staticInvoke("unmodifiableSet");
-        } else if (model.ref(List.class).isAssignableFrom($Raw)) {
-            assertThat(unmodifiableList(emptyList())).withFailMessage(UNEXPECTED_MODIFICATION).isEmpty();
-            return $Collections.staticInvoke("unmodifiableList");
-        } else if (model.ref(Collection.class).isAssignableFrom($Raw)) {
-            assertThat(unmodifiableCollection(emptyList())).withFailMessage(UNEXPECTED_MODIFICATION).isEmpty();
-            return $Collections.staticInvoke("unmodifiableCollection");
-        } else {
-            // TODO: Optional<T> instead of IllegalArgumentException
-            throw new IllegalArgumentException("There is no unmodifiable-view-collection factory for type " + $type);
-        }
-        // TODO: Handle <a href="https://docs.oracle.com/javase/tutorial/jaxb/intro/custom.html">jxb:globalBindings collectionType="java.util.Vector</a> accordingly
+        final var kind = collectionKindOf($type).orElseThrow(() -> new IllegalArgumentException("There is no unmodifiable-view-collection factory for type " + $type));
+        assertThat(kind.unmodifiableViewCheck.get()).withFailMessage(UNEXPECTED_MODIFICATION).isEmpty();
+        return $type.owner().ref(Collections.class).staticInvoke(kind.unmodifiableViewFactory);
     }
 
     /**
