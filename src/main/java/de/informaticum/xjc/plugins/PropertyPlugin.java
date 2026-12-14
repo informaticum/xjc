@@ -364,7 +364,7 @@ extends AssignmentPlugin {
             final var $lookup = getMethod(clazz, setterName, $field.type());
             if ($lookup.isPresent()) {
                 LOG.warn(SKIP_SETTER, fullNameOf(clazz), setterName, $field.type(), $field.name(), BECAUSE_METHOD_ALREADY_EXISTS);
-                return;
+                continue;
             }
             // 1/4: Declare
             assertThat($lookup).isNotPresent();
