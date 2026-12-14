@@ -548,7 +548,9 @@ public enum CodeModelAnalysis {
             return Optional.of(cast($type, $expression.invoke("clone")));
         } else if (isCollectionType($type)) {
             // TODO: Cloning the collection's elements (a.k.a. deep clone instead of shallow copy)
-            return Optional.of(unmodifiableCollections ? unmodifiableViewFactoryFor($type).arg($expression) : copyFactoryFor($type).arg($expression));
+            // copy first (so no one else holds a reference onto the stored collection), then wrap (so not even this instance can modify that copy)
+            final var $copy = copyFactoryFor($type).arg($expression);
+            return Optional.of(unmodifiableCollections ? unmodifiableViewFactoryFor($type).arg($copy) : $copy);
 // TODO } else if ($type instanceof JDefinedClass /* copy-constructor? */) {
 //          final var $class = (JDefinedClass) $type;
 //          final var model = $type.owner();

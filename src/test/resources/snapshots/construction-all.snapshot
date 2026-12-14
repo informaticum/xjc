@@ -106,8 +106,8 @@ public class Collections implements Cloneable
      */
     public Collections(final List<? extends String> requiredStrings, final List<? extends Integer> boundedInts) {
         // below fields are assigned with their according parameter
-        this.requiredStrings = ((requiredStrings == null)?java.util.Collections.emptyList():java.util.Collections.unmodifiableList(requiredStrings));
-        this.boundedInts = ((boundedInts == null)?java.util.Collections.emptyList():java.util.Collections.unmodifiableList(boundedInts));
+        this.requiredStrings = ((requiredStrings == null)?java.util.Collections.emptyList():java.util.Collections.unmodifiableList(new ArrayList<>(requiredStrings)));
+        this.boundedInts = ((boundedInts == null)?java.util.Collections.emptyList():java.util.Collections.unmodifiableList(new ArrayList<>(boundedInts)));
         // below fields are assigned with their according initial value
         this.optionalStrings = java.util.Collections.emptyList();
         this.items = java.util.Collections.emptyList();
@@ -130,11 +130,11 @@ public class Collections implements Cloneable
      */
     public Collections(final List<? extends String> optionalStrings, final List<? extends String> requiredStrings, final List<? extends Integer> boundedInts, final List<? extends Item> items, final List<? extends Serializable> textOrNumber) {
         // below fields are assigned with their according parameter
-        this.optionalStrings = ((optionalStrings == null)?java.util.Collections.emptyList():java.util.Collections.unmodifiableList(optionalStrings));
-        this.requiredStrings = ((requiredStrings == null)?java.util.Collections.emptyList():java.util.Collections.unmodifiableList(requiredStrings));
-        this.boundedInts = ((boundedInts == null)?java.util.Collections.emptyList():java.util.Collections.unmodifiableList(boundedInts));
-        this.items = ((items == null)?java.util.Collections.emptyList():java.util.Collections.unmodifiableList(items));
-        this.textOrNumber = ((textOrNumber == null)?java.util.Collections.emptyList():java.util.Collections.unmodifiableList(textOrNumber));
+        this.optionalStrings = ((optionalStrings == null)?java.util.Collections.emptyList():java.util.Collections.unmodifiableList(new ArrayList<>(optionalStrings)));
+        this.requiredStrings = ((requiredStrings == null)?java.util.Collections.emptyList():java.util.Collections.unmodifiableList(new ArrayList<>(requiredStrings)));
+        this.boundedInts = ((boundedInts == null)?java.util.Collections.emptyList():java.util.Collections.unmodifiableList(new ArrayList<>(boundedInts)));
+        this.items = ((items == null)?java.util.Collections.emptyList():java.util.Collections.unmodifiableList(new ArrayList<>(items)));
+        this.textOrNumber = ((textOrNumber == null)?java.util.Collections.emptyList():java.util.Collections.unmodifiableList(new ArrayList<>(textOrNumber)));
     }
 
     /**
@@ -152,19 +152,19 @@ public class Collections implements Cloneable
             throw new IllegalArgumentException("Required argument 'blueprint' must not be null!");
         }
         // below fields are assigned with their according blueprint value
-        this.optionalStrings = ((blueprint.optionalStrings == null)?null:java.util.Collections.unmodifiableList(blueprint.optionalStrings));
+        this.optionalStrings = ((blueprint.optionalStrings == null)?null:java.util.Collections.unmodifiableList(new ArrayList<>(blueprint.optionalStrings)));
         if (blueprint.requiredStrings == null) {
             throw new IllegalArgumentException("Required field 'requiredStrings' cannot be assigned to null!");
         } else {
-            this.requiredStrings = java.util.Collections.unmodifiableList(blueprint.requiredStrings);
+            this.requiredStrings = java.util.Collections.unmodifiableList(new ArrayList<>(blueprint.requiredStrings));
         }
         if (blueprint.boundedInts == null) {
             throw new IllegalArgumentException("Required field 'boundedInts' cannot be assigned to null!");
         } else {
-            this.boundedInts = java.util.Collections.unmodifiableList(blueprint.boundedInts);
+            this.boundedInts = java.util.Collections.unmodifiableList(new ArrayList<>(blueprint.boundedInts));
         }
-        this.items = ((blueprint.items == null)?null:java.util.Collections.unmodifiableList(blueprint.items));
-        this.textOrNumber = ((blueprint.textOrNumber == null)?null:java.util.Collections.unmodifiableList(blueprint.textOrNumber));
+        this.items = ((blueprint.items == null)?null:java.util.Collections.unmodifiableList(new ArrayList<>(blueprint.items)));
+        this.textOrNumber = ((blueprint.textOrNumber == null)?null:java.util.Collections.unmodifiableList(new ArrayList<>(blueprint.textOrNumber)));
     }
 
     /**
@@ -321,11 +321,11 @@ public class Collections implements Cloneable
     public Collections clone() {
         try {
             final Collections replica = ((Collections) super.clone());
-            replica.optionalStrings = ((this.optionalStrings == null)?null:java.util.Collections.unmodifiableList(this.optionalStrings));
-            replica.requiredStrings = ((this.requiredStrings == null)?null:java.util.Collections.unmodifiableList(this.requiredStrings));
-            replica.boundedInts = ((this.boundedInts == null)?null:java.util.Collections.unmodifiableList(this.boundedInts));
-            replica.items = ((this.items == null)?null:java.util.Collections.unmodifiableList(this.items));
-            replica.textOrNumber = ((this.textOrNumber == null)?null:java.util.Collections.unmodifiableList(this.textOrNumber));
+            replica.optionalStrings = ((this.optionalStrings == null)?null:java.util.Collections.unmodifiableList(new ArrayList<>(this.optionalStrings)));
+            replica.requiredStrings = ((this.requiredStrings == null)?null:java.util.Collections.unmodifiableList(new ArrayList<>(this.requiredStrings)));
+            replica.boundedInts = ((this.boundedInts == null)?null:java.util.Collections.unmodifiableList(new ArrayList<>(this.boundedInts)));
+            replica.items = ((this.items == null)?null:java.util.Collections.unmodifiableList(new ArrayList<>(this.items)));
+            replica.textOrNumber = ((this.textOrNumber == null)?null:java.util.Collections.unmodifiableList(new ArrayList<>(this.textOrNumber)));
             return replica;
         } catch (final CloneNotSupportedException bug) {
             throw new RuntimeException("Seriously?!? Super's #clone() failed, although this class implements the Cloneable interface.", bug);
@@ -1254,7 +1254,7 @@ public class SingleCollection implements Cloneable
      */
     public SingleCollection(final List<? extends String> values) {
         // below fields are assigned with their according parameter
-        this.values = ((values == null)?Collections.emptyList():Collections.unmodifiableList(values));
+        this.values = ((values == null)?Collections.emptyList():Collections.unmodifiableList(new ArrayList<>(values)));
     }
 
     /**
@@ -1272,7 +1272,7 @@ public class SingleCollection implements Cloneable
             throw new IllegalArgumentException("Required argument 'blueprint' must not be null!");
         }
         // below fields are assigned with their according blueprint value
-        this.values = ((blueprint.values == null)?null:Collections.unmodifiableList(blueprint.values));
+        this.values = ((blueprint.values == null)?null:Collections.unmodifiableList(new ArrayList<>(blueprint.values)));
     }
 
     /**
@@ -1312,7 +1312,7 @@ public class SingleCollection implements Cloneable
     public SingleCollection clone() {
         try {
             final SingleCollection replica = ((SingleCollection) super.clone());
-            replica.values = ((this.values == null)?null:Collections.unmodifiableList(this.values));
+            replica.values = ((this.values == null)?null:Collections.unmodifiableList(new ArrayList<>(this.values)));
             return replica;
         } catch (final CloneNotSupportedException bug) {
             throw new RuntimeException("Seriously?!? Super's #clone() failed, although this class implements the Cloneable interface.", bug);
@@ -1983,7 +1983,7 @@ public class Customer implements Cloneable
             this.homeAddress = ((Address) homeAddress.clone());
         }
         this.workAddress = ((workAddress == null)?null:((Address) workAddress.clone()));
-        this.comment = ((comment == null)?Collections.emptyList():Collections.unmodifiableList(comment));
+        this.comment = ((comment == null)?Collections.emptyList():Collections.unmodifiableList(new ArrayList<>(comment)));
         this.nickname = nickname;
     }
 
@@ -2013,7 +2013,7 @@ public class Customer implements Cloneable
             this.homeAddress = ((Address) blueprint.homeAddress.clone());
         }
         this.workAddress = ((blueprint.workAddress == null)?null:((Address) blueprint.workAddress.clone()));
-        this.comment = ((blueprint.comment == null)?null:Collections.unmodifiableList(blueprint.comment));
+        this.comment = ((blueprint.comment == null)?null:Collections.unmodifiableList(new ArrayList<>(blueprint.comment)));
         this.nickname = blueprint.nickname;
     }
 
@@ -2153,7 +2153,7 @@ public class Customer implements Cloneable
             replica.name = this.name;
             replica.homeAddress = ((this.homeAddress == null)?null:((Address) this.homeAddress.clone()));
             replica.workAddress = ((this.workAddress == null)?null:((Address) this.workAddress.clone()));
-            replica.comment = ((this.comment == null)?null:Collections.unmodifiableList(this.comment));
+            replica.comment = ((this.comment == null)?null:Collections.unmodifiableList(new ArrayList<>(this.comment)));
             replica.nickname = this.nickname;
             return replica;
         } catch (final CloneNotSupportedException bug) {
@@ -5098,7 +5098,7 @@ public class Leaf
         super(id, name);
         // below fields are assigned with their according parameter
         this.count = count;
-        this.tags = ((tags == null)?Collections.emptyList():Collections.unmodifiableList(tags));
+        this.tags = ((tags == null)?Collections.emptyList():Collections.unmodifiableList(new ArrayList<>(tags)));
     }
 
     /**
@@ -5115,7 +5115,7 @@ public class Leaf
         super(blueprint);
         // below fields are assigned with their according blueprint value
         this.count = blueprint.count;
-        this.tags = ((blueprint.tags == null)?null:Collections.unmodifiableList(blueprint.tags));
+        this.tags = ((blueprint.tags == null)?null:Collections.unmodifiableList(new ArrayList<>(blueprint.tags)));
     }
 
     /**
@@ -5171,7 +5171,7 @@ public class Leaf
     public Leaf clone() {
         final Leaf replica = ((Leaf) super.clone());
         replica.count = this.count;
-        replica.tags = ((this.tags == null)?null:Collections.unmodifiableList(this.tags));
+        replica.tags = ((this.tags == null)?null:Collections.unmodifiableList(new ArrayList<>(this.tags)));
         return replica;
     }
 
@@ -5975,7 +5975,7 @@ public class Outer implements Cloneable
         } else {
             this.inner = ((Outer.Inner) inner.clone());
         }
-        this.inners = ((inners == null)?Collections.emptyList():Collections.unmodifiableList(inners));
+        this.inners = ((inners == null)?Collections.emptyList():Collections.unmodifiableList(new ArrayList<>(inners)));
         this.size = size;
     }
 
@@ -6004,7 +6004,7 @@ public class Outer implements Cloneable
         } else {
             this.inner = ((Outer.Inner) blueprint.inner.clone());
         }
-        this.inners = ((blueprint.inners == null)?null:Collections.unmodifiableList(blueprint.inners));
+        this.inners = ((blueprint.inners == null)?null:Collections.unmodifiableList(new ArrayList<>(blueprint.inners)));
         this.size = blueprint.size;
     }
 
@@ -6119,7 +6119,7 @@ public class Outer implements Cloneable
             final Outer replica = ((Outer) super.clone());
             replica.colour = this.colour;
             replica.inner = ((this.inner == null)?null:((Outer.Inner) this.inner.clone()));
-            replica.inners = ((this.inners == null)?null:Collections.unmodifiableList(this.inners));
+            replica.inners = ((this.inners == null)?null:Collections.unmodifiableList(new ArrayList<>(this.inners)));
             replica.size = this.size;
             return replica;
         } catch (final CloneNotSupportedException bug) {
@@ -7304,7 +7304,7 @@ public class Binaries implements Cloneable
         } else {
             this.hex = ((byte[]) hex.clone());
         }
-        this.ints = ((ints == null)?Collections.emptyList():Collections.unmodifiableList(ints));
+        this.ints = ((ints == null)?Collections.emptyList():Collections.unmodifiableList(new ArrayList<>(ints)));
         // below fields are assigned with their according initial value
         this.optionalBase64 = null;
         this.base64S = Collections.emptyList();
@@ -7341,8 +7341,8 @@ public class Binaries implements Cloneable
         } else {
             this.hex = ((byte[]) hex.clone());
         }
-        this.base64S = ((base64S == null)?Collections.emptyList():Collections.unmodifiableList(base64S));
-        this.ints = ((ints == null)?Collections.emptyList():Collections.unmodifiableList(ints));
+        this.base64S = ((base64S == null)?Collections.emptyList():Collections.unmodifiableList(new ArrayList<>(base64S)));
+        this.ints = ((ints == null)?Collections.emptyList():Collections.unmodifiableList(new ArrayList<>(ints)));
     }
 
     /**
@@ -7371,11 +7371,11 @@ public class Binaries implements Cloneable
         } else {
             this.hex = ((byte[]) blueprint.hex.clone());
         }
-        this.base64S = ((blueprint.base64S == null)?null:Collections.unmodifiableList(blueprint.base64S));
+        this.base64S = ((blueprint.base64S == null)?null:Collections.unmodifiableList(new ArrayList<>(blueprint.base64S)));
         if (blueprint.ints == null) {
             throw new IllegalArgumentException("Required field 'ints' cannot be assigned to null!");
         } else {
-            this.ints = Collections.unmodifiableList(blueprint.ints);
+            this.ints = Collections.unmodifiableList(new ArrayList<>(blueprint.ints));
         }
     }
 
@@ -7515,8 +7515,8 @@ public class Binaries implements Cloneable
             replica.base64 = ((this.base64 == null)?null:((byte[]) this.base64 .clone()));
             replica.optionalBase64 = ((this.optionalBase64 == null)?null:((byte[]) this.optionalBase64 .clone()));
             replica.hex = ((this.hex == null)?null:((byte[]) this.hex.clone()));
-            replica.base64S = ((this.base64S == null)?null:Collections.unmodifiableList(this.base64S));
-            replica.ints = ((this.ints == null)?null:Collections.unmodifiableList(this.ints));
+            replica.base64S = ((this.base64S == null)?null:Collections.unmodifiableList(new ArrayList<>(this.base64S)));
+            replica.ints = ((this.ints == null)?null:Collections.unmodifiableList(new ArrayList<>(this.ints)));
             return replica;
         } catch (final CloneNotSupportedException bug) {
             throw new RuntimeException("Seriously?!? Super's #clone() failed, although this class implements the Cloneable interface.", bug);

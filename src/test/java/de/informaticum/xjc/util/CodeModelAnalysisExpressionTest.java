@@ -85,8 +85,8 @@ public class CodeModelAnalysisExpressionTest {
     public void testCloneExpressionsOfCollections() {
         final var $list = this.collectionOf(List.class);
         assertThat(cloneExpressionFor($list, this.$v, false).map(CodeModelAnalysis::render)).contains("new java.util.ArrayList<>((v))");
-        // the unmodifiable variant is a view without copy -- root cause of the flaw proven by DefensiveCopyLostWithUnmodifiableCollectionsTest
-        assertThat(cloneExpressionFor($list, this.$v, true).map(CodeModelAnalysis::render)).contains("java.util.Collections.unmodifiableList((v))");
+        // the unmodifiable variant is a view onto a copy (copy first, then wrap)
+        assertThat(cloneExpressionFor($list, this.$v, true).map(CodeModelAnalysis::render)).contains("java.util.Collections.unmodifiableList(new java.util.ArrayList<>((v)))");
         assertThat(cloneExpressionFor(this.collectionOf(Set.class), this.$v, false).map(CodeModelAnalysis::render)).contains("new java.util.HashSet<>((v))");
         // concrete (cloneable) collection types are cloned, the unmodifiable flag is ignored
         assertThat(cloneExpressionFor(this.collectionOf(ArrayList.class), this.$v, true).map(CodeModelAnalysis::render))

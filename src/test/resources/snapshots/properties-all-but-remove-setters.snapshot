@@ -7,6 +7,7 @@
 package catalogue.collections;
 
 import java.io.Serializable;
+import java.util.ArrayList;
 import java.util.List;
 import javax.xml.bind.annotation.XmlAccessType;
 import javax.xml.bind.annotation.XmlAccessorType;
@@ -293,7 +294,7 @@ public class Collections {
      *     new value for {@link catalogue.collections.Collections#optionalStrings optionalStrings} (can be {@code null} because field is defaulted (using the value {@code java.util.Collections.emptyList()}))
      */
     public void setOptionalStrings(final List<? extends String> optionalStrings) {
-        this.optionalStrings = ((optionalStrings == null)?java.util.Collections.emptyList():java.util.Collections.unmodifiableList(optionalStrings));
+        this.optionalStrings = ((optionalStrings == null)?java.util.Collections.emptyList():java.util.Collections.unmodifiableList(new ArrayList<>(optionalStrings)));
     }
 
     /**
@@ -305,7 +306,7 @@ public class Collections {
      *     new value for {@link catalogue.collections.Collections#requiredStrings requiredStrings} (can be {@code null} because field is defaulted (using the value {@code java.util.Collections.emptyList()}))
      */
     public void setRequiredStrings(final List<? extends String> requiredStrings) {
-        this.requiredStrings = ((requiredStrings == null)?java.util.Collections.emptyList():java.util.Collections.unmodifiableList(requiredStrings));
+        this.requiredStrings = ((requiredStrings == null)?java.util.Collections.emptyList():java.util.Collections.unmodifiableList(new ArrayList<>(requiredStrings)));
     }
 
     /**
@@ -317,7 +318,7 @@ public class Collections {
      *     new value for {@link catalogue.collections.Collections#boundedInts boundedInts} (can be {@code null} because field is defaulted (using the value {@code java.util.Collections.emptyList()}))
      */
     public void setBoundedInts(final List<? extends Integer> boundedInts) {
-        this.boundedInts = ((boundedInts == null)?java.util.Collections.emptyList():java.util.Collections.unmodifiableList(boundedInts));
+        this.boundedInts = ((boundedInts == null)?java.util.Collections.emptyList():java.util.Collections.unmodifiableList(new ArrayList<>(boundedInts)));
     }
 
     /**
@@ -329,7 +330,7 @@ public class Collections {
      *     new value for {@link catalogue.collections.Collections#items items} (can be {@code null} because field is defaulted (using the value {@code java.util.Collections.emptyList()}))
      */
     public void setItems(final List<? extends Item> items) {
-        this.items = ((items == null)?java.util.Collections.emptyList():java.util.Collections.unmodifiableList(items));
+        this.items = ((items == null)?java.util.Collections.emptyList():java.util.Collections.unmodifiableList(new ArrayList<>(items)));
     }
 
     /**
@@ -341,7 +342,7 @@ public class Collections {
      *     new value for {@link catalogue.collections.Collections#textOrNumber textOrNumber} (can be {@code null} because field is defaulted (using the value {@code java.util.Collections.emptyList()}))
      */
     public void setTextOrNumber(final List<? extends Serializable> textOrNumber) {
-        this.textOrNumber = ((textOrNumber == null)?java.util.Collections.emptyList():java.util.Collections.unmodifiableList(textOrNumber));
+        this.textOrNumber = ((textOrNumber == null)?java.util.Collections.emptyList():java.util.Collections.unmodifiableList(new ArrayList<>(textOrNumber)));
     }
 
 }
@@ -500,6 +501,7 @@ public class ObjectFactory {
 
 package catalogue.collections;
 
+import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 import javax.xml.bind.annotation.XmlAccessType;
@@ -587,7 +589,7 @@ public class SingleCollection {
      *     new value for {@link catalogue.collections.SingleCollection#values values} (can be {@code null} because field is defaulted (using the value {@code java.util.Collections.emptyList()}))
      */
     public void setValues(final List<? extends String> values) {
-        this.values = ((values == null)?Collections.emptyList():Collections.unmodifiableList(values));
+        this.values = ((values == null)?Collections.emptyList():Collections.unmodifiableList(new ArrayList<>(values)));
     }
 
 }
@@ -717,6 +719,7 @@ public class Address {
 
 package catalogue.elements;
 
+import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 import java.util.Optional;
@@ -1003,7 +1006,7 @@ public class Customer {
      *     new value for {@link catalogue.elements.Customer#comment comment} (can be {@code null} because field is defaulted (using the value {@code java.util.Collections.emptyList()}))
      */
     public void setComment(final List<? extends String> comment) {
-        this.comment = ((comment == null)?Collections.emptyList():Collections.unmodifiableList(comment));
+        this.comment = ((comment == null)?Collections.emptyList():Collections.unmodifiableList(new ArrayList<>(comment)));
     }
 
 }
@@ -2266,6 +2269,7 @@ public class FieldlessDerived
 
 package catalogue.inheritance;
 
+import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 import javax.xml.bind.annotation.XmlAccessType;
@@ -2390,7 +2394,7 @@ public class Leaf
      *     new value for {@link catalogue.inheritance.Leaf#tags tags} (can be {@code null} because field is defaulted (using the value {@code java.util.Collections.emptyList()}))
      */
     public void setTags(final List<? extends String> tags) {
-        this.tags = ((tags == null)?Collections.emptyList():Collections.unmodifiableList(tags));
+        this.tags = ((tags == null)?Collections.emptyList():Collections.unmodifiableList(new ArrayList<>(tags)));
     }
 
 }
@@ -2675,6 +2679,7 @@ public class ObjectFactory {
 
 package catalogue.nested;
 
+import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 import java.util.Optional;
@@ -2942,7 +2947,7 @@ public class Outer {
      *     new value for {@link catalogue.nested.Outer#inners inners} (can be {@code null} because field is defaulted (using the value {@code java.util.Collections.emptyList()}))
      */
     public void setInners(final List<? extends Outer.Inners> inners) {
-        this.inners = ((inners == null)?Collections.emptyList():Collections.unmodifiableList(inners));
+        this.inners = ((inners == null)?Collections.emptyList():Collections.unmodifiableList(new ArrayList<>(inners)));
     }
 
 
@@ -3210,6 +3215,7 @@ package catalogue.nested;
 
 package catalogue.primitives;
 
+import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 import java.util.Optional;
@@ -3490,7 +3496,7 @@ public class Binaries {
      *     new value for {@link catalogue.primitives.Binaries#base64S base64S} (can be {@code null} because field is defaulted (using the value {@code java.util.Collections.emptyList()}))
      */
     public void setBase64S(final List<? extends byte[]> base64S) {
-        this.base64S = ((base64S == null)?Collections.emptyList():Collections.unmodifiableList(base64S));
+        this.base64S = ((base64S == null)?Collections.emptyList():Collections.unmodifiableList(new ArrayList<>(base64S)));
     }
 
     /**
@@ -3502,7 +3508,7 @@ public class Binaries {
      *     new value for {@link catalogue.primitives.Binaries#ints ints} (can be {@code null} because field is defaulted (using the value {@code java.util.Collections.emptyList()}))
      */
     public void setInts(final List<? extends Integer> ints) {
-        this.ints = ((ints == null)?Collections.emptyList():Collections.unmodifiableList(ints));
+        this.ints = ((ints == null)?Collections.emptyList():Collections.unmodifiableList(new ArrayList<>(ints)));
     }
 
 }
