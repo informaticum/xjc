@@ -110,6 +110,8 @@ extends Plugin {
     /**
      * @implNote The current implementation parses the arguments and -- if an according argument has been supplied by {@link #getPluginArguments()} -- the
      *           {@linkplain CommandLineArgument#parseArgument(Options, String[], int) specific argument parsing method} will be called.
+     * @implNote This plug-in's own {@linkplain #getCLIOptionName() command line option} is consumed as one argument (even though XJC itself already recognises that option,
+     *           activates this plug-in, and would count the option as consumed anyway).
      */
     @Override
     public final int parseArgument(final Options options, final String[] arguments, final int index)
@@ -126,8 +128,8 @@ extends Plugin {
                 }
             }
         }
-        // Now, consume the current argument if it's either equal to this plug-in's option name or if it matches any of this plug-in's arguments
-        if (this.getOptionName().equals(arguments[index])) {
+        // Now, consume the current argument if it's either equal to this plug-in's command line option or if it matches any of this plug-in's arguments
+        if (this.getCLIOptionName().equals(arguments[index])) {
             return 1;
         } else {
             final var possiblyMatchedArgument = this.getPluginArguments().stream().filter(arg -> arg.getArgument().equals(arguments[index])).findFirst();

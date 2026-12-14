@@ -69,13 +69,19 @@ public class PluginWithXjcOptionsTest {
     }
 
     @Test
-    public void testOwnOptionNameIsNotConsumedByThePlugin()
+    public void testOwnOptionIsConsumedByThePlugin()
     throws Exception {
-        // The comparison within #parseArgument(...) uses the option name without leading dash and, thus, never matches (dead code). This is harmless: XJC itself
-        // activates the plug-in on "-<option name>", calls #parseArgument(...) afterwards, and treats a result of 0 as 1 consumed argument.
         final var plugin = new TestPlugin();
-        assertThat(plugin.parseArgument(new Options(), new String[] { "-test-plugin" }, 0)).isZero();
+        assertThat(plugin.parseArgument(new Options(), new String[] { "-test-plugin" }, 0)).isEqualTo(1);
         assertThat(plugin.flag.isActivated()).isFalse();
+    }
+
+    @Test
+    public void testOwnOptionNameWithoutDashIsNotConsumedByThePlugin()
+    throws Exception {
+        // XJC never passes arguments without a leading dash to the plug-ins (they are schema files), but if so, the plain option name is no option
+        final var plugin = new TestPlugin();
+        assertThat(plugin.parseArgument(new Options(), new String[] { "test-plugin" }, 0)).isZero();
     }
 
     @Test
