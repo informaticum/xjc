@@ -58,7 +58,7 @@ public class PluginWithXjcOptionsTest {
         assertThat(new TestPlugin().getUsage()).isEqualTo(format("  -test-plugin :  Some test plug-in.%n"
                                                                  + "  -test-flag  :  Some flag.%n"
                                                                  + "  -test-value <value> :  Some value.%n"
-                                                                 + "  NOTE, this plug-in additionaly respects the intention of these options: -cadger-flag, -cadger-value <v>%n"));
+                                                                 + "  NOTE, this plug-in additionally respects the intention of these options: -cadger-flag, -cadger-value <v>%n"));
     }
 
     @Test

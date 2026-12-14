@@ -36,8 +36,8 @@ public class MessagesTest {
     }
 
     @Test
-    public void typoInUsageIntroduction() {
-        assertThat(PluginWithXjcOptionsMessages.ADDITIONAL_ARGUMENTS_INTRODUCTION.text()).contains("additionaly");
+    public void testSpellingOfUsageIntroduction() {
+        assertThat(PluginWithXjcOptionsMessages.ADDITIONAL_ARGUMENTS_INTRODUCTION.text()).contains("additionally");
     }
 
     @Test
