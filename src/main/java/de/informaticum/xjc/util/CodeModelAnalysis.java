@@ -330,7 +330,7 @@ public enum CodeModelAnalysis {
             if ($Narrowed.isEmpty()) {
                 return Optional.of($model.ref(Object.class));
             } else {
-                assertThat($Narrowed.size() == 1);
+                assertThat($Narrowed).hasSize(1);
                 return Optional.of($Narrowed.get(0));
             }
         } else {
