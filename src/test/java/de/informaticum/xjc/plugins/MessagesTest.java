@@ -46,10 +46,9 @@ public class MessagesTest {
     }
 
     @Test
-    public void unbalancedJavadocMarkupInHashCodeComment() {
-        // the '{@linkplain ...' is closed by a quote instead of a brace
-        assertThat(BoilerplatePluginMessages.HASHCODE_COMMENT.text()).contains("{@linkplain java.lang.Class#hashCode() hash-code of this instance's class' is returned instead.");
-        // whereas the according implementation note is correct
+    public void testBalancedJavadocMarkupInHashCodeComment() {
+        // the '{@linkplain ...' is closed by a brace, just as within the according implementation note
+        assertThat(BoilerplatePluginMessages.HASHCODE_COMMENT.text()).contains("{@linkplain java.lang.Class#hashCode() hash-code of this instance's class} is returned instead.");
         assertThat(BoilerplatePluginMessages.HASHCODE_IMPLNOTE.text()).contains("{@linkplain java.lang.Class#hashCode() hash-code of this instance's class} is returned instead.");
     }
 
