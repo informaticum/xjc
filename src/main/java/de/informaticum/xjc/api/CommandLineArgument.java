@@ -16,6 +16,11 @@ import com.sun.tools.xjc.Options;
 public final class CommandLineArgument
 implements XjcOption {
 
+    /**
+     * The prefix for command line options and arguments, i.e. {@value #COMMAND_LINE_OPTION_PREFIX}.
+     */
+    public static final String COMMAND_LINE_OPTION_PREFIX = "-";
+
     private final String argument;
 
     private final String description;
@@ -61,7 +66,7 @@ implements XjcOption {
      *            the names of all expected option arguments (if any)
      */
     public CommandLineArgument(final String argument, final String description, final List<? extends String> optionParameters) {
-        this.argument = requireNonNull(argument).startsWith("-") ? argument : "-" + argument;
+        this.argument = requireNonNull(argument).startsWith(COMMAND_LINE_OPTION_PREFIX) ? argument : COMMAND_LINE_OPTION_PREFIX + argument;
         this.description = requireNonNull(description);
         this.optionParameters = new LinkedHashMap<>(optionParameters.size());
         optionParameters.forEach(p -> this.optionParameters.put(p, null));

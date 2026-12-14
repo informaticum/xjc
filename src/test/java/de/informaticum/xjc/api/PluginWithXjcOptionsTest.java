@@ -62,6 +62,13 @@ public class PluginWithXjcOptionsTest {
     }
 
     @Test
+    public void testCLIOptionName() {
+        final var plugin = new TestPlugin();
+        assertThat(plugin.getOptionName()).isEqualTo("test-plugin");
+        assertThat(plugin.getCLIOptionName()).isEqualTo("-test-plugin");
+    }
+
+    @Test
     public void testOwnOptionNameIsNotConsumedByThePlugin()
     throws Exception {
         // The comparison within #parseArgument(...) uses the option name without leading dash and, thus, never matches (dead code). This is harmless: XJC itself

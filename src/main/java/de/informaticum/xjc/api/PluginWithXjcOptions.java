@@ -1,5 +1,6 @@
 package de.informaticum.xjc.api;
 
+import static de.informaticum.xjc.api.CommandLineArgument.COMMAND_LINE_OPTION_PREFIX;
 import static de.informaticum.xjc.api.i18n.PluginWithXjcOptionsMessages.ADDITIONAL_ARGUMENTS_INTRODUCTION;
 import static java.lang.String.format;
 import static java.util.Collections.emptyList;
@@ -46,6 +47,16 @@ extends Plugin {
     }
 
     /**
+     * According to the documentation of {@link #getOptionName()}, this method returns the effective string value to turn on this plug-in. That is, the original option name plus a
+     * "{@code -}" prefix.
+     * 
+     * @return the effective string value to turn on this plug-in
+     */
+    public final String getCLIOptionName() {
+        return COMMAND_LINE_OPTION_PREFIX + this.getOptionName();
+    }
+
+    /**
      * @implNote The current implementation returns the value attribute of {@link #getOptionEntry()}.
      *
      * @return the description of this XJC add-on
@@ -80,7 +91,7 @@ extends Plugin {
         final var pluginArgs = this.getPluginArguments();
         final var width = pluginArgs.stream().mapToInt(arg -> arg.getArgument().length()).max().orElse(this.getOptionName().length());
         final var usage = new StringBuilder();
-        usage.append(format("  %1$s :  %2$s%n", "-" + this.getOptionName(), this.getOptionDescription()));
+        usage.append(format("  %1$s :  %2$s%n", this.getCLIOptionName(), this.getOptionDescription()));
         pluginArgs.forEach(arg -> {
             final var argNames = arg.getParameters().stream().map(s -> "<" + s + ">").collect(joining(" "));
             usage.append(format("  %1$-" + width + "s :  %2$s%n", arg.getArgument() + (argNames.isBlank() ? "" : " " + argNames), arg.getDescription()));
