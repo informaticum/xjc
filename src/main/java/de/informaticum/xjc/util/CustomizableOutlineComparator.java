@@ -18,12 +18,16 @@ public enum CustomizableOutlineComparator
 implements Comparator<CustomizableOutline> {
 
     /**
-     * Singleton instance of {@link PackageOutlineComparator}.
+     * Singleton instance of {@link CustomizableOutlineComparator}.
      */
     INSTANCE;
 
     /**
      * @implNote The comparison is quite simply delegated to {@link de.informaticum.xjc.util.JClassComparator#compare(com.sun.codemodel.JClass, com.sun.codemodel.JClass)}.
+     * @param left
+     *            the first outline to compare (may be {@code null}, which is declared smaller than any outline)
+     * @param right
+     *            the second outline to compare (may be {@code null}, which is declared smaller than any outline)
      */
     @Override
     public final int compare(final CustomizableOutline left, final CustomizableOutline right) {

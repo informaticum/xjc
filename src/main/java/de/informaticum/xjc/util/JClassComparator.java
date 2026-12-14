@@ -18,7 +18,7 @@ public enum JClassComparator
 implements Comparator<JClass> {
 
     /**
-     * Singleton instance of {@link PackageOutlineComparator}.
+     * Singleton instance of {@link JClassComparator}.
      */
     INSTANCE;
 
@@ -27,6 +27,10 @@ implements Comparator<JClass> {
      *           classes. The other way round, a class {@code x} is declared larger than another class {@code y} if it has more super classes. If both classes have the equal number
      *           of super classes, the compare result is deduced from the {@linkplain String#compareTo(String) comparison} of the {@linkplain JClass#fullName() class names},
      *           starting with the names of the root classes.
+     * @param left
+     *            the first class to compare (may be {@code null}, which is declared smaller than any class)
+     * @param right
+     *            the second class to compare (may be {@code null}, which is declared smaller than any class)
      */
     @Override
     public final int compare(final JClass left, final JClass right) {

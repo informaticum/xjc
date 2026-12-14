@@ -24,6 +24,10 @@ implements Comparator<PackageOutline> {
 
     /**
      * @implNote The comparison is quite simply delegated to {@link com.sun.codemodel.JPackage#compareTo(com.sun.codemodel.JPackage)}.
+     * @param left
+     *            the first package to compare (may be {@code null}, which is declared smaller than any package)
+     * @param right
+     *            the second package to compare (may be {@code null}, which is declared smaller than any package)
      */
     @Override
     public final int compare(final PackageOutline left, final PackageOutline right) {
