@@ -22,6 +22,7 @@ import static de.informaticum.xjc.util.CodeModelAnalysis.doesThrow;
 import static de.informaticum.xjc.util.CodeModelAnalysis.javadocNameOf;
 import static de.informaticum.xjc.util.CodeModelAnalysis.pecsProducerTypeOf;
 import static de.informaticum.xjc.util.CodeModelAnalysis.render;
+import static de.informaticum.xjc.util.CodeModelAnalysis.sameRendering;
 import static de.informaticum.xjc.util.CodeRetrofit.javadocBreak;
 import static de.informaticum.xjc.util.CodeRetrofit.javadocSection;
 import static de.informaticum.xjc.util.OutlineAnalysis.isOptional;
@@ -244,7 +245,7 @@ extends AdoptAnnotationsPlugin {
             // TODO: Handle primitive $field with non-primitive $expression (that may be 'null')
             $setter.body().assign($this.ref($field), $expression);
         } else if ($default.isPresent()) {
-            if (render($expression).equals(render($null))) {
+            if (sameRendering($expression, $null)) {
                 // in this case "this.$field = ($expression == null) ? $default : $nonNull;" is effectively similar to: "this.$field = default;"
                 $setter.body().assign($this.ref($field), $default.get());
             } else {
@@ -264,10 +265,10 @@ extends AdoptAnnotationsPlugin {
             assertThat($default).isNotPresent();
             assertThat(isOptional(field)).isTrue();
             // This is the target expression: "this.$field = ($expression == $null) ? $null : $nonNull;" ...
-            if (render($expression).equals(render($null))) {
+            if (sameRendering($expression, $null)) {
                 // ... but in this case, the target expression is effectively similar to: "this.$field = $null;"
                 $setter.body().assign($this.ref($field), $null);
-            } else if (render($expression).equals(render($nonNull))) {
+            } else if (sameRendering($expression, $nonNull)) {
                 // ... but in this case, the target expression is effectively similar to: "this.$field = $nonNull;"
                 $setter.body().assign($this.ref($field), $nonNull);
             } else {

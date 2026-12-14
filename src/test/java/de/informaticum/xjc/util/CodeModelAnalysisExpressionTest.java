@@ -11,6 +11,7 @@ import static de.informaticum.xjc.util.CodeModelAnalysis.isPrimitiveOptionalType
 import static de.informaticum.xjc.util.CodeModelAnalysis.optionalTypeFor;
 import static de.informaticum.xjc.util.CodeModelAnalysis.pecsProducerTypeOf;
 import static de.informaticum.xjc.util.CodeModelAnalysis.render;
+import static de.informaticum.xjc.util.CodeModelAnalysis.sameRendering;
 import static de.informaticum.xjc.util.CodeModelAnalysis.typeParameterOf;
 import static de.informaticum.xjc.util.CodeModelAnalysis.unmodifiableViewFactoryFor;
 import static org.assertj.core.api.Assertions.assertThat;
@@ -140,6 +141,13 @@ public class CodeModelAnalysisExpressionTest {
         assertThat(pecsProducerTypeOf($list).fullName()).isEqualTo("java.util.List<? extends java.lang.String>");
         assertThat(pecsProducerTypeOf(this.model.INT).fullName()).isEqualTo("int");
         assertThat(pecsProducerTypeOf(this.model.ref(String.class)).fullName()).isEqualTo("java.lang.String");
+    }
+
+    @Test
+    public void testSameRendering() {
+        assertThat(sameRendering(JExpr._null(), JExpr._null())).isTrue();
+        assertThat(sameRendering(this.$v, JExpr.direct("v"))).isTrue();
+        assertThat(sameRendering(this.$v, JExpr._null())).isFalse();
     }
 
 }

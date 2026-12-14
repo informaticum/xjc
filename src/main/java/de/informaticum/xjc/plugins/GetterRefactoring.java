@@ -39,6 +39,7 @@ import static de.informaticum.xjc.util.CodeModelAnalysis.$null;
 import static de.informaticum.xjc.util.CodeModelAnalysis.javadocNameOf;
 import static de.informaticum.xjc.util.CodeModelAnalysis.javadocSimpleNameOf;
 import static de.informaticum.xjc.util.CodeModelAnalysis.render;
+import static de.informaticum.xjc.util.CodeModelAnalysis.sameRendering;
 import static de.informaticum.xjc.util.CodeRetrofit.eraseBody;
 import static de.informaticum.xjc.util.CodeRetrofit.eraseJavadoc;
 import static de.informaticum.xjc.util.CodeRetrofit.javadocBreak;
@@ -182,7 +183,7 @@ import de.informaticum.xjc.util.CodeModelAnalysis;
     }
 
     /*package*/ JExpression returnExpression(final GetterBricks bricks) {
-        if (render(bricks.$prop).equals(render(bricks.$nonNull))) {
+        if (sameRendering(bricks.$prop, bricks.$nonNull)) {
             return bricks.$prop;
         } else {
             return cond(bricks.$prop.eq($null), $null, bricks.$nonNull);

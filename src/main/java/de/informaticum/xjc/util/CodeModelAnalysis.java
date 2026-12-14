@@ -1028,6 +1028,20 @@ public enum CodeModelAnalysis {
     }
 
     /**
+     * Compares two code components by their {@linkplain #render(JGenerable) rendered} Java code, since code components do not provide an according {@code equals(Object)}.
+     *
+     * @param $a
+     *            the first code component
+     * @param $b
+     *            the second code component
+     * @return {@code true} iff both code components render the same Java code
+     * @see #render(JGenerable)
+     */
+    public static final boolean sameRendering(final JGenerable $a, final JGenerable $b) {
+        return render($a).equals(render($b));
+    }
+
+    /**
      * Returns the fully-qualified Javadoc name of the given type. Nested classes will be written as {@code de.package.OuterClass.NestedClass}, generic types (e.g.,
      * {@code java.util.Collection<String>} will be erased (e.g., {@code java.util.Collection}).
      *
