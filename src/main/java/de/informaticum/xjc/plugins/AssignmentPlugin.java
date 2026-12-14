@@ -27,6 +27,7 @@ import static de.informaticum.xjc.util.CodeRetrofit.javadocSection;
 import static de.informaticum.xjc.util.OutlineAnalysis.isOptional;
 import static de.informaticum.xjc.util.OutlineAnalysis.isRequired;
 import static de.informaticum.xjc.util.OutlineAnalysis.javadocNameOf;
+import static de.informaticum.xjc.util.OutlineAnalysis.outlineOf;
 import static java.util.Arrays.asList;
 import static org.assertj.core.api.Assertions.assertThat;
 import java.util.Collection;
@@ -253,7 +254,7 @@ extends AdoptAnnotationsPlugin {
         } else if (isRequired(field)) {
             assertThat($default).isNotPresent();
             assertThat(render($expression)).isNotEqualTo(render($null));
-            final var $IllegalArgumentException = field.parent().parent().getCodeModel().ref(IllegalArgumentException.class);
+            final var $IllegalArgumentException = outlineOf(field).getCodeModel().ref(IllegalArgumentException.class);
             $setter._throws($IllegalArgumentException);
             assertThat(doesThrow($setter, $IllegalArgumentException)).isTrue();
             final var $condition = $setter.body()._if($expression.eq($null));
@@ -298,7 +299,7 @@ extends AdoptAnnotationsPlugin {
         } else if (isRequired(field)) {
             assertThat($default).isNotPresent();
             javadoc = REQUIRED_FIELD.format(javadocNameOf(field.parent()), javadocNameOf($field));
-            final var $IllegalArgumentException = field.parent().parent().getCodeModel().ref(IllegalArgumentException.class);
+            final var $IllegalArgumentException = outlineOf(field).getCodeModel().ref(IllegalArgumentException.class);
             assertThat(doesThrow($setter, $IllegalArgumentException)).isTrue();
             if (!$setter.javadoc().addThrows($IllegalArgumentException).contains(ILLEGAL_ARGUMENT.text())) {
                 javadocSection($setter.javadoc().addThrows($IllegalArgumentException)).append(ILLEGAL_ARGUMENT.text());

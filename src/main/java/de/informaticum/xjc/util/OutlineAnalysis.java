@@ -30,6 +30,7 @@ import com.sun.tools.xjc.model.CValuePropertyInfo;
 import com.sun.tools.xjc.outline.ClassOutline;
 import com.sun.tools.xjc.outline.CustomizableOutline;
 import com.sun.tools.xjc.outline.FieldOutline;
+import com.sun.tools.xjc.outline.Outline;
 import com.sun.tools.xjc.outline.PackageOutline;
 import org.slf4j.Logger;
 
@@ -75,6 +76,17 @@ public enum OutlineAnalysis {
      */
     public static final String javadocNameOf(final CustomizableOutline type) {
         return CodeModelAnalysis.javadocNameOf(type.getImplClass());
+    }
+
+    /**
+     * Returns the {@linkplain Outline outline} the given {@linkplain FieldOutline field} belongs to.
+     *
+     * @param field
+     *            the requested field
+     * @return the outline the given field belongs to
+     */
+    public static final Outline outlineOf(final FieldOutline field) {
+        return field.parent().parent();
     }
 
     /**
@@ -160,7 +172,7 @@ public enum OutlineAnalysis {
      * @see <a href="https://docs.oracle.com/javase/tutorial/java/nutsandbolts/datatypes.html">The Java™ Tutorials :: Primitive Data Types</a>
      */
     public static final Optional<JExpression> defaultExpressionFor(final FieldOutline field, final boolean initCollections, final boolean unmodifiableCollections) {
-        final var outline = field.parent().parent();
+        final var outline = outlineOf(field);
         final var $model = outline.getCodeModel();
         final var property = field.getPropertyInfo();
         if (property.defaultValue != null) {
@@ -281,8 +293,8 @@ public enum OutlineAnalysis {
      * @see com.sun.tools.xjc.generator.bean.field.AbstractFieldWithVar#getGetterMethod()
      */
     public static final String guessGetterName(final FieldOutline field) {
-        final var isBoolean = field.parent().parent().getCodeModel().BOOLEAN.equals(field.getRawType().boxify().getPrimitiveType());
-        if (field.parent().parent().getModel().options.enableIntrospection) {
+        final var isBoolean = outlineOf(field).getCodeModel().BOOLEAN.equals(field.getRawType().boxify().getPrimitiveType());
+        if (outlineOf(field).getModel().options.enableIntrospection) {
             return (field.getRawType().isPrimitive() && isBoolean ? IS : GET) + field.getPropertyInfo().getName(true);
         } else {
             return (isBoolean ? IS : GET) + field.getPropertyInfo().getName(true);

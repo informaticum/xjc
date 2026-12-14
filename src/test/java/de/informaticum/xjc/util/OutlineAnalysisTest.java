@@ -43,6 +43,7 @@ public class OutlineAnalysisTest {
         assertThat(OutlineAnalysis.guessFactoryName(clazz)).isEqualTo("createFields");
         assertThat(OutlineAnalysis.guessBuilderName(clazz)).isEqualTo("Builder");
         final var field = fields("catalogue.fields.Fields").get("requiredString");
+        assertThat(OutlineAnalysis.outlineOf(field)).isSameAs(outline);
         assertThat(OutlineAnalysis.guessGetterName(field)).isEqualTo("getRequiredString");
         assertThat(OutlineAnalysis.guessSetterName(field)).isEqualTo("setRequiredString");
         assertThat(OutlineAnalysis.guessWitherName(field)).isEqualTo("withRequiredString");
