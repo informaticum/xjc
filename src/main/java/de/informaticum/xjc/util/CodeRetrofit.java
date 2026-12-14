@@ -3,6 +3,8 @@ package de.informaticum.xjc.util;
 import static de.informaticum.xjc.util.CodeModelAnalysis.allJavadocParams;
 import static de.informaticum.xjc.util.CodeModelAnalysis.allJavadocThrows;
 import static de.informaticum.xjc.util.CodeModelAnalysis.allThrows;
+import static de.informaticum.xjc.util.ReflectionUtil.readInternalField;
+import static de.informaticum.xjc.util.ReflectionUtil.writeInternalField;
 import static java.lang.String.format;
 import static org.assertj.core.api.Assertions.assertThat;
 import java.util.LinkedHashMap;
@@ -118,14 +120,8 @@ public enum CodeRetrofit {
      * @return the cleared body
      */
     public static final JBlock eraseBody(final JMethod $method) {
-        try {
-            final var internalBodyField = JMethod.class.getDeclaredField(BODY_FIELD);
-            internalBodyField.setAccessible(true);
-            internalBodyField.set($method, null);
-            return $method.body();
-        } catch (final IllegalArgumentException | IllegalAccessException | NoSuchFieldException | SecurityException seriousProblem) {
-            throw new RuntimeException(seriousProblem);
-        }
+        writeInternalField(JMethod.class, BODY_FIELD, $method, null);
+        return $method.body();
     }
 
     /**
@@ -195,24 +191,17 @@ public enum CodeRetrofit {
      *            the target to annotate
      * @return the attached/copied annotation
      */
-    @SuppressWarnings("unchecked")
     public static final JAnnotationUse copyAnnotation(final JAnnotationUse $annotation, final JAnnotatable $target) {
         final var $copy = $target.annotate($annotation.getAnnotationClass());
         $copy.getAnnotationMembers(); // initialises the internal field
-        try {
-            final var internalMembersField = JAnnotationUse.class.getDeclaredField(ANNOTATION_MEMBERS);
-            internalMembersField.setAccessible(true);
-            var $members = (Map<String, JAnnotationValue>) internalMembersField.get($copy);
-            if ($members == null) {
-                internalMembersField.set($copy, new LinkedHashMap<String, JAnnotationValue>());
-                $members = (Map<String, JAnnotationValue>) internalMembersField.get($copy);
-            }
-            assertThat($members).isNotNull();
-            $members.putAll($annotation.getAnnotationMembers());
-            return $copy;
-        } catch (final IllegalArgumentException | IllegalAccessException | NoSuchFieldException | SecurityException seriousProblem) {
-            throw new RuntimeException(seriousProblem);
+        Map<String, JAnnotationValue> $members = readInternalField(JAnnotationUse.class, ANNOTATION_MEMBERS, $copy);
+        if ($members == null) {
+            writeInternalField(JAnnotationUse.class, ANNOTATION_MEMBERS, $copy, new LinkedHashMap<String, JAnnotationValue>());
+            $members = readInternalField(JAnnotationUse.class, ANNOTATION_MEMBERS, $copy);
         }
+        assertThat($members).isNotNull();
+        $members.putAll($annotation.getAnnotationMembers());
+        return $copy;
     }
 
 }

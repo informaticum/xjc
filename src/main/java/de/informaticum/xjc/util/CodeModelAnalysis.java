@@ -7,6 +7,8 @@ import static com.sun.codemodel.JExpr._this;
 import static com.sun.codemodel.JExpr.cast;
 import static de.informaticum.xjc.util.IterationUtil.iterableOf;
 import static de.informaticum.xjc.util.IterationUtil.streamOf;
+import static de.informaticum.xjc.util.ReflectionUtil.invokeInternalMethod;
+import static de.informaticum.xjc.util.ReflectionUtil.readInternalField;
 import static java.lang.String.format;
 import static java.lang.String.join;
 import static java.util.Arrays.stream;
@@ -25,7 +27,6 @@ import static java.util.List.of;
 import static java.util.stream.Collectors.toList;
 import static org.assertj.core.api.Assertions.assertThat;
 import java.io.StringWriter;
-import java.lang.reflect.InvocationTargetException;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Collections;
@@ -950,13 +951,7 @@ public enum CodeModelAnalysis {
      * @return the enclosing class
      */
     public static final JDefinedClass enclosingClass(final JMethod $method) {
-        try {
-            final var internalOuter = JMethod.class.getDeclaredField(OUTER_FIELD);
-            internalOuter.setAccessible(true);
-            return (JDefinedClass) internalOuter.get($method);
-        } catch (final IllegalArgumentException | IllegalAccessException | NoSuchFieldException | SecurityException seriousProblem) {
-            throw new RuntimeException(seriousProblem);
-        }
+        return readInternalField(JMethod.class, OUTER_FIELD, $method);
     }
 
     /**
@@ -966,16 +961,9 @@ public enum CodeModelAnalysis {
      *            the method/constructor to analyse
      * @return set of all exception types thrown by the given method/constructor
      */
-    @SuppressWarnings("unchecked")
     public static final Set<JClass> allThrows(final JMethod $method) {
-        try {
-            final var internalThrowsSet = JMethod.class.getDeclaredMethod(GETTHROWS_METHOD);
-            internalThrowsSet.setAccessible(true);
-            final var $throws = (Set<JClass>) internalThrowsSet.invoke($method);
-            return unmodifiableSet($throws);
-        } catch (final IllegalArgumentException | IllegalAccessException | NoSuchMethodException | InvocationTargetException | SecurityException seriousProblem) {
-            throw new RuntimeException(seriousProblem);
-        }
+        final Set<JClass> $throws = invokeInternalMethod(JMethod.class, GETTHROWS_METHOD, $method);
+        return unmodifiableSet($throws);
     }
 
     /**
@@ -1001,14 +989,8 @@ public enum CodeModelAnalysis {
      * @return the current {@link JDocComment} if existing
      */
     public static final Optional<JDocComment> currentJavadoc(final JMethod $method) {
-        try {
-            final var internalJavadoc = JMethod.class.getDeclaredField(JDOC_FIELD);
-            internalJavadoc.setAccessible(true);
-            final var $javadoc = (JDocComment) internalJavadoc.get($method);
-            return Optional.ofNullable($javadoc);
-        } catch (final IllegalArgumentException | IllegalAccessException | NoSuchFieldException | SecurityException seriousProblem) {
-            throw new RuntimeException(seriousProblem);
-        }
+        final JDocComment $javadoc = readInternalField(JMethod.class, JDOC_FIELD, $method);
+        return Optional.ofNullable($javadoc);
     }
 
     /**
@@ -1019,18 +1001,11 @@ public enum CodeModelAnalysis {
      *            the method to analyse
      * @return the current {@code @param} map
      */
-    @SuppressWarnings("unchecked")
     public static final Map<String, JCommentPart> allJavadocParams(final JMethod $method) {
         final var javadoc = currentJavadoc($method);
         if (javadoc.isPresent()) {
-            try {
-                final var internalJavadocParams = JDocComment.class.getDeclaredField(ATPARAMS_FIELD);
-                internalJavadocParams.setAccessible(true);
-                final var $javadocParams = (Map<String,JCommentPart>) internalJavadocParams.get(javadoc.get());
-                return unmodifiableMap($javadocParams);
-            } catch (final IllegalArgumentException | IllegalAccessException | NoSuchFieldException | SecurityException seriousProblem) {
-                throw new RuntimeException(seriousProblem);
-            }
+            final Map<String, JCommentPart> $javadocParams = readInternalField(JDocComment.class, ATPARAMS_FIELD, javadoc.get());
+            return unmodifiableMap($javadocParams);
         } else {
             return emptyMap(); 
         }
@@ -1044,18 +1019,11 @@ public enum CodeModelAnalysis {
      *            the method to analyse
      * @return the current {@code @throws} map
      */
-    @SuppressWarnings("unchecked")
     public static final Map<JClass,JCommentPart> allJavadocThrows(final JMethod $method) {
         final var javadoc = currentJavadoc($method);
         if (javadoc.isPresent()) {
-            try {
-                final var internalJavadocParams = JDocComment.class.getDeclaredField(ATTHROWS_FIELD);
-                internalJavadocParams.setAccessible(true);
-                final var $javadocParams = (Map<JClass,JCommentPart>) internalJavadocParams.get(javadoc.get());
-                return unmodifiableMap($javadocParams);
-            } catch (final IllegalArgumentException | IllegalAccessException | NoSuchFieldException | SecurityException seriousProblem) {
-                throw new RuntimeException(seriousProblem);
-            }
+            final Map<JClass,JCommentPart> $javadocThrows = readInternalField(JDocComment.class, ATTHROWS_FIELD, javadoc.get());
+            return unmodifiableMap($javadocThrows);
         } else {
             return emptyMap(); 
         }
