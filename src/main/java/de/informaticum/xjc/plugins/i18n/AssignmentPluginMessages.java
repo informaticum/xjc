@@ -22,7 +22,11 @@ implements ResourceBundleEntry {
     INITIALISATION_BEGIN,
     FIELD_INITIALISATION,
     INITIALISATION_END,
-    PRIMITVE_FIELD,
+
+    /**
+     * The {@code @param} text of the new value for a primitive field.
+     */
+    PRIMITIVE_FIELD,
     DEFAULTED_FIELD,
     OPTIONAL_FIELD,
     REQUIRED_FIELD,

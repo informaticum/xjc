@@ -12,12 +12,11 @@ import de.informaticum.xjc.plugins.i18n.ConstructionPluginMessages;
 import de.informaticum.xjc.plugins.i18n.PropertyPluginMessages;
 
 /**
- * Proof of the textual defects (typos, inconsistent key, unbalanced Javadoc markup) that are visible at runtime. (The superfluous call in
- * {@code PluginWithXjcOptions#getUsage()} has no observable effect; its output is pinned by {@code PluginWithXjcOptionsTest#testUsageIncludingCadgerArguments()}.)
- * <p>
- * This test is green as long as the defects exist. When fixing it, it must be rewritten to prove that the texts are correct.
+ * Pins the spelling of texts that are visible at runtime: the comments of generated annotations, the usage introduction, the message keys, and the Javadoc markup within the
+ * generated {@code hashCode()} comment. (The superfluous call in {@code PluginWithXjcOptions#getUsage()} has no observable effect; its output is pinned by
+ * {@code PluginWithXjcOptionsTest#testUsageIncludingCadgerArguments()}.)
  */
-public class MessagesTest {
+public class MessagesSpellingTest {
 
     private static List<ResourceBundleEntry> allEntries() {
         final var entries = new ArrayList<ResourceBundleEntry>();
@@ -41,8 +40,8 @@ public class MessagesTest {
     }
 
     @Test
-    public void typoInMessageKey() {
-        assertThat(AssignmentPluginMessages.valueOf("PRIMITVE_FIELD")).isNotNull();
+    public void testSpellingOfMessageKey() {
+        assertThat(AssignmentPluginMessages.valueOf("PRIMITIVE_FIELD")).isNotNull();
     }
 
     @Test

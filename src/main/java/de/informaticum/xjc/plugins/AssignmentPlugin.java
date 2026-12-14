@@ -12,7 +12,7 @@ import static de.informaticum.xjc.plugins.i18n.AssignmentPluginMessages.INITIALI
 import static de.informaticum.xjc.plugins.i18n.AssignmentPluginMessages.NOTNULL_COLLECTIONS_DESCRIPTION;
 import static de.informaticum.xjc.plugins.i18n.AssignmentPluginMessages.OPTIONAL_FIELD;
 import static de.informaticum.xjc.plugins.i18n.AssignmentPluginMessages.PECS_PARAMETERS_DESCRIPTION;
-import static de.informaticum.xjc.plugins.i18n.AssignmentPluginMessages.PRIMITVE_FIELD;
+import static de.informaticum.xjc.plugins.i18n.AssignmentPluginMessages.PRIMITIVE_FIELD;
 import static de.informaticum.xjc.plugins.i18n.AssignmentPluginMessages.REQUIRED_FIELD;
 import static de.informaticum.xjc.plugins.i18n.AssignmentPluginMessages.UNMODIFIABLE_COLLECTIONS_DESCRIPTION;
 import static de.informaticum.xjc.util.CodeModelAnalysis.$null;
@@ -294,7 +294,7 @@ extends AdoptAnnotationsPlugin {
         final var $field = property.getValue();
         final String javadoc;
         if ($field.type().isPrimitive()) {
-            javadoc = PRIMITVE_FIELD.format(javadocNameOf(field.parent()), javadocNameOf($field));
+            javadoc = PRIMITIVE_FIELD.format(javadocNameOf(field.parent()), javadocNameOf($field));
         } else if ($default.isPresent()) {
             javadoc = DEFAULTED_FIELD.format(javadocNameOf(field.parent()), javadocNameOf($field), render($default.get()));
         } else if (isRequired(field)) {
