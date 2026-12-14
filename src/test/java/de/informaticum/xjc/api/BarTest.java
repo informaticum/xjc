@@ -11,7 +11,7 @@ public class BarTest {
     throws Exception {
         final var plugin = new FooPlugin();
         // System.out.println(plugin.getUsage());
-        assertThat(plugin.getUsage()).hasToString(format("  -foo :  Some foo infomation.%n  -a  :  Some a information. Default: a%n  -bb :  Some bb information. Default: bb%n"));
+        assertThat(plugin.getUsage()).hasToString(format("  -foo :  Some foo information.%n  -a  :  Some a information. Default: a%n  -bb :  Some bb information. Default: bb%n"));
     }
 
 }

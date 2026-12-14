@@ -10,7 +10,7 @@ extends BasePlugin {
 
     @Override
     public final Entry<String, String> getOptionEntry() {
-        return new SimpleImmutableEntry<>("bar", "Some bar infomation.");
+        return new SimpleImmutableEntry<>("bar", "Some bar information.");
     }
 
     @Override
