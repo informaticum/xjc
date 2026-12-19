@@ -296,6 +296,32 @@ public final class XjcRunner {
         }
 
         /**
+         * @param relativePath
+         *            the relative path of a generated file, e.g., {@code "smoke/Person.java"}
+         * @param declaration
+         *            the beginning of a member's declaration, e.g., {@code "public String getName("}
+         * @return the source of the first member of that generated file with the given declaration, from its declaration up to (and including) its closing brace
+         * @throws IllegalArgumentException
+         *             if no such file has been generated or if that file does not contain the given declaration
+         */
+        public String member(final String relativePath, final String declaration) {
+            final var source = this.source(relativePath);
+            final var begin = source.indexOf(declaration);
+            if (begin < 0) {
+                throw new IllegalArgumentException("No such declaration in " + relativePath + ": " + declaration);
+            }
+            var depth = 0;
+            for (var i = source.indexOf('{', begin); i < source.length(); i++) {
+                if (source.charAt(i) == '{') {
+                    depth++;
+                } else if (source.charAt(i) == '}' && --depth == 0) {
+                    return source.substring(begin, i + 1);
+                }
+            }
+            throw new IllegalArgumentException("Incomplete declaration in " + relativePath + ": " + declaration);
+        }
+
+        /**
          * @return all errors (incl. fatal errors) reported during this run
          */
         public List<SAXParseException> errors() {

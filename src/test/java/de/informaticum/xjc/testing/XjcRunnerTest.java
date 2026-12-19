@@ -91,4 +91,14 @@ public class XjcRunnerTest {
                                                                  .withMessageContaining("smoke/Person.java");
     }
 
+    @Test
+    public void testMemberIsExtractedUpToItsClosingBrace() {
+        final var result = XjcRunner.forSchema(SMOKE).args("-p", "smoke").run();
+        final var getter = result.member("smoke/Person.java", "public List<String> getNickname()");
+        assertThat(getter).startsWith("public List<String> getNickname()").contains("nickname = new ArrayList<String>();").endsWith("}");
+        assertThat(result.source("smoke/Person.java")).contains(getter);
+        assertThatExceptionOfType(IllegalArgumentException.class).isThrownBy(() -> result.member("smoke/Person.java", "public void noSuchMethod("))
+                                                                 .withMessageContaining("public void noSuchMethod(");
+    }
+
 }
