@@ -1,0 +1,82 @@
+package de.informaticum.xjc.plugins;
+
+import static org.assertj.core.api.Assertions.assertThat;
+import java.util.ArrayList;
+import java.util.List;
+import org.junit.Test;
+import de.informaticum.xjc.testing.XjcRunner;
+import de.informaticum.xjc.testing.XjcRunner.XjcResult;
+
+/**
+ * Tests the generated code with and without {@code -general-unmodifiable-collections}, for each plug-in that evaluates this option: Collections handed out by refactored getters
+ * are unmodifiable views. A stored collection itself always is modifiable (it is owned by the instance alone, and JAXB's unmarshalling adds its elements to it); thus, the option
+ * does not affect any assignment.
+ */
+public class UnmodifiableCollectionsOptionTest {
+
+    private static final String OPTION = "-general-unmodifiable-collections";
+
+    private static final String SINGLE_COLLECTION = "catalogue/collections/SingleCollection.java";
+
+    private static final String[] STRAIGHT_GETTERS = { "-informaticum-xjc-properties", "-properties-straight-getters" };
+
+    private static final String[] OPTIONAL_GETTERS = { "-informaticum-xjc-properties", "-properties-optional-getters" };
+
+    private static final String[] COLLECTION_SETTERS = { "-informaticum-xjc-properties", "-properties-collection-setters" };
+
+    private static final String[] CONSTRUCTION = { "-informaticum-xjc-construction", "-construction-values-constructor", "-construction-copy-constructor",
+                                                   "-construction-builder", "-construction-clone" };
+
+    private static XjcResult run(final boolean withOption, final String... arguments) {
+        final var args = new ArrayList<>(List.of(arguments));
+        if (withOption) {
+            args.add(OPTION);
+        }
+        final var result = XjcRunner.forSchema("/xsd/collections.xsd").args(args.toArray(String[]::new)).run();
+        assertThat(result.isSuccessful()).isTrue();
+        return result;
+    }
+
+    @Test
+    public void testStraightGetterWithoutOption() {
+        final var result = run(false, STRAIGHT_GETTERS);
+        assertThat(result.member(SINGLE_COLLECTION, "public List<String> getValues()")).contains("return this.values;");
+    }
+
+    @Test
+    public void testStraightGetterWithOption() {
+        final var result = run(true, STRAIGHT_GETTERS);
+        assertThat(result.member(SINGLE_COLLECTION, "public List<String> getValues()"))
+                  .contains("return ((this.values == null)?null:Collections.unmodifiableList(this.values));");
+    }
+
+    @Test
+    public void testOptionalGetterWithoutOption() {
+        final var result = run(false, OPTIONAL_GETTERS);
+        assertThat(result.member(SINGLE_COLLECTION, "public Optional<List<String>> getValues()"))
+                  .contains("return ((this.values == null)?Optional.empty():Optional.of(this.values));");
+    }
+
+    @Test
+    public void testOptionalGetterWithOption() {
+        final var result = run(true, OPTIONAL_GETTERS);
+        assertThat(result.member(SINGLE_COLLECTION, "public Optional<List<String>> getValues()"))
+                  .contains("return ((this.values == null)?Optional.empty():Optional.of(Collections.unmodifiableList(this.values)));");
+    }
+
+    @Test
+    public void testCollectionSetterIsNotAffected() {
+        final var without = run(false, COLLECTION_SETTERS);
+        final var with = run(true, COLLECTION_SETTERS);
+        assertThat(with.member(SINGLE_COLLECTION, "public void setValues(")).isEqualTo(without.member(SINGLE_COLLECTION, "public void setValues("))
+                                                                           .contains("this.values = values;");
+    }
+
+    @Test
+    public void testConstructionIsNotAffected() {
+        final var without = run(false, CONSTRUCTION);
+        final var with = run(true, CONSTRUCTION);
+        assertThat(with.sources()).isEqualTo(without.sources());
+    }
+
+}
