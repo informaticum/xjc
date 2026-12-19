@@ -101,4 +101,12 @@ public class XjcRunnerTest {
                                                                  .withMessageContaining("public void noSuchMethod(");
     }
 
+    @Test
+    public void testLateArgumentsArePluggedInAfterAllOtherArguments() {
+        final var result = XjcRunner.forSchema(SMOKE).args("-p", "smoke", "-informaticum-xjc-boilerplate").lateArgs("-mark-generated").run();
+        assertThat(result.isSuccessful()).isTrue();
+        assertThat(result.options().activePlugins).extracting(Plugin::getOptionName).containsExactly("informaticum-xjc-boilerplate", "mark-generated");
+        assertThatThrownBy(() -> XjcRunner.forSchema(SMOKE).lateArgs("-no-such-xjc-option").run()).isInstanceOf(IllegalArgumentException.class);
+    }
+
 }

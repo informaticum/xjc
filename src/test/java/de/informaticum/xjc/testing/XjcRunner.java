@@ -69,6 +69,8 @@ public final class XjcRunner {
 
     private final List<String> arguments = new ArrayList<>();
 
+    private final List<String> lateArguments = new ArrayList<>();
+
     private boolean resetOptionState = true;
 
     private XjcRunner(final List<String> schemaResources) {
@@ -118,6 +120,19 @@ public final class XjcRunner {
     }
 
     /**
+     * Arguments to be parsed one by one after all other arguments have been parsed, just like Apache CXF does with {@code -mark-generated} if its option
+     * {@code markGenerated} is set (i.e., {@code opts.parseArgument(new String[] { "-mark-generated" }, 0)} after {@code opts.parseArguments(xjcArgs)}).
+     *
+     * @param xjcArguments
+     *            the XJC arguments to be parsed late, each on its own
+     * @return this runner
+     */
+    public XjcRunner lateArgs(final String... xjcArguments) {
+        this.lateArguments.addAll(asList(xjcArguments));
+        return this;
+    }
+
+    /**
      * Do not reset the (static) activation state of the plug-ins' XJC options before running. Intended only for tests documenting that the activation state leaks into subsequent
      * runs.
      *
@@ -149,8 +164,13 @@ public final class XjcRunner {
         }
         try {
             options.parseArguments(this.arguments.toArray(String[]::new));
+            for (final var lateArgument : this.lateArguments) {
+                if (options.parseArgument(new String[] { lateArgument }, 0) == 0) {
+                    throw new BadCommandLineException("unrecognized parameter " + lateArgument);
+                }
+            }
         } catch (final BadCommandLineException bad) {
-            throw new IllegalArgumentException("Invalid XJC arguments " + this.arguments + ": " + bad.getMessage(), bad);
+            throw new IllegalArgumentException("Invalid XJC arguments " + this.arguments + " " + this.lateArguments + ": " + bad.getMessage(), bad);
         }
         final var receiver = new CollectingErrorReceiver();
         final var codeModel = new JCodeModel();
