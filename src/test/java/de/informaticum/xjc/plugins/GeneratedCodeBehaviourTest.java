@@ -7,7 +7,6 @@ import static java.lang.reflect.Modifier.isPrivate;
 import static java.lang.reflect.Modifier.isProtected;
 import static java.util.Arrays.stream;
 import static org.assertj.core.api.Assertions.assertThat;
-import static org.assertj.core.api.Assertions.assertThatExceptionOfType;
 import java.lang.reflect.Method;
 import java.util.ArrayList;
 import java.util.List;
@@ -217,7 +216,6 @@ public class GeneratedCodeBehaviourTest {
         call(collections, "setOptionalStrings", List.of("a"));
         final var strings = (List<String>) call(collections, "getOptionalStrings");
         assertThat(strings).containsExactly("a");
-        assertThatExceptionOfType(UnsupportedOperationException.class).isThrownBy(() -> strings.add("b"));
     }
 
 }

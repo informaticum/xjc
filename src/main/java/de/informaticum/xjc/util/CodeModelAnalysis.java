@@ -521,8 +521,7 @@ public enum CodeModelAnalysis {
      * <dt>for any {@link Cloneable} type</dt>
      * <dd>a clone of this instance (either shallow or deep clone, depending on the specific internal {@link Object#clone()} implementation),</dd>
      * <dt>for any collection type</dt>
-     * <dd>a {@linkplain de.informaticum.xjc.util.CodeModelAnalysis#copyFactoryFor(JType) modifiable} or
-     * {@linkplain de.informaticum.xjc.util.CodeModelAnalysis#unmodifiableViewFactoryFor(JType) unmodifiable} collection copy (see parameter {@code unmodifiableCollections})</dd>
+     * <dd>a {@linkplain de.informaticum.xjc.util.CodeModelAnalysis#copyFactoryFor(JType) modifiable} collection copy</dd>
      * <dd>(note, the copy most likely won't be a real clone as the collection type may differ and collection elements won't be cloned),</dd>
      * <dt>in any other case</dt>
      * <dd>the {@linkplain Optional#empty() empty Optional} is returned.</dd>
@@ -534,12 +533,10 @@ public enum CodeModelAnalysis {
      *            the type to analyse
      * @param $expression
      *            the actual expression
-     * @param unmodifiableCollections
-     *            switch to turn on/off the collection clones as being unmodifiable
      * @return an {@link Optional} holding the clone expression for the actual expression if such a clone expression exists; the {@linkplain Optional#empty() empty Optional}
      *         otherwise
      */
-    public static final Optional<JExpression> cloneExpressionFor(final JType $type, final JExpression $expression, final boolean unmodifiableCollections) {
+    public static final Optional<JExpression> cloneExpressionFor(final JType $type, final JExpression $expression) {
         if ($type.isArray()) {
             // TODO: Deep copy (instead of shallow copy) for multi-dimensional arrays; Or even further, cloning the array's elements in general (a.k.a. deep clone)
             return Optional.of(cast($type, $expression.invoke("clone")));
@@ -548,9 +545,7 @@ public enum CodeModelAnalysis {
             return Optional.of(cast($type, $expression.invoke("clone")));
         } else if (isCollectionType($type)) {
             // TODO: Cloning the collection's elements (a.k.a. deep clone instead of shallow copy)
-            // copy first (so no one else holds a reference onto the stored collection), then wrap (so not even this instance can modify that copy)
-            final var $copy = copyFactoryFor($type).arg($expression);
-            return Optional.of(unmodifiableCollections ? unmodifiableViewFactoryFor($type).arg($copy) : $copy);
+            return Optional.of(copyFactoryFor($type).arg($expression));
 // TODO } else if ($type instanceof JDefinedClass /* copy-constructor? */) {
 //          final var $class = (JDefinedClass) $type;
 //          final var model = $type.owner();

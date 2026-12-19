@@ -120,6 +120,8 @@ public final class SnapshotCase {
         GENERAL_OPTIONS.forEach(o -> cases.add(new SnapshotCase("properties-straight-getters" + o, CATALOGUE, PROPERTIES, "-properties-straight-getters", o)));
         GENERAL_OPTIONS.forEach(o -> cases.add(new SnapshotCase("properties-optional-getters" + o, CATALOGUE, PROPERTIES, "-properties-optional-getters", o)));
         cases.add(new SnapshotCase("properties-optional-getters-ordefault", CATALOGUE, PROPERTIES, "-properties-optional-getters", "-properties-optional-ordefault"));
+        cases.add(new SnapshotCase("properties-optional-getters-ordefault-general-unmodifiable-collections", CATALOGUE, PROPERTIES, "-properties-optional-getters",
+                                   "-properties-optional-ordefault", "-general-unmodifiable-collections"));
         cases.add(new SnapshotCase("properties-remove-setters-vs-setter-options", CATALOGUE, PROPERTIES, "-properties-remove-setters", "-properties-final-setters",
                                    "-properties-collection-setters"));
         cases.add(new SnapshotCase("properties-collection-setters-general-all", CATALOGUE, concat(PROPERTIES, List.of("-properties-collection-setters"), GENERAL_OPTIONS)));

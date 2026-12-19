@@ -95,12 +95,12 @@ extends AdoptAnnotationsPlugin {
     /**
      * @implNote If you extend this {@link AssignmentPlugin} you probably override this method. If you do so, you must
      *           <ul>
-     *           <li>include {@link #NOTNULL_COLLECTIONS} if you reuse {@link #defaultExpressionFor(FieldOutline)},
+     *           <li>include {@link #NOTNULL_COLLECTIONS} if you reuse {@link #defaultExpressionFor(FieldOutline)}, {@link #defaultResultExpressionFor(FieldOutline)},
      *           {@link #accordingAssignmentAndJavadoc(Entry, JMethod, JExpression)}, or {@link #accordingInitialisationAndJavadoc(Map, JMethod)};</li>
      *           <li>include {@link #DEFENSIVE_COPIES} if you reuse {@link #effectiveExpressionForNonNull(JType, JExpression)}, or
-     *           {@link #accordingAssignmentAndJavadoc(Entry, JMethod, JExpression)};</li>
-     *           <li>include {@link #UNMODIFIABLE_COLLECTIONS} if you reuse {@link #defaultExpressionFor(FieldOutline)}, {@link #effectiveExpressionForNonNull(JType, JExpression)},
-     *           {@link #accordingAssignmentAndJavadoc(Entry, JMethod, JExpression)}, or {@link #accordingInitialisationAndJavadoc(Map, JMethod)}.</li>
+     *           {@link #accordingAssignmentAndJavadoc(Entry, JMethod, JExpression)}; and</li>
+     *           <li>include {@link #UNMODIFIABLE_COLLECTIONS} if you reuse {@link #defaultResultExpressionFor(FieldOutline)}, or if you hand out collections (e.g., within getters)
+     *           and want them to be unmodifiable.</li>
      *           </ul>
      */
     @Override
@@ -131,7 +131,24 @@ extends AdoptAnnotationsPlugin {
 
     /**
      * Returns {@linkplain de.informaticum.xjc.util.OutlineAnalysis#defaultExpressionFor(FieldOutline, boolean, boolean) the default value for the given field if such a value
-     * exists}. The collection initialisation behaviour therefore is controlled by {@link #NOTNULL_COLLECTIONS} and {@link #UNMODIFIABLE_COLLECTIONS}.
+     * exists}. The collection initialisation behaviour therefore is controlled by {@link #NOTNULL_COLLECTIONS}. Since the default value is meant to be stored within a field, a
+     * collection default value always is a modifiable collection, regardless of {@link #UNMODIFIABLE_COLLECTIONS}: The stored collection is owned by the instance alone, and JAXB's
+     * unmarshalling as well as the generated builders add their elements to the collection they find within the field.
+     *
+     * @param field
+     *            the field to analyse
+     * @return an {@link Optional} holding the default value for the given field if such a value exists; the {@linkplain Optional#empty() empty Optional} otherwise
+     * @see #NOTNULL_COLLECTIONS
+     * @see de.informaticum.xjc.util.OutlineAnalysis#defaultExpressionFor(FieldOutline, boolean, boolean)
+     */
+    protected static final Optional<JExpression> defaultExpressionFor(final FieldOutline field) {
+        return OutlineAnalysis.defaultExpressionFor(field, NOTNULL_COLLECTIONS.isActivated(), false);
+    }
+
+    /**
+     * Returns {@linkplain de.informaticum.xjc.util.OutlineAnalysis#defaultExpressionFor(FieldOutline, boolean, boolean) the default value for the given field if such a value
+     * exists}. In contrast to {@link #defaultExpressionFor(FieldOutline)}, the default value is meant to be handed out (e.g., by a getter if the field is {@code null}). The
+     * collection initialisation behaviour therefore is controlled by {@link #NOTNULL_COLLECTIONS} and {@link #UNMODIFIABLE_COLLECTIONS}.
      *
      * @param field
      *            the field to analyse
@@ -140,16 +157,16 @@ extends AdoptAnnotationsPlugin {
      * @see #UNMODIFIABLE_COLLECTIONS
      * @see de.informaticum.xjc.util.OutlineAnalysis#defaultExpressionFor(FieldOutline, boolean, boolean)
      */
-    protected static final Optional<JExpression> defaultExpressionFor(final FieldOutline field) {
+    protected static final Optional<JExpression> defaultResultExpressionFor(final FieldOutline field) {
         return OutlineAnalysis.defaultExpressionFor(field, NOTNULL_COLLECTIONS.isActivated(), UNMODIFIABLE_COLLECTIONS.isActivated());
     }
 
     /**
-     * If {@link #DEFENSIVE_COPIES} is activated, this method returns {@linkplain de.informaticum.xjc.util.CodeModelAnalysis#cloneExpressionFor(JType, JExpression, boolean) the
-     * clone expression for the given type and the given actual expression if such a clone expression exists}. The collection copy behaviour therefore is controlled by
-     * {@link #UNMODIFIABLE_COLLECTIONS}. If no such clone expression exists or if {@link #DEFENSIVE_COPIES} is not activated, the actual expression is returned (without any
-     * modification). Note: The generated expression most likely cannot deal a {@code null} parameter accordingly, so you better generate a {@code null} check before executing this
-     * expression.
+     * If {@link #DEFENSIVE_COPIES} is activated, this method returns {@linkplain de.informaticum.xjc.util.CodeModelAnalysis#cloneExpressionFor(JType, JExpression) the
+     * clone expression for the given type and the given actual expression if such a clone expression exists}. Since the clone is meant to be stored within a field, a collection
+     * clone always is a modifiable copy, regardless of {@link #UNMODIFIABLE_COLLECTIONS} (see {@link #defaultExpressionFor(FieldOutline)} for the reasons). If no such clone
+     * expression exists or if {@link #DEFENSIVE_COPIES} is not activated, the actual expression is returned (without any modification). Note: The generated expression most likely
+     * cannot deal with a {@code null} parameter accordingly, so you better generate a {@code null} check before executing this expression.
      *
      * @param $type
      *            the type to analyse
@@ -157,11 +174,10 @@ extends AdoptAnnotationsPlugin {
      *            the actual expression
      * @return the clone expression for the actual expression if {@link #DEFENSIVE_COPIES} is activated and such a clone expression exists; the actual expression otherwise
      * @see #DEFENSIVE_COPIES
-     * @see #UNMODIFIABLE_COLLECTIONS
-     * @see de.informaticum.xjc.util.CodeModelAnalysis#cloneExpressionFor(JType, JExpression, boolean)
+     * @see de.informaticum.xjc.util.CodeModelAnalysis#cloneExpressionFor(JType, JExpression)
      */
     protected static final JExpression effectiveExpressionForNonNull(final JType $type, final JExpression $expression) {
-        return DEFENSIVE_COPIES.isActivated() ? cloneExpressionFor($type, $expression, UNMODIFIABLE_COLLECTIONS.isActivated()).orElse($expression) : $expression;
+        return DEFENSIVE_COPIES.isActivated() ? cloneExpressionFor($type, $expression).orElse($expression) : $expression;
     }
 
     /**

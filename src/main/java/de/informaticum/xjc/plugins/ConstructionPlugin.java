@@ -145,12 +145,10 @@ import com.sun.codemodel.JDefinedClass;
 import com.sun.codemodel.JExpression;
 import com.sun.codemodel.JInvocation;
 import com.sun.codemodel.JMethod;
-import com.sun.codemodel.JType;
 import com.sun.tools.xjc.outline.ClassOutline;
 import com.sun.tools.xjc.outline.FieldOutline;
 import de.informaticum.xjc.api.CommandLineArgument;
 import de.informaticum.xjc.api.XjcOption;
-import de.informaticum.xjc.util.CodeModelAnalysis;
 import de.informaticum.xjc.util.OutlineAnalysis;
 import org.slf4j.Logger;
 
@@ -200,16 +198,6 @@ extends AssignmentPlugin {
     private static final CommandLineArgument GENERATE_ADDITIONAL_WITHER    = new CommandLineArgument("construction-additional-withers",       ADDITIONAL_WITHER_DESCRIPTION.format(GENERATE_BUILDER, GENERATE_FACTORY_WITHER));
     private static final CommandLineArgument HIDE_DEFAULT_FACTORIES        = new CommandLineArgument("construction-hide-default-factories",   HIDDEN_FACTORIES_DESCRIPTION.text());
     private static final CommandLineArgument REMOVE_DEFAULT_FACTORIES      = new CommandLineArgument("construction-remove-default-factories", REMOVE_FACTORIES_DESCRIPTION.format(HIDE_DEFAULT_FACTORIES));
-
-    /**
-     * To be used as parameter for {@link CodeModelAnalysis#cloneExpressionFor(JType, JExpression, boolean)}: causes unmodifiable collection expressions.
-     */
-    private static final boolean WITH_UNMODIFIABLE_COLLECTION = true;
-
-    /**
-     * To be used as parameter for {@link CodeModelAnalysis#cloneExpressionFor(JType, JExpression, boolean)}: allows subsequent collection modification.
-     */
-    private static final boolean WITH_MODIFIABLE_COLLECTION = !WITH_UNMODIFIABLE_COLLECTION;
 
     /**
      * To be used as parameter for {@link #accordingAssignment(Entry, JMethod, JExpression, Optional, JExpression)} and
@@ -457,7 +445,7 @@ extends AssignmentPlugin {
         }
         final var $replica = $body.decl(FINAL, $ImplClass, "replica", cast($ImplClass, $super.invoke(clone)));
         for (final var $field : generatedPropertiesOf(clazz).values()) {
-            final var $cloneExpression = cloneExpressionFor($field.type(), $this.ref($field), UNMODIFIABLE_COLLECTIONS.isActivated());
+            final var $cloneExpression = cloneExpressionFor($field.type(), $this.ref($field));
             if ($cloneExpression.isEmpty()) {
                 $body.assign($replica.ref($field), $this.ref($field));
             } else {
@@ -573,7 +561,7 @@ extends AssignmentPlugin {
             // (A.1++) Generate field into embedded Builder (must be 'protected' to be accessible by sub-builders) [XyzClass.Builder]
             $Builder.field(PROTECTED, $field.type(), $field.name(), defaultExpressionFor(field).orElse($null));
             // (A.3++) Declare blueprint constructor's field assignment (no defaults, collections must be modifiable) [XyzClass.Builder#Builder(XyzClass)]
-            accordingAssignment(property, $builderBlueprintConstructor, $blueprintParam.ref($field), WITHOUT_DEFAULT_VALUE, cloneExpressionFor(property.getValue().type(), $blueprintParam.ref($field), WITH_MODIFIABLE_COLLECTION).orElse($blueprintParam.ref($field)));
+            accordingAssignment(property, $builderBlueprintConstructor, $blueprintParam.ref($field), WITHOUT_DEFAULT_VALUE, cloneExpressionFor(property.getValue().type(), $blueprintParam.ref($field)).orElse($blueprintParam.ref($field)));
 {
             // (C.1) Generate Builder's "wither"-method for declared property [XyzClass.Builder#withAbc(AbcType)]
             final var $wither = $Builder.method(modifiers & ~ABSTRACT, $Builder, guessWitherName(field));
@@ -582,7 +570,7 @@ extends AssignmentPlugin {
             javadocSection($wither.javadoc().addReturn()).append(BUILDER_WITHER_RETURN.text());
             final var $witherParam = $wither.param(FINAL, parameterTypeOf($field), $field.name());
             // assignment without defaults, collections must be modifiable
-            accordingAssignmentAndJavadoc(property, $wither, $witherParam, WITHOUT_DEFAULT_VALUE, cloneExpressionFor(property.getValue().type(), $witherParam, WITH_MODIFIABLE_COLLECTION).orElse($witherParam));
+            accordingAssignmentAndJavadoc(property, $wither, $witherParam, WITHOUT_DEFAULT_VALUE, cloneExpressionFor(property.getValue().type(), $witherParam).orElse($witherParam));
             $wither.body()._return($this);
 }
             if (GENERATE_ADDITIONAL_WITHER.isActivated() && field.getPropertyInfo().isCollection()) {

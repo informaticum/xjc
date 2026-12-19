@@ -8,10 +8,9 @@ import org.junit.Test;
 import de.informaticum.xjc.testing.GeneratedCode;
 
 /**
- * With {@code -general-defensive-copies} and {@code -general-unmodifiable-collections}, each assignment of a collection first copies the given collection and then wraps that copy
- * ({@code Collections.unmodifiableList(new ArrayList<>(value))}). Thus, whoever still holds a reference to the given collection (the caller, or a builder) cannot modify the
- * state of the generated instance by modifying that collection afterwards. (The getters just hand out an unmodifiable view, which is sufficient since the stored collection is
- * owned by the instance alone.)
+ * With {@code -general-defensive-copies} and {@code -general-unmodifiable-collections}, each assignment of a collection stores a copy of the given collection
+ * ({@code new ArrayList<>(value)}). Thus, whoever still holds a reference to the given collection (the caller, or a builder) cannot modify the state of the generated instance
+ * by modifying that collection afterwards. (The getters just hand out an unmodifiable view, which is sufficient since the stored collection is owned by the instance alone.)
  */
 public class DefensiveCopyWithUnmodifiableCollectionsTest {
 

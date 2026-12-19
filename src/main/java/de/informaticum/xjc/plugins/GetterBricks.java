@@ -62,7 +62,7 @@ import de.informaticum.xjc.util.CodeModelAnalysis;
         this.$returnType = this.$getter.type();
         this.$OptionalType = optionalTypeFor(this.$returnType);
         this.$prop = $this.ref(this.$field);
-        this.$default = PropertyPlugin.defaultExpressionFor(this.field);
+        this.$default = PropertyPlugin.defaultResultExpressionFor(this.field);
         this.$nonNull = PropertyPlugin.effectiveExpressionForNonNull(this.$field.type(), this.$prop);
         this.$optionalEmpty = this.$OptionalType.erasure().staticInvoke("empty");
         this.$optionalOf = this.$OptionalType.erasure().staticInvoke("of");

@@ -47,6 +47,7 @@ import static de.informaticum.xjc.util.CodeModelAnalysis.isCollectionType;
 import static de.informaticum.xjc.util.CodeModelAnalysis.isOptionalMethod;
 import static de.informaticum.xjc.util.CodeModelAnalysis.javadocNameOf;
 import static de.informaticum.xjc.util.CodeModelAnalysis.render;
+import static de.informaticum.xjc.util.CodeModelAnalysis.unmodifiableViewFactoryFor;
 import static de.informaticum.xjc.util.CodeRetrofit.javadocSection;
 import static de.informaticum.xjc.util.OutlineAnalysis.filter;
 import static de.informaticum.xjc.util.OutlineAnalysis.fullNameOf;
@@ -317,7 +318,11 @@ extends AssignmentPlugin {
         javadocSection($getOrDefault.javadoc().addParam($defaultValue)).append(ORDEFAULT_PARAM.format(javadocNameOf(accessor.clazz), javadocNameOf(accessor.$method)));
         javadocSection($getOrDefault.javadoc().addReturn()).append(ORDEFAULT_RETURN.format(javadocNameOf(accessor.clazz), javadocNameOf(accessor.$method), $defaultValue.name()));
         // 4/4: Implement
-        final var other = $type.isPrimitive() ? $defaultValue : cond($defaultValue.eq($null), $null, effectiveExpressionForNonNull($type, $defaultValue));
+        // (the default value is returned but not stored, so a collection is treated as the getter treats the stored one, i.e., it is viewed instead of copied)
+        final var $nonNull = isCollectionType($type) && UNMODIFIABLE_COLLECTIONS.isActivated()
+            ? unmodifiableViewFactoryFor($type).arg($defaultValue)
+            : effectiveExpressionForNonNull($type, $defaultValue);
+        final var other = $type.isPrimitive() ? $defaultValue : cond($defaultValue.eq($null), $null, $nonNull);
         $getOrDefault.body()._return($this.invoke(accessor.$method).invoke("orElse").arg(other));
         return $getOrDefault;
     }

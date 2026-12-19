@@ -84,28 +84,26 @@ public class CodeModelAnalysisExpressionTest {
     @Test
     public void testCloneExpressionsOfCollections() {
         final var $list = this.collectionOf(List.class);
-        assertThat(cloneExpressionFor($list, this.$v, false).map(CodeModelAnalysis::render)).contains("new java.util.ArrayList<>((v))");
-        // the unmodifiable variant is a view onto a copy (copy first, then wrap)
-        assertThat(cloneExpressionFor($list, this.$v, true).map(CodeModelAnalysis::render)).contains("java.util.Collections.unmodifiableList(new java.util.ArrayList<>((v)))");
-        assertThat(cloneExpressionFor(this.collectionOf(Set.class), this.$v, false).map(CodeModelAnalysis::render)).contains("new java.util.HashSet<>((v))");
-        // concrete (cloneable) collection types are cloned, the unmodifiable flag is ignored
-        assertThat(cloneExpressionFor(this.collectionOf(ArrayList.class), this.$v, true).map(CodeModelAnalysis::render))
+        assertThat(cloneExpressionFor($list, this.$v).map(CodeModelAnalysis::render)).contains("new java.util.ArrayList<>((v))");
+        assertThat(cloneExpressionFor(this.collectionOf(Set.class), this.$v).map(CodeModelAnalysis::render)).contains("new java.util.HashSet<>((v))");
+        // concrete (cloneable) collection types are cloned
+        assertThat(cloneExpressionFor(this.collectionOf(ArrayList.class), this.$v).map(CodeModelAnalysis::render))
             .contains("((java.util.ArrayList<java.lang.String> )(v).clone())");
-        assertThat(cloneExpressionFor(this.collectionOf(Vector.class), this.$v, false).map(CodeModelAnalysis::render))
+        assertThat(cloneExpressionFor(this.collectionOf(Vector.class), this.$v).map(CodeModelAnalysis::render))
             .contains("((java.util.Vector<java.lang.String> )(v).clone())");
     }
 
     @Test
     public void testCloneExpressionsOfOtherTypes() {
         // immutable types are not cloned
-        assertThat(cloneExpressionFor(this.model.INT, this.$v, false)).isEmpty();
-        assertThat(cloneExpressionFor(this.model.ref(String.class), this.$v, false)).isEmpty();
-        assertThat(cloneExpressionFor(this.model.ref(Optional.class).narrow(String.class), this.$v, false)).isEmpty();
-        assertThat(cloneExpressionFor(this.model.ref(Map.class).narrow(String.class, String.class), this.$v, false)).isEmpty();
+        assertThat(cloneExpressionFor(this.model.INT, this.$v)).isEmpty();
+        assertThat(cloneExpressionFor(this.model.ref(String.class), this.$v)).isEmpty();
+        assertThat(cloneExpressionFor(this.model.ref(Optional.class).narrow(String.class), this.$v)).isEmpty();
+        assertThat(cloneExpressionFor(this.model.ref(Map.class).narrow(String.class, String.class), this.$v)).isEmpty();
         // cloneable types and arrays are cloned (shallow)
-        assertThat(cloneExpressionFor(this.model.ref(Date.class), this.$v, false).map(CodeModelAnalysis::render)).contains("((java.util.Date)(v).clone())");
-        assertThat(cloneExpressionFor(this.model.BYTE.array(), this.$v, false).map(CodeModelAnalysis::render)).contains("((byte[])(v).clone())");
-        assertThat(cloneExpressionFor(this.model.ref(String.class).array(), this.$v, false).map(CodeModelAnalysis::render)).contains("((java.lang.String[])(v).clone())");
+        assertThat(cloneExpressionFor(this.model.ref(Date.class), this.$v).map(CodeModelAnalysis::render)).contains("((java.util.Date)(v).clone())");
+        assertThat(cloneExpressionFor(this.model.BYTE.array(), this.$v).map(CodeModelAnalysis::render)).contains("((byte[])(v).clone())");
+        assertThat(cloneExpressionFor(this.model.ref(String.class).array(), this.$v).map(CodeModelAnalysis::render)).contains("((java.lang.String[])(v).clone())");
     }
 
     @Test
