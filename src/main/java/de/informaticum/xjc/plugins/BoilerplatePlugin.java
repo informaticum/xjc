@@ -33,6 +33,7 @@ import java.util.Arrays;
 import java.util.List;
 import java.util.Map.Entry;
 import java.util.Objects;
+import java.util.OptionalInt;
 import java.util.StringJoiner;
 import com.sun.codemodel.JExpression;
 import com.sun.tools.xjc.outline.ClassOutline;
@@ -63,6 +64,15 @@ extends AdoptAnnotationsPlugin {
     @Override
     public final Entry<String, String> getOptionEntry() {
         return new SimpleImmutableEntry<>(OPTION_NAME, OPTION_DESCRIPTION.text());
+    }
+
+    /**
+     * @implNote Runs before the construction and the properties plug-ins. Its generated code does not depend on their code, but its position fixes the order of the generated
+     *           methods.
+     */
+    @Override
+    protected final OptionalInt getExecutionPosition() {
+        return OptionalInt.of(300);
     }
 
     @Override

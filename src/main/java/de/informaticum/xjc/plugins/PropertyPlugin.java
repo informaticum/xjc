@@ -69,6 +69,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Map.Entry;
 import java.util.Optional;
+import java.util.OptionalInt;
 import com.sun.codemodel.JMethod;
 import com.sun.tools.xjc.BadCommandLineException;
 import com.sun.tools.xjc.Options;
@@ -113,6 +114,15 @@ extends AssignmentPlugin {
     @Override
     public final Entry<String, String> getOptionEntry() {
         return new SimpleImmutableEntry<>(OPTION_NAME, OPTION_DESCRIPTION.text());
+    }
+
+    /**
+     * @implNote Runs after the construction plug-in, since this plug-in creates defensive copies of values of generated classes only if these classes already implement
+     *           {@link Cloneable}, which the construction plug-in adds (if {@code -construction-clone} is activated).
+     */
+    @Override
+    protected final OptionalInt getExecutionPosition() {
+        return OptionalInt.of(500);
     }
 
     @Override

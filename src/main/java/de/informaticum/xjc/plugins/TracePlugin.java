@@ -5,6 +5,7 @@ import static de.informaticum.xjc.util.OutlineAnalysis.fullNameOf;
 import static org.slf4j.LoggerFactory.getLogger;
 import java.util.AbstractMap.SimpleImmutableEntry;
 import java.util.Map.Entry;
+import java.util.OptionalInt;
 import com.sun.codemodel.JDefinedClass;
 import com.sun.tools.xjc.model.CElementInfo;
 import com.sun.tools.xjc.outline.ClassOutline;
@@ -25,6 +26,14 @@ extends BasePlugin {
     @Override
     public final Entry<String, String> getOptionEntry() {
         return new SimpleImmutableEntry<>(OPTION_NAME, OPTION_DESCRIPTION.text());
+    }
+
+    /**
+     * @implNote Runs first, since its order is irrelevant (it only logs the visited entities).
+     */
+    @Override
+    protected final OptionalInt getExecutionPosition() {
+        return OptionalInt.of(100);
     }
 
     @Override

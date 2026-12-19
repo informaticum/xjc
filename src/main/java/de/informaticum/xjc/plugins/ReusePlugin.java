@@ -10,6 +10,7 @@ import static org.slf4j.LoggerFactory.getLogger;
 import java.util.AbstractMap.SimpleImmutableEntry;
 import java.util.List;
 import java.util.Map.Entry;
+import java.util.OptionalInt;
 import javax.xml.namespace.QName;
 import com.sun.codemodel.JDefinedClass;
 import de.informaticum.xjc.api.CommandLineArgument;
@@ -28,6 +29,14 @@ extends AdoptAnnotationsPlugin {
     @Override
     public final Entry<String, String> getOptionEntry() {
         return new SimpleImmutableEntry<>(OPTION_NAME, OPTION_DESCRIPTION.text());
+    }
+
+    /**
+     * @implNote Runs early, since its order is irrelevant (it only modifies the accessibility of the object factories' constants).
+     */
+    @Override
+    protected final OptionalInt getExecutionPosition() {
+        return OptionalInt.of(200);
     }
 
     @Override

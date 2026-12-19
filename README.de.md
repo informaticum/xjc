@@ -6,6 +6,10 @@ Zugegeben, XML/SOAP und Web-Services mögen altmodische Techniken sein -- aber s
 
 Dieses Projekt bietet einige Plugins, die zusammen mit der Code-Generierung verwendet werden können, z. B. durch das [Apache CXF WSDL-to-Java Plugin](https://cxf.apache.org/docs/maven-cxf-codegen-plugin-wsdl-to-java.html).
 
+Die Plugins werden in der Reihenfolge ihrer Ausführung vorgestellt.
+Unabhängig von der Reihenfolge der `xjc`-Argumente laufen die Plugins immer in dieser Reihenfolge (trace, reuse, boilerplate, construction, properties), da einige von ihnen auf dem Code aufbauen, den ein vorheriges erzeugt hat.
+(Die `xjc`-Plugins anderer Anbieter behalten ihren Platz in der durch die `xjc`-Argumente vorgegebenen Reihenfolge.)
+
 ## Beispielschema
 
 Die Beispiele zu den einzelnen Parametern beruhen auf dem folgenden XML-Schema, erzeugt in das Paket `example` (d. h. mit den `xjc`-Argumenten `-p example`). Es deklariert eine Klasse `Person` mit dem Pflichtfeld `name`, dem optionalen Feld `email`, dem Collection-Feld `nicknames` und dem optionalen Array-Feld `photo` (Binärdaten, d. h. `byte[]`):

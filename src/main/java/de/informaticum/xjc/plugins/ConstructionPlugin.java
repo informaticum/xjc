@@ -137,6 +137,7 @@ import java.util.AbstractMap.SimpleImmutableEntry;
 import java.util.List;
 import java.util.Map.Entry;
 import java.util.Optional;
+import java.util.OptionalInt;
 import java.util.function.Consumer;
 import java.util.function.Function;
 import java.util.function.Predicate;
@@ -208,6 +209,15 @@ extends AssignmentPlugin {
     @Override
     public final Entry<String, String> getOptionEntry() {
         return new SimpleImmutableEntry<>(OPTION_NAME, OPTION_DESCRIPTION.text());
+    }
+
+    /**
+     * @implNote Runs before the properties plug-in, since that plug-in creates defensive copies of values of generated classes only if these classes already implement
+     *           {@link Cloneable}, which this plug-in adds (if {@code -construction-clone} is activated).
+     */
+    @Override
+    protected final OptionalInt getExecutionPosition() {
+        return OptionalInt.of(400);
     }
 
     @Override
