@@ -80,7 +80,7 @@ public enum CodeRetrofit {
     }
 
     /**
-     * Adds a break within the given Javadoc. (Actually, it adds one newlines iff there is at least one element within the given Javadoc.)
+     * Adds a break within the given Javadoc. (Actually, it adds one newline iff there is at least one element within the given Javadoc.)
      *
      * @param $javadoc
      *            the Javadoc to deal with
@@ -91,7 +91,7 @@ public enum CodeRetrofit {
     }
 
     /**
-     * Adds a break within the given Javadoc. (Actually, it adds one newlines iff there is at least one element within the given Javadoc.)
+     * Adds a break within the given Javadoc. (Actually, it adds one newline iff there is at least one element within the given Javadoc.)
      *
      * @param $javadoc
      *            the Javadoc to deal with
@@ -102,7 +102,7 @@ public enum CodeRetrofit {
     }
 
     /**
-     * Adds a break within the given Javadoc. (Actually, it adds one newlines iff there is at least one element within the given Javadoc.)
+     * Adds a break within the given Javadoc. (Actually, it adds one newline iff there is at least one element within the given Javadoc.)
      *
      * @param $javadoc
      *            the Javadoc to deal with
@@ -113,7 +113,7 @@ public enum CodeRetrofit {
     }
 
     /**
-     * Erases all existing body statement. This is a live operation and will clear the given method's body directly.
+     * Erases all existing body statements. This is a live operation and will clear the given method's body directly.
      *
      * @param $method
      *            the method/constructor to clear

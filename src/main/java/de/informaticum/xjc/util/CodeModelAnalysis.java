@@ -254,7 +254,7 @@ public enum CodeModelAnalysis {
      * 
      * @param $type
      *            the type to analyse
-     * @return {@code true} iff the give type is assignable to {@link OptionalDouble}, {@link OptionalInt}, or {@link OptionalLong}
+     * @return {@code true} iff the given type is assignable to {@link OptionalDouble}, {@link OptionalInt}, or {@link OptionalLong}
      */
     public static final boolean isPrimitiveOptionalType(final JType $type) {
         final var $model = $type.owner();
@@ -267,7 +267,7 @@ public enum CodeModelAnalysis {
      * 
      * @param $type
      *            the type to analyse
-     * @return {@code true} iff the give type is assignable to {@link OptionalDouble}, {@link OptionalInt}, {@link OptionalLong}, or {@link Optional}
+     * @return {@code true} iff the given type is assignable to {@link OptionalDouble}, {@link OptionalInt}, {@link OptionalLong}, or {@link Optional}
      */
     public static final boolean isOptionalType(final JType $type) {
         final var $model = $type.owner();
@@ -408,7 +408,7 @@ public enum CodeModelAnalysis {
      * 
      * @param $type
      *            the type to analyse
-     * @return {@code true} iff the give type is assignable to {@link Collection}
+     * @return {@code true} iff the given type is assignable to {@link Collection}
      */
     public static final boolean isCollectionType(final JType $type) {
         return collectionKindOf($type).isPresent();
@@ -416,7 +416,7 @@ public enum CodeModelAnalysis {
 
     /**
      * Identifies/supposes the first type parameter for the given class. If there is no type parameter, {@link Object} is supposed. If there is exactly one type parameter, that
-     * parameter is returned. If there are more than one type parameter, the first parameter is returned.
+     * parameter is returned. If there is more than one type parameter, the first parameter is returned.
      * 
      * @param $Class
      *            the class to analyse
@@ -517,18 +517,18 @@ public enum CodeModelAnalysis {
      * means (in order):
      * <dl>
      * <dt>for any array</dt>
-     * <dd>a shallow {@linkplain Object#clone() clone} but not a deep clone (multi-dimensional arrays are not cloned in deep, neither are the arrays's elements),</dd>
+     * <dd>a shallow {@linkplain Object#clone() clone} but not a deep clone (multi-dimensional arrays are not cloned in deep, neither are the arrays' elements),</dd>
      * <dt>for any {@link Cloneable} type</dt>
      * <dd>a clone of this instance (either shallow or deep clone, depending on the specific internal {@link Object#clone()} implementation),</dd>
      * <dt>for any collection type</dt>
      * <dd>a {@linkplain de.informaticum.xjc.util.CodeModelAnalysis#copyFactoryFor(JType) modifiable} or
      * {@linkplain de.informaticum.xjc.util.CodeModelAnalysis#unmodifiableViewFactoryFor(JType) unmodifiable} collection copy (see parameter {@code unmodifiableCollections})</dd>
-     * <dd>note, the copy most likely won't be a real clone as the collection type may differ and collection elements won't be cloned),</dd>
-     * <dt>in any other cases</dt>
+     * <dd>(note, the copy most likely won't be a real clone as the collection type may differ and collection elements won't be cloned),</dd>
+     * <dt>in any other case</dt>
      * <dd>the {@linkplain Optional#empty() empty Optional} is returned.</dd>
      * </dl>
      *
-     * Note: The generated expression most likely cannot deal a {@code null} argument accordingly.
+     * Note: The generated expression most likely cannot deal with a {@code null} argument accordingly.
      *
      * @param $type
      *            the type to analyse
@@ -550,7 +550,7 @@ public enum CodeModelAnalysis {
             // TODO: Cloning the collection's elements (a.k.a. deep clone instead of shallow copy)
             return Optional.of(unmodifiableCollections ? unmodifiableViewFactoryFor($type).arg($expression) : copyFactoryFor($type).arg($expression));
 // TODO } else if ($type instanceof JDefinedClass /* copy-constructor? */) {
-//          final var $class = (JDefinedClass) $type;O
+//          final var $class = (JDefinedClass) $type;
 //          final var model = $type.owner();
 //          final var $AnonymousUnary = model.anonymousClass(model.ref(UnaryOperator.class).narrow($class));
 //          final var $apply = $AnonymousUnary.method(JMod.PUBLIC, $class, "apply");
@@ -785,7 +785,7 @@ public enum CodeModelAnalysis {
     }
 
     /**
-     * Looks for all constructors that matches a specific predicate.
+     * Looks for all constructors that match a specific predicate.
      *
      * @param $Class
      *            the class to analyse
@@ -880,7 +880,7 @@ public enum CodeModelAnalysis {
     }
 
     /**
-     * Looks for all methods that matches a specific predicate.
+     * Looks for all methods that match a specific predicate.
      *
      * @param $Class
      *            the class to analyse
@@ -912,18 +912,19 @@ public enum CodeModelAnalysis {
      * 
      * @param $method
      *            the method to analyse
-     * @return {@code true} iff the give method's return type is assignable to {@link OptionalDouble}, {@link OptionalInt}, {@link OptionalLong}, or {@link Optional Optional&lt;T&gt;}
+     * @return {@code true} iff the given method's return type is assignable to {@link OptionalDouble}, {@link OptionalInt}, {@link OptionalLong}, or {@link Optional
+     *         Optional&lt;T&gt;}
      */
     public static final boolean isOptionalMethod(final JMethod $method) {
         return isOptionalType($method.type());
     }
 
     /**
-     * Checks whether or not the return type of a given {@linkplain JMethod method} is an {@linkplain #isCollectionType(JType) collection type}.
+     * Checks whether or not the return type of a given {@linkplain JMethod method} is a {@linkplain #isCollectionType(JType) collection type}.
      * 
      * @param $method
      *            the method to analyse
-     * @return {@code true} iff the give method's return type is assignable to {@link Collection}
+     * @return {@code true} iff the given method's return type is assignable to {@link Collection}
      */
     public static final boolean isCollectionMethod(final JMethod $method) {
         return isCollectionType($method.type());
@@ -980,7 +981,7 @@ public enum CodeModelAnalysis {
     }
 
     /**
-     * Returns the (reflectively inspected) the current {@code @param} map of the given {@link JMethod}'s Javadoc. To be exact, it does not call the side-effect-containing
+     * Returns the (reflectively inspected) current {@code @param} map of the given {@link JMethod}'s Javadoc. To be exact, it does not call the side-effect-containing
      * {@link JMethod#javadoc()}.
      * 
      * @param $method
@@ -1043,7 +1044,7 @@ public enum CodeModelAnalysis {
 
     /**
      * Returns the fully-qualified Javadoc name of the given type. Nested classes will be written as {@code de.package.OuterClass.NestedClass}, generic types (e.g.,
-     * {@code java.util.Collection<String>} will be erased (e.g., {@code java.util.Collection}).
+     * {@code java.util.Collection<String>}) will be erased (e.g., {@code java.util.Collection}).
      *
      * @param $type
      *            the requested type
@@ -1055,7 +1056,7 @@ public enum CodeModelAnalysis {
 
     /**
      * Returns the simple Javadoc name of the given type. Nested classes will be written as {@code NestedClass}, generic types (e.g.,
-     * {@code java.util.Collection<String>} will be erased (e.g., {@code Collection}).
+     * {@code java.util.Collection<String>}) will be erased (e.g., {@code Collection}).
      *
      * @param $type
      *            the requested type

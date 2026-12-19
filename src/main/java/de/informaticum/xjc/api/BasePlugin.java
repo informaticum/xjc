@@ -56,7 +56,7 @@ implements InitialisedOutline, InitialisedOptions, InitialisedErrorHandler {
     @Override
     public void postProcessModel(final Model model, final ErrorHandler errorHandler) {
         super.postProcessModel(model, errorHandler);
-        // TODO: consider model manipulation ... (e.g., CPropertyInfo#setName(boolean, String)
+        // TODO: consider model manipulation ... (e.g., CPropertyInfo#setName(boolean, String))
     }
 
     /**
@@ -138,8 +138,8 @@ implements InitialisedOutline, InitialisedOptions, InitialisedErrorHandler {
      * @see #runObjectFactory(JDefinedClass) 2.b. run each object factory (in lexicological order of the according package name)
      * @see #runClass(ClassOutline) 3. run each class (in order of the class hierarchy)
      * @see #runEnum(EnumOutline) 4. run each enum class (in order of the class hierarchy, effectively in lexicological order of the class name)
-     * @see #runElement(ElementOutline) 5.a run element outline for each element information with its own class (in order of appearance)
-     * @see #runElementInfo(CElementInfo) 5.b run element information for each element information without its own class (in order of appearance)
+     * @see #runElement(ElementOutline) 5.a. run element outline for each element information with its own class (in order of appearance)
+     * @see #runElementInfo(CElementInfo) 5.b. run element information for each element information without its own class (in order of appearance)
      * @return {@code true} if the add-on executes successfully; {@code false} if it detects some errors but those are reported and recovered gracefully
      * @throws SAXException
      *             indication of a fatal irrecoverable error, thrown by any of the sub-methods
@@ -285,7 +285,7 @@ implements InitialisedOutline, InitialisedOptions, InitialisedErrorHandler {
      * This method is called by {@link #run()} (step 5.b of 5). Can be overridden.
      *
      * @param elementInfo
-     *            the enum-info to consider
+     *            the element-info to consider
      * @return {@code true} if this method executes successfully; {@code false} if it detects some errors but those are reported and recovered gracefully
      * @throws SAXException
      *             indication of a fatal irrecoverable error

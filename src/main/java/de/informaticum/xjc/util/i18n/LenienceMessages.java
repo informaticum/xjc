@@ -5,7 +5,7 @@ import java.util.ResourceBundle;
 import de.informaticum.xjc.api.ResourceBundleEntry;
 
 /**
- * Enumeration of all i18n messages keys used by the lenience-assertions.
+ * Enumeration of all i18n message keys used by the lenience-assertions.
  */
 public enum LenienceMessages
 implements ResourceBundleEntry {

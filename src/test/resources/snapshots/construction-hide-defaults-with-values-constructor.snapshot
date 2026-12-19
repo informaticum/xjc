@@ -1251,7 +1251,7 @@ public class Fields {
      * @param requiredBoolean
      *     new value for {@link catalogue.fields.Fields#requiredBoolean requiredBoolean}
      * @param fixedAttribute
-     *     new value for {@link catalogue.fields.Fields#fixedAttribute fixedAttribute} (can be {@code null} because field is defaulted (using the value {@code "constant"})
+     *     new value for {@link catalogue.fields.Fields#fixedAttribute fixedAttribute} (can be {@code null} because field is defaulted (using the value {@code "constant"}))
      * @param defaultedString
      *     new value for {@link catalogue.fields.Fields#defaultedString defaultedString} (can be {@code null} because field is optional)
      * @param requiredInt
@@ -1259,7 +1259,7 @@ public class Fields {
      * @param optionalInt
      *     new value for {@link catalogue.fields.Fields#optionalInt optionalInt} (can be {@code null} because field is optional)
      * @param defaultedAttribute
-     *     new value for {@link catalogue.fields.Fields#defaultedAttribute defaultedAttribute} (can be {@code null} because field is defaulted (using the value {@code 4711L})
+     *     new value for {@link catalogue.fields.Fields#defaultedAttribute defaultedAttribute} (can be {@code null} because field is defaulted (using the value {@code 4711L}))
      * @param optionalDate
      *     new value for {@link catalogue.fields.Fields#optionalDate optionalDate} (can be {@code null} because field is optional)
      * @param requiredAttribute

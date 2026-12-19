@@ -68,7 +68,7 @@ public enum OutlineAnalysis {
 
     /**
      * Returns the fully-qualified Javadoc name of the given {@linkplain CustomizableOutline type}. Nested classes will be written as {@code de.package.OuterClass.NestedClass},
-     * generic types (e.g., {@code java.util.Collection<String>} will be erased (e.g., {@code java.util.Collection}).
+     * generic types (e.g., {@code java.util.Collection<String>}) will be erased (e.g., {@code java.util.Collection}).
      *
      * @param type
      *            the requested type
@@ -158,16 +158,16 @@ public enum OutlineAnalysis {
      * <dd>if requested (see parameter {@code initCollections}), the according {@linkplain de.informaticum.xjc.util.CodeModelAnalysis#emptyModifiableInstanceOf(JType) modifiable}
      * or {@linkplain de.informaticum.xjc.util.CodeModelAnalysis#emptyImmutableInstanceOf(JType) unmodifiable} empty instance will be chosen (see parameter
      * {@code unmodifiableCollections}),</dd>
-     * <dt>in any other cases</dt>
+     * <dt>in any other case</dt>
      * <dd>the {@linkplain Optional#empty() empty Optional} is returned.</dd>
      * </dl>
      *
      * @param field
      *            the field to analyse
      * @param initCollections
-     *            either to initialise collections or not
+     *            whether to initialise collections or not
      * @param unmodifiableCollections
-     *            if collections are initialised this specifies either to return an unmodifiable or a modifiable collection
+     *            if collections are initialised this specifies whether to return an unmodifiable or a modifiable collection
      * @return an {@link Optional} holding the default value for the given field if such value exists; the {@linkplain Optional#empty() empty Optional} otherwise
      * @see <a href="https://docs.oracle.com/javase/tutorial/java/nutsandbolts/datatypes.html">The Java™ Tutorials :: Primitive Data Types</a>
      */
@@ -184,7 +184,7 @@ public enum OutlineAnalysis {
                 /*
                  * CPropertyInfo#defaultValue vom Typ CDefaultValue werden in CDefaultValue#create(TypeUse,XmlString)
                  * mit einem TypeUse erstellt. Und diese (für diverse Standard-XSD-Typen in CBuiltinLeafInfo erstellten)
-                 * werden am Ende von SimpleTypeBuilder in einer Map, konkret SimpleTypeBuilder#builtinConversions
+                 * werden am Ende von SimpleTypeBuilder in einer Map, konkret SimpleTypeBuilder#builtinConversions,
                  * vorgehalten. Und etliche dieser CBuiltinLeafInfo davon sind konkret ein NoConstantBuiltin. Und leider
                  * kann das (wie der Name sagt) für eine XSD-Konstante keinen passenden Java-Code erstellen, vgl.
                  * NoConstantBuiltin#createConstant(Outline, XmlString).
@@ -439,7 +439,7 @@ public enum OutlineAnalysis {
     }
 
     /**
-     * Returns all declared properties of a given {@link ClassOutline class outline}, but only those with an according generated according field variable.
+     * Returns all declared properties of a given {@link ClassOutline class outline}, but only those with an according generated field variable.
      *
      * Values of the returned {@link LinkedHashMap} cannot be {@code null}: If a {@linkplain FieldOutline field outline} is not mapped onto an according {@linkplain JFieldVar
      * property} (for whatever reason), it is not contained in the returned result.
@@ -460,7 +460,7 @@ public enum OutlineAnalysis {
      * Values of the returned {@link LinkedHashMap} might be {@code null}: A {@linkplain FieldOutline field outline} might not map onto an according {@linkplain JFieldVar property}
      * (for whatever reason).
      *
-     * Further, the result map is ordered similar to the result order of {@link ClassOutline#getDeclaredFields()} and super class' fields comes first.
+     * Further, the result map is ordered similarly to the result order of {@link ClassOutline#getDeclaredFields()} and super class' fields come first.
      */
     private static final LinkedHashMap<FieldOutline, JFieldVar> superAndDeclaredPropertiesOf(final ClassOutline clazz) {
         final var properties = new LinkedHashMap<FieldOutline, JFieldVar>();
@@ -472,12 +472,12 @@ public enum OutlineAnalysis {
     }
 
     /**
-     * Returns all declared properties and all super properties of a given {@link ClassOutline class outline}, but only those with an according generated according field variable.
+     * Returns all declared properties and all super properties of a given {@link ClassOutline class outline}, but only those with an according generated field variable.
      *
      * Values of the returned {@link LinkedHashMap} cannot be {@code null}: If a {@linkplain FieldOutline field outline} is not mapped onto an according {@linkplain JFieldVar
      * property} (for whatever reason), it is not contained in the returned result.
      *
-     * Further, the result map is ordered similar to the result order of {@link ClassOutline#getDeclaredFields()} and super class' fields comes first.
+     * Further, the result map is ordered similarly to the result order of {@link ClassOutline#getDeclaredFields()} and super class' fields come first.
      *
      * @param clazz
      *            the class to analyse
@@ -586,7 +586,7 @@ public enum OutlineAnalysis {
     }
 
     /**
-     * Looks for all constructors that matches a specific predicate.
+     * Looks for all constructors that match a specific predicate.
      *
      * @param clazz
      *            the class to analyse
@@ -688,7 +688,7 @@ public enum OutlineAnalysis {
     }
 
     /**
-     * Looks for all methods that matches a specific predicate.
+     * Looks for all methods that match a specific predicate.
      *
      * @param clazz
      *            the class to analyse

@@ -246,7 +246,7 @@ extends AdoptAnnotationsPlugin {
             $setter.body().assign($this.ref($field), $expression);
         } else if ($default.isPresent()) {
             if (sameRendering($expression, $null)) {
-                // in this case "this.$field = ($expression == null) ? $default : $nonNull;" is effectively similar to: "this.$field = default;"
+                // in this case "this.$field = ($expression == null) ? $default : $nonNull;" is effectively similar to: "this.$field = $default;"
                 $setter.body().assign($this.ref($field), $default.get());
             } else {
                 // in this default case null-check is performed: "this.$field = ($expression == null) ? $default : $nonNull;"

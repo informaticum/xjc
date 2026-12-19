@@ -139,7 +139,7 @@ extends AssignmentPlugin {
         final var result = super.prepareRun();
         // For all collection fields, the out-of-the-box-getters create modifiable empty collection instances if there
         // is no value assigned. That becomes impossible if fields are final and, thus, {@link #STRAIGHT_GETTERS} must
-        // be enabled too. Similar, the out-of-the-box-getters' implementation is inconsistent with the idea of optional
+        // be enabled too. Similarly, the out-of-the-box-getters' implementation is inconsistent with the idea of optional
         // getters and, thus, {@link #STRAIGHT_GETTERS} must be enabled too.
         FINAL_FIELDS.activates(STRAIGHT_GETTERS);
         OPTIONAL_GETTERS.activates(STRAIGHT_GETTERS);

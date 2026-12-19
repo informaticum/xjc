@@ -36,7 +36,7 @@ extends BasePlugin {
     /**
      * The fully-qualified name of the default {@code Generated} annotation. It copies the origin default value of {@link com.sun.tools.xjc.addon.at_generated.PluginImpl}.
      *
-     * @implNote This value represents the {@code @Generated} annotation class of Java 1.6. Many of the JavaEE code has been outsourced into the Jakarta project and, thus, the
+     * @implNote This value represents the {@code @Generated} annotation class of Java 1.6. Much of the JavaEE code has been outsourced into the Jakarta project and, thus, the
      *           successor class is {@code jakarta.annotation.Generated}. (Actually Java 9 moved this annotation into module {@code java.xml.ws.annotation} (see
      *           <a href="http://openjdk.java.net/jeps/320#Java-EE-modules">JEP 320</a>) and within Java 11 this annotation has been removed in preference to the Jakarta project
      *           where this class has been relocated into another package.) However, Java 9 comes along with a new {@code Generated} annotation, placed within the package

@@ -243,7 +243,7 @@ extends AssignmentPlugin {
         GENERATE_BUILDER.activates(GENERATE_VALUES_CONSTRUCTOR);
         // Further, any explicit constructor suppresses the implicit default constructor. Thus,
         // {@link #GENERATE_DEFAULT_CONSTRUCTOR} must be activated when creating all-values constructor, or the
-        // required-values (a.k.a. basic) constructor, or the copy constructor. Similar, the default constructor must
+        // required-values (a.k.a. basic) constructor, or the copy constructor. Similarly, the default constructor must
         // be created explicitly if that constructor shall be limited to 'protected' access.
         GENERATE_VALUES_CONSTRUCTOR.activates(GENERATE_DEFAULT_CONSTRUCTOR);
         GENERATE_BASIC_CONSTRUCTOR.activates(GENERATE_DEFAULT_CONSTRUCTOR);

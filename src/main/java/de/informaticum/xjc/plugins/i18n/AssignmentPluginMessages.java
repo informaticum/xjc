@@ -5,7 +5,7 @@ import java.util.ResourceBundle;
 import de.informaticum.xjc.api.ResourceBundleEntry;
 
 /**
- * Enumeration of all i18n messages keys used by the {@link de.informaticum.xjc.plugins.AssignmentPlugin}.
+ * Enumeration of all i18n message keys used by the {@link de.informaticum.xjc.plugins.AssignmentPlugin}.
  */
 public enum AssignmentPluginMessages
 implements ResourceBundleEntry {

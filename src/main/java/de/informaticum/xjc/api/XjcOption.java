@@ -17,7 +17,7 @@ import com.sun.tools.xjc.outline.CustomizableOutline;
 import com.sun.tools.xjc.outline.PackageOutline;
 
 /**
- * Abstract definition of a XJC option, mainly with support for various conditional code executions.
+ * Abstract definition of an XJC option, mainly with support for various conditional code executions.
  */
 public abstract interface XjcOption {
 
@@ -58,13 +58,13 @@ public abstract interface XjcOption {
     /**
      * Parses an option {@code arguments[index]} (augments the {@code options} object appropriately if applicable), then returns the number of consumed tokens.
      *
-     * @implSpec Any implementation must activate this XJC option iff the arguments at position {@code index} equals the {@link #getArgument() option's argument name}, and further
+     * @implSpec Any implementation must activate this XJC option iff the argument at position {@code index} equals the {@link #getArgument() option's argument name}, and further
      *           any implementation must parse the exact amount of additional parameters as required by {@link #getParameters()}. In result the number of consumed tokens must equal
      *           {@code 1} plus the number of additional parameters.
      * @param options
      *            the options to augment
      * @param arguments
-     *            the array of argument
+     *            the array of arguments
      * @param index
      *            the index of the argument to parse
      * @return the number of tokens consumed

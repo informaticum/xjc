@@ -6,7 +6,7 @@ import de.informaticum.xjc.api.PluginWithXjcOptions;
 import de.informaticum.xjc.api.ResourceBundleEntry;
 
 /**
- * Enumeration of all i18n messages keys used by the {@link PluginWithXjcOptions}.
+ * Enumeration of all i18n message keys used by the {@link PluginWithXjcOptions}.
  */
 public enum PluginWithXjcOptionsMessages
 implements ResourceBundleEntry {

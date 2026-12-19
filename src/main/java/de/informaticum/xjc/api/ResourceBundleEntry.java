@@ -8,7 +8,7 @@ import java.util.ResourceBundle;
 /**
  * Convenient declaration of a locale-specific message ({@link String}-based), intended to be adopted in {@code enum} scenarios. Using this interface, the {@linkplain Enum#name()
  * enum constant name} will be used as the resource bundle lookup key when returning a formatted message (either {@linkplain #format(Object...) with parameters} or
- * {@linkplain #text() without}. Further, the format pattern must follow the {@link MessageFormat} conventions.
+ * {@linkplain #text() without}). Further, the format pattern must follow the {@link MessageFormat} conventions.
  */
 public abstract interface ResourceBundleEntry {
 
