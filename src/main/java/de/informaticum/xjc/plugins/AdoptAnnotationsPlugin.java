@@ -34,20 +34,19 @@ public abstract class AdoptAnnotationsPlugin
 extends BasePlugin {
 
     /**
-     * The fully-qualified name of the default {@code Generated} annotation. It copies the original default value of {@link com.sun.tools.xjc.addon.at_generated.PluginImpl}.
+     * The fully-qualified name of the default {@code Generated} annotation. It equals the original default value of {@link com.sun.tools.xjc.addon.at_generated.PluginImpl}
+     * within the XJC version this project is built against (i.e., {@code javax.annotation.Generated} with JAXB 2.3). Thus, the informaticum's plug-ins and XJC itself use the
+     * same annotation unless {@code -Xann} specifies another one.
      *
-     * @implNote This value represents the {@code @Generated} annotation class of Java 1.6. Much of the JavaEE code has been outsourced into the Jakarta project and, thus, the
-     *           successor class is {@code jakarta.annotation.Generated}. (Actually Java 9 moved this annotation into module {@code java.xml.ws.annotation} (see
-     *           <a href="http://openjdk.java.net/jeps/320#Java-EE-modules">JEP 320</a>) and within Java 11 this annotation has been removed in preference to the Jakarta project
-     *           where this class has been relocated into another package.) However, Java 9 comes along with a new {@code Generated} annotation, placed within the package
-     *           {@code javax.annotation.processing} and within the module {@code java.compiler}. As you can see, the choice is yours.
+     * @implNote This value is not read from {@link com.sun.tools.xjc.addon.at_generated.PluginImpl} at runtime, since that plug-in does not publish it. Instead, a test
+     *           verifies that this value equals the annotation XJC itself generates. If an update of XJC changes its default, that test fails and this value must be adapted.
      */
-    private static final String JAVAX_ANNOTATION_GENERATED = "javax.annotation.Generated";
+    /*package*/ static final String DEFAULT_GENERATED_ANNOTATION = "javax.annotation.Generated";
 
     /**
      * The option name of the original {@code Generated}-plug-in: {@link com.sun.tools.xjc.addon.at_generated.PluginImpl#getOptionName()}.
      */
-    protected static final CommandLineArgument ADOPT_GENERATED = new CommandLineArgument("mark-generated", ADOPT_GENERATED_DESCRIPTION.format(JAVAX_ANNOTATION_GENERATED));
+    protected static final CommandLineArgument ADOPT_GENERATED = new CommandLineArgument("mark-generated", ADOPT_GENERATED_DESCRIPTION.format(DEFAULT_GENERATED_ANNOTATION));
 
     /**
      * The additional argument of the original {@code Generated}-plug-in to decide whether or not to include a date field:
@@ -59,7 +58,7 @@ extends BasePlugin {
      * The additional argument of the original {@code Generated}-plug-in to specify an alternate {@code Generated} annotation class:
      * {@link com.sun.tools.xjc.addon.at_generated.PluginImpl#getUsage()}.
      */
-    protected static final CommandLineArgument ADOPT_GENERATED_CLASS = new CommandLineArgument("Xann", ADOPT_GENERATED_CLASS_DESCRIPTION.format("annotation", JAVAX_ANNOTATION_GENERATED), "annotation");
+    protected static final CommandLineArgument ADOPT_GENERATED_CLASS = new CommandLineArgument("Xann", ADOPT_GENERATED_CLASS_DESCRIPTION.format("annotation", DEFAULT_GENERATED_ANNOTATION), "annotation");
 
     /**
      * If there is no template date, this singleton timestamp will be used.
@@ -118,7 +117,7 @@ extends BasePlugin {
     }
 
     private final JAnnotationUse getOrCopyOrAttachAnnotation(final JAnnotatable $template, final JAnnotatable $target, final String comment) {
-        final var annotationClassName = ofNullable(ADOPT_GENERATED_CLASS.getParameterValues().get(0)).orElse(JAVAX_ANNOTATION_GENERATED);
+        final var annotationClassName = ofNullable(ADOPT_GENERATED_CLASS.getParameterValues().get(0)).orElse(DEFAULT_GENERATED_ANNOTATION);
         final var $annotationClass = this.reference(annotationClassName);
         return $target.annotations().stream()
                                     // either (a) find an existing annotation
