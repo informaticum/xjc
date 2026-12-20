@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+ ! Example schema of the README (README.md and README.de.md): a single class with a required field, an optional field, a
+ ! collection field, and an array field. The README's examples of the plug-in options are verified against the code
+ ! generated from this schema (see de.informaticum.xjc.ReadmeExamplesTest).
+ !-->
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" targetNamespace="urn:example" xmlns="urn:example" elementFormDefault="qualified">
+  <xs:element name="person" type="Person"/>
+  <xs:complexType name="Person">
+    <xs:sequence>
+      <xs:element name="name" type="xs:string"/>
+      <xs:element name="email" type="xs:string" minOccurs="0"/>
+      <xs:element name="nicknames" type="xs:string" minOccurs="0" maxOccurs="unbounded"/>
+      <xs:element name="photo" type="xs:base64Binary" minOccurs="0"/>
+    </xs:sequence>
+  </xs:complexType>
+</xs:schema>

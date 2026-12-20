@@ -6,6 +6,76 @@ Admittedly, XML/SOAP and Web-Services might be old school techniques -- but they
 
 This project offers some plugins to be used in conjunction with code generation by, e.g., the [Apache CXF WSDL-to-Java Plugin](https://cxf.apache.org/docs/maven-cxf-codegen-plugin-wsdl-to-java.html).
 
+## Example Schema
+
+The examples of the parameters in detail are based on the following XML schema, generated into the package `example` (i.e., by the `xjc` arguments `-p example`). It declares a class `Person` with a required field `name`, an optional field `email`, a collection field `nicknames`, and an optional array field `photo` (binary data, i.e., `byte[]`):
+
+```xml
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" targetNamespace="urn:example" xmlns="urn:example" elementFormDefault="qualified">
+  <xs:element name="person" type="Person"/>
+  <xs:complexType name="Person">
+    <xs:sequence>
+      <xs:element name="name" type="xs:string"/>
+      <xs:element name="email" type="xs:string" minOccurs="0"/>
+      <xs:element name="nicknames" type="xs:string" minOccurs="0" maxOccurs="unbounded"/>
+      <xs:element name="photo" type="xs:base64Binary" minOccurs="0"/>
+    </xs:sequence>
+  </xs:complexType>
+</xs:schema>
+```
+
+Without any plugin, `xjc` generates the following class (Javadoc omitted):
+
+```java
+@XmlAccessorType(XmlAccessType.FIELD)
+@XmlType(name = "Person", propOrder = {
+    "name",
+    "email",
+    "nicknames",
+    "photo"
+})
+public class Person {
+
+    @XmlElement(required = true)
+    protected String name;
+    protected String email;
+    protected List<String> nicknames;
+    protected byte[] photo;
+
+    public String getName() {
+        return name;
+    }
+
+    public void setName(String value) {
+        this.name = value;
+    }
+
+    public String getEmail() {
+        return email;
+    }
+
+    public void setEmail(String value) {
+        this.email = value;
+    }
+
+    public List<String> getNicknames() {
+        if (nicknames == null) {
+            nicknames = new ArrayList<String>();
+        }
+        return this.nicknames;
+    }
+
+    public byte[] getPhoto() {
+        return photo;
+    }
+
+    public void setPhoto(byte[] value) {
+        this.photo = value;
+    }
+
+}
+```
+
 ## Trace Plugin
 
 This plugin traces all generated sources, mainly intended to enable debugging purposes.
@@ -130,6 +200,38 @@ public class ObjectFactory {
     [...]
 ```
 
+### Parameters in Detail
+
+All examples are based on the [example schema](#example-schema). (Javadoc is omitted, and `[...]` stands for unchanged code.)
+
+#### `-reuse-qnames`
+
+The `QName` constants of the object factories become `public`.
+
+Without this parameter:
+
+```java
+public class ObjectFactory {
+
+    private final static QName _Person_QNAME = new QName("urn:example", "person");
+
+    [...]
+
+}
+```
+
+With this parameter:
+
+```java
+public class ObjectFactory {
+
+    public final static QName _Person_QNAME = new QName("urn:example", "person");
+
+    [...]
+
+}
+```
+
 ## Boilerplate Plugin
 
 The generated classes lack some common methods, e.g., `equals(Object)`, `hashCode()`, and `toString()`.
@@ -218,6 +320,120 @@ public class SingleCollection {
     @Override
     public String toString() {
         return new StringJoiner(", ", "SingleCollection[", "]").add(("Values: "+ Objects.toString(this.values))).toString();
+    }
+
+}
+```
+
+### Parameters in Detail
+
+All examples are based on the [example schema](#example-schema). (Javadoc is omitted, and `[...]` stands for unchanged code.)
+
+#### `-boilerplate-equals`
+
+Generates `#equals(Object)`, based on all fields. Since `#equals(Object)` and `#hashCode()` must be consistent, `-boilerplate-hashCode` is activated, too.
+
+Without this parameter:
+
+```java
+public class Person {
+
+    [...]
+
+    // (no #equals(Object) and no #hashCode(), i.e., the identity-based methods of Object apply)
+
+}
+```
+
+With this parameter:
+
+```java
+public class Person {
+
+    [...]
+
+    @Override
+    public boolean equals(final Object other) {
+        if (other == null) {
+            return false;
+        }
+        if (this == other) {
+            return true;
+        }
+        if (!this.getClass().equals(other.getClass())) {
+            return false;
+        }
+        final Person that = ((Person) other);
+        return (((Objects.equals(this.name, that.name)&&Objects.equals(this.email, that.email))&&Objects.equals(this.nicknames, that.nicknames))&&Arrays.equals(this.photo, that.photo));
+    }
+
+    @Override
+    public int hashCode() {
+        return Arrays.hashCode(new int[] {Arrays.hashCode(this.photo), Arrays.hashCode(new Object[] {this.name, this.email, this.nicknames })});
+    }
+
+}
+```
+
+#### `-boilerplate-hashCode`
+
+Generates `#hashCode()`, based on all fields. Since `#equals(Object)` and `#hashCode()` must be consistent, `-boilerplate-equals` is activated, too (i.e., the result equals the one of `-boilerplate-equals`).
+
+Without this parameter:
+
+```java
+public class Person {
+
+    [...]
+
+    // (no #equals(Object) and no #hashCode(), i.e., the identity-based methods of Object apply)
+
+}
+```
+
+With this parameter:
+
+```java
+public class Person {
+
+    [...]
+
+    @Override
+    public int hashCode() {
+        return Arrays.hashCode(new int[] {Arrays.hashCode(this.photo), Arrays.hashCode(new Object[] {this.name, this.email, this.nicknames })});
+    }
+
+    [...] // #equals(Object), see -boilerplate-equals
+
+}
+```
+
+#### `-boilerplate-toString`
+
+Generates `#toString()`, listing all fields.
+
+Without this parameter:
+
+```java
+public class Person {
+
+    [...]
+
+    // (no #toString(), i.e., the method of Object applies)
+
+}
+```
+
+With this parameter:
+
+```java
+public class Person {
+
+    [...]
+
+    @Override
+    public String toString() {
+        return new StringJoiner(", ", "Person[", "]").add(("Name: "+ Objects.toString(this.name))).add(("Email: "+ Objects.toString(this.email))).add(("Nicknames: "+ Objects.toString(this.nicknames))).add(("Photo: "+ Arrays.toString(this.photo))).toString();
     }
 
 }
@@ -333,6 +549,560 @@ public class SingleCollection {
 }
 ```
 
+### Parameters in Detail
+
+All examples are based on the [example schema](#example-schema). (Javadoc is omitted, and `[...]` stands for unchanged code.)
+
+#### `-construction-default-constructor`
+
+Generates an explicit default constructor that assigns the initial value of each field.
+
+Without this parameter:
+
+```java
+public class Person {
+
+    @XmlElement(required = true)
+    protected String name;
+    protected String email;
+    protected List<String> nicknames;
+    protected byte[] photo;
+
+    // (no constructor, i.e., the implicit default constructor applies)
+
+    [...]
+
+}
+```
+
+With this parameter:
+
+```java
+public class Person {
+
+    @XmlElement(required = true)
+    protected String name;
+    protected String email;
+    protected List<String> nicknames;
+    protected byte[] photo;
+
+    public Person() {
+        // below fields are assigned with their according initial value
+        this.name = null;
+        this.email = null;
+        this.nicknames = null;
+        this.photo = null;
+    }
+
+    [...]
+
+}
+```
+
+#### `-construction-hide-default-constructor`
+
+Makes the default constructor `protected` (and activates `-construction-default-constructor`). This happens only if there is an alternative to instantiate the class, e.g., another constructor or a builder; the examples therefore use `-construction-values-constructor` in addition.
+
+Without this parameter:
+
+```java
+public class Person {
+
+    [...]
+
+    public Person() {
+        // below fields are assigned with their according initial value
+        this.name = null;
+        this.email = null;
+        this.nicknames = null;
+        this.photo = null;
+    }
+
+    [...]
+
+}
+```
+
+With this parameter:
+
+```java
+public class Person {
+
+    [...]
+
+    protected Person() {
+        // below fields are assigned with their according initial value
+        this.name = null;
+        this.email = null;
+        this.nicknames = null;
+        this.photo = null;
+    }
+
+    [...]
+
+}
+```
+
+#### `-construction-values-constructor`
+
+Generates a constructor with a parameter for each field (and activates `-construction-default-constructor`). Required fields are checked for `null` values.
+
+Without this parameter:
+
+```java
+public class Person {
+
+    @XmlElement(required = true)
+    protected String name;
+    protected String email;
+    protected List<String> nicknames;
+    protected byte[] photo;
+
+    // (no constructor, i.e., the implicit default constructor applies)
+
+    [...]
+
+}
+```
+
+With this parameter:
+
+```java
+public class Person {
+
+    @XmlElement(required = true)
+    protected String name;
+    protected String email;
+    protected List<String> nicknames;
+    protected byte[] photo;
+
+    [...]
+
+    public Person(final String name, final String email, final List<String> nicknames, final byte[] photo)
+        throws IllegalArgumentException
+    {
+        // below fields are assigned with their according parameter
+        if (name == null) {
+            throw new IllegalArgumentException("Required field 'name' cannot be assigned to null!");
+        } else {
+            this.name = name;
+        }
+        this.email = email;
+        this.nicknames = nicknames;
+        this.photo = photo;
+    }
+
+    [...]
+
+}
+```
+
+#### `-construction-basic-constructor`
+
+Generates a constructor with a parameter for each required field only (and activates `-construction-default-constructor`); all other fields are assigned their initial value.
+
+Without this parameter:
+
+```java
+public class Person {
+
+    @XmlElement(required = true)
+    protected String name;
+    protected String email;
+    protected List<String> nicknames;
+    protected byte[] photo;
+
+    // (no constructor, i.e., the implicit default constructor applies)
+
+    [...]
+
+}
+```
+
+With this parameter:
+
+```java
+public class Person {
+
+    @XmlElement(required = true)
+    protected String name;
+    protected String email;
+    protected List<String> nicknames;
+    protected byte[] photo;
+
+    [...]
+
+    public Person(final String name)
+        throws IllegalArgumentException
+    {
+        // below fields are assigned with their according parameter
+        if (name == null) {
+            throw new IllegalArgumentException("Required field 'name' cannot be assigned to null!");
+        } else {
+            this.name = name;
+        }
+        // below fields are assigned with their according initial value
+        this.email = null;
+        this.nicknames = null;
+        this.photo = null;
+    }
+
+    [...]
+
+}
+```
+
+#### `-construction-copy-constructor`
+
+Generates a constructor that copies the values of a given instance (and activates `-construction-default-constructor`).
+
+Without this parameter:
+
+```java
+public class Person {
+
+    @XmlElement(required = true)
+    protected String name;
+    protected String email;
+    protected List<String> nicknames;
+    protected byte[] photo;
+
+    // (no constructor, i.e., the implicit default constructor applies)
+
+    [...]
+
+}
+```
+
+With this parameter:
+
+```java
+public class Person {
+
+    @XmlElement(required = true)
+    protected String name;
+    protected String email;
+    protected List<String> nicknames;
+    protected byte[] photo;
+
+    [...]
+
+    public Person(final Person blueprint)
+        throws IllegalArgumentException
+    {
+        if (blueprint == null) {
+            throw new IllegalArgumentException("Required argument 'blueprint' must not be null!");
+        }
+        // below fields are assigned with their according blueprint value
+        if (blueprint.name == null) {
+            throw new IllegalArgumentException("Required field 'name' cannot be assigned to null!");
+        } else {
+            this.name = blueprint.name;
+        }
+        this.email = blueprint.email;
+        this.nicknames = blueprint.nicknames;
+        this.photo = blueprint.photo;
+    }
+
+    [...]
+
+}
+```
+
+#### `-construction-clone`
+
+Implements `Cloneable` and generates `#clone()`. Collections and arrays are copied, their elements are not (i.e., shallow copies).
+
+Without this parameter:
+
+```java
+public class Person {
+
+    [...]
+
+}
+```
+
+With this parameter:
+
+```java
+public class Person implements Cloneable
+{
+
+    [...]
+
+    @Override
+    public Person clone() {
+        try {
+            final Person replica = ((Person) super.clone());
+            replica.name = this.name;
+            replica.email = this.email;
+            replica.nicknames = ((this.nicknames == null)?null:new ArrayList<>(this.nicknames));
+            replica.photo = ((this.photo == null)?null:((byte[]) this.photo.clone()));
+            return replica;
+        } catch (final CloneNotSupportedException bug) {
+            throw new RuntimeException("Seriously?!? Super's #clone() failed, although this class implements the Cloneable interface.", bug);
+        }
+    }
+
+}
+```
+
+#### `-construction-builder`
+
+Generates a builder, i.e., a nested class `Builder` with a `#withXyz(T)` method for each field, plus `#builder()` and `#toBuilder()` (and activates `-construction-values-constructor`, which the builder uses).
+
+Without this parameter:
+
+```java
+public class Person {
+
+    [...]
+
+    // (no builder)
+
+}
+```
+
+With this parameter:
+
+```java
+public class Person {
+
+    [...]
+
+    public Person.Builder toBuilder()
+        throws IllegalArgumentException
+    {
+        return new Person.Builder(this);
+    }
+
+    public static Person.Builder builder() {
+        return new Person.Builder();
+    }
+
+    public static class Builder {
+
+        [...]
+
+        public Person build()
+            throws IllegalArgumentException
+        {
+            return new Person(this.name, this.email, this.nicknames, this.photo);
+        }
+
+        public Person.Builder withName(final String name)
+            throws IllegalArgumentException
+        {
+            if (name == null) {
+                throw new IllegalArgumentException("Required field 'name' cannot be assigned to null!");
+            } else {
+                this.name = name;
+            }
+            return this;
+        }
+
+        [...]
+
+    }
+
+}
+```
+
+#### `-construction-factory-withers`
+
+Generates a `#withXyz(T)` factory method for each field, which returns a new instance with the given value (and activates `-construction-builder`, which these methods use).
+
+Without this parameter:
+
+```java
+public class Person {
+
+    [...]
+
+    // (no factory withers)
+
+}
+```
+
+With this parameter:
+
+```java
+public class Person {
+
+    [...]
+
+    public Person withName(final String name)
+        throws IllegalArgumentException
+    {
+        return this.toBuilder().withName(name).build();
+    }
+
+    public Person withEmail(final String email) {
+        return this.toBuilder().withEmail(email).build();
+    }
+
+    public Person withNicknames(final List<String> nicknames) {
+        return this.toBuilder().withNicknames(nicknames).build();
+    }
+
+    [...]
+
+}
+```
+
+#### `-construction-additional-withers`
+
+Generates additional methods to add and remove single elements of collection fields, both within the builder and as factory methods (if `-construction-builder` or `-construction-factory-withers`, respectively, is activated). The examples use both in addition.
+
+Without this parameter:
+
+```java
+public class Person {
+
+    [...]
+
+    public Person withNicknames(final List<String> nicknames) {
+        return this.toBuilder().withNicknames(nicknames).build();
+    }
+
+    public static class Builder {
+
+        [...]
+
+        public Person.Builder withNicknames(final List<String> nicknames) {
+            this.nicknames = ((nicknames == null)?null:new ArrayList<>(nicknames));
+            return this;
+        }
+
+        [...]
+
+    }
+
+}
+```
+
+With this parameter:
+
+```java
+public class Person {
+
+    [...]
+
+    public Person withNicknames(final List<String> nicknames) {
+        return this.toBuilder().withNicknames(nicknames).build();
+    }
+
+    public Person withAdditionalNicknames(final String nicknames) {
+        return this.toBuilder().addNicknames(nicknames).build();
+    }
+
+    public Person withoutSpecificNicknames(final String nicknames) {
+        return this.toBuilder().removeNicknames(nicknames).build();
+    }
+
+    public static class Builder {
+
+        [...]
+
+        public Person.Builder withNicknames(final List<String> nicknames) {
+            this.nicknames = ((nicknames == null)?null:new ArrayList<>(nicknames));
+            return this;
+        }
+
+        public Person.Builder addNicknames(final String nicknames) {
+            if (this.nicknames == null) {
+                this.nicknames = new ArrayList<>();
+            }
+            this.nicknames.add(nicknames);
+            return this;
+        }
+
+        public Person.Builder removeNicknames(final String nicknames) {
+            if (!(this.nicknames == null)) {
+                this.nicknames.remove(nicknames);
+            }
+            return this;
+        }
+
+        [...]
+
+    }
+
+}
+```
+
+#### `-construction-hide-default-factories`
+
+The default factory methods of the object factories become `private`.
+JAXB still finds them, so `JAXBContext.newInstance("…")` with the name of the package keeps working.
+
+Without this parameter:
+
+```java
+public class ObjectFactory {
+
+    [...]
+
+    public Person createPerson() {
+        return new Person();
+    }
+
+    [...]
+
+}
+```
+
+With this parameter:
+
+```java
+public class ObjectFactory {
+
+    [...]
+
+    @SuppressWarnings("unused")
+    private Person createPerson() {
+        return new Person();
+    }
+
+    [...]
+
+}
+```
+
+#### `-construction-remove-default-factories`
+
+Removes the default factory methods of the object factories (and deactivates `-construction-hide-default-factories`).
+JAXB finds the classes of a package by the methods of its object factory. Thus, `JAXBContext.newInstance("…")` with the name of the package no longer knows a class unless another factory method (e.g., `createPerson(Person)` of a global element) or another known class refers to it; hand over the classes themselves instead (e.g., `JAXBContext.newInstance(Person.class)`), or use `-construction-hide-default-factories`.
+
+Without this parameter:
+
+```java
+public class ObjectFactory {
+
+    [...]
+
+    public Person createPerson() {
+        return new Person();
+    }
+
+    [...]
+
+}
+```
+
+With this parameter:
+
+```java
+public class ObjectFactory {
+
+    [...]
+
+    // (no #createPerson())
+
+}
+```
+
 ## Properties Plugin
 
 The generated fields and their according getter/setter methods follow the JAXB conventions; e.g., there are no setter methods for collection fields, but the getter methods return live lists.
@@ -427,6 +1197,360 @@ public class SingleCollection {
 }
 ```
 
+### Parameters in Detail
+
+All examples are based on the [example schema](#example-schema). (Javadoc is omitted, and `[...]` stands for unchanged code.)
+
+#### `-properties-private-fields`
+
+The fields become `private`.
+
+Without this parameter:
+
+```java
+public class Person {
+
+    @XmlElement(required = true)
+    protected String name;
+    protected String email;
+    protected List<String> nicknames;
+    protected byte[] photo;
+
+    [...]
+
+}
+```
+
+With this parameter:
+
+```java
+public class Person {
+
+    @XmlElement(required = true)
+    private String name;
+    private String email;
+    private List<String> nicknames;
+    private byte[] photo;
+
+    [...]
+
+}
+```
+
+#### `-properties-final-fields`
+
+The fields become `final` (and `-properties-straight-getters` is activated). Note, final fields must be assigned exactly once by each constructor; thus, the generated code compiles only if the setters are removed (`-properties-remove-setters`) and if the fields are assigned by constructors (e.g., of the construction plugin).
+
+Without this parameter:
+
+```java
+public class Person {
+
+    @XmlElement(required = true)
+    protected String name;
+    protected String email;
+    protected List<String> nicknames;
+    protected byte[] photo;
+
+    [...]
+
+}
+```
+
+With this parameter:
+
+```java
+public class Person {
+
+    @XmlElement(required = true)
+    protected final String name;
+    protected final String email;
+    protected final List<String> nicknames;
+    protected final byte[] photo;
+
+    [...]
+
+}
+```
+
+#### `-properties-straight-getters`
+
+The collection getters return the field's value immediately, i.e., without assigning a new list to the field in case of a `null` value.
+
+Without this parameter:
+
+```java
+public class Person {
+
+    [...]
+
+    public List<String> getNicknames() {
+        if (nicknames == null) {
+            nicknames = new ArrayList<String>();
+        }
+        return this.nicknames;
+    }
+
+    [...]
+
+}
+```
+
+With this parameter:
+
+```java
+public class Person {
+
+    [...]
+
+    public List<String> getNicknames() {
+        return this.nicknames;
+    }
+
+    [...]
+
+}
+```
+
+#### `-properties-optional-getters`
+
+The getters of optional fields (without default value) return an `Optional` (and `-properties-straight-getters` is activated).
+
+Without this parameter:
+
+```java
+public class Person {
+
+    [...]
+
+    public String getEmail() {
+        return email;
+    }
+
+    [...]
+
+    public List<String> getNicknames() {
+        if (nicknames == null) {
+            nicknames = new ArrayList<String>();
+        }
+        return this.nicknames;
+    }
+
+    public byte[] getPhoto() {
+        return photo;
+    }
+
+    [...]
+
+}
+```
+
+With this parameter:
+
+```java
+public class Person {
+
+    [...]
+
+    public Optional<String> getEmail() {
+        return ((this.email == null)?Optional.empty():Optional.of(this.email));
+    }
+
+    [...]
+
+    public Optional<List<String>> getNicknames() {
+        return ((this.nicknames == null)?Optional.empty():Optional.of(this.nicknames));
+    }
+
+    public Optional<byte[]> getPhoto() {
+        return ((this.photo == null)?Optional.empty():Optional.of(this.photo));
+    }
+
+    [...]
+
+}
+```
+
+#### `-properties-optional-ordefault`
+
+Generates an additional `#getXxxOrDefault(T)` method for each optional getter and an additional `#getXxxOrEmpty()` method for each optional collection getter (only together with `-properties-optional-getters`, which the examples use in addition).
+
+Without this parameter:
+
+```java
+public class Person {
+
+    [...]
+
+    // (only the optional getters, see -properties-optional-getters)
+
+}
+```
+
+With this parameter:
+
+```java
+public class Person {
+
+    [...]
+
+    public String getEmailOrDefault(final String defaultValue) {
+        return this.getEmail().orElse(((defaultValue == null)?null:defaultValue));
+    }
+
+    public List<String> getNicknamesOrDefault(final List<String> defaultValue) {
+        return this.getNicknames().orElse(((defaultValue == null)?null:defaultValue));
+    }
+
+    public List<String> getNicknamesOrEmpty() {
+        return this.getNicknamesOrDefault(new ArrayList<>());
+    }
+
+    [...]
+
+}
+```
+
+#### `-properties-final-getters`
+
+The getters become `final` (here shown for `#getName()`).
+
+Without this parameter:
+
+```java
+public class Person {
+
+    [...]
+
+    public String getName() {
+        return name;
+    }
+
+    [...]
+
+}
+```
+
+With this parameter:
+
+```java
+public class Person {
+
+    [...]
+
+    public final String getName() {
+        return name;
+    }
+
+    [...]
+
+}
+```
+
+#### `-properties-collection-setters`
+
+Generates a setter for each collection field.
+
+Without this parameter:
+
+```java
+public class Person {
+
+    [...]
+
+    // (no setter for the collection field, i.e., only the getter returning the live list)
+
+}
+```
+
+With this parameter:
+
+```java
+public class Person {
+
+    [...]
+
+    public void setNicknames(final List<String> nicknames) {
+        this.nicknames = nicknames;
+    }
+
+    [...]
+
+}
+```
+
+#### `-properties-final-setters`
+
+The setters become `final` (here shown for `#setName(String)`).
+
+Without this parameter:
+
+```java
+public class Person {
+
+    [...]
+
+    public void setName(String value) {
+        this.name = value;
+    }
+
+    [...]
+
+}
+```
+
+With this parameter:
+
+```java
+public class Person {
+
+    [...]
+
+    public final void setName(String value) {
+        this.name = value;
+    }
+
+    [...]
+
+}
+```
+
+#### `-properties-remove-setters`
+
+Removes all setters (and deactivates `-properties-final-setters` and `-properties-collection-setters`).
+
+Without this parameter:
+
+```java
+public class Person {
+
+    [...]
+
+    public void setName(String value) {
+        this.name = value;
+    }
+
+    public void setEmail(String value) {
+        this.email = value;
+    }
+
+    [...]
+
+}
+```
+
+With this parameter:
+
+```java
+public class Person {
+
+    [...]
+
+    // (no setters)
+
+}
+```
+
 ## General Parameters of the Construction and Properties Plugin
 
 Both the construction plugin and the properties plugin generate (field) assignments.
@@ -439,18 +1563,214 @@ The general parameter(s) are:
 * `-general-defensive-copies`: Whenever possible, the generated code shall create defensive copies; Though due to the Java way of copying/cloning instances, the current generic code may not return perfect deep copies for some fields (e.g., multidimensional arrays). Default: false
 * `-general-pecs-parameters`: Wherever suitable, generic parameters will be upgraded to their PECS version (automatically activates option `-general-defensive-copies`). Default: false
 
-In result, e.g., with `-informaticum-xjc-properties -properties-collection-setters -general-pecs-parameters`, you will see Code similar to:
+### Parameters in Detail
+
+All examples are based on the [example schema](#example-schema), generated by the properties plugin with `-properties-straight-getters` and `-properties-collection-setters`. (Javadoc is omitted, and `[...]` stands for unchanged code.)
+
+#### `-general-initialise-collections`
+
+Collection fields are never assigned `null`: An empty collection is used instead. (The construction plugin's default constructor, e.g., then assigns an empty list, too.)
+
+Without this parameter:
 
 ```java
-public class SingleCollection {
-
-    protected List<String> values;
+public class Person {
 
     [...]
 
-    public void setValues(final List<? extends String> values) {
-        this.values = ((values == null)?null:new ArrayList<>(values));
+    public List<String> getNicknames() {
+        return this.nicknames;
     }
+
+    public void setNicknames(final List<String> nicknames) {
+        this.nicknames = nicknames;
+    }
+
+    [...]
+
+}
+```
+
+With this parameter:
+
+```java
+public class Person {
+
+    [...]
+
+    public List<String> getNicknames() {
+        return ((this.nicknames == null)?new ArrayList<>():this.nicknames);
+    }
+
+    public void setNicknames(final List<String> nicknames) {
+        this.nicknames = ((nicknames == null)?new ArrayList<>():nicknames);
+    }
+
+    [...]
+
+}
+```
+
+#### `-general-unmodifiable-collections`
+
+The getters (refactored by the properties plugin) return unmodifiable views of collections.
+
+Without this parameter:
+
+```java
+public class Person {
+
+    [...]
+
+    public List<String> getNicknames() {
+        return this.nicknames;
+    }
+
+    public void setNicknames(final List<String> nicknames) {
+        this.nicknames = nicknames;
+    }
+
+    [...]
+
+}
+```
+
+With this parameter:
+
+```java
+public class Person {
+
+    [...]
+
+    public List<String> getNicknames() {
+        return ((this.nicknames == null)?null:Collections.unmodifiableList(this.nicknames));
+    }
+
+    public void setNicknames(final List<String> nicknames) {
+        this.nicknames = nicknames;
+    }
+
+    [...]
+
+}
+```
+
+#### `-general-defensive-copies`
+
+The code generated or refactored by the plugins stores and returns defensive copies of mutable values, e.g., of collections and arrays. Code that no plugin generates or refactors remains untouched, e.g., the setters generated by `xjc` itself (here `#setPhoto(byte[])`), since no option of the properties plugin refactors them. (The construction plugin's constructors and builders, e.g., then copy the given values, too.)
+
+Without this parameter:
+
+```java
+public class Person {
+
+    [...]
+
+    public List<String> getNicknames() {
+        return this.nicknames;
+    }
+
+    public void setNicknames(final List<String> nicknames) {
+        this.nicknames = nicknames;
+    }
+
+    public byte[] getPhoto() {
+        return this.photo;
+    }
+
+    public void setPhoto(byte[] value) {
+        this.photo = value;
+    }
+
+    [...]
+
+}
+```
+
+With this parameter:
+
+```java
+public class Person {
+
+    [...]
+
+    public List<String> getNicknames() {
+        return ((this.nicknames == null)?null:new ArrayList<>(this.nicknames));
+    }
+
+    public void setNicknames(final List<String> nicknames) {
+        this.nicknames = ((nicknames == null)?null:new ArrayList<>(nicknames));
+    }
+
+    public byte[] getPhoto() {
+        return ((this.photo == null)?null:((byte[]) this.photo.clone()));
+    }
+
+    public void setPhoto(byte[] value) {
+        this.photo = value;
+    }
+
+    [...]
+
+}
+```
+
+#### `-general-pecs-parameters`
+
+Collection parameters accept covariant collections (according to the PECS principle). Since such a collection cannot be assigned to a field directly, `-general-defensive-copies` is activated, too.
+
+Without this parameter:
+
+```java
+public class Person {
+
+    [...]
+
+    public List<String> getNicknames() {
+        return this.nicknames;
+    }
+
+    public void setNicknames(final List<String> nicknames) {
+        this.nicknames = nicknames;
+    }
+
+    public byte[] getPhoto() {
+        return this.photo;
+    }
+
+    public void setPhoto(byte[] value) {
+        this.photo = value;
+    }
+
+    [...]
+
+}
+```
+
+With this parameter:
+
+```java
+public class Person {
+
+    [...]
+
+    public List<String> getNicknames() {
+        return ((this.nicknames == null)?null:new ArrayList<>(this.nicknames));
+    }
+
+    public void setNicknames(final List<? extends String> nicknames) {
+        this.nicknames = ((nicknames == null)?null:new ArrayList<>(nicknames));
+    }
+
+    public byte[] getPhoto() {
+        return ((this.photo == null)?null:((byte[]) this.photo.clone()));
+    }
+
+    public void setPhoto(byte[] value) {
+        this.photo = value;
+    }
+
+    [...]
 
 }
 ```
