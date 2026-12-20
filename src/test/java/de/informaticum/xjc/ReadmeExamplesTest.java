@@ -220,6 +220,7 @@ public class ReadmeExamplesTest {
         assertResults("README.md", "In result, you will see Code similar to:");
         assertLabelledExamples("README.md", "## Recommendation: Defensive Copies in Collection Setters Together With Adopted Getters", 3);
         assertLabelledExamples("README.md", "## Recommendation: Defensive Copies With the Construction Plugin", 2);
+        assertLabelledExamples("README.md", "## Recommendation: Initialised Collections With a Default Constructor", 2);
     }
 
     @Test
@@ -229,6 +230,7 @@ public class ReadmeExamplesTest {
         assertResults("README.de.md", "Im Ergebnis sehen Sie Code ähnlich diesem:");
         assertLabelledExamples("README.de.md", "## Empfehlung: Defensive Kopien in den Collection-Settern zusammen mit übernommenen Gettern", 3);
         assertLabelledExamples("README.de.md", "## Empfehlung: Defensive Kopien mit dem Construction-Plugin", 2);
+        assertLabelledExamples("README.de.md", "## Empfehlung: Initialisierte Collections mit Default-Konstruktor", 2);
     }
 
 }

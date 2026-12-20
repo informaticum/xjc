@@ -57,20 +57,22 @@ Jede Zeile liest sich als: „Ist die Zeilen-Option gesetzt, dann ist die Spalte
 | `-construction-remove-default-factories` | `CR` | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | 🗑️ | ➖ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
 | `-properties-private-fields` | `PP` | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ➖ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
 | `-properties-final-fields` | `PF` | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ⛔ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ➖ | ⚡ | ✅ | ✅ | ✅ | ⛔ | ⛔ | ⛔ | ✅ | ✅ | ✅ | ✅ | ✅ |
-| `-properties-adopt-getters` | `PG` | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ➖ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| `-properties-adopt-getters` | `PG` | ✅ | ✅ | ✅ | ✅ | ⭐¹ | ✨¹ | ✨¹ | ✨¹ | ✨¹ | ✅ | ✨¹ | ✨¹ | ✅ | ✅ | ✅ | ✅ | ✅ | ➖ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
 | `-properties-optional-getters` | `PO` | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ⚡ | ➖ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ⚠️ | ✅ | ✅ | ✅ |
 | `-properties-optional-ordefault` | `PD` | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ⭐ | ➖ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
 | `-properties-final-getters` | `PI` | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ➖ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
-| `-properties-collection-setters` | `PC` | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ⛔ | ⭐¹ | ✨¹ | ✅ | ✅ | ➖ | ✅ | ✅ | 🗑️ | ✅ | ✅ | ✅ | ✅ |
+| `-properties-collection-setters` | `PC` | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ⛔ | ⭐² | ✨² | ✅ | ✅ | ➖ | ✅ | ✅ | 🗑️ | ✅ | ✅ | ✅ | ✅ |
 | `-properties-adopt-setters` | `PS` | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ⛔ | ✅ | ✅ | ✅ | ✅ | ✅ | ➖ | ✅ | 🗑️ | ✅ | ✨ | ⭐ | ✨ |
 | `-properties-final-setters` | `PT` | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ⛔ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ➖ | 🗑️ | ✅ | ✅ | ✅ | ✅ |
 | `-properties-remove-setters` | `PR` | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | 🗑️ | 🗑️ | 🗑️ | ➖ | ✅ | ✅ | ✅ | ✅ |
-| `-general-initialise-collections` | `GI` | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ⚠️ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ➖ | ✅ | ✅ | ✅ |
+| `-general-initialise-collections` | `GI` | ✅ | ✅ | ✅ | ✅ | ⭐³ | ✨³ | ✨³ | ✨³ | ✨³ | ✅ | ✨³ | ✨³ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ⚠️ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ➖ | ✅ | ✅ | ✅ |
 | `-general-unmodifiable-collections` | `GU` | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ⭐ | ✨ | ✅ | ✅ | ✅ | ⭐ | ✅ | ✅ | ✅ | ➖ | ⚡ | ✅ |
 | `-general-defensive-copies` | `GD` | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ⭐ | ✨ | ✅ | ✅ | ✅ | ⭐ | ✅ | ✅ | ✅ | ✅ | ➖ | ✅ |
 | `-general-pecs-parameters` | `GP` | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ⭐ | ✨ | ✅ | ✅ | ✅ | ⭐ | ✅ | ✅ | ✅ | ✅ | ⚡ | ➖ |
 
-¹ nur zusammen mit `-general-defensive-copies` (oder einer Option, die sie aktiviert)
+¹ nur zusammen mit `-general-initialise-collections`  
+² nur zusammen mit `-general-defensive-copies` (oder einer Option, die sie aktiviert)  
+³ nur zusammen mit `-properties-adopt-getters`
 
 ### Gründe
 
@@ -80,6 +82,7 @@ Jede Zeile liest sich als: „Ist die Zeilen-Option gesetzt, dann ist die Spalte
 - **`-general-defensive-copies`, `-general-unmodifiable-collections`, `-general-pecs-parameters` ⭐ `-properties-adopt-getters`, `-properties-adopt-setters`**: Die allgemeinen Optionen wirken nur auf Code, den die Plugins erzeugen oder übernehmen; ohne diese Optionen geben die Getter von `xjc` weiterhin die internen Collections und Arrays heraus, und die Setter von `xjc` speichern weiterhin die Werte des Aufrufers.
 - **`-properties-collection-setters` ⭐ `-properties-adopt-getters`**: Mit defensiven Kopien speichern die Collection-Setter Kopien, die Getter von `xjc` geben aber weiterhin die interne Collection heraus.
 - **`-properties-adopt-setters` ⭐ `-general-defensive-copies`**: Ohne defensive Kopien weisen die übernommenen Setter wie bisher zu; die Option bleibt wirkungslos.
+- **`-general-initialise-collections` ⭐ `-construction-default-constructor` (mit `-properties-adopt-getters`)**: Nur der Default-Konstruktor initialisiert die Felder; andernfalls liefern die übernommenen Getter jedes Mal eine neue Collection, die nicht gespeichert wird, sodass hinzugefügte Elemente verloren gehen.
 - **`-properties-optional-getters` ⚠️ `-general-initialise-collections`**: Mit initialisierten Collections liefern die Collection-Getter den Collection-Typ statt `Optional`, da eine solche Collection nie `null` ist.
 - **`-properties-optional-ordefault` ⭐ `-properties-optional-getters`**: Ohne Optional-Getter gibt es nichts, woraus `#getXxxOrDefault(T)` bzw. `#getXxxOrEmpty()` entstehen könnten; die Option bleibt wirkungslos.
 - **`-construction-additional-withers` ⭐ `-construction-builder`**: Ohne Builder (bzw. Factory-Wither) gibt es nichts, wozu Wither ergänzt werden könnten; die Option bleibt wirkungslos.
@@ -1720,7 +1723,7 @@ Daher teilen sie sich einige gemeinsame Parameter, die sich auf den Code auswirk
 (Diese Parameter haben keine Wirkung, solange nicht mindestens eines der beiden Plugins aktiviert ist.)
 Die gemeinsamen Parameter sind:
 
-* `-general-initialise-collections`: Jedes Mal, wenn eine Collection initialisiert wird, soll der generierte Code eine leere Collection-Instanz anlegen (statt sie `null` zu lassen); jedes Mal, wenn einem Collection-Feld ein übergebener Wert/Parameter zugewiesen wird, soll der generierte Code auf `null` prüfen und stattdessen eine leere Collection-Instanz verwenden. Standard: false
+* `-general-initialise-collections`: Jedes Mal, wenn eine Collection initialisiert wird, soll der generierte Code eine leere Collection-Instanz anlegen (statt sie `null` zu lassen); jedes Mal, wenn einem Collection-Feld ein übergebener Wert/Parameter zugewiesen wird, soll der generierte Code auf `null` prüfen und stattdessen eine leere Collection-Instanz verwenden; die Felder selbst initialisiert nur der Default-Konstruktor des Construction-Plugins (`-construction-default-constructor`), der zusammen mit `-properties-adopt-getters` dringend empfohlen wird, da diese Getter sonst eine neue Collection-Instanz liefern, die nicht gespeichert wird. Standard: false
 * `-general-unmodifiable-collections`: Wo immer möglich, soll der generierte Code Collections als unveränderbar behandeln (aktiviert automatisch die Option `-general-defensive-copies`). Standard: false
 * `-general-defensive-copies`: Wo immer möglich, soll der generierte Code defensive Kopien anlegen; aufgrund der Art, wie Java Instanzen kopiert/klont, liefert der aktuelle generische Code für manche Felder (z. B. mehrdimensionale Arrays) allerdings womöglich keine perfekten tiefen Kopien; die Getter und Setter, die XJC selbst erzeugt, bauen nur die Optionen `-properties-adopt-getters` und `-properties-adopt-setters` des Properties-Plugins um, die dringend empfohlen werden (auch zusammen mit dem Construction-Plugin). Standard: false
 * `-general-pecs-parameters`: Wo sinnvoll, werden generische Parameter auf ihre PECS-Variante erweitert (aktiviert automatisch die Option `-general-defensive-copies`). Standard: false
@@ -2155,3 +2158,68 @@ public class Person {
 ```
 
 Hinweis: Die übernommenen Getter ändern die Semantik der Collection-Getter: Sie können `null` liefern, und Elemente, die der zurückgegebenen Collection hinzugefügt werden, ändern die Instanz nicht mehr.
+
+## Empfehlung: Initialisierte Collections mit Default-Konstruktor
+
+Wer Collections mit den übernommenen Gettern des Properties-Plugins initialisiert, also die `xjc`-Argumente `-informaticum-xjc-properties -properties-adopt-getters -general-initialise-collections` nutzt, sollte **dringend** zusätzlich das Construction-Plugin mit `-construction-default-constructor` angeben.
+Ohne diese Option initialisiert kein generierter Code die Collection-Felder, da `-general-initialise-collections` nur Code betrifft, den die Plugins erzeugen oder umbauen: Das Feld bleibt `null`, und der übernommene Getter liefert stattdessen jedes Mal eine neue Collection, die nicht gespeichert wird.
+Elemente, die der zurückgegebenen Collection hinzugefügt werden, gehen deshalb verloren:
+
+```java
+final Person person = new Person();
+person.getNicknames().add("Bob");       // ohne Default-Konstruktor: landet in einer neuen, nicht gespeicherten Liste
+person.getNicknames();                  // ohne Default-Konstruktor: [], mit ihm: [Bob]
+```
+
+Mit dem Default-Konstruktor wird das Feld mit einer leeren Collection initialisiert (auch wenn `jaxb` eine Instanz unmarshallt), und der übernommene Getter gibt die gespeicherte Collection heraus.
+Dasselbe gilt für alle Optionen, die `-construction-default-constructor` aktivieren, z. B. `-construction-values-constructor` oder `-construction-builder`.
+
+Generierter Code (`-informaticum-xjc-properties -properties-adopt-getters -general-initialise-collections`):
+
+```java
+public class Person {
+
+    [...]
+
+    protected List<String> nicknames;
+
+    [...]
+
+    public List<String> getNicknames() {
+        return ((this.nicknames == null)?new ArrayList<>():this.nicknames);
+    }
+
+    [...]
+
+}
+```
+
+Generierter Code mit der dringend empfohlenen Option (`-informaticum-xjc-properties -properties-adopt-getters -general-initialise-collections -informaticum-xjc-construction -construction-default-constructor`):
+
+```java
+public class Person {
+
+    [...]
+
+    protected List<String> nicknames;
+
+    [...]
+
+    public Person() {
+        // below fields are assigned with their according initial value
+        this.name = null;
+        this.email = null;
+        this.nicknames = new ArrayList<>();
+        this.photo = null;
+    }
+
+    [...]
+
+    public List<String> getNicknames() {
+        return ((this.nicknames == null)?new ArrayList<>():this.nicknames);
+    }
+
+    [...]
+
+}
+```
