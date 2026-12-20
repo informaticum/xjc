@@ -88,6 +88,7 @@ public final class SnapshotCase {
         entry("rootpackage-all-plugins",                Set.of("final-collection-fields/clone-of-final-fields compiler.err.cant.assign.val.to.var")),
         entry("inheritedcollections-all-plugins",       Set.of("final-collection-fields/clone-of-final-fields compiler.err.cant.assign.val.to.var")),
         entry("elementclasses-all-plugins",             Set.of("final-collection-fields/clone-of-final-fields compiler.err.cant.assign.val.to.var")),
+        entry("indexed-all-plugins",                    Set.of("final-collection-fields/clone-of-final-fields compiler.err.cant.assign.val.to.var")),
         entry("properties-final-fields",                Set.of("final-collection-fields compiler.err.var.not.initialized.in.default.constructor", "final-collection-fields compiler.err.cant.assign.val.to.var")),
         entry("globalbindings-properties-final-fields", Set.of("final-collection-fields compiler.err.cant.assign.val.to.var")),
         entry("properties-all-but-remove-setters",      Set.of("final-collection-fields compiler.err.cant.assign.val.to.var")),

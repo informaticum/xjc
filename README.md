@@ -1941,6 +1941,13 @@ public class Person {
 }
 ```
 
+## Indexed Properties
+
+If XJC maps repeated elements onto arrays instead of lists (global binding customisation `collectionType="indexed"`), it generates its own indexed getter and setter methods for these properties (e.g., `getNames()`, `getNames(int)`, `getNamesLength()`, `setNames(String[])`, `setNames(int, String)`).
+These methods already copy the array, and the array getter never returns `null`.
+Therefore, all collection-specific refactorings skip indexed properties and keep these methods as they are: `-properties-adopt-getters` and `-properties-optional-getters` do not refactor the getters, `-properties-collection-setters` does not add a setter, `-construction-additional-withers` does not add adder methods, and `-general-initialise-collections` does not initialise the arrays.
+All other options (e.g., `-general-defensive-copies` for the constructors, the builder, and `clone()`) treat these arrays like any other array.
+
 ## Generated Annotations
 
 All plugins (except the trace plugin) additionally respect the intention of the `xjc` arguments `-mark-generated`, `-noDate`, and `-Xann <annotation>`.

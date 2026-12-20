@@ -1,6 +1,662 @@
 # Snapshot of case: indexed-all-plugins
 # Schemas: /xsd/indexed.xsd
 # XJC arguments: -mark-generated -noDate -informaticum-xjc-trace -informaticum-xjc-reuse -reuse-qnames -informaticum-xjc-boilerplate -boilerplate-equals -boilerplate-hashCode -boilerplate-toString -informaticum-xjc-properties -properties-private-fields -properties-final-fields -properties-adopt-getters -properties-optional-getters -properties-optional-ordefault -properties-final-getters -properties-collection-setters -properties-adopt-setters -properties-final-setters -informaticum-xjc-construction -construction-default-constructor -construction-hide-default-constructor -construction-basic-constructor -construction-values-constructor -construction-copy-constructor -construction-clone -construction-builder -construction-factory-withers -construction-additional-withers -construction-remove-default-factories -general-initialise-collections -general-unmodifiable-collections -general-defensive-copies -general-pecs-parameters
-# Successful: false
-=== ERRORS (1) ===
-There is no default-collection instance of type com.sun.codemodel.JArrayClass(String[]) [cause: java.lang.IllegalArgumentException]
+# Successful: true
+=== FILE catalogue/indexed/Indexed.java ===
+
+package catalogue.indexed;
+
+import java.util.Arrays;
+import java.util.Objects;
+import java.util.StringJoiner;
+import javax.annotation.Generated;
+import javax.xml.bind.annotation.XmlAccessType;
+import javax.xml.bind.annotation.XmlAccessorType;
+import javax.xml.bind.annotation.XmlElement;
+import javax.xml.bind.annotation.XmlType;
+
+
+/**
+ * <p>Java-Klasse für Indexed complex type.
+ * 
+ * <p>Das folgende Schemafragment gibt den erwarteten Content an, der in dieser Klasse enthalten ist.
+ * 
+ * <pre>
+ * &lt;complexType name="Indexed"&gt;
+ *   &lt;complexContent&gt;
+ *     &lt;restriction base="{http://www.w3.org/2001/XMLSchema}anyType"&gt;
+ *       &lt;sequence&gt;
+ *         &lt;element name="names" type="{http://www.w3.org/2001/XMLSchema}string" maxOccurs="unbounded" minOccurs="0"/&gt;
+ *         &lt;element name="numbers" type="{http://www.w3.org/2001/XMLSchema}int" maxOccurs="unbounded" minOccurs="0"/&gt;
+ *         &lt;element name="label" type="{http://www.w3.org/2001/XMLSchema}string"/&gt;
+ *       &lt;/sequence&gt;
+ *     &lt;/restriction&gt;
+ *   &lt;/complexContent&gt;
+ * &lt;/complexType&gt;
+ * </pre>
+ * 
+ * 
+ * @implNote In order to extend the code abilities, this class has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, this class implements {@link java.lang.Cloneable} now.
+ * 
+ */
+@XmlAccessorType(XmlAccessType.FIELD)
+@XmlType(name = "Indexed", propOrder = {
+    "names",
+    "numbers",
+    "label"
+})
+@Generated(value = "com.sun.tools.xjc.Driver", comments = "JAXB RI v2.3.5")
+public class Indexed implements Cloneable
+{
+
+    /**
+     * @implNote In order to increase code robustness, this field has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the access modifier is {@code private} now.
+     * 
+     * @implNote In order to increase code robustness, this field has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the {@code final} modifier has been added.
+     * 
+     */
+    @Generated(value = "com.sun.tools.xjc.Driver", comments = (((("JAXB RI v2.3.5")+" In order to increase code robustness, this field has been set 'private' by the de.informaticum.xjc.plugins.PropertyPlugin during the JAXB/XJC code generating process."))+" In order to increase code robustness, this field has been set 'final' by the de.informaticum.xjc.plugins.PropertyPlugin during the JAXB/XJC code generating process."))
+    private final String[] names;
+    /**
+     * @implNote In order to increase code robustness, this field has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the access modifier is {@code private} now.
+     * 
+     * @implNote In order to increase code robustness, this field has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the {@code final} modifier has been added.
+     * 
+     */
+    @XmlElement(type = Integer.class)
+    @Generated(value = "com.sun.tools.xjc.Driver", comments = (((("JAXB RI v2.3.5")+" In order to increase code robustness, this field has been set 'private' by the de.informaticum.xjc.plugins.PropertyPlugin during the JAXB/XJC code generating process."))+" In order to increase code robustness, this field has been set 'final' by the de.informaticum.xjc.plugins.PropertyPlugin during the JAXB/XJC code generating process."))
+    private final int[] numbers;
+    /**
+     * @implNote In order to increase code robustness, this field has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the access modifier is {@code private} now.
+     * 
+     * @implNote In order to increase code robustness, this field has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the {@code final} modifier has been added.
+     * 
+     */
+    @XmlElement(required = true)
+    @Generated(value = "com.sun.tools.xjc.Driver", comments = (((("JAXB RI v2.3.5")+" In order to increase code robustness, this field has been set 'private' by the de.informaticum.xjc.plugins.PropertyPlugin during the JAXB/XJC code generating process."))+" In order to increase code robustness, this field has been set 'final' by the de.informaticum.xjc.plugins.PropertyPlugin during the JAXB/XJC code generating process."))
+    private final String label;
+
+    /**
+     * <p>Creates a new instance of this class. In detail, all declared fields are assigned in succession.</p>
+     * 
+     * <ul>
+     * <li>{@link catalogue.indexed.Indexed#names names} will be initialised with {@code null}</li>
+     * <li>{@link catalogue.indexed.Indexed#numbers numbers} will be initialised with {@code null}</li>
+     * <li>{@link catalogue.indexed.Indexed#label label} will be initialised with {@code null}</li>
+     * </ul>
+     * 
+     * @implNote In order to increase code robustness, this constructor has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the access modifier is {@code protected} now. (Note, since JAX-B's reflective instantiation bases on a default constructor, it has not been removed entirely. Likewise, it cannot be set to {@code private} because the similarly kept sub-classes' constructors must have access to this constructor.) In order to create instances of this class, use any other constructor of this class or the {@linkplain catalogue.indexed.Indexed.Builder embedded builder}.
+     * 
+     */
+    @Generated(value = "de.informaticum.xjc.plugins.ConstructionPlugin", comments = (("This actual default constructor has been generated by one of the informaticum's XJC plug-ins during the JAXB/XJC code generating process.")+" In order to increase code robustness, this constructor has been set 'protected' by the de.informaticum.xjc.plugins.ConstructionPlugin during the JAXB/XJC code generating process."))
+    protected Indexed() {
+        // below fields are assigned with their according initial value
+        this.names = null;
+        this.numbers = null;
+        this.label = null;
+    }
+
+    /**
+     * <p>Creates a new instance of this class. In detail, all declared fields are assigned in succession.</p>
+     * 
+     * <ul>
+     * <li>{@link catalogue.indexed.Indexed#names names} will be initialised with {@code null}</li>
+     * <li>{@link catalogue.indexed.Indexed#numbers numbers} will be initialised with {@code null}</li>
+     * </ul>
+     * 
+     * @param label
+     *     new value for {@link catalogue.indexed.Indexed#label label} (cannot be {@code null} because field is required)
+     * @throws IllegalArgumentException
+     *     iff a given argument is invalid (e.g., illegally {@code null})
+     */
+    @Generated(value = "de.informaticum.xjc.plugins.ConstructionPlugin", comments = "This actual required-values constructor has been generated by one of the informaticum's XJC plug-ins during the JAXB/XJC code generating process.")
+    public Indexed(final String label)
+        throws IllegalArgumentException
+    {
+        // below fields are assigned with their according parameter
+        if (label == null) {
+            throw new IllegalArgumentException("Required field 'label' cannot be assigned to null!");
+        } else {
+            this.label = label;
+        }
+        // below fields are assigned with their according initial value
+        this.names = null;
+        this.numbers = null;
+    }
+
+    /**
+     * <p>Creates a new instance of this class. In detail, all declared fields are assigned in succession.</p>
+     * 
+     * @param names
+     *     new value for {@link catalogue.indexed.Indexed#names names} (can be {@code null} because field is optional)
+     * @param numbers
+     *     new value for {@link catalogue.indexed.Indexed#numbers numbers} (can be {@code null} because field is optional)
+     * @param label
+     *     new value for {@link catalogue.indexed.Indexed#label label} (cannot be {@code null} because field is required)
+     * @throws IllegalArgumentException
+     *     iff a given argument is invalid (e.g., illegally {@code null})
+     */
+    @Generated(value = "de.informaticum.xjc.plugins.ConstructionPlugin", comments = "This actual all-values constructor has been generated by one of the informaticum's XJC plug-ins during the JAXB/XJC code generating process.")
+    public Indexed(final String[] names, final int[] numbers, final String label)
+        throws IllegalArgumentException
+    {
+        // below fields are assigned with their according parameter
+        this.names = ((names == null)?null:((String[]) names.clone()));
+        this.numbers = ((numbers == null)?null:((int[]) numbers.clone()));
+        if (label == null) {
+            throw new IllegalArgumentException("Required field 'label' cannot be assigned to null!");
+        } else {
+            this.label = label;
+        }
+    }
+
+    /**
+     * <p>Creates a new instance of this class. In detail, all declared fields are assigned in succession.</p>
+     * 
+     * @param blueprint
+     *     the blueprint instance
+     * @throws IllegalArgumentException
+     *     iff the given blueprint instance is {@code null} or any blueprint instance's field is invalid (e.g., {@code null})
+     */
+    @Generated(value = "de.informaticum.xjc.plugins.ConstructionPlugin", comments = "This actual copy constructor has been generated by one of the informaticum's XJC plug-ins during the JAXB/XJC code generating process.")
+    public Indexed(final Indexed blueprint)
+        throws IllegalArgumentException
+    {
+        if (blueprint == null) {
+            throw new IllegalArgumentException("Required argument 'blueprint' must not be null!");
+        }
+        // below fields are assigned with their according blueprint value
+        this.names = ((blueprint.names == null)?null:((String[]) blueprint.names.clone()));
+        this.numbers = ((blueprint.numbers == null)?null:((int[]) blueprint.numbers.clone()));
+        if (blueprint.label == null) {
+            throw new IllegalArgumentException("Required field 'label' cannot be assigned to null!");
+        } else {
+            this.label = blueprint.label;
+        }
+    }
+
+    /**
+     * 
+     * 
+     * @implNote In order to increase code robustness, this getter method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the {@code final} modifier has been added.
+     * 
+     * @return
+     *     array of
+     *     {@link String }
+     *     
+     */
+    @Generated(value = "com.sun.tools.xjc.Driver", comments = (("JAXB RI v2.3.5")+" In order to increase code robustness, this getter method has been set 'final' by the de.informaticum.xjc.plugins.PropertyPlugin during the JAXB/XJC code generating process."))
+    public final String[] getNames() {
+        if (this.names == null) {
+            return new String[ 0 ] ;
+        }
+        String[] retVal = new String[this.names.length] ;
+        System.arraycopy(this.names, 0, retVal, 0, this.names.length);
+        return (retVal);
+    }
+
+    /**
+     * 
+     * 
+     * @return
+     *     one of
+     *     {@link String }
+     *     
+     */
+    @Generated(value = "com.sun.tools.xjc.Driver", comments = "JAXB RI v2.3.5")
+    public String getNames(int idx) {
+        if (this.names == null) {
+            throw new IndexOutOfBoundsException();
+        }
+        return this.names[idx];
+    }
+
+    @Generated(value = "com.sun.tools.xjc.Driver", comments = "JAXB RI v2.3.5")
+    public int getNamesLength() {
+        if (this.names == null) {
+            return  0;
+        }
+        return this.names.length;
+    }
+
+    /**
+     * 
+     * 
+     * @implNote In order to increase code robustness, this setter method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the {@code final} modifier has been added.
+     * 
+     * @param values
+     *     allowed objects are
+     *     {@link String }
+     *     
+     */
+    @Generated(value = "com.sun.tools.xjc.Driver", comments = (("JAXB RI v2.3.5")+" In order to increase code robustness, this setter method has been set 'final' by the de.informaticum.xjc.plugins.PropertyPlugin during the JAXB/XJC code generating process."))
+    public final void setNames(String[] values) {
+        if (values == null) {
+            this.names = null;
+            return ;
+        }
+        int len = values.length;
+        this.names = ((String[]) new String[len] );
+        for (int i = 0; (i<len); i ++) {
+            this.names[i] = values[i];
+        }
+    }
+
+    /**
+     * 
+     * 
+     * @param value
+     *     allowed object is
+     *     {@link String }
+     *     
+     */
+    @Generated(value = "com.sun.tools.xjc.Driver", comments = "JAXB RI v2.3.5")
+    public String setNames(int idx, String value) {
+        return this.names[idx] = value;
+    }
+
+    /**
+     * 
+     * 
+     * @implNote In order to increase code robustness, this getter method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the {@code final} modifier has been added.
+     * 
+     * @return
+     *     array of
+     *     {@link Integer }
+     *     
+     */
+    @Generated(value = "com.sun.tools.xjc.Driver", comments = (("JAXB RI v2.3.5")+" In order to increase code robustness, this getter method has been set 'final' by the de.informaticum.xjc.plugins.PropertyPlugin during the JAXB/XJC code generating process."))
+    public final int[] getNumbers() {
+        if (this.numbers == null) {
+            return new int[ 0 ] ;
+        }
+        int[] retVal = new int[this.numbers.length] ;
+        System.arraycopy(this.numbers, 0, retVal, 0, this.numbers.length);
+        return (retVal);
+    }
+
+    /**
+     * 
+     * 
+     * @return
+     *     one of
+     *     {@link Integer }
+     *     
+     */
+    @Generated(value = "com.sun.tools.xjc.Driver", comments = "JAXB RI v2.3.5")
+    public int getNumbers(int idx) {
+        if (this.numbers == null) {
+            throw new IndexOutOfBoundsException();
+        }
+        return this.numbers[idx];
+    }
+
+    @Generated(value = "com.sun.tools.xjc.Driver", comments = "JAXB RI v2.3.5")
+    public int getNumbersLength() {
+        if (this.numbers == null) {
+            return  0;
+        }
+        return this.numbers.length;
+    }
+
+    /**
+     * 
+     * 
+     * @implNote In order to increase code robustness, this setter method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the {@code final} modifier has been added.
+     * 
+     * @param values
+     *     allowed objects are
+     *     {@link Integer }
+     *     
+     */
+    @Generated(value = "com.sun.tools.xjc.Driver", comments = (("JAXB RI v2.3.5")+" In order to increase code robustness, this setter method has been set 'final' by the de.informaticum.xjc.plugins.PropertyPlugin during the JAXB/XJC code generating process."))
+    public final void setNumbers(int[] values) {
+        if (values == null) {
+            this.numbers = null;
+            return ;
+        }
+        int len = values.length;
+        this.numbers = ((int[]) new int[len] );
+        for (int i = 0; (i<len); i ++) {
+            this.numbers[i] = new Integer(values[i]);
+        }
+    }
+
+    /**
+     * 
+     * 
+     * @param value
+     *     allowed object is
+     *     {@link Integer }
+     *     
+     */
+    @Generated(value = "com.sun.tools.xjc.Driver", comments = "JAXB RI v2.3.5")
+    public int setNumbers(int idx, int value) {
+        return this.numbers[idx] = new Integer(value);
+    }
+
+    /**
+     * <p>This method returns the current value of the field {@link catalogue.indexed.Indexed#label label}; plus notably:</p><ul>
+     * <li>this field represents a required value</li>
+     * <li>this method neither checks for {@code null} value nor returns an alternative value</li>
+     * <li>hence, your application code either must handle {@code null} values appropriately or must ensure valid (i.e., non-{@code null}) instances at all times (even if unmarshalled from unknown, untrustworthy XML sources)</li>
+     * </ul>
+     * 
+     * @implNote The implementation of this method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process.<br/>For your information, the description of the former implementation was:<blockquote><del>Ruft den Wert der label-Eigenschaft ab.</del></blockquote>
+     * 
+     * @implNote In order to increase code robustness, this getter method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the {@code final} modifier has been added.
+     * 
+     * @return
+     *     the value of field {@link catalogue.indexed.Indexed#label label}
+     */
+    @Generated(value = "de.informaticum.xjc.plugins.PropertyPlugin", comments = (("This actual getter method has been generated by one of the informaticum's XJC plug-ins during the JAXB/XJC code generating process.")+" In order to increase code robustness, this getter method has been set 'final' by the de.informaticum.xjc.plugins.PropertyPlugin during the JAXB/XJC code generating process."))
+    public final String getLabel() {
+        return this.label;
+    }
+
+    /**
+     * Legt den Wert der label-Eigenschaft fest.
+     * 
+     * @implNote In order to increase code robustness, this setter method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the {@code final} modifier has been added.
+     * 
+     * @param value
+     *     allowed object is
+     *     {@link String }
+     *     
+     */
+    @Generated(value = "com.sun.tools.xjc.Driver", comments = (("JAXB RI v2.3.5")+" In order to increase code robustness, this setter method has been set 'final' by the de.informaticum.xjc.plugins.PropertyPlugin during the JAXB/XJC code generating process."))
+    public final void setLabel(String value) {
+        this.label = value;
+    }
+
+    /**
+     * @implNote This actual {@code equals(Object)} method has been generated by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. It compares each field of {@code this} instance with the according field of the {@code other} instance. Further, the current implementation returns {@code false} at an early stage if the {@code other} instance is not an instance of the same class as {@code this} instance.
+     * 
+     */
+    @Override
+    @Generated(value = "de.informaticum.xjc.plugins.BoilerplatePlugin", comments = "This actual '#equals(Object)' method has been generated by one of the informaticum's XJC plug-ins during the JAXB/XJC code generating process. It compares each field of 'this' instance with the according field of the 'other' instance. Further, the current implementation returns 'false' at an early stage if the 'other' instance is not an instance of the same class as 'this' instance.")
+    public boolean equals(final Object other) {
+        if (other == null) {
+            return false;
+        }
+        if (this == other) {
+            return true;
+        }
+        if (!this.getClass().equals(other.getClass())) {
+            return false;
+        }
+        final Indexed that = ((Indexed) other);
+        return ((Arrays.deepEquals(this.names, that.names)&&Arrays.equals(this.numbers, that.numbers))&&Objects.equals(this.label, that.label));
+    }
+
+    /**
+     * @implNote This actual {@code hashCode()} method has been generated by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. It considers the hash-code of each field of {@code this} instance to compute the overall return result. If there is no field at all, the {@linkplain java.lang.Class#hashCode() hash-code of this instance's class} is returned instead.
+     * 
+     */
+    @Override
+    @Generated(value = "de.informaticum.xjc.plugins.BoilerplatePlugin", comments = "This actual '#hashCode()' method has been generated by one of the informaticum's XJC plug-ins during the JAXB/XJC code generating process. It considers the hash-code of each field of 'this' instance to compute the overall return result. If there is no field at all, the hash-code of this instance's class is returned instead.")
+    public int hashCode() {
+        return Arrays.hashCode(new int[] {Arrays.deepHashCode(this.names), Arrays.hashCode(this.numbers), Objects.hashCode(this.label)});
+    }
+
+    /**
+     * @implNote This actual {@code toString()} method has been generated by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. It returns a human readable list of all fields of {@code this} instance, each mapping to its own string representation.
+     * 
+     */
+    @Override
+    @Generated(value = "de.informaticum.xjc.plugins.BoilerplatePlugin", comments = "This actual '#toString()' method has been generated by one of the informaticum's XJC plug-ins during the JAXB/XJC code generating process. It returns a human readable list of all fields of 'this' instance, each mapping to its own string representation.")
+    public String toString() {
+        return new StringJoiner(", ", "Indexed[", "]").add(("Names: "+ Arrays.deepToString(this.names))).add(("Numbers: "+ Arrays.toString(this.numbers))).add(("Label: "+ Objects.toString(this.label))).toString();
+    }
+
+    /**
+     * @implNote This actual {@code clone()} method has been generated by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. It creates a clone of {@code this} instance -- in the best possible manner --, but for some fields the current generic clone method may not return a perfect deep copy but a shallow copy. (For example, multi-dimensional arrays are not cloned because of the way how Java implements array cloning. Similar array/collection clones do not consider its contained elements. Further, {@linkplain java.lang.Cloneable cloneable} fields itself may create only shallow copies of itself.)
+     * 
+     */
+    @Override
+    @Generated(value = "de.informaticum.xjc.plugins.ConstructionPlugin", comments = "This actual '#clone()' method has been generated by one of the informaticum's XJC plug-ins during the JAXB/XJC code generating process. It creates a clone of 'this' instance -- in the best possible manner --, but for some fields the current generic clone method may not return a perfect deep copy but a shallow copy.")
+    public Indexed clone() {
+        try {
+            final Indexed replica = ((Indexed) super.clone());
+            replica.names = ((this.names == null)?null:((String[]) this.names.clone()));
+            replica.numbers = ((this.numbers == null)?null:((int[]) this.numbers.clone()));
+            replica.label = this.label;
+            return replica;
+        } catch (final CloneNotSupportedException bug) {
+            throw new RuntimeException("Seriously?!? Super's #clone() failed, although this class implements the Cloneable interface.", bug);
+        }
+    }
+
+    /**
+     * <p>Returns a new instance of the {@linkplain catalogue.indexed.Indexed.Builder embedded builder}, with all properties initialised with the current values of {@code this} instance.</p>
+     * 
+     * @implNote This method has been generated by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. The current implementation refers to {@linkplain catalogue.indexed.Indexed.Builder#Builder(catalogue.indexed.Indexed) the blueprint constructor} of the embedded builder.
+     * 
+     * @return
+     *     a new instance of the {@linkplain catalogue.indexed.Indexed.Builder embedded builder}, initialised with the values of {@code this} instance
+     * @throws IllegalArgumentException
+     *     iff {@code this} instance holds any invalid field and, thus, the {@linkplain catalogue.indexed.Indexed.Builder embedded builder} rejects it
+     */
+    @Generated(value = "de.informaticum.xjc.plugins.ConstructionPlugin", comments = "This actual '#toBuilder()' method has been generated by one of the informaticum's XJC plug-ins during the JAXB/XJC code generating process.")
+    public Indexed.Builder toBuilder()
+        throws IllegalArgumentException
+    {
+        return new Indexed.Builder(this);
+    }
+
+    /**
+     * <p>Returns a new instance of the {@linkplain catalogue.indexed.Indexed.Builder embedded builder}, without any builder properties initialisation.</p>
+     * 
+     * @implNote This method has been generated by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. The current implementation refers to {@linkplain catalogue.indexed.Indexed.Builder#Builder() the default constructor} of the {@linkplain catalogue.indexed.Indexed.Builder embedded builder}.
+     * 
+     * @return
+     *     a new instance of the {@linkplain catalogue.indexed.Indexed.Builder embedded builder}, without any properties initialisation
+     */
+    @Generated(value = "de.informaticum.xjc.plugins.ConstructionPlugin", comments = "This actual '#builder()' method has been generated by one of the informaticum's XJC plug-ins during the JAXB/XJC code generating process.")
+    public static Indexed.Builder builder() {
+        return new Indexed.Builder();
+    }
+
+    /**
+     * <p>Creates and returns a <strong>copy</strong> of {@code this} instance, but with a different value for {@link catalogue.indexed.Indexed#names names}.</p>
+     * 
+     * @implNote This method has been generated by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. The implementation utilises the {@linkplain catalogue.indexed.Indexed.Builder embedded builder} and is effectively similar to {@code this.toBuilder().withNames(names).build()}.
+     * 
+     * @param names
+     *     new value for {@link catalogue.indexed.Indexed#names names} (can be {@code null} because field is optional)
+     * @return
+     *     a new instance of this class, similar to {@code this} instance but with a single differing field
+     */
+    @Generated(value = "de.informaticum.xjc.plugins.ConstructionPlugin", comments = "This actual '#withXyz(...)' method has been generated by one of the informaticum's XJC plug-ins during the JAXB/XJC code generating process.")
+    public Indexed withNames(final String[] names) {
+        return this.toBuilder().withNames(names).build();
+    }
+
+    /**
+     * <p>Creates and returns a <strong>copy</strong> of {@code this} instance, but with a different value for {@link catalogue.indexed.Indexed#numbers numbers}.</p>
+     * 
+     * @implNote This method has been generated by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. The implementation utilises the {@linkplain catalogue.indexed.Indexed.Builder embedded builder} and is effectively similar to {@code this.toBuilder().withNumbers(numbers).build()}.
+     * 
+     * @param numbers
+     *     new value for {@link catalogue.indexed.Indexed#numbers numbers} (can be {@code null} because field is optional)
+     * @return
+     *     a new instance of this class, similar to {@code this} instance but with a single differing field
+     */
+    @Generated(value = "de.informaticum.xjc.plugins.ConstructionPlugin", comments = "This actual '#withXyz(...)' method has been generated by one of the informaticum's XJC plug-ins during the JAXB/XJC code generating process.")
+    public Indexed withNumbers(final int[] numbers) {
+        return this.toBuilder().withNumbers(numbers).build();
+    }
+
+    /**
+     * <p>Creates and returns a <strong>copy</strong> of {@code this} instance, but with a different value for {@link catalogue.indexed.Indexed#label label}.</p>
+     * 
+     * @implNote This method has been generated by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. The implementation utilises the {@linkplain catalogue.indexed.Indexed.Builder embedded builder} and is effectively similar to {@code this.toBuilder().withLabel(label).build()}.
+     * 
+     * @param label
+     *     new value for {@link catalogue.indexed.Indexed#label label} (cannot be {@code null} because field is required)
+     * @return
+     *     a new instance of this class, similar to {@code this} instance but with a single differing field
+     * @throws IllegalArgumentException
+     *     iff a given argument is invalid (e.g., illegally {@code null})
+     */
+    @Generated(value = "de.informaticum.xjc.plugins.ConstructionPlugin", comments = "This actual '#withXyz(...)' method has been generated by one of the informaticum's XJC plug-ins during the JAXB/XJC code generating process.")
+    public Indexed withLabel(final String label)
+        throws IllegalArgumentException
+    {
+        return this.toBuilder().withLabel(label).build();
+    }
+
+
+    /**
+     * <p>Builder for {@linkplain catalogue.indexed.Indexed enclosing class}.</p>
+     * 
+     * @implNote This builder has been generated by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. The current implementation is aware of all declared fields of the enclosing class as well as the JAXB-relevant class hierarchy.
+     * 
+     */
+    @Generated(value = "de.informaticum.xjc.plugins.ConstructionPlugin", comments = "This actual nested builder has been generated by one of the informaticum's XJC plug-ins during the JAXB/XJC code generating process.")
+    public static class Builder {
+
+        protected String[] names = null;
+        protected int[] numbers = null;
+        protected String label = null;
+
+        /**
+         * <p>Creates a new instance of this embedded builder.</p>
+         * 
+         */
+        @Generated(value = "de.informaticum.xjc.plugins.ConstructionPlugin", comments = "This actual nested builder's default constructor has been generated by one of the informaticum's XJC plug-ins during the JAXB/XJC code generating process.")
+        protected Builder() {
+        }
+
+        /**
+         * <p>Creates a new instance of this embedded builder, initialised with the values of the blueprint instance.</p>
+         * 
+         * @param blueprint
+         *     the blueprint instance to get all initial values from
+         * @throws IllegalArgumentException
+         *     iff the given blueprint instance is {@code null} or any blueprint instance's field is invalid (e.g., {@code null})
+         */
+        @Generated(value = "de.informaticum.xjc.plugins.ConstructionPlugin", comments = "This actual nested builder's blueprint constructor has been generated by one of the informaticum's XJC plug-ins during the JAXB/XJC code generating process.")
+        protected Builder(final Indexed blueprint)
+            throws IllegalArgumentException
+        {
+            if (blueprint == null) {
+                throw new IllegalArgumentException("Required argument 'blueprint' must not be null!");
+            }
+            this.names = ((blueprint.names == null)?null:((String[]) blueprint.names.clone()));
+            this.numbers = ((blueprint.numbers == null)?null:((int[]) blueprint.numbers.clone()));
+            if (blueprint.label == null) {
+                throw new IllegalArgumentException("Required field 'label' cannot be assigned to null!");
+            } else {
+                this.label = blueprint.label;
+            }
+        }
+
+        /**
+         * <p>Returns a new instance of the {@linkplain catalogue.indexed.Indexed enclosing class}, with all fields initialised with the current values of {@code this} builder instance.</p>
+         * 
+         * @implNote The current implementation refers to the {@linkplain catalogue.indexed.Indexed#Indexed(java.lang.String[],int[],java.lang.String) all-values constructor} of the {@linkplain catalogue.indexed.Indexed enclosing class}.
+         * 
+         * @return
+         *     a new instance of the {@linkplain catalogue.indexed.Indexed enclosing class}, initialised with the values of {@code this} instance
+         * @throws IllegalArgumentException
+         *     if thrown by the original constructor (indicating an insufficient builder preparation)
+         */
+        @Generated(value = "de.informaticum.xjc.plugins.ConstructionPlugin", comments = "This actual nested builder's '#build()' method has been generated by one of the informaticum's XJC plug-ins during the JAXB/XJC code generating process.")
+        public Indexed build()
+            throws IllegalArgumentException
+        {
+            return new Indexed(this.names, this.numbers, this.label);
+        }
+
+        /**
+         * <p>Sets the value of {@link catalogue.indexed.Indexed#names names}.</p>
+         * 
+         * @param names
+         *     new value for {@link catalogue.indexed.Indexed#names names} (can be {@code null} because field is optional)
+         * @return
+         *     {@code this} builder instance for fluent API style
+         */
+        @Generated(value = "de.informaticum.xjc.plugins.ConstructionPlugin", comments = "This actual nested builder's '#withXyz(...)' method has been generated by one of the informaticum's XJC plug-ins during the JAXB/XJC code generating process.")
+        public Indexed.Builder withNames(final String[] names) {
+            this.names = ((names == null)?null:((String[]) names.clone()));
+            return this;
+        }
+
+        /**
+         * <p>Sets the value of {@link catalogue.indexed.Indexed#numbers numbers}.</p>
+         * 
+         * @param numbers
+         *     new value for {@link catalogue.indexed.Indexed#numbers numbers} (can be {@code null} because field is optional)
+         * @return
+         *     {@code this} builder instance for fluent API style
+         */
+        @Generated(value = "de.informaticum.xjc.plugins.ConstructionPlugin", comments = "This actual nested builder's '#withXyz(...)' method has been generated by one of the informaticum's XJC plug-ins during the JAXB/XJC code generating process.")
+        public Indexed.Builder withNumbers(final int[] numbers) {
+            this.numbers = ((numbers == null)?null:((int[]) numbers.clone()));
+            return this;
+        }
+
+        /**
+         * <p>Sets the value of {@link catalogue.indexed.Indexed#label label}.</p>
+         * 
+         * @param label
+         *     new value for {@link catalogue.indexed.Indexed#label label} (cannot be {@code null} because field is required)
+         * @return
+         *     {@code this} builder instance for fluent API style
+         * @throws IllegalArgumentException
+         *     iff a given argument is invalid (e.g., illegally {@code null})
+         */
+        @Generated(value = "de.informaticum.xjc.plugins.ConstructionPlugin", comments = "This actual nested builder's '#withXyz(...)' method has been generated by one of the informaticum's XJC plug-ins during the JAXB/XJC code generating process.")
+        public Indexed.Builder withLabel(final String label)
+            throws IllegalArgumentException
+        {
+            if (label == null) {
+                throw new IllegalArgumentException("Required field 'label' cannot be assigned to null!");
+            } else {
+                this.label = label;
+            }
+            return this;
+        }
+
+    }
+
+}
+=== FILE catalogue/indexed/ObjectFactory.java ===
+
+package catalogue.indexed;
+
+import javax.annotation.Generated;
+import javax.xml.bind.annotation.XmlRegistry;
+
+
+/**
+ * This object contains factory methods for each 
+ * Java content interface and Java element interface 
+ * generated in the catalogue.indexed package. 
+ * <p>An ObjectFactory allows you to programatically 
+ * construct new instances of the Java representation 
+ * for XML content. The Java representation of XML 
+ * content can consist of schema derived interfaces 
+ * and classes representing the binding of schema 
+ * type definitions, element declarations and model 
+ * groups.  Factory methods for each of these are 
+ * provided in this class.
+ * 
+ */
+@XmlRegistry
+@Generated(value = "com.sun.tools.xjc.Driver", comments = "JAXB RI v2.3.5")
+public class ObjectFactory {
+
+
+    /**
+     * Create a new ObjectFactory that can be used to create new instances of schema derived classes for package: catalogue.indexed
+     * 
+     */
+    public ObjectFactory() {
+    }
+
+}
+=== FILE catalogue/indexed/package-info.java ===
+@javax.xml.bind.annotation.XmlSchema(namespace = "urn:informaticum:xjc:test:indexed", elementFormDefault = javax.xml.bind.annotation.XmlNsForm.QUALIFIED)
+package catalogue.indexed;

@@ -124,6 +124,7 @@ import static de.informaticum.xjc.util.OutlineAnalysis.guessRemoverName;
 import static de.informaticum.xjc.util.OutlineAnalysis.guessWithAdditionalName;
 import static de.informaticum.xjc.util.OutlineAnalysis.guessWitherName;
 import static de.informaticum.xjc.util.OutlineAnalysis.guessWithoutSpecificName;
+import static de.informaticum.xjc.util.OutlineAnalysis.isIndexed;
 import static de.informaticum.xjc.util.OutlineAnalysis.javadocNameOf;
 import static de.informaticum.xjc.util.OutlineAnalysis.superAndGeneratedPropertiesOf;
 import static java.lang.String.format;
@@ -583,7 +584,7 @@ extends AssignmentPlugin {
             accordingAssignmentAndJavadoc(property, $wither, $witherParam, WITHOUT_DEFAULT_VALUE, cloneExpressionFor(property.getValue().type(), $witherParam).orElse($witherParam));
             $wither.body()._return($this);
 }
-            if (GENERATE_ADDITIONAL_WITHER.isActivated() && field.getPropertyInfo().isCollection()) {
+            if (GENERATE_ADDITIONAL_WITHER.isActivated() && field.getPropertyInfo().isCollection() && !isIndexed(field)) {
 {
                 // (D.1) Generate Builder's "adder"-method for declared Collection<T> property [XyzClass.Builder#addAbc(T)]
                 final var $adder = $Builder.method(modifiers & ~ABSTRACT, $Builder, guessAdderName(field));
@@ -626,7 +627,7 @@ extends AssignmentPlugin {
             $wither.body()._return($this);
             relayThrows(getMethod($SuperBuilder, guessWitherName(field), parameterTypeOf($field)).get(), $wither);
 }
-            if (GENERATE_ADDITIONAL_WITHER.isActivated() && field.getPropertyInfo().isCollection()) {
+            if (GENERATE_ADDITIONAL_WITHER.isActivated() && field.getPropertyInfo().isCollection() && !isIndexed(field)) {
 {
                 // (D.1++) Override Builder's "adder"-method for each inherited Collection<T> property [XyzClass.Builder#addAbc(T)]
                 final var $adder = $Builder.method(modifiers & ~ABSTRACT, $Builder, guessAdderName(field));
@@ -693,7 +694,7 @@ extends AssignmentPlugin {
                 }
             }
 }
-            if (GENERATE_ADDITIONAL_WITHER.isActivated() && field.getPropertyInfo().isCollection()) {
+            if (GENERATE_ADDITIONAL_WITHER.isActivated() && field.getPropertyInfo().isCollection() && !isIndexed(field)) {
 {
                 // B.0/2: Preliminary
                 final var $builderAdder = getMethod($Builder, guessAdderName(field), typeParameterOf($field.type().boxify())).get();

@@ -135,6 +135,19 @@ public enum OutlineAnalysis {
         return !isRequired(field);
     }
 
+    /**
+     * Returns {@code true} iff this field is an indexed property, i.e., a collection property that XJC maps onto an array (global binding customisation
+     * {@code collectionType="indexed"}) instead of a {@link java.util.List}. XJC generates its own indexed getter and setter methods for such properties, which already copy the
+     * array and never return {@code null}.
+     *
+     * @param field
+     *            the field to analyse
+     * @return {@code true} if this field is an indexed property; {@code false} otherwise
+     */
+    public static final boolean isIndexed(final FieldOutline field) {
+        return field.getPropertyInfo().isCollection() && field.getRawType().isArray();
+    }
+
     /* Do not (!) assign the following values. Instead, let Java do the initialisation. */
     /* In result, each field's value will be defaulted as specified by the JLS.         */
     /* --> https://docs.oracle.com/javase/tutorial/java/nutsandbolts/datatypes.html     */
@@ -154,7 +167,7 @@ public enum OutlineAnalysis {
      * <dd>{@linkplain com.sun.tools.xjc.model.CDefaultValue#compute(com.sun.tools.xjc.outline.Outline) the according Java expression} is chosen if it can be computed,</dd>
      * <dt>for any primitive type</dt>
      * <dd><a href="https://docs.oracle.com/javase/tutorial/java/nutsandbolts/datatypes.html">the according Java default value</a> is chosen,</dd>
-     * <dt>for any collection type</dt>
+     * <dt>for any collection type (but not for {@linkplain #isIndexed(FieldOutline) indexed properties})</dt>
      * <dd>if requested (see parameter {@code initCollections}), the according {@linkplain de.informaticum.xjc.util.CodeModelAnalysis#emptyModifiableInstanceOf(JType) modifiable}
      * or {@linkplain de.informaticum.xjc.util.CodeModelAnalysis#emptyImmutableInstanceOf(JType) unmodifiable} empty instance will be chosen (see parameter
      * {@code unmodifiableCollections}),</dd>
@@ -214,7 +227,7 @@ public enum OutlineAnalysis {
         else if ($raw.equals($model.INT    )) { return Optional.of(lit(DEFAULT_INT    )); }
         else if ($raw.equals($model.LONG   )) { return Optional.of(lit(DEFAULT_LONG   )); }
         else if ($raw.equals($model.SHORT  )) { return Optional.of(lit(DEFAULT_SHORT  )); }
-        else if (property.isCollection() && initCollections) {
+        else if (property.isCollection() && !isIndexed(field) && initCollections) {
             return Optional.of(unmodifiableCollections ? emptyImmutableInstanceOf($raw) : emptyModifiableInstanceOf($raw));
         } else {
             return Optional.empty();

@@ -61,6 +61,7 @@ import static de.informaticum.xjc.util.OutlineAnalysis.generatedPropertiesOf;
 import static de.informaticum.xjc.util.OutlineAnalysis.generatedSettersOf;
 import static de.informaticum.xjc.util.OutlineAnalysis.getMethod;
 import static de.informaticum.xjc.util.OutlineAnalysis.guessSetterName;
+import static de.informaticum.xjc.util.OutlineAnalysis.isIndexed;
 import static de.informaticum.xjc.util.OutlineAnalysis.isOptional;
 import static de.informaticum.xjc.util.OutlineAnalysis.javadocNameOf;
 import static java.util.Arrays.asList;
@@ -104,6 +105,7 @@ extends AssignmentPlugin {
     private static final String SKIP_SETTER = "Skip creation of setter method [{}#{}({})] for property [{}] because {}.";
     private static final String REMOVE_SETTER = "Remove setter method [{}#{}(...)].";
     private static final String REFACTOR_SETTER = "Refactor [{}#{}({})]: store a defensive copy of the given value.";
+    private static final String SKIP_INDEXED_PROPERTY = "Skip {} for indexed property [{}#{}] because XJC's indexed accessor methods already copy the array.";
     private static final String SKIP_ADOPTED_SETTER = "Skip refactoring of setter method [{}#{}({})] for property [{}] because there is no such setter method.";
 
     private static final String OPTION_NAME = "informaticum-xjc-properties";
@@ -272,6 +274,10 @@ extends AssignmentPlugin {
 
     private final void refactorGetter(final ClassOutline clazz) {
         for (final var getter : generatedGettersOf(clazz).entrySet()) {
+            if (isIndexed(getter.getKey())) {
+                LOG.info(SKIP_INDEXED_PROPERTY, "refactoring of getter method", fullNameOf(clazz), getter.getValue().getKey().name());
+                continue;
+            }
             final var bricks = new GetterBricks(new PropertyAccessor(getter));
             // 1/4: Dump current Javadoc
             final var originJavadoc = new ArrayList<>(bricks.$getter.javadoc());
@@ -415,6 +421,10 @@ extends AssignmentPlugin {
         for (final var property : filter(generatedPropertiesOf(clazz), k -> k.getPropertyInfo().isCollection()).entrySet()) {
             final var field = property.getKey();
             final var $field = property.getValue();
+            if (isIndexed(field)) {
+                LOG.info(SKIP_INDEXED_PROPERTY, "creation of collection setter method", fullNameOf(clazz), $field.name());
+                continue;
+            }
             assertThat(isCollectionType($field.type())).isTrue();
             final var setterName = guessSetterName(field);
             // 0/4: Skip as necessary

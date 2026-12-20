@@ -1941,6 +1941,13 @@ public class Person {
 }
 ```
 
+## Indizierte Properties
+
+Bildet XJC wiederholte Elemente auf Arrays statt auf Listen ab (globale Binding-Anpassung `collectionType="indexed"`), erzeugt es für diese Properties eigene indizierte Getter- und Setter-Methoden (z. B. `getNames()`, `getNames(int)`, `getNamesLength()`, `setNames(String[])`, `setNames(int, String)`).
+Diese Methoden kopieren das Array bereits, und der Array-Getter liefert nie `null`.
+Deshalb überspringen alle Collection-spezifischen Umbauten indizierte Properties und lassen diese Methoden unverändert: `-properties-adopt-getters` und `-properties-optional-getters` bauen die Getter nicht um, `-properties-collection-setters` fügt keinen Setter hinzu, `-construction-additional-withers` fügt keine Adder-Methoden hinzu, und `-general-initialise-collections` initialisiert die Arrays nicht.
+Alle übrigen Optionen (z. B. `-general-defensive-copies` für die Konstruktoren, den Builder und `clone()`) behandeln diese Arrays wie jedes andere Array.
+
 ## Generierte Annotationen
 
 Alle Plugins (außer dem Trace-Plugin) berücksichtigen zusätzlich die Absicht der `xjc`-Argumente `-mark-generated`, `-noDate` und `-Xann <annotation>`.
