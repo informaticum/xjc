@@ -1,19 +1,19 @@
 package de.informaticum.xjc.plugins;
 
 import static org.assertj.core.api.Assertions.assertThat;
-import java.util.Arrays;
+import java.io.IOException;
+import java.io.UncheckedIOException;
 import org.junit.Test;
 import de.informaticum.xjc.testing.XjcRunner;
 import de.informaticum.xjc.testing.XjcRunner.XjcResult;
 
 /**
- * Proof of a known flaw: With the global binding customisation {@code generateIsSetMethod="true"}, XJC generates a wrapper type field (e.g., {@code Long}) but primitive type
- * accessors (e.g., {@code long getX()} and {@code setX(long)}) for an optional attribute of a type with a primitive Java counterpart (with or without a default value; optional
- * elements keep a wrapper type setter). {@code OutlineAnalysis.generatedSettersOf(ClassOutline)} looks up the setter by the
- * field's (wrapper) type, does not find it, and fails by an assertion -- which aborts the whole XJC run as soon as {@code -properties-final-setters} or
- * {@code -properties-remove-setters} is activated.
- * <p>
- * This test is green as long as the bug exists. When fixing it, it must be rewritten to prove that both options succeed and affect the primitive setter.
+ * Proof of the fix of a known flaw: With the global binding customisation {@code generateIsSetMethod="true"}, XJC generates a wrapper type field (e.g., {@code Long}) but
+ * primitive type accessors (e.g., {@code long getX()} and {@code setX(long)}) for an optional attribute of a type with a primitive Java counterpart (with or without a default
+ * value; optional elements keep a wrapper type setter). Further, XJC generates an unset method (e.g., {@code unsetX()}) for such attributes and for collections.
+ * {@code OutlineAnalysis.generatedSettersOf(ClassOutline)} looked up the setter by the field's (wrapper) type only, did not find it, and failed by an assertion -- which aborted
+ * the whole XJC run as soon as {@code -properties-final-setters} or {@code -properties-remove-setters} was activated. Now, both options succeed, affect the primitive setter, and
+ * treat the unset methods as setters, too.
  */
 public class PrimitiveSetterOfWrapperFieldTest {
 
@@ -22,23 +22,62 @@ public class PrimitiveSetterOfWrapperFieldTest {
 
     private static final String FIELDS = "catalogue/fields/Fields.java";
 
+    private static final String CUSTOMISED = "catalogue/globalbindings/Customised.java";
+
+    // "isset.xsd" contributes the global binding customisation generateIsSetMethod="true" only (without the collection type java.util.Vector that XJC initialises eagerly)
+    private static final String ORDER = "catalogue/isset/Order.java";
+
+    private static void assertCompiles(final XjcResult result) {
+        assertThat(result.errors()).isEmpty();
+        assertThat(result.isSuccessful()).isTrue();
+        try (final var compiled = result.compile()) {
+            assertThat(compiled).isNotNull();
+        } catch (final IOException e) {
+            throw new UncheckedIOException(e);
+        }
+    }
+
     @Test
     public void xjcGeneratesWrapperFieldWithPrimitiveAccessors() {
         final var plain = XjcRunner.forSchemas(SCHEMAS).run();
         assertThat(plain.isSuccessful()).isTrue();
         assertThat(plain.source(FIELDS)).contains("protected Long defaultedAttribute;")
                                         .contains("public long getDefaultedAttribute()")
-                                        .contains("public void setDefaultedAttribute(long value)");
+                                        .contains("public void setDefaultedAttribute(long value)")
+                                        .contains("public void unsetDefaultedAttribute()");
+        assertThat(plain.source(CUSTOMISED)).contains("public void unsetValues()");
     }
 
     @Test
-    public void finalSettersAbortsXjcRun() {
-        assertAbortedBySetterLookup(XjcRunner.forSchemas(SCHEMAS).args("-informaticum-xjc-properties", "-properties-final-setters").run());
+    public void finalSettersAffectPrimitiveSettersAndUnsetMethods() {
+        final var result = XjcRunner.forSchemas(SCHEMAS).args("-informaticum-xjc-properties", "-properties-final-setters").run();
+        assertCompiles(result);
+        assertThat(result.source(FIELDS)).contains("public final void setDefaultedAttribute(long value)")
+                                         .contains("public final void unsetDefaultedAttribute()")
+                                         .contains("public boolean isSetDefaultedAttribute()");
+        assertThat(result.source(CUSTOMISED)).contains("public final void unsetValues()");
     }
 
     @Test
-    public void removeSettersAbortsXjcRun() {
-        assertAbortedBySetterLookup(XjcRunner.forSchemas(SCHEMAS).args("-informaticum-xjc-properties", "-properties-remove-setters").run());
+    public void removeSettersRemovesPrimitiveSettersAndUnsetMethods() {
+        final var result = XjcRunner.forSchemas(SCHEMAS).args("-informaticum-xjc-properties", "-properties-remove-setters").run();
+        assertCompiles(result);
+        assertThat(result.source(FIELDS)).doesNotContain("void setDefaultedAttribute(")
+                                         .doesNotContain("void unsetDefaultedAttribute(")
+                                         .contains("public boolean isSetDefaultedAttribute()");
+        assertThat(result.source(CUSTOMISED)).doesNotContain("void unsetValues(");
+    }
+
+    @Test
+    public void finalFieldsWithRemovedSettersAndConstructorCompile() {
+        for (final var constructor : new String[] { "-construction-default-constructor", "-construction-values-constructor" }) {
+            final var result = XjcRunner.forSchema("/xsd/isset.xsd").args("-informaticum-xjc-properties", "-properties-final-fields", "-properties-remove-setters",
+                                                                          "-informaticum-xjc-construction", constructor).run();
+            assertCompiles(result);
+            assertThat(result.source(ORDER)).contains("final Long quantity;")
+                                            .doesNotContain("void setQuantity(").doesNotContain("void unsetQuantity(").doesNotContain("void unsetItems(")
+                                            .contains("public boolean isSetQuantity()");
+        }
     }
 
     @Test
@@ -46,19 +85,6 @@ public class PrimitiveSetterOfWrapperFieldTest {
         final var result = XjcRunner.forSchema("/xsd/fields.xsd").args("-informaticum-xjc-properties", "-properties-final-setters").run();
         assertThat(result.isSuccessful()).isTrue();
         assertThat(result.source(FIELDS)).contains("public final void setDefaultedAttribute(Long value)");
-    }
-
-    private static void assertAbortedBySetterLookup(final XjcResult result) {
-        assertThat(result.isSuccessful()).isFalse();
-        assertThat(result.sources()).isEmpty();
-        assertThat(result.errors()).hasSize(1);
-        Throwable root = result.errors().get(0);
-        while (root.getCause() != null) {
-            root = root.getCause();
-        }
-        assertThat(root).isInstanceOf(AssertionError.class);
-        assertThat(Arrays.stream(root.getStackTrace())).anyMatch(e -> e.getClassName().equals("de.informaticum.xjc.util.OutlineAnalysis")
-                                                                      && e.getMethodName().equals("generatedSettersOf"));
     }
 
 }

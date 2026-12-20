@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+ ! Catalogue schema: isSet/unset methods only (global binding generateIsSetMethod="true"), i.e., wrapper type fields with primitive type accessors for
+ ! optional attributes and unset methods for these attributes and for collections.
+ ! Kept apart from the main catalogue, because global binding customisations apply to all schemas of an XJC run.
+ !-->
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+           xmlns:jaxb="http://java.sun.com/xml/ns/jaxb" jaxb:version="2.1"
+           targetNamespace="urn:informaticum:xjc:test:isset"
+           xmlns="urn:informaticum:xjc:test:isset"
+           elementFormDefault="qualified">
+
+  <xs:annotation>
+    <xs:appinfo>
+      <jaxb:globalBindings generateIsSetMethod="true"/>
+      <jaxb:schemaBindings>
+        <jaxb:package name="catalogue.isset"/>
+      </jaxb:schemaBindings>
+    </xs:appinfo>
+  </xs:annotation>
+
+  <xs:complexType name="Order">
+    <xs:sequence>
+      <xs:element name="name" type="xs:string"/>
+      <xs:element name="optionalCount" type="xs:int" minOccurs="0"/>
+      <xs:element name="items" type="xs:string" minOccurs="0" maxOccurs="unbounded"/>
+    </xs:sequence>
+    <xs:attribute name="quantity" type="xs:long"/>
+    <xs:attribute name="priority" type="xs:int" default="1"/>
+  </xs:complexType>
+
+</xs:schema>

@@ -1233,8 +1233,8 @@ Die Parameter des Plugins sind:
 * `-properties-final-getters`: Macht die Getter-Methoden `final`. Standard: false
 * `-properties-collection-setters`: Erzeugt Setter-Methoden für Collection-Felder (zusammen mit Option `-general-defensive-copies` wird Option `-properties-adopt-getters` dringend empfohlen, da die Getter sonst weiterhin die internen Collections und Arrays herausgeben). Standard: false
 * `-properties-adopt-setters`: Baut die Setter-Methoden von Einzelwert-Feldern so um, dass sie eine defensive Kopie des übergebenen Werts speichern (ohne Wirkung, wenn `-general-defensive-copies` deaktiviert ist). Standard: false
-* `-properties-final-setters`: Macht die Setter-Methoden `final`. Standard: false
-* `-properties-remove-setters`: Entfernt alle Setter der Properties (deaktiviert automatisch die Optionen `-properties-final-setters`, `-properties-collection-setters` und `-properties-adopt-setters`). Standard: false
+* `-properties-final-setters`: Macht die Setter-Methoden `final`, einschließlich der Unset-Methoden, die XJC wegen der globalen Binding-Anpassung `generateIsSetMethod` erzeugt. Standard: false
+* `-properties-remove-setters`: Entfernt alle Setter der Properties, einschließlich der Unset-Methoden, die XJC wegen der globalen Binding-Anpassung `generateIsSetMethod` erzeugt (deaktiviert automatisch die Optionen `-properties-final-setters`, `-properties-collection-setters` und `-properties-adopt-setters`). Standard: false
 * außerdem werden die [gemeinsamen Parameter](#gemeinsame-parameter-von-construction-plugin-und-properties-plugin) berücksichtigt
 
 Falls Sie Maven und das CXF-Plugin verwenden, lautet die Konfiguration:
@@ -1648,6 +1648,7 @@ public class Person {
 #### `-properties-final-setters`
 
 Die Setter werden `final` (hier gezeigt an `#setName(String)`).
+Mit der globalen Binding-Anpassung `generateIsSetMethod="true"` werden auch die von XJC erzeugten Unset-Methoden (z. B. `unsetQuantity()`) `final`; dasselbe gilt für Setter mit primitivem Parametertyp zu einem Feld des passenden Wrapper-Typs (z. B. `setQuantity(long)` zu `Long quantity`).
 
 Ohne diesen Parameter (`-informaticum-xjc-properties`):
 
@@ -1684,6 +1685,7 @@ public class Person {
 #### `-properties-remove-setters`
 
 Entfernt alle Setter (und deaktiviert `-properties-final-setters`, `-properties-collection-setters` und `-properties-adopt-setters`).
+Mit der globalen Binding-Anpassung `generateIsSetMethod="true"` werden auch die von XJC erzeugten Unset-Methoden (z. B. `unsetQuantity()`) entfernt; dasselbe gilt für Setter mit primitivem Parametertyp zu einem Feld des passenden Wrapper-Typs (z. B. `setQuantity(long)` zu `Long quantity`).
 
 Ohne diesen Parameter (`-informaticum-xjc-properties`):
 

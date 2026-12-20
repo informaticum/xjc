@@ -88,6 +88,7 @@ public final class SnapshotCase {
         entry("rootpackage-all-plugins",                Set.of("final-collection-fields/clone-of-final-fields compiler.err.cant.assign.val.to.var")),
         entry("inheritedcollections-all-plugins",       Set.of("final-collection-fields/clone-of-final-fields compiler.err.cant.assign.val.to.var")),
         entry("elementclasses-all-plugins",             Set.of("final-collection-fields/clone-of-final-fields compiler.err.cant.assign.val.to.var")),
+        entry("globalbindings-all-plugins",             Set.of("final-collection-fields/clone-of-final-fields compiler.err.cant.assign.val.to.var")),
         entry("indexed-all-plugins",                    Set.of("final-collection-fields/clone-of-final-fields compiler.err.cant.assign.val.to.var")),
         entry("properties-final-fields",                Set.of("final-collection-fields compiler.err.var.not.initialized.in.default.constructor", "final-collection-fields compiler.err.cant.assign.val.to.var")),
         entry("globalbindings-properties-final-fields", Set.of("final-collection-fields compiler.err.cant.assign.val.to.var")),
@@ -155,7 +156,7 @@ public final class SnapshotCase {
         cases.add(new SnapshotCase("mark-generated-after-plugins", CATALOGUE, BOILERPLATE, "-boilerplate-toString", "-mark-generated", "-noDate"));
         // all plug-ins together
         cases.add(new SnapshotCase("all-plugins", CATALOGUE, allPluginsAllOptions()));
-        // global binding customisations (the options "-properties-final-setters" and "-properties-remove-setters" fail there, see PrimitiveSetterOfWrapperFieldTest)
+        // global binding customisations (isSet/unset methods: see PrimitiveSetterOfWrapperFieldTest)
         cases.add(new SnapshotCase("globalbindings-baseline", GLOBAL_BINDINGS));
         cases.add(new SnapshotCase("globalbindings-boilerplate-all", GLOBAL_BINDINGS, concat(BOILERPLATE, BOILERPLATE_OPTIONS)));
         PROPERTIES_OPTIONS.forEach(o -> cases.add(new SnapshotCase("globalbindings-" + name(o), GLOBAL_BINDINGS, PROPERTIES, o)));
