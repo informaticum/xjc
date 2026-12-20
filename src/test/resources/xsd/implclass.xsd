@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+ ! Catalogue schema: the class customisation implClass (a user-written implementation class of a generated type), without any global binding
+ ! customisation, and a property of that type.
+ ! The user-written class catalogue.implclass.MyCustomerImpl does not exist; thus, the generated code is checked but not compiled
+ ! (see ImplClassFieldTest and ImplClassIgnoredTest).
+ !-->
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+           xmlns:jaxb="http://java.sun.com/xml/ns/jaxb" jaxb:version="2.1"
+           targetNamespace="urn:informaticum:xjc:test:implclass"
+           xmlns="urn:informaticum:xjc:test:implclass"
+           elementFormDefault="qualified">
+
+  <xs:annotation>
+    <xs:appinfo>
+      <jaxb:schemaBindings>
+        <jaxb:package name="catalogue.implclass"/>
+      </jaxb:schemaBindings>
+    </xs:appinfo>
+  </xs:annotation>
+
+  <xs:complexType name="Customer">
+    <xs:annotation>
+      <xs:appinfo>
+        <jaxb:class implClass="catalogue.implclass.MyCustomerImpl"/>
+      </xs:appinfo>
+    </xs:annotation>
+    <xs:sequence>
+      <xs:element name="name" type="xs:string"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="Order">
+    <xs:sequence>
+      <xs:element name="customer" type="Customer"/>
+    </xs:sequence>
+  </xs:complexType>
+
+</xs:schema>
