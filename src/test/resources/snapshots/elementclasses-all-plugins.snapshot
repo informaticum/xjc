@@ -1,6 +1,6 @@
 # Snapshot of case: elementclasses-all-plugins
 # Schemas: /xsd/elementclasses.xsd
-# XJC arguments: -informaticum-xjc-trace -informaticum-xjc-reuse -reuse-qnames -informaticum-xjc-boilerplate -boilerplate-equals -boilerplate-hashCode -boilerplate-toString -informaticum-xjc-properties -properties-private-fields -properties-final-fields -properties-straight-getters -properties-optional-getters -properties-optional-ordefault -properties-final-getters -properties-collection-setters -properties-final-setters -informaticum-xjc-construction -construction-default-constructor -construction-hide-default-constructor -construction-basic-constructor -construction-values-constructor -construction-copy-constructor -construction-clone -construction-builder -construction-factory-withers -construction-additional-withers -construction-remove-default-factories -general-initialise-collections -general-unmodifiable-collections -general-defensive-copies -general-pecs-parameters -mark-generated -noDate
+# XJC arguments: -mark-generated -noDate -informaticum-xjc-trace -informaticum-xjc-reuse -reuse-qnames -informaticum-xjc-boilerplate -boilerplate-equals -boilerplate-hashCode -boilerplate-toString -informaticum-xjc-properties -properties-private-fields -properties-final-fields -properties-straight-getters -properties-optional-getters -properties-optional-ordefault -properties-final-getters -properties-collection-setters -properties-final-setters -informaticum-xjc-construction -construction-default-constructor -construction-hide-default-constructor -construction-basic-constructor -construction-values-constructor -construction-copy-constructor -construction-clone -construction-builder -construction-factory-withers -construction-additional-withers -construction-remove-default-factories -general-initialise-collections -general-unmodifiable-collections -general-defensive-copies -general-pecs-parameters
 # Successful: true
 === FILE catalogue/elementclasses/Label.java ===
 
@@ -157,8 +157,7 @@ public class Point implements Cloneable
      * @implNote In order to increase code robustness, this field has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the {@code final} modifier has been added.
      * 
      */
-    @Generated(comments = (("In order to increase code robustness, this field has been set 'private' by the de.informaticum.xjc.plugins.PropertyPlugin during the JAXB/XJC code generating process.")+" In order to increase code robustness, this field has been set 'final' by the de.informaticum.xjc.plugins.PropertyPlugin during the JAXB/XJC code generating process."))
-    @Generated(value = "com.sun.tools.xjc.Driver", comments = "JAXB RI v2.3.5")
+    @Generated(value = "com.sun.tools.xjc.Driver", comments = (((("JAXB RI v2.3.5")+" In order to increase code robustness, this field has been set 'private' by the de.informaticum.xjc.plugins.PropertyPlugin during the JAXB/XJC code generating process."))+" In order to increase code robustness, this field has been set 'final' by the de.informaticum.xjc.plugins.PropertyPlugin during the JAXB/XJC code generating process."))
     private final int x;
     /**
      * @implNote In order to increase code robustness, this field has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the access modifier is {@code private} now.
@@ -166,8 +165,7 @@ public class Point implements Cloneable
      * @implNote In order to increase code robustness, this field has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the {@code final} modifier has been added.
      * 
      */
-    @Generated(comments = (("In order to increase code robustness, this field has been set 'private' by the de.informaticum.xjc.plugins.PropertyPlugin during the JAXB/XJC code generating process.")+" In order to increase code robustness, this field has been set 'final' by the de.informaticum.xjc.plugins.PropertyPlugin during the JAXB/XJC code generating process."))
-    @Generated(value = "com.sun.tools.xjc.Driver", comments = "JAXB RI v2.3.5")
+    @Generated(value = "com.sun.tools.xjc.Driver", comments = (((("JAXB RI v2.3.5")+" In order to increase code robustness, this field has been set 'private' by the de.informaticum.xjc.plugins.PropertyPlugin during the JAXB/XJC code generating process."))+" In order to increase code robustness, this field has been set 'final' by the de.informaticum.xjc.plugins.PropertyPlugin during the JAXB/XJC code generating process."))
     private final int y;
 
     /**
@@ -236,7 +234,6 @@ public class Point implements Cloneable
      *     the value of field {@link catalogue.elementclasses.Point#x x}
      */
     @Generated(value = "de.informaticum.xjc.plugins.PropertyPlugin", comments = (("This actual getter method has been generated by one of the informaticum's XJC plug-ins during the JAXB/XJC code generating process.")+" In order to increase code robustness, this getter method has been set 'final' by the de.informaticum.xjc.plugins.PropertyPlugin during the JAXB/XJC code generating process."))
-    @Generated(value = "com.sun.tools.xjc.Driver", comments = "JAXB RI v2.3.5")
     public final int getX() {
         return this.x;
     }
@@ -247,8 +244,7 @@ public class Point implements Cloneable
      * @implNote In order to increase code robustness, this setter method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the {@code final} modifier has been added.
      * 
      */
-    @Generated(comments = "In order to increase code robustness, this setter method has been set 'final' by the de.informaticum.xjc.plugins.PropertyPlugin during the JAXB/XJC code generating process.")
-    @Generated(value = "com.sun.tools.xjc.Driver", comments = "JAXB RI v2.3.5")
+    @Generated(value = "com.sun.tools.xjc.Driver", comments = (("JAXB RI v2.3.5")+" In order to increase code robustness, this setter method has been set 'final' by the de.informaticum.xjc.plugins.PropertyPlugin during the JAXB/XJC code generating process."))
     public final void setX(int value) {
         this.x = value;
     }
@@ -266,7 +262,6 @@ public class Point implements Cloneable
      *     the value of field {@link catalogue.elementclasses.Point#y y}
      */
     @Generated(value = "de.informaticum.xjc.plugins.PropertyPlugin", comments = (("This actual getter method has been generated by one of the informaticum's XJC plug-ins during the JAXB/XJC code generating process.")+" In order to increase code robustness, this getter method has been set 'final' by the de.informaticum.xjc.plugins.PropertyPlugin during the JAXB/XJC code generating process."))
-    @Generated(value = "com.sun.tools.xjc.Driver", comments = "JAXB RI v2.3.5")
     public final int getY() {
         return this.y;
     }
@@ -277,8 +272,7 @@ public class Point implements Cloneable
      * @implNote In order to increase code robustness, this setter method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the {@code final} modifier has been added.
      * 
      */
-    @Generated(comments = "In order to increase code robustness, this setter method has been set 'final' by the de.informaticum.xjc.plugins.PropertyPlugin during the JAXB/XJC code generating process.")
-    @Generated(value = "com.sun.tools.xjc.Driver", comments = "JAXB RI v2.3.5")
+    @Generated(value = "com.sun.tools.xjc.Driver", comments = (("JAXB RI v2.3.5")+" In order to increase code robustness, this setter method has been set 'final' by the de.informaticum.xjc.plugins.PropertyPlugin during the JAXB/XJC code generating process."))
     public final void setY(int value) {
         this.y = value;
     }
@@ -289,7 +283,6 @@ public class Point implements Cloneable
      */
     @Override
     @Generated(value = "de.informaticum.xjc.plugins.BoilerplatePlugin", comments = "This actual '#equals(Object)' method has been generated by one of the informaticum's XJC plug-ins during the JAXB/XJC code generating process. It compares each field of 'this' instance with the according field of the 'other' instance. Further, the current implementation returns 'false' at an early stage if the 'other' instance is not an instance of the same class as 'this' instance.")
-    @Generated(value = "com.sun.tools.xjc.Driver", comments = "JAXB RI v2.3.5")
     public boolean equals(final Object other) {
         if (other == null) {
             return false;
@@ -310,7 +303,6 @@ public class Point implements Cloneable
      */
     @Override
     @Generated(value = "de.informaticum.xjc.plugins.BoilerplatePlugin", comments = "This actual '#hashCode()' method has been generated by one of the informaticum's XJC plug-ins during the JAXB/XJC code generating process. It considers the hash-code of each field of 'this' instance to compute the overall return result. If there is no field at all, the hash-code of this instance's class is returned instead.")
-    @Generated(value = "com.sun.tools.xjc.Driver", comments = "JAXB RI v2.3.5")
     public int hashCode() {
         return Arrays.hashCode(new int[] {Integer.hashCode(this.x), Integer.hashCode(this.y)});
     }
@@ -321,7 +313,6 @@ public class Point implements Cloneable
      */
     @Override
     @Generated(value = "de.informaticum.xjc.plugins.BoilerplatePlugin", comments = "This actual '#toString()' method has been generated by one of the informaticum's XJC plug-ins during the JAXB/XJC code generating process. It returns a human readable list of all fields of 'this' instance, each mapping to its own string representation.")
-    @Generated(value = "com.sun.tools.xjc.Driver", comments = "JAXB RI v2.3.5")
     public String toString() {
         return new StringJoiner(", ", "Point[", "]").add(("X: "+ Integer.toString(this.x))).add(("Y: "+ Integer.toString(this.y))).toString();
     }
@@ -332,7 +323,6 @@ public class Point implements Cloneable
      */
     @Override
     @Generated(value = "de.informaticum.xjc.plugins.ConstructionPlugin", comments = "This actual '#clone()' method has been generated by one of the informaticum's XJC plug-ins during the JAXB/XJC code generating process. It creates a clone of 'this' instance -- in the best possible manner --, but for some fields the current generic clone method may not return a perfect deep copy but a shallow copy.")
-    @Generated(value = "com.sun.tools.xjc.Driver", comments = "JAXB RI v2.3.5")
     public Point clone() {
         try {
             final Point replica = ((Point) super.clone());
@@ -353,7 +343,6 @@ public class Point implements Cloneable
      *     a new instance of the {@linkplain catalogue.elementclasses.Point.Builder embedded builder}, initialised with the values of {@code this} instance
      */
     @Generated(value = "de.informaticum.xjc.plugins.ConstructionPlugin", comments = "This actual '#toBuilder()' method has been generated by one of the informaticum's XJC plug-ins during the JAXB/XJC code generating process.")
-    @Generated(value = "com.sun.tools.xjc.Driver", comments = "JAXB RI v2.3.5")
     public Point.Builder toBuilder() {
         return new Point.Builder(this);
     }
@@ -367,7 +356,6 @@ public class Point implements Cloneable
      *     a new instance of the {@linkplain catalogue.elementclasses.Point.Builder embedded builder}, without any properties initialisation
      */
     @Generated(value = "de.informaticum.xjc.plugins.ConstructionPlugin", comments = "This actual '#builder()' method has been generated by one of the informaticum's XJC plug-ins during the JAXB/XJC code generating process.")
-    @Generated(value = "com.sun.tools.xjc.Driver", comments = "JAXB RI v2.3.5")
     public static Point.Builder builder() {
         return new Point.Builder();
     }
@@ -383,7 +371,6 @@ public class Point implements Cloneable
      *     a new instance of this class, similar to {@code this} instance but with a single differing field
      */
     @Generated(value = "de.informaticum.xjc.plugins.ConstructionPlugin", comments = "This actual '#withXyz(...)' method has been generated by one of the informaticum's XJC plug-ins during the JAXB/XJC code generating process.")
-    @Generated(value = "com.sun.tools.xjc.Driver", comments = "JAXB RI v2.3.5")
     public Point withX(final int x) {
         return this.toBuilder().withX(x).build();
     }
@@ -399,7 +386,6 @@ public class Point implements Cloneable
      *     a new instance of this class, similar to {@code this} instance but with a single differing field
      */
     @Generated(value = "de.informaticum.xjc.plugins.ConstructionPlugin", comments = "This actual '#withXyz(...)' method has been generated by one of the informaticum's XJC plug-ins during the JAXB/XJC code generating process.")
-    @Generated(value = "com.sun.tools.xjc.Driver", comments = "JAXB RI v2.3.5")
     public Point withY(final int y) {
         return this.toBuilder().withY(y).build();
     }
@@ -545,8 +531,7 @@ public class Shape implements Cloneable
      * 
      */
     @XmlElementRef(name = "origin", namespace = "urn:informaticum:xjc:test:elementclasses", type = Origin.class)
-    @Generated(comments = (("In order to increase code robustness, this field has been set 'private' by the de.informaticum.xjc.plugins.PropertyPlugin during the JAXB/XJC code generating process.")+" In order to increase code robustness, this field has been set 'final' by the de.informaticum.xjc.plugins.PropertyPlugin during the JAXB/XJC code generating process."))
-    @Generated(value = "com.sun.tools.xjc.Driver", comments = "JAXB RI v2.3.5")
+    @Generated(value = "com.sun.tools.xjc.Driver", comments = (((("JAXB RI v2.3.5")+" In order to increase code robustness, this field has been set 'private' by the de.informaticum.xjc.plugins.PropertyPlugin during the JAXB/XJC code generating process."))+" In order to increase code robustness, this field has been set 'final' by the de.informaticum.xjc.plugins.PropertyPlugin during the JAXB/XJC code generating process."))
     private final Origin origin;
     /**
      * @implNote In order to increase code robustness, this field has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the access modifier is {@code private} now.
@@ -555,8 +540,7 @@ public class Shape implements Cloneable
      * 
      */
     @XmlElementRef(name = "label", namespace = "urn:informaticum:xjc:test:elementclasses", type = Label.class, required = false)
-    @Generated(comments = (("In order to increase code robustness, this field has been set 'private' by the de.informaticum.xjc.plugins.PropertyPlugin during the JAXB/XJC code generating process.")+" In order to increase code robustness, this field has been set 'final' by the de.informaticum.xjc.plugins.PropertyPlugin during the JAXB/XJC code generating process."))
-    @Generated(value = "com.sun.tools.xjc.Driver", comments = "JAXB RI v2.3.5")
+    @Generated(value = "com.sun.tools.xjc.Driver", comments = (((("JAXB RI v2.3.5")+" In order to increase code robustness, this field has been set 'private' by the de.informaticum.xjc.plugins.PropertyPlugin during the JAXB/XJC code generating process."))+" In order to increase code robustness, this field has been set 'final' by the de.informaticum.xjc.plugins.PropertyPlugin during the JAXB/XJC code generating process."))
     private final List<Label> label;
 
     /**
@@ -665,7 +649,6 @@ public class Shape implements Cloneable
      *     the value of field {@link catalogue.elementclasses.Shape#origin origin}
      */
     @Generated(value = "de.informaticum.xjc.plugins.PropertyPlugin", comments = (("This actual getter method has been generated by one of the informaticum's XJC plug-ins during the JAXB/XJC code generating process.")+" In order to increase code robustness, this getter method has been set 'final' by the de.informaticum.xjc.plugins.PropertyPlugin during the JAXB/XJC code generating process."))
-    @Generated(value = "com.sun.tools.xjc.Driver", comments = "JAXB RI v2.3.5")
     public final Origin getOrigin() {
         return this.origin;
     }
@@ -680,8 +663,7 @@ public class Shape implements Cloneable
      *     {@link Origin }
      *     
      */
-    @Generated(comments = "In order to increase code robustness, this setter method has been set 'final' by the de.informaticum.xjc.plugins.PropertyPlugin during the JAXB/XJC code generating process.")
-    @Generated(value = "com.sun.tools.xjc.Driver", comments = "JAXB RI v2.3.5")
+    @Generated(value = "com.sun.tools.xjc.Driver", comments = (("JAXB RI v2.3.5")+" In order to increase code robustness, this setter method has been set 'final' by the de.informaticum.xjc.plugins.PropertyPlugin during the JAXB/XJC code generating process."))
     public final void setOrigin(Origin value) {
         this.origin = value;
     }
@@ -721,7 +703,6 @@ public class Shape implements Cloneable
      *     an unmodifiable view of the value of collection field {@link catalogue.elementclasses.Shape#label label} (or unmodifiable empty {@link List} if the current value is {@code null})
      */
     @Generated(value = "de.informaticum.xjc.plugins.PropertyPlugin", comments = (("This actual getter method has been generated by one of the informaticum's XJC plug-ins during the JAXB/XJC code generating process.")+" In order to increase code robustness, this getter method has been set 'final' by the de.informaticum.xjc.plugins.PropertyPlugin during the JAXB/XJC code generating process."))
-    @Generated(value = "com.sun.tools.xjc.Driver", comments = "JAXB RI v2.3.5")
     public final List<Label> getLabel() {
         return ((this.label == null)?Collections.emptyList():Collections.unmodifiableList(this.label));
     }
@@ -732,7 +713,6 @@ public class Shape implements Cloneable
      */
     @Override
     @Generated(value = "de.informaticum.xjc.plugins.BoilerplatePlugin", comments = "This actual '#equals(Object)' method has been generated by one of the informaticum's XJC plug-ins during the JAXB/XJC code generating process. It compares each field of 'this' instance with the according field of the 'other' instance. Further, the current implementation returns 'false' at an early stage if the 'other' instance is not an instance of the same class as 'this' instance.")
-    @Generated(value = "com.sun.tools.xjc.Driver", comments = "JAXB RI v2.3.5")
     public boolean equals(final Object other) {
         if (other == null) {
             return false;
@@ -753,7 +733,6 @@ public class Shape implements Cloneable
      */
     @Override
     @Generated(value = "de.informaticum.xjc.plugins.BoilerplatePlugin", comments = "This actual '#hashCode()' method has been generated by one of the informaticum's XJC plug-ins during the JAXB/XJC code generating process. It considers the hash-code of each field of 'this' instance to compute the overall return result. If there is no field at all, the hash-code of this instance's class is returned instead.")
-    @Generated(value = "com.sun.tools.xjc.Driver", comments = "JAXB RI v2.3.5")
     public int hashCode() {
         return Arrays.hashCode(new Object[] {this.origin, this.label });
     }
@@ -764,7 +743,6 @@ public class Shape implements Cloneable
      */
     @Override
     @Generated(value = "de.informaticum.xjc.plugins.BoilerplatePlugin", comments = "This actual '#toString()' method has been generated by one of the informaticum's XJC plug-ins during the JAXB/XJC code generating process. It returns a human readable list of all fields of 'this' instance, each mapping to its own string representation.")
-    @Generated(value = "com.sun.tools.xjc.Driver", comments = "JAXB RI v2.3.5")
     public String toString() {
         return new StringJoiner(", ", "Shape[", "]").add(("Origin: "+ Objects.toString(this.origin))).add(("Label: "+ Objects.toString(this.label))).toString();
     }
@@ -775,7 +753,6 @@ public class Shape implements Cloneable
      */
     @Override
     @Generated(value = "de.informaticum.xjc.plugins.ConstructionPlugin", comments = "This actual '#clone()' method has been generated by one of the informaticum's XJC plug-ins during the JAXB/XJC code generating process. It creates a clone of 'this' instance -- in the best possible manner --, but for some fields the current generic clone method may not return a perfect deep copy but a shallow copy.")
-    @Generated(value = "com.sun.tools.xjc.Driver", comments = "JAXB RI v2.3.5")
     public Shape clone() {
         try {
             final Shape replica = ((Shape) super.clone());
@@ -798,7 +775,6 @@ public class Shape implements Cloneable
      *     iff {@code this} instance holds any invalid field and, thus, the {@linkplain catalogue.elementclasses.Shape.Builder embedded builder} rejects it
      */
     @Generated(value = "de.informaticum.xjc.plugins.ConstructionPlugin", comments = "This actual '#toBuilder()' method has been generated by one of the informaticum's XJC plug-ins during the JAXB/XJC code generating process.")
-    @Generated(value = "com.sun.tools.xjc.Driver", comments = "JAXB RI v2.3.5")
     public Shape.Builder toBuilder()
         throws IllegalArgumentException
     {
@@ -814,7 +790,6 @@ public class Shape implements Cloneable
      *     a new instance of the {@linkplain catalogue.elementclasses.Shape.Builder embedded builder}, without any properties initialisation
      */
     @Generated(value = "de.informaticum.xjc.plugins.ConstructionPlugin", comments = "This actual '#builder()' method has been generated by one of the informaticum's XJC plug-ins during the JAXB/XJC code generating process.")
-    @Generated(value = "com.sun.tools.xjc.Driver", comments = "JAXB RI v2.3.5")
     public static Shape.Builder builder() {
         return new Shape.Builder();
     }
@@ -832,7 +807,6 @@ public class Shape implements Cloneable
      *     iff a given argument is invalid (e.g., illegally {@code null})
      */
     @Generated(value = "de.informaticum.xjc.plugins.ConstructionPlugin", comments = "This actual '#withXyz(...)' method has been generated by one of the informaticum's XJC plug-ins during the JAXB/XJC code generating process.")
-    @Generated(value = "com.sun.tools.xjc.Driver", comments = "JAXB RI v2.3.5")
     public Shape withOrigin(final Origin origin)
         throws IllegalArgumentException
     {
@@ -850,7 +824,6 @@ public class Shape implements Cloneable
      *     a new instance of this class, similar to {@code this} instance but with a single differing field
      */
     @Generated(value = "de.informaticum.xjc.plugins.ConstructionPlugin", comments = "This actual '#withXyz(...)' method has been generated by one of the informaticum's XJC plug-ins during the JAXB/XJC code generating process.")
-    @Generated(value = "com.sun.tools.xjc.Driver", comments = "JAXB RI v2.3.5")
     public Shape withLabel(final List<? extends Label> label) {
         return this.toBuilder().withLabel(label).build();
     }
@@ -866,7 +839,6 @@ public class Shape implements Cloneable
      *     a new instance of this class, similar to {@code this} instance but with a single differing field
      */
     @Generated(value = "de.informaticum.xjc.plugins.ConstructionPlugin", comments = "This actual '#withAdditionalXyz(...)' method has been generated by one of the informaticum's XJC plug-ins during the JAXB/XJC code generating process.")
-    @Generated(value = "com.sun.tools.xjc.Driver", comments = "JAXB RI v2.3.5")
     public Shape withAdditionalLabel(final Label label) {
         return this.toBuilder().addLabel(label).build();
     }
@@ -882,7 +854,6 @@ public class Shape implements Cloneable
      *     a new instance of this class, similar to {@code this} instance but with a single differing field
      */
     @Generated(value = "de.informaticum.xjc.plugins.ConstructionPlugin", comments = "This actual '#withoutSpecificXyz(...)' method has been generated by one of the informaticum's XJC plug-ins during the JAXB/XJC code generating process.")
-    @Generated(value = "com.sun.tools.xjc.Driver", comments = "JAXB RI v2.3.5")
     public Shape withoutSpecificLabel(final Label label) {
         return this.toBuilder().removeLabel(label).build();
     }
@@ -896,7 +867,6 @@ public class Shape implements Cloneable
      *     new value for {@link catalogue.elementclasses.Shape#label label} (can be {@code null} because field is defaulted (using the value {@code new java.util.ArrayList<>()}))
      */
     @Generated(value = "de.informaticum.xjc.plugins.PropertyPlugin", comments = "This actual setter method has been generated by one of the informaticum's XJC plug-ins during the JAXB/XJC code generating process.")
-    @Generated(value = "com.sun.tools.xjc.Driver", comments = "JAXB RI v2.3.5")
     public void setLabel(final List<? extends Label> label) {
         this.label = ((label == null)?new ArrayList<>():new ArrayList<>(label));
     }

@@ -1,6 +1,6 @@
 # Snapshot of case: rootpackage-all-plugins
 # Schemas: /xsd/rootpackage.xsd
-# XJC arguments: -p  -informaticum-xjc-trace -informaticum-xjc-reuse -reuse-qnames -informaticum-xjc-boilerplate -boilerplate-equals -boilerplate-hashCode -boilerplate-toString -informaticum-xjc-properties -properties-private-fields -properties-final-fields -properties-straight-getters -properties-optional-getters -properties-optional-ordefault -properties-final-getters -properties-collection-setters -properties-final-setters -informaticum-xjc-construction -construction-default-constructor -construction-hide-default-constructor -construction-basic-constructor -construction-values-constructor -construction-copy-constructor -construction-clone -construction-builder -construction-factory-withers -construction-additional-withers -construction-remove-default-factories -general-initialise-collections -general-unmodifiable-collections -general-defensive-copies -general-pecs-parameters -mark-generated -noDate
+# XJC arguments: -p  -mark-generated -noDate -informaticum-xjc-trace -informaticum-xjc-reuse -reuse-qnames -informaticum-xjc-boilerplate -boilerplate-equals -boilerplate-hashCode -boilerplate-toString -informaticum-xjc-properties -properties-private-fields -properties-final-fields -properties-straight-getters -properties-optional-getters -properties-optional-ordefault -properties-final-getters -properties-collection-setters -properties-final-setters -informaticum-xjc-construction -construction-default-constructor -construction-hide-default-constructor -construction-basic-constructor -construction-values-constructor -construction-copy-constructor -construction-clone -construction-builder -construction-factory-withers -construction-additional-withers -construction-remove-default-factories -general-initialise-collections -general-unmodifiable-collections -general-defensive-copies -general-pecs-parameters
 # Successful: true
 === FILE ObjectFactory.java ===
 import javax.annotation.Generated;
@@ -32,7 +32,7 @@ public class ObjectFactory {
      * @implNote In order to widen the use of this specific {@link javax.xml.namespace.QName QName instance}, it has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the access modifier is {@code public} now.
      * 
      */
-    @Generated(comments = "In order to widen the use of this specific QName instance, it has been set 'public' by the de.informaticum.xjc.plugins.ReusePlugin during the JAXB/XJC code generating process.")
+    @Generated(value = "com.sun.tools.xjc.Driver", comments = (("JAXB RI v2.3.5")+" In order to widen the use of this specific QName instance, it has been set 'public' by the de.informaticum.xjc.plugins.ReusePlugin during the JAXB/XJC code generating process."))
     public final static QName _RootLevel_QNAME = new QName("", "rootLevel");
 
     /**
@@ -106,8 +106,7 @@ public class RootLevel implements Cloneable
      * 
      */
     @XmlElement(required = true)
-    @Generated(comments = (("In order to increase code robustness, this field has been set 'private' by the de.informaticum.xjc.plugins.PropertyPlugin during the JAXB/XJC code generating process.")+" In order to increase code robustness, this field has been set 'final' by the de.informaticum.xjc.plugins.PropertyPlugin during the JAXB/XJC code generating process."))
-    @Generated(value = "com.sun.tools.xjc.Driver", comments = "JAXB RI v2.3.5")
+    @Generated(value = "com.sun.tools.xjc.Driver", comments = (((("JAXB RI v2.3.5")+" In order to increase code robustness, this field has been set 'private' by the de.informaticum.xjc.plugins.PropertyPlugin during the JAXB/XJC code generating process."))+" In order to increase code robustness, this field has been set 'final' by the de.informaticum.xjc.plugins.PropertyPlugin during the JAXB/XJC code generating process."))
     private final String value;
     /**
      * @implNote In order to increase code robustness, this field has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the access modifier is {@code private} now.
@@ -115,8 +114,7 @@ public class RootLevel implements Cloneable
      * @implNote In order to increase code robustness, this field has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the {@code final} modifier has been added.
      * 
      */
-    @Generated(comments = (("In order to increase code robustness, this field has been set 'private' by the de.informaticum.xjc.plugins.PropertyPlugin during the JAXB/XJC code generating process.")+" In order to increase code robustness, this field has been set 'final' by the de.informaticum.xjc.plugins.PropertyPlugin during the JAXB/XJC code generating process."))
-    @Generated(value = "com.sun.tools.xjc.Driver", comments = "JAXB RI v2.3.5")
+    @Generated(value = "com.sun.tools.xjc.Driver", comments = (((("JAXB RI v2.3.5")+" In order to increase code robustness, this field has been set 'private' by the de.informaticum.xjc.plugins.PropertyPlugin during the JAXB/XJC code generating process."))+" In order to increase code robustness, this field has been set 'final' by the de.informaticum.xjc.plugins.PropertyPlugin during the JAXB/XJC code generating process."))
     private final Integer optionalValue;
 
     /**
@@ -225,7 +223,6 @@ public class RootLevel implements Cloneable
      *     the value of field {@link RootLevel#value value}
      */
     @Generated(value = "de.informaticum.xjc.plugins.PropertyPlugin", comments = (("This actual getter method has been generated by one of the informaticum's XJC plug-ins during the JAXB/XJC code generating process.")+" In order to increase code robustness, this getter method has been set 'final' by the de.informaticum.xjc.plugins.PropertyPlugin during the JAXB/XJC code generating process."))
-    @Generated(value = "com.sun.tools.xjc.Driver", comments = "JAXB RI v2.3.5")
     public final String getValue() {
         return this.value;
     }
@@ -240,8 +237,7 @@ public class RootLevel implements Cloneable
      *     {@link String }
      *     
      */
-    @Generated(comments = "In order to increase code robustness, this setter method has been set 'final' by the de.informaticum.xjc.plugins.PropertyPlugin during the JAXB/XJC code generating process.")
-    @Generated(value = "com.sun.tools.xjc.Driver", comments = "JAXB RI v2.3.5")
+    @Generated(value = "com.sun.tools.xjc.Driver", comments = (("JAXB RI v2.3.5")+" In order to increase code robustness, this setter method has been set 'final' by the de.informaticum.xjc.plugins.PropertyPlugin during the JAXB/XJC code generating process."))
     public final void setValue(String value) {
         this.value = value;
     }
@@ -260,7 +256,6 @@ public class RootLevel implements Cloneable
      *     the value of optional field {@link RootLevel#optionalValue optionalValue} (or {@linkplain OptionalInt#empty() empty OptionalInt} if the current value is {@code null})
      */
     @Generated(value = "de.informaticum.xjc.plugins.PropertyPlugin", comments = (("This actual getter method has been generated by one of the informaticum's XJC plug-ins during the JAXB/XJC code generating process.")+" In order to increase code robustness, this getter method has been set 'final' by the de.informaticum.xjc.plugins.PropertyPlugin during the JAXB/XJC code generating process."))
-    @Generated(value = "com.sun.tools.xjc.Driver", comments = "JAXB RI v2.3.5")
     public final OptionalInt getOptionalValue() {
         return ((this.optionalValue == null)?OptionalInt.empty():OptionalInt.of(this.optionalValue));
     }
@@ -275,8 +270,7 @@ public class RootLevel implements Cloneable
      *     {@link Integer }
      *     
      */
-    @Generated(comments = "In order to increase code robustness, this setter method has been set 'final' by the de.informaticum.xjc.plugins.PropertyPlugin during the JAXB/XJC code generating process.")
-    @Generated(value = "com.sun.tools.xjc.Driver", comments = "JAXB RI v2.3.5")
+    @Generated(value = "com.sun.tools.xjc.Driver", comments = (("JAXB RI v2.3.5")+" In order to increase code robustness, this setter method has been set 'final' by the de.informaticum.xjc.plugins.PropertyPlugin during the JAXB/XJC code generating process."))
     public final void setOptionalValue(Integer value) {
         this.optionalValue = value;
     }
@@ -287,7 +281,6 @@ public class RootLevel implements Cloneable
      */
     @Override
     @Generated(value = "de.informaticum.xjc.plugins.BoilerplatePlugin", comments = "This actual '#equals(Object)' method has been generated by one of the informaticum's XJC plug-ins during the JAXB/XJC code generating process. It compares each field of 'this' instance with the according field of the 'other' instance. Further, the current implementation returns 'false' at an early stage if the 'other' instance is not an instance of the same class as 'this' instance.")
-    @Generated(value = "com.sun.tools.xjc.Driver", comments = "JAXB RI v2.3.5")
     public boolean equals(final Object other) {
         if (other == null) {
             return false;
@@ -308,7 +301,6 @@ public class RootLevel implements Cloneable
      */
     @Override
     @Generated(value = "de.informaticum.xjc.plugins.BoilerplatePlugin", comments = "This actual '#hashCode()' method has been generated by one of the informaticum's XJC plug-ins during the JAXB/XJC code generating process. It considers the hash-code of each field of 'this' instance to compute the overall return result. If there is no field at all, the hash-code of this instance's class is returned instead.")
-    @Generated(value = "com.sun.tools.xjc.Driver", comments = "JAXB RI v2.3.5")
     public int hashCode() {
         return Arrays.hashCode(new Object[] {this.value, this.optionalValue });
     }
@@ -319,7 +311,6 @@ public class RootLevel implements Cloneable
      */
     @Override
     @Generated(value = "de.informaticum.xjc.plugins.BoilerplatePlugin", comments = "This actual '#toString()' method has been generated by one of the informaticum's XJC plug-ins during the JAXB/XJC code generating process. It returns a human readable list of all fields of 'this' instance, each mapping to its own string representation.")
-    @Generated(value = "com.sun.tools.xjc.Driver", comments = "JAXB RI v2.3.5")
     public String toString() {
         return new StringJoiner(", ", "RootLevel[", "]").add(("Value: "+ Objects.toString(this.value))).add(("OptionalValue: "+ Objects.toString(this.optionalValue))).toString();
     }
@@ -330,7 +321,6 @@ public class RootLevel implements Cloneable
      */
     @Override
     @Generated(value = "de.informaticum.xjc.plugins.ConstructionPlugin", comments = "This actual '#clone()' method has been generated by one of the informaticum's XJC plug-ins during the JAXB/XJC code generating process. It creates a clone of 'this' instance -- in the best possible manner --, but for some fields the current generic clone method may not return a perfect deep copy but a shallow copy.")
-    @Generated(value = "com.sun.tools.xjc.Driver", comments = "JAXB RI v2.3.5")
     public RootLevel clone() {
         try {
             final RootLevel replica = ((RootLevel) super.clone());
@@ -353,7 +343,6 @@ public class RootLevel implements Cloneable
      *     iff {@code this} instance holds any invalid field and, thus, the {@linkplain RootLevel.Builder embedded builder} rejects it
      */
     @Generated(value = "de.informaticum.xjc.plugins.ConstructionPlugin", comments = "This actual '#toBuilder()' method has been generated by one of the informaticum's XJC plug-ins during the JAXB/XJC code generating process.")
-    @Generated(value = "com.sun.tools.xjc.Driver", comments = "JAXB RI v2.3.5")
     public RootLevel.Builder toBuilder()
         throws IllegalArgumentException
     {
@@ -369,7 +358,6 @@ public class RootLevel implements Cloneable
      *     a new instance of the {@linkplain RootLevel.Builder embedded builder}, without any properties initialisation
      */
     @Generated(value = "de.informaticum.xjc.plugins.ConstructionPlugin", comments = "This actual '#builder()' method has been generated by one of the informaticum's XJC plug-ins during the JAXB/XJC code generating process.")
-    @Generated(value = "com.sun.tools.xjc.Driver", comments = "JAXB RI v2.3.5")
     public static RootLevel.Builder builder() {
         return new RootLevel.Builder();
     }
@@ -387,7 +375,6 @@ public class RootLevel implements Cloneable
      *     iff a given argument is invalid (e.g., illegally {@code null})
      */
     @Generated(value = "de.informaticum.xjc.plugins.ConstructionPlugin", comments = "This actual '#withXyz(...)' method has been generated by one of the informaticum's XJC plug-ins during the JAXB/XJC code generating process.")
-    @Generated(value = "com.sun.tools.xjc.Driver", comments = "JAXB RI v2.3.5")
     public RootLevel withValue(final String value)
         throws IllegalArgumentException
     {
@@ -405,7 +392,6 @@ public class RootLevel implements Cloneable
      *     a new instance of this class, similar to {@code this} instance but with a single differing field
      */
     @Generated(value = "de.informaticum.xjc.plugins.ConstructionPlugin", comments = "This actual '#withXyz(...)' method has been generated by one of the informaticum's XJC plug-ins during the JAXB/XJC code generating process.")
-    @Generated(value = "com.sun.tools.xjc.Driver", comments = "JAXB RI v2.3.5")
     public RootLevel withOptionalValue(final Integer optionalValue) {
         return this.toBuilder().withOptionalValue(optionalValue).build();
     }
@@ -421,7 +407,6 @@ public class RootLevel implements Cloneable
      *     the result of the {@linkplain RootLevel#getOptionalValue()() original getter method} if not {@code null}; value of {@code defaultValue} otherwise
      */
     @Generated(value = "de.informaticum.xjc.plugins.PropertyPlugin", comments = "This actual get-or-default getter method has been generated by one of the informaticum's XJC plug-ins during the JAXB/XJC code generating process.")
-    @Generated(value = "com.sun.tools.xjc.Driver", comments = "JAXB RI v2.3.5")
     public final int getOptionalValueOrDefault(final int defaultValue) {
         return this.getOptionalValue().orElse(defaultValue);
     }

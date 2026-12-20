@@ -1782,7 +1782,41 @@ public class Person {
 ## Generierte Annotationen
 
 Alle Plugins (außer dem Trace-Plugin) berücksichtigen zusätzlich die Absicht der `xjc`-Argumente `-mark-generated`, `-noDate` und `-Xann <annotation>`.
-Das heißt, wenn `-mark-generated` angegeben ist, wird auch der von diesen Plugins erzeugte oder veränderte Code mit einer `@Generated`-Annotation markiert.
+Das heißt, wenn `-mark-generated` vor den Argumenten angegeben ist, die diese Plugins aktivieren, wird auch der von diesen Plugins erzeugte oder veränderte Code mit einer `@Generated`-Annotation markiert.
+Die Annotation des von diesen Plugins erzeugten (oder umgebauten) Codes verweist auf das jeweilige Plugin; die Annotation des von diesen Plugins veränderten Codes (z. B. auf `private` gesetzte Felder) verweist weiterhin auf `xjc`, nennt aber in ihrem Kommentar das jeweilige Plugin.
 Standardmäßig verwenden diese Plugins dieselbe Annotation wie `xjc` selbst, d. h. `javax.annotation.Generated`; eine andere Annotation lässt sich über `-Xann <annotation>` wählen.
-Außerdem muss `-mark-generated` vor den Argumenten angegeben werden, die diese Plugins aktivieren.
-Andernfalls werden die von diesen Plugins erzeugten Methoden doppelt annotiert (und der generierte Code kompiliert nicht).
+
+Wird `-mark-generated` nach den Argumenten angegeben, die diese Plugins aktivieren, läuft das `-mark-generated`-Plugin von `xjc` nach diesen Plugins.
+In diesem Fall annotieren diese Plugins ihren Code gar nicht (sonst würde `xjc` ihn ein zweites Mal annotieren), und `xjc` allein annotiert wie gewohnt, d. h. die Klassen mit ihren Methoden und Feldern, die Enums und die Object-Factories (aber weder Konstruktoren noch verschachtelte Klassen noch die Member von Enums und Object-Factories).
+Somit sind die von diesen Plugins erzeugten Methoden als von `xjc` generiert markiert, während die von diesen Plugins erzeugten Konstruktoren und verschachtelten Klassen (z. B. Builder) sowie die von diesen Plugins veränderten Member der Object-Factories gar nicht markiert sind.
+
+Falls Sie Maven und das CXF-Plugin verwenden, können Sie stattdessen die CXF-Option `markGenerated` nutzen (die zusätzlich den Code markiert, den CXF aus der WSDL erzeugt).
+Da CXF das `-mark-generated`-Plugin von `xjc` erst nach allen `xjc`-Argumenten aktiviert, gilt dann der zweite Fall.
+(Hinweis: Die CXF-Option `suppressGeneratedDate` wirkt sich nicht auf den von `xjc` und von diesen Plugins erzeugten Code aus; verwenden Sie stattdessen das `xjc`-Argument `-noDate`.)
+Die Konfiguration lautet:
+
+```xml
+<plugin>
+  <groupId>org.apache.cxf</groupId>
+  <artifactId>cxf-codegen-plugin</artifactId>
+  [...]
+  <executions>
+    <execution>
+      [...]
+      <configuration>
+        <defaultOptions>
+          <markGenerated>true</markGenerated>
+          <xjcargs>
+            <xjcarg>-noDate</xjcarg>
+            <xjcarg>-informaticum-xjc-boilerplate</xjcarg>
+            <xjcarg>-boilerplate-toString</xjcarg>
+          </xjcargs>
+        </defaultOptions>
+        [...]
+      </configuration>
+    </execution>
+  </executions>
+</plugin>
+```
+
+Verwenden Sie nicht beides zugleich, die CXF-Option `markGenerated` und das `xjc`-Argument `-mark-generated`; andernfalls annotiert `xjc` jedes Element doppelt (und es wird eine Warnung ausgegeben).

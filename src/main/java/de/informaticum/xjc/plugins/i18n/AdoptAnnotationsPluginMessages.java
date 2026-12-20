@@ -27,6 +27,13 @@ implements ResourceBundleEntry {
 
     /* C. Main Javadoc Contents and Javadoc Supply (@param, @throws, etc.) */
 
+    /* D. Warning Messages */
+
+    /**
+     * The warning that XJC's own {@code -mark-generated} plug-in has been activated several times.
+     */
+    MARK_GENERATED_TWICE,
+
     ;
 
     private static final ResourceBundle RB = defaultLocalisedBundleFor(AdoptAnnotationsPluginMessages.class);

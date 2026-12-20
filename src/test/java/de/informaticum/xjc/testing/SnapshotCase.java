@@ -83,17 +83,14 @@ public final class SnapshotCase {
      * a short label of the according bug. When fixing such a bug, the according entries must be removed (and the case must compile).
      */
     public static final Map<String, Set<String>> KNOWN_COMPILE_FAILURES = Map.ofEntries(
-        entry("mark-generated",                         Set.of("duplicate-generated compiler.err.duplicate.annotation.missing.container")),
-        entry("mark-generated-noDate",                  Set.of("duplicate-generated compiler.err.duplicate.annotation.missing.container")),
-        entry("all-plugins",                            Set.of("duplicate-generated compiler.err.duplicate.annotation.missing.container", "duplicate-generated compiler.err.annotation.missing.default.value", "final-collection-fields/clone-of-final-fields compiler.err.cant.assign.val.to.var")),
-        entry("rootpackage-all-plugins",                Set.of("duplicate-generated compiler.err.duplicate.annotation.missing.container", "duplicate-generated compiler.err.annotation.missing.default.value", "final-collection-fields/clone-of-final-fields compiler.err.cant.assign.val.to.var")),
-        entry("inheritedcollections-all-plugins",       Set.of("duplicate-generated compiler.err.duplicate.annotation.missing.container", "duplicate-generated compiler.err.annotation.missing.default.value", "final-collection-fields/clone-of-final-fields compiler.err.cant.assign.val.to.var")),
-        entry("elementclasses-all-plugins",             Set.of("duplicate-generated compiler.err.duplicate.annotation.missing.container", "duplicate-generated compiler.err.annotation.missing.default.value", "final-collection-fields/clone-of-final-fields compiler.err.cant.assign.val.to.var")),
-        entry("mark-generated-Xann",                    Set.of("duplicate-generated compiler.err.duplicate.annotation.missing.container")),
+        entry("all-plugins",                            Set.of("final-collection-fields/clone-of-final-fields compiler.err.cant.assign.val.to.var")),
+        entry("rootpackage-all-plugins",                Set.of("final-collection-fields/clone-of-final-fields compiler.err.cant.assign.val.to.var")),
+        entry("inheritedcollections-all-plugins",       Set.of("final-collection-fields/clone-of-final-fields compiler.err.cant.assign.val.to.var")),
+        entry("elementclasses-all-plugins",             Set.of("final-collection-fields/clone-of-final-fields compiler.err.cant.assign.val.to.var")),
         entry("properties-final-fields",                Set.of("final-collection-fields compiler.err.var.not.initialized.in.default.constructor", "final-collection-fields compiler.err.cant.assign.val.to.var")),
         entry("globalbindings-properties-final-fields", Set.of("final-collection-fields compiler.err.cant.assign.val.to.var")),
         entry("properties-all-but-remove-setters",      Set.of("final-collection-fields compiler.err.cant.assign.val.to.var")),
-        entry("specialcases-all-plugins",               Set.of("duplicate-generated compiler.err.duplicate.annotation.missing.container", "duplicate-generated compiler.err.annotation.missing.default.value", "clone-of-final-fields compiler.err.cant.assign.val.to.var")));
+        entry("specialcases-all-plugins",               Set.of("clone-of-final-fields compiler.err.cant.assign.val.to.var")));
 
     /**
      * All golden-master test cases.
@@ -146,10 +143,12 @@ public final class SnapshotCase {
         cases.add(new SnapshotCase("construction-all", CATALOGUE, concat(CONSTRUCTION, CONSTRUCTION_OPTIONS.stream().filter(o -> !o.equals("-construction-hide-default-factories"))
                                                                                                           .collect(toList()), GENERAL_OPTIONS)));
         // adopted @Generated annotation (cadger arguments of all informaticum's plug-ins)
-        cases.add(new SnapshotCase("mark-generated", CATALOGUE, BOILERPLATE, "-boilerplate-toString", "-mark-generated"));
-        cases.add(new SnapshotCase("mark-generated-noDate", CATALOGUE, BOILERPLATE, "-boilerplate-toString", "-mark-generated", "-noDate"));
-        cases.add(new SnapshotCase("mark-generated-Xann", CATALOGUE, BOILERPLATE, "-boilerplate-toString", "-mark-generated", "-noDate", "-Xann",
-                                   "javax.annotation.Generated"));
+        cases.add(new SnapshotCase("mark-generated", CATALOGUE, "-mark-generated", BOILERPLATE, "-boilerplate-toString"));
+        cases.add(new SnapshotCase("mark-generated-noDate", CATALOGUE, "-mark-generated", "-noDate", BOILERPLATE, "-boilerplate-toString"));
+        cases.add(new SnapshotCase("mark-generated-Xann", CATALOGUE, "-mark-generated", "-noDate", "-Xann", "javax.annotation.processing.Generated", BOILERPLATE,
+                                   "-boilerplate-toString"));
+        // XJC's own "-mark-generated" plug-in running after the informaticum's plug-ins: these plug-ins do not annotate at all
+        cases.add(new SnapshotCase("mark-generated-after-plugins", CATALOGUE, BOILERPLATE, "-boilerplate-toString", "-mark-generated", "-noDate"));
         // all plug-ins together
         cases.add(new SnapshotCase("all-plugins", CATALOGUE, allPluginsAllOptions()));
         // global binding customisations (the options "-properties-final-setters" and "-properties-remove-setters" fail there, see PrimitiveSetterOfWrapperFieldTest)
@@ -208,10 +207,9 @@ public final class SnapshotCase {
     }
 
     private static List<String> allPluginsAllOptions() {
-        return concat(TRACE, List.of(REUSE, "-reuse-qnames", BOILERPLATE), BOILERPLATE_OPTIONS, List.of(PROPERTIES),
+        return concat("-mark-generated", List.of("-noDate", TRACE, REUSE, "-reuse-qnames", BOILERPLATE), BOILERPLATE_OPTIONS, List.of(PROPERTIES),
                       PROPERTIES_OPTIONS.stream().filter(o -> !o.equals("-properties-remove-setters")).collect(toList()), List.of(CONSTRUCTION),
-                      CONSTRUCTION_OPTIONS.stream().filter(o -> !o.equals("-construction-hide-default-factories")).collect(toList()), GENERAL_OPTIONS,
-                      List.of("-mark-generated", "-noDate"));
+                      CONSTRUCTION_OPTIONS.stream().filter(o -> !o.equals("-construction-hide-default-factories")).collect(toList()), GENERAL_OPTIONS);
     }
 
     /**
