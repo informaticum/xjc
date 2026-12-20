@@ -1607,7 +1607,7 @@ Thus, they share some general parameters that affect the code each of them gener
 The general parameter(s) are:
 
 * `-general-initialise-collections`: Each time a collection instance is initialised, the generated code shall instantiate an empty collection instance (instead of leaving it `null`); Each time a collection field will be assigned to some given value/parameter, the generated code shall check for `null` values and use an empty collection instance instead. Default: false
-* `-general-unmodifiable-collections`: Whenever possible, the generated code shall treat collections as unmodifiable. Default: false
+* `-general-unmodifiable-collections`: Whenever possible, the generated code shall treat collections as unmodifiable (automatically activates option `-general-defensive-copies`). Default: false
 * `-general-defensive-copies`: Whenever possible, the generated code shall create defensive copies; Though due to the Java way of copying/cloning instances, the current generic code may not return perfect deep copies for some fields (e.g., multidimensional arrays). Default: false
 * `-general-pecs-parameters`: Wherever suitable, generic parameters will be upgraded to their PECS version (automatically activates option `-general-defensive-copies`). Default: false
 
@@ -1661,7 +1661,7 @@ public class Person {
 
 #### `-general-unmodifiable-collections`
 
-The getters (refactored by the properties plugin) return unmodifiable views of collections.
+The getters (refactored by the properties plugin) return unmodifiable views of collections. Since such a view still reflects each modification of the underlying collection, `-general-defensive-copies` is activated, too: The setters (and constructors) store copies, so the stored collection never is the caller's one.
 
 Without this parameter (`-informaticum-xjc-properties -properties-straight-getters -properties-collection-setters`):
 
@@ -1695,7 +1695,7 @@ public class Person {
     }
 
     public void setNicknames(final List<String> nicknames) {
-        this.nicknames = nicknames;
+        this.nicknames = ((nicknames == null)?null:new ArrayList<>(nicknames));
     }
 
     [...]

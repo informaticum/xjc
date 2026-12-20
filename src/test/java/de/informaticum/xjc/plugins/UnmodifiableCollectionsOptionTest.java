@@ -9,8 +9,9 @@ import de.informaticum.xjc.testing.XjcRunner.XjcResult;
 
 /**
  * Tests the generated code with and without {@code -general-unmodifiable-collections}, for each plug-in that evaluates this option: Collections handed out by refactored getters
- * are unmodifiable views. A stored collection itself always is modifiable (it is owned by the instance alone, and JAXB's unmarshalling adds its elements to it); thus, the option
- * does not affect any assignment.
+ * are unmodifiable views. A stored collection itself always is modifiable (it is owned by the instance alone, and JAXB's unmarshalling adds its elements to it). Since an
+ * unmodifiable view still reflects each modification of the underlying collection, this option activates {@code -general-defensive-copies}: The assignments store copies, so
+ * the stored collection never is the caller's one.
  */
 public class UnmodifiableCollectionsOptionTest {
 
@@ -65,18 +66,17 @@ public class UnmodifiableCollectionsOptionTest {
     }
 
     @Test
-    public void testCollectionSetterIsNotAffected() {
-        final var without = run(false, COLLECTION_SETTERS);
-        final var with = run(true, COLLECTION_SETTERS);
-        assertThat(with.member(SINGLE_COLLECTION, "public void setValues(")).isEqualTo(without.member(SINGLE_COLLECTION, "public void setValues("))
-                                                                           .contains("this.values = values;");
+    public void testCollectionSetterStoresCopy() {
+        assertThat(run(false, COLLECTION_SETTERS).member(SINGLE_COLLECTION, "public void setValues(")).contains("this.values = values;");
+        assertThat(run(true, COLLECTION_SETTERS).member(SINGLE_COLLECTION, "public void setValues("))
+                  .contains("this.values = ((values == null)?null:new ArrayList<>(values));");
     }
 
     @Test
-    public void testConstructionIsNotAffected() {
-        final var without = run(false, CONSTRUCTION);
-        final var with = run(true, CONSTRUCTION);
-        assertThat(with.sources()).isEqualTo(without.sources());
+    public void testConstructionStoresCopies() {
+        assertThat(run(false, CONSTRUCTION).member(SINGLE_COLLECTION, "public SingleCollection(final List<String> values)")).contains("this.values = values;");
+        assertThat(run(true, CONSTRUCTION).member(SINGLE_COLLECTION, "public SingleCollection(final List<String> values)"))
+                  .contains("this.values = ((values == null)?null:new ArrayList<>(values));");
     }
 
 }

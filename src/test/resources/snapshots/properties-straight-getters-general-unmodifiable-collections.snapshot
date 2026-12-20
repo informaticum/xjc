@@ -1262,7 +1262,7 @@ public class Fields {
      *     the value of field {@link catalogue.fields.Fields#optionalDate optionalDate}
      */
     public XMLGregorianCalendar getOptionalDate() {
-        return this.optionalDate;
+        return ((this.optionalDate == null)?null:((XMLGregorianCalendar) this.optionalDate.clone()));
     }
 
     /**
@@ -2587,7 +2587,7 @@ public class Binaries {
      *     the value of field {@link catalogue.primitives.Binaries#base64 base64}
      */
     public byte[] getBase64() {
-        return this.base64;
+        return ((this.base64 == null)?null:((byte[]) this.base64 .clone()));
     }
 
     /**
@@ -2614,7 +2614,7 @@ public class Binaries {
      *     the value of field {@link catalogue.primitives.Binaries#optionalBase64 optionalBase64}
      */
     public byte[] getOptionalBase64() {
-        return this.optionalBase64;
+        return ((this.optionalBase64 == null)?null:((byte[]) this.optionalBase64 .clone()));
     }
 
     /**
@@ -2641,7 +2641,7 @@ public class Binaries {
      *     the value of field {@link catalogue.primitives.Binaries#hex hex}
      */
     public byte[] getHex() {
-        return this.hex;
+        return ((this.hex == null)?null:((byte[]) this.hex.clone()));
     }
 
     /**

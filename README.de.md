@@ -1607,7 +1607,7 @@ Daher teilen sie sich einige gemeinsame Parameter, die sich auf den Code auswirk
 Die gemeinsamen Parameter sind:
 
 * `-general-initialise-collections`: Jedes Mal, wenn eine Collection initialisiert wird, soll der generierte Code eine leere Collection-Instanz anlegen (statt sie `null` zu lassen); jedes Mal, wenn einem Collection-Feld ein übergebener Wert/Parameter zugewiesen wird, soll der generierte Code auf `null` prüfen und stattdessen eine leere Collection-Instanz verwenden. Standard: false
-* `-general-unmodifiable-collections`: Wo immer möglich, soll der generierte Code Collections als unveränderbar behandeln. Standard: false
+* `-general-unmodifiable-collections`: Wo immer möglich, soll der generierte Code Collections als unveränderbar behandeln (aktiviert automatisch die Option `-general-defensive-copies`). Standard: false
 * `-general-defensive-copies`: Wo immer möglich, soll der generierte Code defensive Kopien anlegen; aufgrund der Art, wie Java Instanzen kopiert/klont, liefert der aktuelle generische Code für manche Felder (z. B. mehrdimensionale Arrays) allerdings womöglich keine perfekten tiefen Kopien. Standard: false
 * `-general-pecs-parameters`: Wo sinnvoll, werden generische Parameter auf ihre PECS-Variante erweitert (aktiviert automatisch die Option `-general-defensive-copies`). Standard: false
 
@@ -1661,7 +1661,7 @@ public class Person {
 
 #### `-general-unmodifiable-collections`
 
-Die (vom Properties-Plugin umgebauten) Getter liefern unveränderbare Sichten auf Collections.
+Die (vom Properties-Plugin umgebauten) Getter liefern unveränderbare Sichten auf Collections. Da eine solche Sicht jede Änderung der zugrunde liegenden Collection widerspiegelt, wird auch `-general-defensive-copies` aktiviert: Die Setter (und Konstruktoren) speichern Kopien, sodass die gespeicherte Collection nie die des Aufrufers ist.
 
 Ohne diesen Parameter (`-informaticum-xjc-properties -properties-straight-getters -properties-collection-setters`):
 
@@ -1695,7 +1695,7 @@ public class Person {
     }
 
     public void setNicknames(final List<String> nicknames) {
-        this.nicknames = nicknames;
+        this.nicknames = ((nicknames == null)?null:new ArrayList<>(nicknames));
     }
 
     [...]

@@ -105,19 +105,19 @@ public class Collections {
         throws IllegalArgumentException
     {
         // below fields are assigned with their according parameter
-        this.optionalStrings = optionalStrings;
+        this.optionalStrings = ((optionalStrings == null)?null:new ArrayList<>(optionalStrings));
         if (requiredStrings == null) {
             throw new IllegalArgumentException("Required field 'requiredStrings' cannot be assigned to null!");
         } else {
-            this.requiredStrings = requiredStrings;
+            this.requiredStrings = new ArrayList<>(requiredStrings);
         }
         if (boundedInts == null) {
             throw new IllegalArgumentException("Required field 'boundedInts' cannot be assigned to null!");
         } else {
-            this.boundedInts = boundedInts;
+            this.boundedInts = new ArrayList<>(boundedInts);
         }
-        this.items = items;
-        this.textOrNumber = textOrNumber;
+        this.items = ((items == null)?null:new ArrayList<>(items));
+        this.textOrNumber = ((textOrNumber == null)?null:new ArrayList<>(textOrNumber));
     }
 
     /**
@@ -135,19 +135,19 @@ public class Collections {
             throw new IllegalArgumentException("Required argument 'blueprint' must not be null!");
         }
         // below fields are assigned with their according blueprint value
-        this.optionalStrings = blueprint.optionalStrings;
+        this.optionalStrings = ((blueprint.optionalStrings == null)?null:new ArrayList<>(blueprint.optionalStrings));
         if (blueprint.requiredStrings == null) {
             throw new IllegalArgumentException("Required field 'requiredStrings' cannot be assigned to null!");
         } else {
-            this.requiredStrings = blueprint.requiredStrings;
+            this.requiredStrings = new ArrayList<>(blueprint.requiredStrings);
         }
         if (blueprint.boundedInts == null) {
             throw new IllegalArgumentException("Required field 'boundedInts' cannot be assigned to null!");
         } else {
-            this.boundedInts = blueprint.boundedInts;
+            this.boundedInts = new ArrayList<>(blueprint.boundedInts);
         }
-        this.items = blueprint.items;
-        this.textOrNumber = blueprint.textOrNumber;
+        this.items = ((blueprint.items == null)?null:new ArrayList<>(blueprint.items));
+        this.textOrNumber = ((blueprint.textOrNumber == null)?null:new ArrayList<>(blueprint.textOrNumber));
     }
 
     /**
@@ -831,7 +831,7 @@ public class SingleCollection {
      */
     public SingleCollection(final List<String> values) {
         // below fields are assigned with their according parameter
-        this.values = values;
+        this.values = ((values == null)?null:new ArrayList<>(values));
     }
 
     /**
@@ -849,7 +849,7 @@ public class SingleCollection {
             throw new IllegalArgumentException("Required argument 'blueprint' must not be null!");
         }
         // below fields are assigned with their according blueprint value
-        this.values = blueprint.values;
+        this.values = ((blueprint.values == null)?null:new ArrayList<>(blueprint.values));
     }
 
     /**
@@ -1373,7 +1373,7 @@ public class Customer {
             this.homeAddress = homeAddress;
         }
         this.workAddress = workAddress;
-        this.comment = comment;
+        this.comment = ((comment == null)?null:new ArrayList<>(comment));
         this.nickname = nickname;
     }
 
@@ -1403,7 +1403,7 @@ public class Customer {
             this.homeAddress = blueprint.homeAddress;
         }
         this.workAddress = blueprint.workAddress;
-        this.comment = blueprint.comment;
+        this.comment = ((blueprint.comment == null)?null:new ArrayList<>(blueprint.comment));
         this.nickname = blueprint.nickname;
     }
 
@@ -2146,7 +2146,7 @@ public class Fields {
         } else {
             this.requiredDecimal = requiredDecimal;
         }
-        this.optionalDate = optionalDate;
+        this.optionalDate = ((optionalDate == null)?null:((XMLGregorianCalendar) optionalDate.clone()));
         if (nillableString == null) {
             throw new IllegalArgumentException("Required field 'nillableString' cannot be assigned to null!");
         } else {
@@ -2195,7 +2195,7 @@ public class Fields {
         } else {
             this.requiredDecimal = blueprint.requiredDecimal;
         }
-        this.optionalDate = blueprint.optionalDate;
+        this.optionalDate = ((blueprint.optionalDate == null)?null:((XMLGregorianCalendar) blueprint.optionalDate.clone()));
         if (blueprint.nillableString == null) {
             throw new IllegalArgumentException("Required field 'nillableString' cannot be assigned to null!");
         } else {
@@ -3847,7 +3847,7 @@ public class Leaf
         super(id, name);
         // below fields are assigned with their according parameter
         this.count = count;
-        this.tags = tags;
+        this.tags = ((tags == null)?null:new ArrayList<>(tags));
     }
 
     /**
@@ -3864,7 +3864,7 @@ public class Leaf
         super(blueprint);
         // below fields are assigned with their according blueprint value
         this.count = blueprint.count;
-        this.tags = blueprint.tags;
+        this.tags = ((blueprint.tags == null)?null:new ArrayList<>(blueprint.tags));
     }
 
     /**
@@ -4578,7 +4578,7 @@ public class Outer {
         } else {
             this.inner = inner;
         }
-        this.inners = inners;
+        this.inners = ((inners == null)?null:new ArrayList<>(inners));
         this.size = size;
     }
 
@@ -4607,7 +4607,7 @@ public class Outer {
         } else {
             this.inner = blueprint.inner;
         }
-        this.inners = blueprint.inners;
+        this.inners = ((blueprint.inners == null)?null:new ArrayList<>(blueprint.inners));
         this.size = blueprint.size;
     }
 
@@ -5606,19 +5606,19 @@ public class Binaries {
         if (base64 == null) {
             throw new IllegalArgumentException("Required field 'base64' cannot be assigned to null!");
         } else {
-            this.base64 = base64;
+            this.base64 = ((byte[]) base64 .clone());
         }
-        this.optionalBase64 = optionalBase64;
+        this.optionalBase64 = ((optionalBase64 == null)?null:((byte[]) optionalBase64 .clone()));
         if (hex == null) {
             throw new IllegalArgumentException("Required field 'hex' cannot be assigned to null!");
         } else {
-            this.hex = hex;
+            this.hex = ((byte[]) hex.clone());
         }
-        this.base64S = base64S;
+        this.base64S = ((base64S == null)?null:new ArrayList<>(base64S));
         if (ints == null) {
             throw new IllegalArgumentException("Required field 'ints' cannot be assigned to null!");
         } else {
-            this.ints = ints;
+            this.ints = new ArrayList<>(ints);
         }
     }
 
@@ -5640,19 +5640,19 @@ public class Binaries {
         if (blueprint.base64 == null) {
             throw new IllegalArgumentException("Required field 'base64' cannot be assigned to null!");
         } else {
-            this.base64 = blueprint.base64;
+            this.base64 = ((byte[]) blueprint.base64 .clone());
         }
-        this.optionalBase64 = blueprint.optionalBase64;
+        this.optionalBase64 = ((blueprint.optionalBase64 == null)?null:((byte[]) blueprint.optionalBase64 .clone()));
         if (blueprint.hex == null) {
             throw new IllegalArgumentException("Required field 'hex' cannot be assigned to null!");
         } else {
-            this.hex = blueprint.hex;
+            this.hex = ((byte[]) blueprint.hex.clone());
         }
-        this.base64S = blueprint.base64S;
+        this.base64S = ((blueprint.base64S == null)?null:new ArrayList<>(blueprint.base64S));
         if (blueprint.ints == null) {
             throw new IllegalArgumentException("Required field 'ints' cannot be assigned to null!");
         } else {
-            this.ints = blueprint.ints;
+            this.ints = new ArrayList<>(blueprint.ints);
         }
     }
 

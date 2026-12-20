@@ -1259,7 +1259,7 @@ public class Fields {
      *     the value of optional field {@link catalogue.fields.Fields#optionalDate optionalDate} (or {@linkplain Optional#empty() empty Optional} if the current value is {@code null})
      */
     public Optional<XMLGregorianCalendar> getOptionalDate() {
-        return ((this.optionalDate == null)?Optional.empty():Optional.of(this.optionalDate));
+        return ((this.optionalDate == null)?Optional.empty():Optional.of(((XMLGregorianCalendar) this.optionalDate.clone())));
     }
 
     /**
@@ -2583,7 +2583,7 @@ public class Binaries {
      *     the value of field {@link catalogue.primitives.Binaries#base64 base64}
      */
     public byte[] getBase64() {
-        return this.base64;
+        return ((this.base64 == null)?null:((byte[]) this.base64 .clone()));
     }
 
     /**
@@ -2609,7 +2609,7 @@ public class Binaries {
      *     the value of optional field {@link catalogue.primitives.Binaries#optionalBase64 optionalBase64} (or {@linkplain Optional#empty() empty Optional} if the current value is {@code null})
      */
     public Optional<byte[]> getOptionalBase64() {
-        return ((this.optionalBase64 == null)?Optional.empty():Optional.of(this.optionalBase64));
+        return ((this.optionalBase64 == null)?Optional.empty():Optional.of(((byte[]) this.optionalBase64 .clone())));
     }
 
     /**
@@ -2636,7 +2636,7 @@ public class Binaries {
      *     the value of field {@link catalogue.primitives.Binaries#hex hex}
      */
     public byte[] getHex() {
-        return this.hex;
+        return ((this.hex == null)?null:((byte[]) this.hex.clone()));
     }
 
     /**
