@@ -70,6 +70,7 @@ public class ReadmeExamplesTest {
         example("-properties-optional-ordefault", List.of(PROPERTIES, "-properties-optional-getters")),
         example("-properties-final-getters", List.of(PROPERTIES)),
         example("-properties-collection-setters", List.of(PROPERTIES)),
+        example("-properties-adopt-setters", List.of(PROPERTIES, "-general-defensive-copies")),
         example("-properties-final-setters", List.of(PROPERTIES)),
         example("-properties-remove-setters", List.of(PROPERTIES)),
         example("-general-initialise-collections", GENERAL),

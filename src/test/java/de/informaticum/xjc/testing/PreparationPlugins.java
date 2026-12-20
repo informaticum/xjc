@@ -109,4 +109,30 @@ public final class PreparationPlugins {
 
     }
 
+
+    /**
+     * Removes the setter {@code setBase64(byte[])} from {@code catalogue.primitives.Binaries}.
+     */
+    public static final class RemovedSetter
+    extends Plugin {
+
+        @Override
+        public String getOptionName() {
+            return "test-prepare-removed-setter";
+        }
+
+        @Override
+        public String getUsage() {
+            return "  -test-prepare-removed-setter : (test only)";
+        }
+
+        @Override
+        public boolean run(final Outline outline, final Options options, final ErrorHandler errorHandler) {
+            final var $Binaries = definedClass(outline, "catalogue.primitives.Binaries");
+            $Binaries.methods().removeIf($m -> $m.name().equals("setBase64"));
+            return true;
+        }
+
+    }
+
 }

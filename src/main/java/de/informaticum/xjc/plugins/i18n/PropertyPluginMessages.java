@@ -25,6 +25,11 @@ implements ResourceBundleEntry {
     OPTIONAL_ORDEFAULT_DESCRIPTION,
     FINAL_GETTERS_DESCRIPTION,
     COLLECTION_SETTERS_DESCRIPTION,
+
+    /**
+     * The description of the XJC option {@code -properties-adopt-setters}.
+     */
+    ADOPT_SETTERS_DESCRIPTION,
     REMOVE_SETTERS_DESCRIPTION,
     FINAL_SETTERS_DESCRIPTION,
 
@@ -35,6 +40,12 @@ implements ResourceBundleEntry {
     FINAL_FIELD_COMMENT,
     FINAL_GETTER_IMPLNOTE,
     FINAL_GETTER_COMMENT,
+    ADOPTED_SETTER_IMPLNOTE,
+
+    /**
+     * The comment within the {@code @Generated} annotation of a setter method that has been refactored to store a defensive copy.
+     */
+    ADOPTED_SETTER_COMMENT,
     FINAL_SETTER_IMPLNOTE,
     FINAL_SETTER_COMMENT,
     REMOVED_SETTERS_IMPLNOTE,

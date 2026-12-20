@@ -39,6 +39,9 @@ import static de.informaticum.xjc.plugins.i18n.PropertyPluginMessages.REMOVED_SE
 import static de.informaticum.xjc.plugins.i18n.PropertyPluginMessages.REMOVED_SETTERS_IMPLNOTE;
 import static de.informaticum.xjc.plugins.i18n.PropertyPluginMessages.REMOVE_SETTERS_DESCRIPTION;
 import static de.informaticum.xjc.plugins.i18n.PropertyPluginMessages.ADOPT_GETTERS_DESCRIPTION;
+import static de.informaticum.xjc.plugins.i18n.PropertyPluginMessages.ADOPT_SETTERS_DESCRIPTION;
+import static de.informaticum.xjc.plugins.i18n.PropertyPluginMessages.ADOPTED_SETTER_COMMENT;
+import static de.informaticum.xjc.plugins.i18n.PropertyPluginMessages.ADOPTED_SETTER_IMPLNOTE;
 import static de.informaticum.xjc.util.CodeModelAnalysis.$null;
 import static de.informaticum.xjc.util.CodeModelAnalysis.$this;
 import static de.informaticum.xjc.util.CodeModelAnalysis.deoptionalisedTypeFor;
@@ -47,7 +50,9 @@ import static de.informaticum.xjc.util.CodeModelAnalysis.isCollectionType;
 import static de.informaticum.xjc.util.CodeModelAnalysis.isOptionalMethod;
 import static de.informaticum.xjc.util.CodeModelAnalysis.javadocNameOf;
 import static de.informaticum.xjc.util.CodeModelAnalysis.render;
+import static de.informaticum.xjc.util.CodeModelAnalysis.sameRendering;
 import static de.informaticum.xjc.util.CodeModelAnalysis.unmodifiableViewFactoryFor;
+import static de.informaticum.xjc.util.CodeRetrofit.eraseBody;
 import static de.informaticum.xjc.util.CodeRetrofit.javadocSection;
 import static de.informaticum.xjc.util.OutlineAnalysis.filter;
 import static de.informaticum.xjc.util.OutlineAnalysis.fullNameOf;
@@ -98,6 +103,8 @@ extends AssignmentPlugin {
     private static final String GENERATE_SETTER = "Generate setter method [{}#{}({})] for property [{}].";
     private static final String SKIP_SETTER = "Skip creation of setter method [{}#{}({})] for property [{}] because {}.";
     private static final String REMOVE_SETTER = "Remove setter method [{}#{}(...)].";
+    private static final String REFACTOR_SETTER = "Refactor [{}#{}({})]: store a defensive copy of the given value.";
+    private static final String SKIP_ADOPTED_SETTER = "Skip refactoring of setter method [{}#{}({})] for property [{}] because there is no such setter method.";
 
     private static final String OPTION_NAME = "informaticum-xjc-properties";
     private static final CommandLineArgument FINAL_GETTERS      = new CommandLineArgument("properties-final-getters",      FINAL_GETTERS_DESCRIPTION.text());
@@ -106,7 +113,8 @@ extends AssignmentPlugin {
     private static final CommandLineArgument OPTIONAL_GETTERS   = new CommandLineArgument("properties-optional-getters",   OPTIONAL_GETTERS_DESCRIPTION.format(ADOPT_GETTERS));
     private static final CommandLineArgument OPTIONAL_ORDEFAULT = new CommandLineArgument("properties-optional-ordefault", OPTIONAL_ORDEFAULT_DESCRIPTION.format(OPTIONAL_GETTERS));
     private static final CommandLineArgument COLLECTION_SETTERS = new CommandLineArgument("properties-collection-setters", COLLECTION_SETTERS_DESCRIPTION.format(ADOPT_GETTERS, DEFENSIVE_COPIES));
-    private static final CommandLineArgument REMOVE_SETTERS     = new CommandLineArgument("properties-remove-setters",     REMOVE_SETTERS_DESCRIPTION.format(FINAL_SETTERS, COLLECTION_SETTERS));
+    private static final CommandLineArgument ADOPT_SETTERS   = new CommandLineArgument("properties-adopt-setters",   ADOPT_SETTERS_DESCRIPTION.format(DEFENSIVE_COPIES));
+    private static final CommandLineArgument REMOVE_SETTERS     = new CommandLineArgument("properties-remove-setters",     REMOVE_SETTERS_DESCRIPTION.format(FINAL_SETTERS, COLLECTION_SETTERS, ADOPT_SETTERS));
     private static final CommandLineArgument PRIVATE_FIELDS     = new CommandLineArgument("properties-private-fields",     PRIVATE_FIELDS_DESCRIPTION.text());
     private static final CommandLineArgument FINAL_FIELDS       = new CommandLineArgument("properties-final-fields",       FINAL_FIELDS_DESCRIPTION.format(ADOPT_GETTERS));
     // TODO: What about unsetter?
@@ -129,7 +137,7 @@ extends AssignmentPlugin {
     public final List<XjcOption> getPluginArguments() {
         final var args = asList(PRIVATE_FIELDS, FINAL_FIELDS,                                          // field options
                                 ADOPT_GETTERS, OPTIONAL_GETTERS, OPTIONAL_ORDEFAULT, FINAL_GETTERS, // getter options
-                                COLLECTION_SETTERS, FINAL_SETTERS, REMOVE_SETTERS);                    // setter options
+                                COLLECTION_SETTERS, ADOPT_SETTERS, FINAL_SETTERS, REMOVE_SETTERS);  // setter options
         return concat(super.getPluginArguments().stream(), args.stream()).collect(toList());
     }
 
@@ -154,8 +162,8 @@ extends AssignmentPlugin {
         // getters and, thus, {@link #ADOPT_GETTERS} must be enabled too.
         FINAL_FIELDS.activates(ADOPT_GETTERS);
         OPTIONAL_GETTERS.activates(ADOPT_GETTERS);
-        // Skip {@link #FINAL_SETTERS} and {@link #COLLECTION_SETTERS} if setter methods shall be removed.
-        REMOVE_SETTERS.deactivates(FINAL_SETTERS, COLLECTION_SETTERS);
+        // Skip {@link #FINAL_SETTERS}, {@link #COLLECTION_SETTERS}, and {@link #ADOPT_SETTERS} if setter methods shall be removed.
+        REMOVE_SETTERS.deactivates(FINAL_SETTERS, COLLECTION_SETTERS, ADOPT_SETTERS);
         return result;
     }
 
@@ -168,7 +176,8 @@ extends AssignmentPlugin {
         OPTIONAL_ORDEFAULT.doOnActivation(this::generateOrDefaultGetters, clazz);
         REMOVE_SETTERS.doOnActivation(this::removeSetter, clazz);
         COLLECTION_SETTERS.doOnActivation(this::generateCollectionSetters, clazz);
-        FINAL_SETTERS.doOnActivation(this::setSettersFinal, clazz); // finalise after collection-setter creation
+        ADOPT_SETTERS.doOnActivation(this::refactorSetters, clazz);
+        FINAL_SETTERS.doOnActivation(this::setSettersFinal, clazz); // finalise after collection-setter creation and setter refactoring (or Javadoc gets messed up)
         return true;
     }
 
@@ -211,6 +220,39 @@ extends AssignmentPlugin {
             this.appendGeneratedAnnotation($ImplClass, $setter, FINAL_SETTER_COMMENT.format(PropertyPlugin.class.getName()));
             javadocSection($setter).append(FINAL_SETTER_IMPLNOTE.text());
             $setter.mods().setFinal(true);
+        }
+    }
+
+    /**
+     * Refactors the setter methods generated by XJC itself (for single values, i.e., non-collection fields) to store the
+     * {@linkplain #effectiveExpressionForNonNull(com.sun.codemodel.JType, com.sun.codemodel.JExpression) effective expression} of the given value, i.e., a defensive copy if
+     * {@link #DEFENSIVE_COPIES} is activated and such copy exists for the field's type (e.g., for arrays and {@link Cloneable} types). Setters of all other fields (e.g., of
+     * primitive or immutable types) remain untouched, since their assignment would not change. A {@code null} value remains allowed and is stored as it is.
+     *
+     * @param clazz
+     *            the class to refactor
+     */
+    private final void refactorSetters(final ClassOutline clazz) {
+        final var $ImplClass = clazz.getImplClass();
+        for (final var property : filter(generatedPropertiesOf(clazz), k -> !k.getPropertyInfo().isCollection()).entrySet()) {
+            final var field = property.getKey();
+            final var $field = property.getValue();
+            // Skip fields whose assignment would not change as early as possible, i.e., before looking up the setter (whose parameter type may differ for primitive types).
+            if (sameRendering(effectiveExpressionForNonNull($field.type(), $this.ref($field)), $this.ref($field))) {
+                continue;
+            }
+            final var setterName = guessSetterName(field);
+            final var $lookup = getMethod(clazz, setterName, $field.type());
+            if ($lookup.isEmpty()) {
+                LOG.warn(SKIP_ADOPTED_SETTER, fullNameOf(clazz), setterName, $field.type(), $field.name());
+                continue;
+            }
+            final var $setter = $lookup.get();
+            final var $value = $setter.params().get(0);
+            LOG.info(REFACTOR_SETTER, fullNameOf(clazz), setterName, $field.type());
+            this.appendGeneratedAnnotation($ImplClass, $setter, ADOPTED_SETTER_COMMENT.format(PropertyPlugin.class.getName()));
+            javadocSection($setter).append(ADOPTED_SETTER_IMPLNOTE.text());
+            eraseBody($setter).assign($this.ref($field), cond($value.eq($null), $null, effectiveExpressionForNonNull($field.type(), $value)));
         }
     }
 

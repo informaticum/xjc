@@ -1,6 +1,6 @@
 # Snapshot of case: all-plugins
 # Schemas: /xsd/fields.xsd /xsd/collections.xsd /xsd/inheritance.xsd /xsd/nested.xsd /xsd/elements.xsd /xsd/primitives.xsd
-# XJC arguments: -mark-generated -noDate -informaticum-xjc-trace -informaticum-xjc-reuse -reuse-qnames -informaticum-xjc-boilerplate -boilerplate-equals -boilerplate-hashCode -boilerplate-toString -informaticum-xjc-properties -properties-private-fields -properties-final-fields -properties-adopt-getters -properties-optional-getters -properties-optional-ordefault -properties-final-getters -properties-collection-setters -properties-final-setters -informaticum-xjc-construction -construction-default-constructor -construction-hide-default-constructor -construction-basic-constructor -construction-values-constructor -construction-copy-constructor -construction-clone -construction-builder -construction-factory-withers -construction-additional-withers -construction-remove-default-factories -general-initialise-collections -general-unmodifiable-collections -general-defensive-copies -general-pecs-parameters
+# XJC arguments: -mark-generated -noDate -informaticum-xjc-trace -informaticum-xjc-reuse -reuse-qnames -informaticum-xjc-boilerplate -boilerplate-equals -boilerplate-hashCode -boilerplate-toString -informaticum-xjc-properties -properties-private-fields -properties-final-fields -properties-adopt-getters -properties-optional-getters -properties-optional-ordefault -properties-final-getters -properties-collection-setters -properties-adopt-setters -properties-final-setters -informaticum-xjc-construction -construction-default-constructor -construction-hide-default-constructor -construction-basic-constructor -construction-values-constructor -construction-copy-constructor -construction-clone -construction-builder -construction-factory-withers -construction-additional-withers -construction-remove-default-factories -general-initialise-collections -general-unmodifiable-collections -general-defensive-copies -general-pecs-parameters
 # Successful: true
 === FILE catalogue/collections/Collections.java ===
 
@@ -2617,6 +2617,8 @@ public class Customer implements Cloneable
     /**
      * Legt den Wert der homeAddress-Eigenschaft fest.
      * 
+     * @implNote In order to increase code robustness, this setter method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, a defensive copy of the given value is stored (if the given value is not {@code null}).
+     * 
      * @implNote In order to increase code robustness, this setter method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the {@code final} modifier has been added.
      * 
      * @param value
@@ -2624,9 +2626,9 @@ public class Customer implements Cloneable
      *     {@link Address }
      *     
      */
-    @Generated(value = "com.sun.tools.xjc.Driver", comments = (("JAXB RI v2.3.5")+" In order to increase code robustness, this setter method has been set 'final' by the de.informaticum.xjc.plugins.PropertyPlugin during the JAXB/XJC code generating process."))
+    @Generated(value = "com.sun.tools.xjc.Driver", comments = (((("JAXB RI v2.3.5")+" In order to increase code robustness, this setter method has been refactored to store a defensive copy by the de.informaticum.xjc.plugins.PropertyPlugin during the JAXB/XJC code generating process."))+" In order to increase code robustness, this setter method has been set 'final' by the de.informaticum.xjc.plugins.PropertyPlugin during the JAXB/XJC code generating process."))
     public final void setHomeAddress(Address value) {
-        this.homeAddress = value;
+        this.homeAddress = ((value == null)?null:((Address) value.clone()));
     }
 
     /**
@@ -2650,6 +2652,8 @@ public class Customer implements Cloneable
     /**
      * Legt den Wert der workAddress-Eigenschaft fest.
      * 
+     * @implNote In order to increase code robustness, this setter method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, a defensive copy of the given value is stored (if the given value is not {@code null}).
+     * 
      * @implNote In order to increase code robustness, this setter method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the {@code final} modifier has been added.
      * 
      * @param value
@@ -2657,9 +2661,9 @@ public class Customer implements Cloneable
      *     {@link Address }
      *     
      */
-    @Generated(value = "com.sun.tools.xjc.Driver", comments = (("JAXB RI v2.3.5")+" In order to increase code robustness, this setter method has been set 'final' by the de.informaticum.xjc.plugins.PropertyPlugin during the JAXB/XJC code generating process."))
+    @Generated(value = "com.sun.tools.xjc.Driver", comments = (((("JAXB RI v2.3.5")+" In order to increase code robustness, this setter method has been refactored to store a defensive copy by the de.informaticum.xjc.plugins.PropertyPlugin during the JAXB/XJC code generating process."))+" In order to increase code robustness, this setter method has been set 'final' by the de.informaticum.xjc.plugins.PropertyPlugin during the JAXB/XJC code generating process."))
     public final void setWorkAddress(Address value) {
-        this.workAddress = value;
+        this.workAddress = ((value == null)?null:((Address) value.clone()));
     }
 
     /**
@@ -4256,6 +4260,8 @@ public class Fields implements Cloneable
     /**
      * Legt den Wert der optionalDate-Eigenschaft fest.
      * 
+     * @implNote In order to increase code robustness, this setter method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, a defensive copy of the given value is stored (if the given value is not {@code null}).
+     * 
      * @implNote In order to increase code robustness, this setter method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the {@code final} modifier has been added.
      * 
      * @param value
@@ -4263,9 +4269,9 @@ public class Fields implements Cloneable
      *     {@link XMLGregorianCalendar }
      *     
      */
-    @Generated(value = "com.sun.tools.xjc.Driver", comments = (("JAXB RI v2.3.5")+" In order to increase code robustness, this setter method has been set 'final' by the de.informaticum.xjc.plugins.PropertyPlugin during the JAXB/XJC code generating process."))
+    @Generated(value = "com.sun.tools.xjc.Driver", comments = (((("JAXB RI v2.3.5")+" In order to increase code robustness, this setter method has been refactored to store a defensive copy by the de.informaticum.xjc.plugins.PropertyPlugin during the JAXB/XJC code generating process."))+" In order to increase code robustness, this setter method has been set 'final' by the de.informaticum.xjc.plugins.PropertyPlugin during the JAXB/XJC code generating process."))
     public final void setOptionalDate(XMLGregorianCalendar value) {
-        this.optionalDate = value;
+        this.optionalDate = ((value == null)?null:((XMLGregorianCalendar) value.clone()));
     }
 
     /**
@@ -7820,6 +7826,8 @@ public class Outer implements Cloneable
     /**
      * Legt den Wert der inner-Eigenschaft fest.
      * 
+     * @implNote In order to increase code robustness, this setter method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, a defensive copy of the given value is stored (if the given value is not {@code null}).
+     * 
      * @implNote In order to increase code robustness, this setter method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the {@code final} modifier has been added.
      * 
      * @param value
@@ -7827,9 +7835,9 @@ public class Outer implements Cloneable
      *     {@link Outer.Inner }
      *     
      */
-    @Generated(value = "com.sun.tools.xjc.Driver", comments = (("JAXB RI v2.3.5")+" In order to increase code robustness, this setter method has been set 'final' by the de.informaticum.xjc.plugins.PropertyPlugin during the JAXB/XJC code generating process."))
+    @Generated(value = "com.sun.tools.xjc.Driver", comments = (((("JAXB RI v2.3.5")+" In order to increase code robustness, this setter method has been refactored to store a defensive copy by the de.informaticum.xjc.plugins.PropertyPlugin during the JAXB/XJC code generating process."))+" In order to increase code robustness, this setter method has been set 'final' by the de.informaticum.xjc.plugins.PropertyPlugin during the JAXB/XJC code generating process."))
     public final void setInner(Outer.Inner value) {
-        this.inner = value;
+        this.inner = ((value == null)?null:((Outer.Inner) value.clone()));
     }
 
     /**
@@ -8501,6 +8509,8 @@ public class Outer implements Cloneable
         /**
          * Legt den Wert der innermost-Eigenschaft fest.
          * 
+         * @implNote In order to increase code robustness, this setter method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, a defensive copy of the given value is stored (if the given value is not {@code null}).
+         * 
          * @implNote In order to increase code robustness, this setter method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the {@code final} modifier has been added.
          * 
          * @param value
@@ -8508,9 +8518,9 @@ public class Outer implements Cloneable
          *     {@link Outer.Inner.Innermost }
          *     
          */
-        @Generated(value = "com.sun.tools.xjc.Driver", comments = (("JAXB RI v2.3.5")+" In order to increase code robustness, this setter method has been set 'final' by the de.informaticum.xjc.plugins.PropertyPlugin during the JAXB/XJC code generating process."))
+        @Generated(value = "com.sun.tools.xjc.Driver", comments = (((("JAXB RI v2.3.5")+" In order to increase code robustness, this setter method has been refactored to store a defensive copy by the de.informaticum.xjc.plugins.PropertyPlugin during the JAXB/XJC code generating process."))+" In order to increase code robustness, this setter method has been set 'final' by the de.informaticum.xjc.plugins.PropertyPlugin during the JAXB/XJC code generating process."))
         public final void setInnermost(Outer.Inner.Innermost value) {
-            this.innermost = value;
+            this.innermost = ((value == null)?null:((Outer.Inner.Innermost) value.clone()));
         }
 
         /**
@@ -9576,15 +9586,17 @@ public class Binaries implements Cloneable
     /**
      * Legt den Wert der base64-Eigenschaft fest.
      * 
+     * @implNote In order to increase code robustness, this setter method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, a defensive copy of the given value is stored (if the given value is not {@code null}).
+     * 
      * @implNote In order to increase code robustness, this setter method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the {@code final} modifier has been added.
      * 
      * @param value
      *     allowed object is
      *     byte[]
      */
-    @Generated(value = "com.sun.tools.xjc.Driver", comments = (("JAXB RI v2.3.5")+" In order to increase code robustness, this setter method has been set 'final' by the de.informaticum.xjc.plugins.PropertyPlugin during the JAXB/XJC code generating process."))
+    @Generated(value = "com.sun.tools.xjc.Driver", comments = (((("JAXB RI v2.3.5")+" In order to increase code robustness, this setter method has been refactored to store a defensive copy by the de.informaticum.xjc.plugins.PropertyPlugin during the JAXB/XJC code generating process."))+" In order to increase code robustness, this setter method has been set 'final' by the de.informaticum.xjc.plugins.PropertyPlugin during the JAXB/XJC code generating process."))
     public final void setBase64(byte[] value) {
-        this.base64 = value;
+        this.base64 = ((value == null)?null:((byte[]) value.clone()));
     }
 
     /**
@@ -9608,15 +9620,17 @@ public class Binaries implements Cloneable
     /**
      * Legt den Wert der optionalBase64-Eigenschaft fest.
      * 
+     * @implNote In order to increase code robustness, this setter method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, a defensive copy of the given value is stored (if the given value is not {@code null}).
+     * 
      * @implNote In order to increase code robustness, this setter method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the {@code final} modifier has been added.
      * 
      * @param value
      *     allowed object is
      *     byte[]
      */
-    @Generated(value = "com.sun.tools.xjc.Driver", comments = (("JAXB RI v2.3.5")+" In order to increase code robustness, this setter method has been set 'final' by the de.informaticum.xjc.plugins.PropertyPlugin during the JAXB/XJC code generating process."))
+    @Generated(value = "com.sun.tools.xjc.Driver", comments = (((("JAXB RI v2.3.5")+" In order to increase code robustness, this setter method has been refactored to store a defensive copy by the de.informaticum.xjc.plugins.PropertyPlugin during the JAXB/XJC code generating process."))+" In order to increase code robustness, this setter method has been set 'final' by the de.informaticum.xjc.plugins.PropertyPlugin during the JAXB/XJC code generating process."))
     public final void setOptionalBase64(byte[] value) {
-        this.optionalBase64 = value;
+        this.optionalBase64 = ((value == null)?null:((byte[]) value.clone()));
     }
 
     /**
@@ -9641,6 +9655,8 @@ public class Binaries implements Cloneable
     /**
      * Legt den Wert der hex-Eigenschaft fest.
      * 
+     * @implNote In order to increase code robustness, this setter method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, a defensive copy of the given value is stored (if the given value is not {@code null}).
+     * 
      * @implNote In order to increase code robustness, this setter method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the {@code final} modifier has been added.
      * 
      * @param value
@@ -9648,9 +9664,9 @@ public class Binaries implements Cloneable
      *     {@link String }
      *     
      */
-    @Generated(value = "com.sun.tools.xjc.Driver", comments = (("JAXB RI v2.3.5")+" In order to increase code robustness, this setter method has been set 'final' by the de.informaticum.xjc.plugins.PropertyPlugin during the JAXB/XJC code generating process."))
+    @Generated(value = "com.sun.tools.xjc.Driver", comments = (((("JAXB RI v2.3.5")+" In order to increase code robustness, this setter method has been refactored to store a defensive copy by the de.informaticum.xjc.plugins.PropertyPlugin during the JAXB/XJC code generating process."))+" In order to increase code robustness, this setter method has been set 'final' by the de.informaticum.xjc.plugins.PropertyPlugin during the JAXB/XJC code generating process."))
     public final void setHex(byte[] value) {
-        this.hex = value;
+        this.hex = ((value == null)?null:((byte[]) value.clone()));
     }
 
     /**

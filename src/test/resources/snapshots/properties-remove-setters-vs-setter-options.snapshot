@@ -1,6 +1,6 @@
 # Snapshot of case: properties-remove-setters-vs-setter-options
 # Schemas: /xsd/fields.xsd /xsd/collections.xsd /xsd/inheritance.xsd /xsd/nested.xsd /xsd/elements.xsd /xsd/primitives.xsd
-# XJC arguments: -informaticum-xjc-properties -properties-remove-setters -properties-final-setters -properties-collection-setters
+# XJC arguments: -informaticum-xjc-properties -properties-remove-setters -properties-final-setters -properties-collection-setters -properties-adopt-setters -general-defensive-copies
 # Successful: true
 === FILE catalogue/collections/Collections.java ===
 
