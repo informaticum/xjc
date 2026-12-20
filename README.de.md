@@ -1739,7 +1739,7 @@ Alle Beispiele beruhen auf dem [Beispielschema](#beispielschema), erzeugt vom Pr
 #### `-general-initialise-collections`
 
 Collection-Feldern wird nie `null` zugewiesen, sondern stattdessen eine leere Collection. (So weist z. B. auch der Default-Konstruktor des Construction-Plugins dann eine leere Liste zu.)
-Legt XJC ein Collection-Feld schon bei der Deklaration an (globale Binding-Anpassung `collectionType` mit einer anderen Klasse als `java.util.ArrayList`), initialisieren die Konstruktoren und Builder dieses Feld immer ebenso, d. h. mit einer leeren Instanz der konfigurierten Collection-Klasse (z. B. `new Vector<>()`), auch ohne diesen Parameter. (Kopien entstehen weiterhin als `java.util.ArrayList`.)
+Legt XJC ein Collection-Feld schon bei der Deklaration an (globale Binding-Anpassung `collectionType` mit einer anderen Klasse als `java.util.ArrayList`), initialisieren die Konstruktoren und Builder dieses Feld immer ebenso, d. h. mit einer leeren Instanz der konfigurierten Collection-Klasse (z. B. `new Vector<>()`), auch ohne diesen Parameter. Auch Kopien behalten die konfigurierte Collection-Klasse (z. B. `values.stream().collect(Collectors.toCollection(java.util.Vector::new))`, da XJC von dieser Klasse nur einen Default-Konstruktor verlangt).
 
 Ohne diesen Parameter (`-informaticum-xjc-properties -properties-adopt-getters -properties-collection-setters`):
 

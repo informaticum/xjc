@@ -1,10 +1,13 @@
 package de.informaticum.xjc.util;
 
 import static de.informaticum.xjc.testing.XjcRunner.classOutline;
+import static de.informaticum.xjc.util.OutlineAnalysis.LAZILY_INSTANTIATED_COLLECTION_CLASS;
 import static de.informaticum.xjc.util.OutlineAnalysis.eagerCollectionClassOf;
+import static de.informaticum.xjc.util.OutlineAnalysis.emptyModifiableCollectionFor;
 import static java.util.Arrays.stream;
 import static org.assertj.core.api.Assertions.assertThat;
 import java.util.Optional;
+import java.util.regex.Pattern;
 import org.junit.Test;
 import com.sun.codemodel.JClass;
 import de.informaticum.xjc.testing.XjcRunner;
@@ -36,6 +39,29 @@ public class EagerCollectionClassTest {
     @Test
     public void testDefaultCollectionType() {
         assertEagerCollectionClass("/xsd/collections.xsd", "catalogue.collections.SingleCollection", "values", Optional.empty());
+    }
+
+    /**
+     * Guards the default collection class of the plug-ins against XJC's default: Without any {@code collectionType}, XJC instantiates the collection lazily within its getter
+     * (e.g., {@code values = new ArrayList<String>();}). Both {@link OutlineAnalysis#LAZILY_INSTANTIATED_COLLECTION_CLASS} and the empty instance the plug-ins create for such a
+     * field ({@link OutlineAnalysis#emptyModifiableCollectionFor(com.sun.tools.xjc.outline.FieldOutline)}, based on
+     * {@link CodeModelAnalysis#emptyModifiableInstanceOf(com.sun.codemodel.JType)}) must use the very same class. If this test fails after an update of XJC, the default
+     * collection class of the plug-ins must be adapted.
+     */
+    @Test
+    public void testDefaultCollectionClassMatchesXjc() {
+        final var result = XjcRunner.forSchema("/xsd/collections.xsd").run();
+        assertThat(result.isSuccessful()).isTrue();
+        final var source = result.source("catalogue/collections/SingleCollection.java");
+        final var lazy = Pattern.compile(" values = new ([\\w.]+)<String>\\(\\);").matcher(source);
+        assertThat(lazy.find()).as("XJC's lazy instantiation within the getter").isTrue();
+        final var xjcClass = lazy.group(1);
+        final var simpleName = LAZILY_INSTANTIATED_COLLECTION_CLASS.substring(LAZILY_INSTANTIATED_COLLECTION_CLASS.lastIndexOf('.') + 1);
+        assertThat(xjcClass).as("XJC's default collection class").isIn(simpleName, LAZILY_INSTANTIATED_COLLECTION_CLASS);
+        final var clazz = classOutline(result.outline(), "catalogue.collections.SingleCollection");
+        final var field = stream(clazz.getDeclaredFields()).filter(f -> f.getPropertyInfo().getName(false).equals("values")).findFirst().orElseThrow();
+        assertThat(CodeModelAnalysis.render(emptyModifiableCollectionFor(field))).as("the plug-ins' empty collection instance")
+                                                                              .contains("new " + LAZILY_INSTANTIATED_COLLECTION_CLASS + "<>()");
     }
 
     @Test

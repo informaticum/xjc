@@ -5,6 +5,7 @@ import static com.sun.codemodel.JExpr._null;
 import static com.sun.codemodel.JExpr._super;
 import static com.sun.codemodel.JExpr._this;
 import static com.sun.codemodel.JExpr.cast;
+import static com.sun.codemodel.JExpr.direct;
 import static de.informaticum.xjc.util.IterationUtil.iterableOf;
 import static de.informaticum.xjc.util.IterationUtil.streamOf;
 import static de.informaticum.xjc.util.ReflectionUtil.invokeInternalMethod;
@@ -40,6 +41,7 @@ import java.util.OptionalInt;
 import java.util.OptionalLong;
 import java.util.Set;
 import java.util.SortedSet;
+import java.util.stream.Collectors;
 import java.util.TreeSet;
 import java.util.function.Predicate;
 import java.util.function.Supplier;
@@ -563,6 +565,32 @@ public enum CodeModelAnalysis {
 // TODO } else if (copy-factory-method (in some util class)?) {
         }
         return Optional.empty();
+    }
+
+    /**
+     * Returns the {@linkplain #cloneExpressionFor(JType, JExpression) clone expression} for the given expression of the given type, but creates a collection copy as an instance of
+     * the given collection class (if any). Such collection class (e.g., {@code java.util.Vector}) may be configured for XJC (global binding customisation {@code collectionType}),
+     * and the copy shall keep this class (and its behaviour). Since XJC only requires a default constructor of such a class (but not a copy constructor; e.g.,
+     * {@link java.util.Stack} has none), the copy is collected into a new instance: {@code expression.stream().collect(Collectors.toCollection(java.util.Vector::new))}. (As the
+     * code model does not support method references, the constructor reference is rendered directly, with the fully qualified class name.)
+     *
+     * Note: The generated expression most likely cannot deal with a {@code null} argument accordingly.
+     *
+     * @param $type
+     *            the type to analyse
+     * @param $expression
+     *            the actual expression
+     * @param $collectionClass
+     *            the collection class of the copy if the type is a collection type; the {@linkplain Optional#empty() empty Optional} for the default collection class
+     * @return an {@link Optional} holding the clone expression for the actual expression if such a clone expression exists; the {@linkplain Optional#empty() empty Optional}
+     *         otherwise
+     */
+    public static final Optional<JExpression> cloneExpressionFor(final JType $type, final JExpression $expression, final Optional<? extends JClass> $collectionClass) {
+        if (!$type.isArray() && isCollectionType($type) && $collectionClass.isPresent()) {
+            final var $constructorReference = direct($collectionClass.get().erasure().fullName() + "::new");
+            return Optional.of($expression.invoke("stream").invoke("collect").arg($type.owner().ref(Collectors.class).staticInvoke("toCollection").arg($constructorReference)));
+        }
+        return cloneExpressionFor($type, $expression);
     }
 
     /**

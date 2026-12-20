@@ -26,6 +26,7 @@ import java.util.Optional;
 import java.util.OptionalInt;
 import java.util.Set;
 import java.util.SortedSet;
+import java.util.Stack;
 import java.util.Vector;
 import org.junit.Test;
 import com.sun.codemodel.JClass;
@@ -91,6 +92,18 @@ public class CodeModelAnalysisExpressionTest {
             .contains("((java.util.ArrayList<java.lang.String> )(v).clone())");
         assertThat(cloneExpressionFor(this.collectionOf(Vector.class), this.$v).map(CodeModelAnalysis::render))
             .contains("((java.util.Vector<java.lang.String> )(v).clone())");
+    }
+
+    @Test
+    public void testCloneExpressionsOfCollectionsWithConfiguredClass() {
+        final var $list = this.collectionOf(List.class);
+        // a configured collection class (e.g., by the global binding customisation collectionType) is kept by collecting into a new instance
+        assertThat(cloneExpressionFor($list, this.$v, Optional.of(this.model.ref(Stack.class))).map(CodeModelAnalysis::render))
+            .contains("(v).stream().collect(java.util.stream.Collectors.toCollection((java.util.Stack::new)))");
+        // without a configured collection class, the default copy is created
+        assertThat(cloneExpressionFor($list, this.$v, Optional.empty()).map(CodeModelAnalysis::render)).contains("new java.util.ArrayList<>((v))");
+        // types other than collections ignore the configured collection class
+        assertThat(cloneExpressionFor(this.model.ref(String.class), this.$v, Optional.of(this.model.ref(Stack.class)))).isEmpty();
     }
 
     @Test

@@ -206,6 +206,24 @@ extends AdoptAnnotationsPlugin {
     }
 
     /**
+     * Returns {@linkplain #effectiveExpressionForNonNull(JType, JExpression) the effective expression} for the given field, i.e., a collection copy keeps the
+     * {@linkplain de.informaticum.xjc.util.OutlineAnalysis#eagerCollectionClassOf(FieldOutline) collection class configured for XJC} (if any).
+     *
+     * @param field
+     *            the field the expression belongs to
+     * @param $type
+     *            the type to analyse
+     * @param $expression
+     *            the actual expression
+     * @return the clone expression for the actual expression if {@link #DEFENSIVE_COPIES} is activated and such a clone expression exists; the actual expression otherwise
+     * @see #DEFENSIVE_COPIES
+     * @see de.informaticum.xjc.util.CodeModelAnalysis#cloneExpressionFor(JType, JExpression, Optional)
+     */
+    protected static final JExpression effectiveExpressionForNonNull(final FieldOutline field, final JType $type, final JExpression $expression) {
+        return DEFENSIVE_COPIES.isActivated() ? cloneExpressionFor($type, $expression, eagerCollectionClassOf(field)).orElse($expression) : $expression;
+    }
+
+    /**
      * Creates all property initialisations within the given {@linkplain JMethod setter method/constructor}, and also appends the according Javadoc messages. In detail, all
      * properties are initialised with their according {@linkplain #defaultExpressionFor(FieldOutline) default expression} or, if no such default expression exists, with
      * {@link de.informaticum.xjc.util.CodeModelAnalysis#$null null}.
@@ -240,7 +258,7 @@ extends AdoptAnnotationsPlugin {
     protected static final void accordingAssignmentAndJavadoc(final Entry<? extends FieldOutline, ? extends JFieldVar> property, final JMethod $setter,
                                                               final JExpression $expression) {
         final var $default = defaultExpressionFor(property.getKey());
-        final var $nonNull = effectiveExpressionForNonNull(property.getValue().type(), $expression);
+        final var $nonNull = effectiveExpressionForNonNull(property.getKey(), property.getValue().type(), $expression);
         accordingAssignmentAndJavadoc(property, $setter, $expression, $default, $nonNull);
     }
 

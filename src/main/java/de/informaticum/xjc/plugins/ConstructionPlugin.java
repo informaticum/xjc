@@ -98,7 +98,6 @@ import static de.informaticum.xjc.util.CodeModelAnalysis.$null;
 import static de.informaticum.xjc.util.CodeModelAnalysis.$super;
 import static de.informaticum.xjc.util.CodeModelAnalysis.$this;
 import static de.informaticum.xjc.util.CodeModelAnalysis.cloneExpressionFor;
-import static de.informaticum.xjc.util.CodeModelAnalysis.copyFactoryFor;
 import static de.informaticum.xjc.util.CodeModelAnalysis.enclosingClass;
 import static de.informaticum.xjc.util.CodeModelAnalysis.getConstructor;
 import static de.informaticum.xjc.util.CodeModelAnalysis.getMethod;
@@ -110,6 +109,8 @@ import static de.informaticum.xjc.util.CodeRetrofit.relayParamDoc;
 import static de.informaticum.xjc.util.CodeRetrofit.relayThrows;
 import static de.informaticum.xjc.util.Lenience.LENIENT;
 import static de.informaticum.xjc.util.Lenience.LENIENT_BREAKPOINT_MESSAGE;
+import static de.informaticum.xjc.util.OutlineAnalysis.eagerCollectionClassOf;
+import static de.informaticum.xjc.util.OutlineAnalysis.emptyModifiableCollectionFor;
 import static de.informaticum.xjc.util.OutlineAnalysis.filter;
 import static de.informaticum.xjc.util.OutlineAnalysis.fullNameOf;
 import static de.informaticum.xjc.util.OutlineAnalysis.generatedPropertiesOf;
@@ -382,7 +383,7 @@ extends AssignmentPlugin {
             $constructor.body().directStatement("// below fields are assigned with their according blueprint value");
             for (final var property : fields) {
                 final var $field = property.getValue();
-                final var $nonNull = effectiveExpressionForNonNull($field.type(), $blueprint.ref($field));
+                final var $nonNull = effectiveExpressionForNonNull(property.getKey(), $field.type(), $blueprint.ref($field));
                 accordingAssignment(property, $constructor, $blueprint.ref($field), WITHOUT_DEFAULT_VALUE, $nonNull);
             }
         }
@@ -455,8 +456,9 @@ extends AssignmentPlugin {
             $body = $clone.body();
         }
         final var $replica = $body.decl(FINAL, $ImplClass, "replica", cast($ImplClass, $super.invoke(clone)));
-        for (final var $field : generatedPropertiesOf(clazz).values()) {
-            final var $cloneExpression = cloneExpressionFor($field.type(), $this.ref($field));
+        for (final var property : generatedPropertiesOf(clazz).entrySet()) {
+            final var $field = property.getValue();
+            final var $cloneExpression = cloneExpressionFor($field.type(), $this.ref($field), eagerCollectionClassOf(property.getKey()));
             if ($cloneExpression.isEmpty()) {
                 $body.assign($replica.ref($field), $this.ref($field));
             } else {
@@ -572,7 +574,7 @@ extends AssignmentPlugin {
             // (A.1++) Generate field into embedded Builder (must be 'protected' to be accessible by sub-builders) [XyzClass.Builder]
             $Builder.field(PROTECTED, $field.type(), $field.name(), defaultExpressionFor(field).orElse($null));
             // (A.3++) Declare blueprint constructor's field assignment (no defaults, collections must be modifiable) [XyzClass.Builder#Builder(XyzClass)]
-            accordingAssignment(property, $builderBlueprintConstructor, $blueprintParam.ref($field), WITHOUT_DEFAULT_VALUE, cloneExpressionFor(property.getValue().type(), $blueprintParam.ref($field)).orElse($blueprintParam.ref($field)));
+            accordingAssignment(property, $builderBlueprintConstructor, $blueprintParam.ref($field), WITHOUT_DEFAULT_VALUE, cloneExpressionFor(property.getValue().type(), $blueprintParam.ref($field), eagerCollectionClassOf(field)).orElse($blueprintParam.ref($field)));
 {
             // (C.1) Generate Builder's "wither"-method for declared property [XyzClass.Builder#withAbc(AbcType)]
             final var $wither = $Builder.method(modifiers & ~ABSTRACT, $Builder, guessWitherName(field));
@@ -581,7 +583,7 @@ extends AssignmentPlugin {
             javadocSection($wither.javadoc().addReturn()).append(BUILDER_WITHER_RETURN.text());
             final var $witherParam = $wither.param(FINAL, parameterTypeOf($field), $field.name());
             // assignment without defaults, collections must be modifiable
-            accordingAssignmentAndJavadoc(property, $wither, $witherParam, WITHOUT_DEFAULT_VALUE, cloneExpressionFor(property.getValue().type(), $witherParam).orElse($witherParam));
+            accordingAssignmentAndJavadoc(property, $wither, $witherParam, WITHOUT_DEFAULT_VALUE, cloneExpressionFor(property.getValue().type(), $witherParam, eagerCollectionClassOf(field)).orElse($witherParam));
             $wither.body()._return($this);
 }
             if (GENERATE_ADDITIONAL_WITHER.isActivated() && field.getPropertyInfo().isCollection() && !isIndexed(field)) {
@@ -594,7 +596,7 @@ extends AssignmentPlugin {
                 // TODO: Any parameter check? Null-check? Maximum number of elements? Even throw IllegalArgumentException?
                 final var $adderParam = $adder.param(FINAL, typeParameterOf($field.type().boxify()), $field.name());
                 javadocSection($adder.javadoc().addParam($adderParam)).append(BUILDER_ADDER_ARGUMENT.format(javadocNameOf(field.parent().getImplClass()), javadocNameOf($field)));
-                $adder.body()._if($this.ref($field).eq($null))._then().assign($this.ref($field), copyFactoryFor($field.type()));
+                $adder.body()._if($this.ref($field).eq($null))._then().assign($this.ref($field), emptyModifiableCollectionFor(field));
                 $adder.body().add($this.ref($field).invoke("add").arg($adderParam));
                 $adder.body()._return($this);
 }

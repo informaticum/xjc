@@ -185,6 +185,19 @@ public enum OutlineAnalysis {
     }
 
     /**
+     * Returns the code to create a modifiable empty collection instance for the given collection field, i.e., an instance of the
+     * {@linkplain #eagerCollectionClassOf(FieldOutline) collection class configured for XJC} (e.g., {@code new Vector<>()}) if any, or an instance of the
+     * {@linkplain CodeModelAnalysis#emptyModifiableInstanceOf(JType) default collection class} (e.g., {@code new ArrayList<>()}) otherwise.
+     *
+     * @param field
+     *            the collection field to analyse
+     * @return the code to create a modifiable empty collection instance for the given field
+     */
+    public static final JExpression emptyModifiableCollectionFor(final FieldOutline field) {
+        return eagerCollectionClassOf(field).<JExpression>map($coreList -> _new($coreList.narrow(new JClass[0]))).orElseGet(() -> emptyModifiableInstanceOf(field.getRawType()));
+    }
+
+    /**
      * Returns {@code true} iff this field is an indexed property, i.e., a collection property that XJC maps onto an array (global binding customisation
      * {@code collectionType="indexed"}) instead of a {@link java.util.List}. XJC generates its own indexed getter and setter methods for such properties, which already copy the
      * array and never return {@code null}.
@@ -295,7 +308,7 @@ public enum OutlineAnalysis {
                 return Optional.of(emptyImmutableInstanceOf($raw));
             } else {
                 // respect the collection class configured for XJC (e.g., java.util.Vector), if any
-                return Optional.of(eagerCollectionClassOf(field).<JExpression>map($coreList -> _new($coreList.narrow(new JClass[0]))).orElseGet(() -> emptyModifiableInstanceOf($raw)));
+                return Optional.of(emptyModifiableCollectionFor(field));
             }
         } else {
             return Optional.empty();
