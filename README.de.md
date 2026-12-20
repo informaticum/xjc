@@ -13,6 +13,72 @@ Unabhängig von der Reihenfolge der `xjc`-Argumente laufen die Plugins immer in 
 Jedes Plugin muss über sein eigenes `xjc`-Argument aktiviert werden (z. B. `-informaticum-xjc-properties`), und mit Ausnahme des Trace-Plugins erzeugt oder ändert es nur dann Code, wenn zusätzlich mindestens eine seiner eigenen Optionen angegeben ist (z. B. `-properties-final-fields`); die `-general-*`-Optionen bestimmen nur, wie der Code erzeugt wird, nicht aber, ob.
 Ein Plugin, das ohne eine seiner eigenen Optionen aktiviert wird, wird als Warnung gemeldet.
 Eine Option hingegen, die ohne Aktivierung ihres Plugins angegeben wird, ist eine Fehlbedienung: Sie bleibt völlig wirkungslos und wird nicht gemeldet.
+Welche Optionen sich gut kombinieren lassen, welche zusammen dringend empfohlen werden und von welchen abzuraten ist, zeigt der folgende Abschnitt.
+
+## Empfehlungen: Kombinationen der Plugin-Optionen
+
+Diese Matrix zeigt für jede Option der informaticum-XJC-Plugins (Zeile), wie sie sich mit jeder anderen Option (Spalte) kombinieren lässt: ob die Kombination möglich ist, ob die Spalten-Option dringend empfohlen wird, sobald die Zeilen-Option gesetzt ist, oder ob von der Kombination abzuraten ist.
+
+Jede Option wirkt nur, wenn ihr Plugin aktiviert ist (z. B. `-informaticum-xjc-properties`); die `-general-*`-Optionen wirken mit dem Properties- oder dem Construction-Plugin. Ein Plugin, das ohne eine seiner eigenen Optionen aktiviert ist, wird als Warnung gemeldet. Die Empfehlungen folgen den Beschreibungen der Optionen.
+
+### Legende
+
+| | |
+|---|---|
+| ✅ | möglich (unabhängig voneinander) |
+| ⚡ | automatisch aktiviert: die Zeilen-Option aktiviert die Spalten-Option |
+| ⭐ | dringend empfohlen: die Spalten-Option dazunehmen, sobald die Zeilen-Option gesetzt ist (Fußnoten nennen Bedingungen) |
+| ✨ | dringend empfohlen als Alternative zur ⭐-Option derselben Zeile: sie aktiviert diese Option bzw. erfüllt denselben Zweck |
+| 🗑️ | wirkungslos: die entfernende Option (`-properties-remove-setters`, `-construction-remove-default-factories`) deaktiviert die andere automatisch, gleich ob sie in der Zeile oder in der Spalte steht |
+| ⚠️ | möglich, aber überraschend (siehe Gründe) |
+| ⛔ | abzuraten: der generierte Code kompiliert nicht |
+| ➖ | dieselbe Option |
+
+### Matrix
+
+Jede Zeile liest sich als: „Ist die Zeilen-Option gesetzt, dann ist die Spalten-Option …“.
+
+| | | `RQ` | `BE` | `BH` | `BT` | `CD` | `CH` | `CV` | `CB` | `CC` | `CL` | `CU` | `CF` | `CA` | `CX` | `CR` | `PP` | `PF` | `PG` | `PO` | `PD` | `PI` | `PC` | `PT` | `PR` | `GI` | `GU` | `GD` | `GP` |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| `-reuse-qnames` | `RQ` | ➖ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| `-boilerplate-equals` | `BE` | ✅ | ➖ | ⚡ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| `-boilerplate-hashCode` | `BH` | ✅ | ⚡ | ➖ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| `-boilerplate-toString` | `BT` | ✅ | ✅ | ✅ | ➖ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| `-construction-default-constructor` | `CD` | ✅ | ✅ | ✅ | ✅ | ➖ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| `-construction-hide-default-constructor` | `CH` | ✅ | ✅ | ✅ | ✅ | ⚡ | ➖ | ⭐ | ✨ | ✅ | ✅ | ✨ | ✨ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| `-construction-values-constructor` | `CV` | ✅ | ✅ | ✅ | ✅ | ⚡ | ✅ | ➖ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| `-construction-basic-constructor` | `CB` | ✅ | ✅ | ✅ | ✅ | ⚡ | ✅ | ✅ | ➖ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| `-construction-copy-constructor` | `CC` | ✅ | ✅ | ✅ | ✅ | ⚡ | ✅ | ✅ | ✅ | ➖ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| `-construction-clone` | `CL` | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ➖ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ⛔ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| `-construction-builder` | `CU` | ✅ | ✅ | ✅ | ✅ | ⚡ | ✅ | ⚡ | ✅ | ✅ | ✅ | ➖ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| `-construction-factory-withers` | `CF` | ✅ | ✅ | ✅ | ✅ | ⚡ | ✅ | ⚡ | ✅ | ✅ | ✅ | ⚡ | ➖ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| `-construction-additional-withers` | `CA` | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ⭐ | ✨ | ➖ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| `-construction-hide-default-factories` | `CX` | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ➖ | 🗑️ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| `-construction-remove-default-factories` | `CR` | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | 🗑️ | ➖ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| `-properties-private-fields` | `PP` | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ➖ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| `-properties-final-fields` | `PF` | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ⛔ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ➖ | ⚡ | ✅ | ✅ | ✅ | ⛔ | ⛔ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| `-properties-adopt-getters` | `PG` | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ➖ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| `-properties-optional-getters` | `PO` | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ⚡ | ➖ | ✅ | ✅ | ✅ | ✅ | ✅ | ⚠️ | ✅ | ✅ | ✅ |
+| `-properties-optional-ordefault` | `PD` | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ⭐ | ➖ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| `-properties-final-getters` | `PI` | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ➖ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| `-properties-collection-setters` | `PC` | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ⛔ | ✅ | ✅ | ✅ | ✅ | ➖ | ✅ | 🗑️ | ✅ | ✅ | ✅ | ✅ |
+| `-properties-final-setters` | `PT` | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ⛔ | ✅ | ✅ | ✅ | ✅ | ✅ | ➖ | 🗑️ | ✅ | ✅ | ✅ | ✅ |
+| `-properties-remove-setters` | `PR` | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | 🗑️ | 🗑️ | ➖ | ✅ | ✅ | ✅ | ✅ |
+| `-general-initialise-collections` | `GI` | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ⚠️ | ✅ | ✅ | ✅ | ✅ | ✅ | ➖ | ✅ | ✅ | ✅ |
+| `-general-unmodifiable-collections` | `GU` | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ➖ | ⚡ | ✅ |
+| `-general-defensive-copies` | `GD` | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ➖ | ✅ |
+| `-general-pecs-parameters` | `GP` | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ⚡ | ➖ |
+
+### Gründe
+
+- **`-properties-final-fields` ⛔ `-properties-collection-setters`, `-properties-final-setters`, `-construction-clone`**: Diese Setter bzw. `#clone()` weisen den finalen Feldern zu, der generierte Code kompiliert deshalb nicht.
+- **`-properties-remove-setters` 🗑️ `-properties-collection-setters`, `-properties-final-setters`**: Entfernte Setter lassen sich weder erzeugen noch `final` machen; die entfernende Option hat Vorrang.
+- **`-construction-remove-default-factories` 🗑️ `-construction-hide-default-factories`**: Entfernte Factory-Methoden lassen sich nicht verbergen; die entfernende Option hat Vorrang.
+- **`-properties-optional-getters` ⚠️ `-general-initialise-collections`**: Mit initialisierten Collections liefern die Collection-Getter den Collection-Typ statt `Optional`, da eine solche Collection nie `null` ist.
+- **`-properties-optional-ordefault` ⭐ `-properties-optional-getters`**: Ohne Optional-Getter gibt es nichts, woraus `#getXxxOrDefault(T)` bzw. `#getXxxOrEmpty()` entstehen könnten; die Option bleibt wirkungslos.
+- **`-construction-additional-withers` ⭐ `-construction-builder`**: Ohne Builder (bzw. Factory-Wither) gibt es nichts, wozu Wither ergänzt werden könnten; die Option bleibt wirkungslos.
+- **`-construction-hide-default-constructor` ⭐ `-construction-values-constructor`**: Der Default-Konstruktor wird nur verborgen, wenn es eine andere Möglichkeit gibt, die Klasse zu instanziieren.
+- **⚡ automatische Aktivierungen**: `-boilerplate-equals` ↔ `-boilerplate-hashCode`; `-construction-factory-withers` → `-construction-builder` → `-construction-values-constructor` → `-construction-default-constructor`; `-construction-hide-default-constructor`, `-construction-basic-constructor`, `-construction-copy-constructor` → `-construction-default-constructor`; `-properties-final-fields`, `-properties-optional-getters` → `-properties-adopt-getters`; `-general-unmodifiable-collections`, `-general-pecs-parameters` → `-general-defensive-copies`.
 
 ## Beispielschema
 
