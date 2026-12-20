@@ -1,6 +1,6 @@
 # Snapshot of case: properties-all-but-remove-setters
 # Schemas: /xsd/fields.xsd /xsd/collections.xsd /xsd/inheritance.xsd /xsd/nested.xsd /xsd/elements.xsd /xsd/primitives.xsd
-# XJC arguments: -informaticum-xjc-properties -properties-private-fields -properties-final-fields -properties-straight-getters -properties-optional-getters -properties-optional-ordefault -properties-final-getters -properties-collection-setters -properties-final-setters -general-initialise-collections -general-unmodifiable-collections -general-defensive-copies -general-pecs-parameters
+# XJC arguments: -informaticum-xjc-properties -properties-private-fields -properties-final-fields -properties-adopt-getters -properties-optional-getters -properties-optional-ordefault -properties-final-getters -properties-collection-setters -properties-final-setters -general-initialise-collections -general-unmodifiable-collections -general-defensive-copies -general-pecs-parameters
 # Successful: true
 === FILE catalogue/collections/Collections.java ===
 

@@ -1,6 +1,6 @@
-# Snapshot of case: globalbindings-properties-straight-getters
+# Snapshot of case: globalbindings-properties-adopt-getters
 # Schemas: /xsd/fields.xsd /xsd/collections.xsd /xsd/inheritance.xsd /xsd/nested.xsd /xsd/elements.xsd /xsd/primitives.xsd /xsd/globalbindings.xsd
-# XJC arguments: -informaticum-xjc-properties -properties-straight-getters
+# XJC arguments: -informaticum-xjc-properties -properties-adopt-getters
 # Successful: true
 === FILE catalogue/collections/Collections.java ===
 

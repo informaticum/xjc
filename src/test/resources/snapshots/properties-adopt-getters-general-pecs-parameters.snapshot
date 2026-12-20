@@ -1,12 +1,13 @@
-# Snapshot of case: properties-straight-getters-general-unmodifiable-collections
+# Snapshot of case: properties-adopt-getters-general-pecs-parameters
 # Schemas: /xsd/fields.xsd /xsd/collections.xsd /xsd/inheritance.xsd /xsd/nested.xsd /xsd/elements.xsd /xsd/primitives.xsd
-# XJC arguments: -informaticum-xjc-properties -properties-straight-getters -general-unmodifiable-collections
+# XJC arguments: -informaticum-xjc-properties -properties-adopt-getters -general-pecs-parameters
 # Successful: true
 === FILE catalogue/collections/Collections.java ===
 
 package catalogue.collections;
 
 import java.io.Serializable;
+import java.util.ArrayList;
 import java.util.List;
 import javax.xml.bind.annotation.XmlAccessType;
 import javax.xml.bind.annotation.XmlAccessorType;
@@ -64,12 +65,12 @@ public class Collections {
     protected List<Serializable> textOrNumber;
 
     /**
-     * <p>This method returns an unmodifiable view of the current value of the field {@link catalogue.collections.Collections#optionalStrings optionalStrings}; plus notably:</p><ul>
+     * <p>This method returns the current value of the field {@link catalogue.collections.Collections#optionalStrings optionalStrings}; plus notably:</p><ul>
      * <li>this field represents an optional value</li>
      * <li>this method neither checks for {@code null} value nor returns an alternative value</li>
      * <li>hence, your application code either must handle {@code null} values appropriately or must ensure valid (i.e., non-{@code null}) instances at all times (even if unmarshalled from unknown, untrustworthy XML sources)</li>
-     * <li>if the current value is not {@code null}, an unmodifiable view of that value will be returned</li>
-     * <li>in particular, the unmodifiable view cannot be utilised to add/remove items</li>
+     * <li>if the current value is not {@code null}, a defensive copy of that value will be returned</li>
+     * <li>in particular, the defensive copy cannot be utilised to add/remove items</li>
      * </ul>
      * 
      * @implNote The implementation of this method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process.<br/>For your information, the description of the former implementation was:<blockquote><del>Gets the value of the optionalStrings property.
@@ -93,19 +94,19 @@ public class Collections {
      * </del></blockquote>
      * 
      * @return
-     *     an unmodifiable view of the value of collection field {@link catalogue.collections.Collections#optionalStrings optionalStrings}
+     *     the value of collection field {@link catalogue.collections.Collections#optionalStrings optionalStrings}
      */
     public List<String> getOptionalStrings() {
-        return ((this.optionalStrings == null)?null:java.util.Collections.unmodifiableList(this.optionalStrings));
+        return ((this.optionalStrings == null)?null:new ArrayList<>(this.optionalStrings));
     }
 
     /**
-     * <p>This method returns an unmodifiable view of the current value of the field {@link catalogue.collections.Collections#requiredStrings requiredStrings}; plus notably:</p><ul>
+     * <p>This method returns the current value of the field {@link catalogue.collections.Collections#requiredStrings requiredStrings}; plus notably:</p><ul>
      * <li>this field represents a required value</li>
      * <li>this method neither checks for {@code null} value nor returns an alternative value</li>
      * <li>hence, your application code either must handle {@code null} values appropriately or must ensure valid (i.e., non-{@code null}) instances at all times (even if unmarshalled from unknown, untrustworthy XML sources)</li>
-     * <li>if the current value is not {@code null}, an unmodifiable view of that value will be returned</li>
-     * <li>in particular, the unmodifiable view cannot be utilised to add/remove items</li>
+     * <li>if the current value is not {@code null}, a defensive copy of that value will be returned</li>
+     * <li>in particular, the defensive copy cannot be utilised to add/remove items</li>
      * </ul>
      * 
      * @implNote The implementation of this method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process.<br/>For your information, the description of the former implementation was:<blockquote><del>Gets the value of the requiredStrings property.
@@ -129,19 +130,19 @@ public class Collections {
      * </del></blockquote>
      * 
      * @return
-     *     an unmodifiable view of the value of collection field {@link catalogue.collections.Collections#requiredStrings requiredStrings}
+     *     the value of collection field {@link catalogue.collections.Collections#requiredStrings requiredStrings}
      */
     public List<String> getRequiredStrings() {
-        return ((this.requiredStrings == null)?null:java.util.Collections.unmodifiableList(this.requiredStrings));
+        return ((this.requiredStrings == null)?null:new ArrayList<>(this.requiredStrings));
     }
 
     /**
-     * <p>This method returns an unmodifiable view of the current value of the field {@link catalogue.collections.Collections#boundedInts boundedInts}; plus notably:</p><ul>
+     * <p>This method returns the current value of the field {@link catalogue.collections.Collections#boundedInts boundedInts}; plus notably:</p><ul>
      * <li>this field represents a required value</li>
      * <li>this method neither checks for {@code null} value nor returns an alternative value</li>
      * <li>hence, your application code either must handle {@code null} values appropriately or must ensure valid (i.e., non-{@code null}) instances at all times (even if unmarshalled from unknown, untrustworthy XML sources)</li>
-     * <li>if the current value is not {@code null}, an unmodifiable view of that value will be returned</li>
-     * <li>in particular, the unmodifiable view cannot be utilised to add/remove items</li>
+     * <li>if the current value is not {@code null}, a defensive copy of that value will be returned</li>
+     * <li>in particular, the defensive copy cannot be utilised to add/remove items</li>
      * </ul>
      * 
      * @implNote The implementation of this method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process.<br/>For your information, the description of the former implementation was:<blockquote><del>Gets the value of the boundedInts property.
@@ -165,19 +166,19 @@ public class Collections {
      * </del></blockquote>
      * 
      * @return
-     *     an unmodifiable view of the value of collection field {@link catalogue.collections.Collections#boundedInts boundedInts}
+     *     the value of collection field {@link catalogue.collections.Collections#boundedInts boundedInts}
      */
     public List<Integer> getBoundedInts() {
-        return ((this.boundedInts == null)?null:java.util.Collections.unmodifiableList(this.boundedInts));
+        return ((this.boundedInts == null)?null:new ArrayList<>(this.boundedInts));
     }
 
     /**
-     * <p>This method returns an unmodifiable view of the current value of the field {@link catalogue.collections.Collections#items items}; plus notably:</p><ul>
+     * <p>This method returns the current value of the field {@link catalogue.collections.Collections#items items}; plus notably:</p><ul>
      * <li>this field represents an optional value</li>
      * <li>this method neither checks for {@code null} value nor returns an alternative value</li>
      * <li>hence, your application code either must handle {@code null} values appropriately or must ensure valid (i.e., non-{@code null}) instances at all times (even if unmarshalled from unknown, untrustworthy XML sources)</li>
-     * <li>if the current value is not {@code null}, an unmodifiable view of that value will be returned</li>
-     * <li>in particular, the unmodifiable view cannot be utilised to add/remove items</li>
+     * <li>if the current value is not {@code null}, a defensive copy of that value will be returned</li>
+     * <li>in particular, the defensive copy cannot be utilised to add/remove items</li>
      * </ul>
      * 
      * @implNote The implementation of this method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process.<br/>For your information, the description of the former implementation was:<blockquote><del>Gets the value of the items property.
@@ -201,19 +202,19 @@ public class Collections {
      * </del></blockquote>
      * 
      * @return
-     *     an unmodifiable view of the value of collection field {@link catalogue.collections.Collections#items items}
+     *     the value of collection field {@link catalogue.collections.Collections#items items}
      */
     public List<Item> getItems() {
-        return ((this.items == null)?null:java.util.Collections.unmodifiableList(this.items));
+        return ((this.items == null)?null:new ArrayList<>(this.items));
     }
 
     /**
-     * <p>This method returns an unmodifiable view of the current value of the field {@link catalogue.collections.Collections#textOrNumber textOrNumber}; plus notably:</p><ul>
+     * <p>This method returns the current value of the field {@link catalogue.collections.Collections#textOrNumber textOrNumber}; plus notably:</p><ul>
      * <li>this field represents an optional value</li>
      * <li>this method neither checks for {@code null} value nor returns an alternative value</li>
      * <li>hence, your application code either must handle {@code null} values appropriately or must ensure valid (i.e., non-{@code null}) instances at all times (even if unmarshalled from unknown, untrustworthy XML sources)</li>
-     * <li>if the current value is not {@code null}, an unmodifiable view of that value will be returned</li>
-     * <li>in particular, the unmodifiable view cannot be utilised to add/remove items</li>
+     * <li>if the current value is not {@code null}, a defensive copy of that value will be returned</li>
+     * <li>in particular, the defensive copy cannot be utilised to add/remove items</li>
      * </ul>
      * 
      * @implNote The implementation of this method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process.<br/>For your information, the description of the former implementation was:<blockquote><del>Gets the value of the textOrNumber property.
@@ -238,10 +239,10 @@ public class Collections {
      * </del></blockquote>
      * 
      * @return
-     *     an unmodifiable view of the value of collection field {@link catalogue.collections.Collections#textOrNumber textOrNumber}
+     *     the value of collection field {@link catalogue.collections.Collections#textOrNumber textOrNumber}
      */
     public List<Serializable> getTextOrNumber() {
-        return ((this.textOrNumber == null)?null:java.util.Collections.unmodifiableList(this.textOrNumber));
+        return ((this.textOrNumber == null)?null:new ArrayList<>(this.textOrNumber));
     }
 
 }
@@ -390,7 +391,7 @@ public class ObjectFactory {
 
 package catalogue.collections;
 
-import java.util.Collections;
+import java.util.ArrayList;
 import java.util.List;
 import javax.xml.bind.annotation.XmlAccessType;
 import javax.xml.bind.annotation.XmlAccessorType;
@@ -425,12 +426,12 @@ public class SingleCollection {
     protected List<String> values;
 
     /**
-     * <p>This method returns an unmodifiable view of the current value of the field {@link catalogue.collections.SingleCollection#values values}; plus notably:</p><ul>
+     * <p>This method returns the current value of the field {@link catalogue.collections.SingleCollection#values values}; plus notably:</p><ul>
      * <li>this field represents an optional value</li>
      * <li>this method neither checks for {@code null} value nor returns an alternative value</li>
      * <li>hence, your application code either must handle {@code null} values appropriately or must ensure valid (i.e., non-{@code null}) instances at all times (even if unmarshalled from unknown, untrustworthy XML sources)</li>
-     * <li>if the current value is not {@code null}, an unmodifiable view of that value will be returned</li>
-     * <li>in particular, the unmodifiable view cannot be utilised to add/remove items</li>
+     * <li>if the current value is not {@code null}, a defensive copy of that value will be returned</li>
+     * <li>in particular, the defensive copy cannot be utilised to add/remove items</li>
      * </ul>
      * 
      * @implNote The implementation of this method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process.<br/>For your information, the description of the former implementation was:<blockquote><del>Gets the value of the values property.
@@ -454,10 +455,10 @@ public class SingleCollection {
      * </del></blockquote>
      * 
      * @return
-     *     an unmodifiable view of the value of collection field {@link catalogue.collections.SingleCollection#values values}
+     *     the value of collection field {@link catalogue.collections.SingleCollection#values values}
      */
     public List<String> getValues() {
-        return ((this.values == null)?null:Collections.unmodifiableList(this.values));
+        return ((this.values == null)?null:new ArrayList<>(this.values));
     }
 
 }
@@ -567,7 +568,7 @@ public class Address {
 
 package catalogue.elements;
 
-import java.util.Collections;
+import java.util.ArrayList;
 import java.util.List;
 import javax.xml.bind.JAXBElement;
 import javax.xml.bind.annotation.XmlAccessType;
@@ -706,12 +707,12 @@ public class Customer {
     }
 
     /**
-     * <p>This method returns an unmodifiable view of the current value of the field {@link catalogue.elements.Customer#comment comment}; plus notably:</p><ul>
+     * <p>This method returns the current value of the field {@link catalogue.elements.Customer#comment comment}; plus notably:</p><ul>
      * <li>this field represents an optional value</li>
      * <li>this method neither checks for {@code null} value nor returns an alternative value</li>
      * <li>hence, your application code either must handle {@code null} values appropriately or must ensure valid (i.e., non-{@code null}) instances at all times (even if unmarshalled from unknown, untrustworthy XML sources)</li>
-     * <li>if the current value is not {@code null}, an unmodifiable view of that value will be returned</li>
-     * <li>in particular, the unmodifiable view cannot be utilised to add/remove items</li>
+     * <li>if the current value is not {@code null}, a defensive copy of that value will be returned</li>
+     * <li>in particular, the defensive copy cannot be utilised to add/remove items</li>
      * </ul>
      * 
      * @implNote The implementation of this method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process.<br/>For your information, the description of the former implementation was:<blockquote><del>Gets the value of the comment property.
@@ -735,10 +736,10 @@ public class Customer {
      * </del></blockquote>
      * 
      * @return
-     *     an unmodifiable view of the value of collection field {@link catalogue.elements.Customer#comment comment}
+     *     the value of collection field {@link catalogue.elements.Customer#comment comment}
      */
     public List<String> getComment() {
-        return ((this.comment == null)?null:Collections.unmodifiableList(this.comment));
+        return ((this.comment == null)?null:new ArrayList<>(this.comment));
     }
 
     /**
@@ -1743,7 +1744,7 @@ public class FieldlessDerived
 
 package catalogue.inheritance;
 
-import java.util.Collections;
+import java.util.ArrayList;
 import java.util.List;
 import javax.xml.bind.annotation.XmlAccessType;
 import javax.xml.bind.annotation.XmlAccessorType;
@@ -1805,12 +1806,12 @@ public class Leaf
     }
 
     /**
-     * <p>This method returns an unmodifiable view of the current value of the field {@link catalogue.inheritance.Leaf#tags tags}; plus notably:</p><ul>
+     * <p>This method returns the current value of the field {@link catalogue.inheritance.Leaf#tags tags}; plus notably:</p><ul>
      * <li>this field represents an optional value</li>
      * <li>this method neither checks for {@code null} value nor returns an alternative value</li>
      * <li>hence, your application code either must handle {@code null} values appropriately or must ensure valid (i.e., non-{@code null}) instances at all times (even if unmarshalled from unknown, untrustworthy XML sources)</li>
-     * <li>if the current value is not {@code null}, an unmodifiable view of that value will be returned</li>
-     * <li>in particular, the unmodifiable view cannot be utilised to add/remove items</li>
+     * <li>if the current value is not {@code null}, a defensive copy of that value will be returned</li>
+     * <li>in particular, the defensive copy cannot be utilised to add/remove items</li>
      * </ul>
      * 
      * @implNote The implementation of this method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process.<br/>For your information, the description of the former implementation was:<blockquote><del>Gets the value of the tags property.
@@ -1834,10 +1835,10 @@ public class Leaf
      * </del></blockquote>
      * 
      * @return
-     *     an unmodifiable view of the value of collection field {@link catalogue.inheritance.Leaf#tags tags}
+     *     the value of collection field {@link catalogue.inheritance.Leaf#tags tags}
      */
     public List<String> getTags() {
-        return ((this.tags == null)?null:Collections.unmodifiableList(this.tags));
+        return ((this.tags == null)?null:new ArrayList<>(this.tags));
     }
 
 }
@@ -2098,7 +2099,7 @@ public class ObjectFactory {
 
 package catalogue.nested;
 
-import java.util.Collections;
+import java.util.ArrayList;
 import java.util.List;
 import javax.xml.bind.annotation.XmlAccessType;
 import javax.xml.bind.annotation.XmlAccessorType;
@@ -2241,12 +2242,12 @@ public class Outer {
     }
 
     /**
-     * <p>This method returns an unmodifiable view of the current value of the field {@link catalogue.nested.Outer#inners inners}; plus notably:</p><ul>
+     * <p>This method returns the current value of the field {@link catalogue.nested.Outer#inners inners}; plus notably:</p><ul>
      * <li>this field represents an optional value</li>
      * <li>this method neither checks for {@code null} value nor returns an alternative value</li>
      * <li>hence, your application code either must handle {@code null} values appropriately or must ensure valid (i.e., non-{@code null}) instances at all times (even if unmarshalled from unknown, untrustworthy XML sources)</li>
-     * <li>if the current value is not {@code null}, an unmodifiable view of that value will be returned</li>
-     * <li>in particular, the unmodifiable view cannot be utilised to add/remove items</li>
+     * <li>if the current value is not {@code null}, a defensive copy of that value will be returned</li>
+     * <li>in particular, the defensive copy cannot be utilised to add/remove items</li>
      * </ul>
      * 
      * @implNote The implementation of this method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process.<br/>For your information, the description of the former implementation was:<blockquote><del>Gets the value of the inners property.
@@ -2270,10 +2271,10 @@ public class Outer {
      * </del></blockquote>
      * 
      * @return
-     *     an unmodifiable view of the value of collection field {@link catalogue.nested.Outer#inners inners}
+     *     the value of collection field {@link catalogue.nested.Outer#inners inners}
      */
     public List<Outer.Inners> getInners() {
-        return ((this.inners == null)?null:Collections.unmodifiableList(this.inners));
+        return ((this.inners == null)?null:new ArrayList<>(this.inners));
     }
 
     /**
@@ -2516,7 +2517,7 @@ package catalogue.nested;
 
 package catalogue.primitives;
 
-import java.util.Collections;
+import java.util.ArrayList;
 import java.util.List;
 import javax.xml.bind.annotation.XmlAccessType;
 import javax.xml.bind.annotation.XmlAccessorType;
@@ -2657,12 +2658,12 @@ public class Binaries {
     }
 
     /**
-     * <p>This method returns an unmodifiable view of the current value of the field {@link catalogue.primitives.Binaries#base64S base64S}; plus notably:</p><ul>
+     * <p>This method returns the current value of the field {@link catalogue.primitives.Binaries#base64S base64S}; plus notably:</p><ul>
      * <li>this field represents an optional value</li>
      * <li>this method neither checks for {@code null} value nor returns an alternative value</li>
      * <li>hence, your application code either must handle {@code null} values appropriately or must ensure valid (i.e., non-{@code null}) instances at all times (even if unmarshalled from unknown, untrustworthy XML sources)</li>
-     * <li>if the current value is not {@code null}, an unmodifiable view of that value will be returned</li>
-     * <li>in particular, the unmodifiable view cannot be utilised to add/remove items</li>
+     * <li>if the current value is not {@code null}, a defensive copy of that value will be returned</li>
+     * <li>in particular, the defensive copy cannot be utilised to add/remove items</li>
      * </ul>
      * 
      * @implNote The implementation of this method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process.<br/>For your information, the description of the former implementation was:<blockquote><del>Gets the value of the base64S property.
@@ -2685,19 +2686,19 @@ public class Binaries {
      * byte[]</del></blockquote>
      * 
      * @return
-     *     an unmodifiable view of the value of collection field {@link catalogue.primitives.Binaries#base64S base64S}
+     *     the value of collection field {@link catalogue.primitives.Binaries#base64S base64S}
      */
     public List<byte[]> getBase64S() {
-        return ((this.base64S == null)?null:Collections.unmodifiableList(this.base64S));
+        return ((this.base64S == null)?null:new ArrayList<>(this.base64S));
     }
 
     /**
-     * <p>This method returns an unmodifiable view of the current value of the field {@link catalogue.primitives.Binaries#ints ints}; plus notably:</p><ul>
+     * <p>This method returns the current value of the field {@link catalogue.primitives.Binaries#ints ints}; plus notably:</p><ul>
      * <li>this field represents a required value</li>
      * <li>this method neither checks for {@code null} value nor returns an alternative value</li>
      * <li>hence, your application code either must handle {@code null} values appropriately or must ensure valid (i.e., non-{@code null}) instances at all times (even if unmarshalled from unknown, untrustworthy XML sources)</li>
-     * <li>if the current value is not {@code null}, an unmodifiable view of that value will be returned</li>
-     * <li>in particular, the unmodifiable view cannot be utilised to add/remove items</li>
+     * <li>if the current value is not {@code null}, a defensive copy of that value will be returned</li>
+     * <li>in particular, the defensive copy cannot be utilised to add/remove items</li>
      * </ul>
      * 
      * @implNote The implementation of this method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process.<br/>For your information, the description of the former implementation was:<blockquote><del>Gets the value of the ints property.
@@ -2721,10 +2722,10 @@ public class Binaries {
      * </del></blockquote>
      * 
      * @return
-     *     an unmodifiable view of the value of collection field {@link catalogue.primitives.Binaries#ints ints}
+     *     the value of collection field {@link catalogue.primitives.Binaries#ints ints}
      */
     public List<Integer> getInts() {
-        return ((this.ints == null)?null:Collections.unmodifiableList(this.ints));
+        return ((this.ints == null)?null:new ArrayList<>(this.ints));
     }
 
 }

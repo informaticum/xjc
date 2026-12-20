@@ -1,13 +1,12 @@
-# Snapshot of case: properties-straight-getters-general-defensive-copies
+# Snapshot of case: properties-adopt-getters
 # Schemas: /xsd/fields.xsd /xsd/collections.xsd /xsd/inheritance.xsd /xsd/nested.xsd /xsd/elements.xsd /xsd/primitives.xsd
-# XJC arguments: -informaticum-xjc-properties -properties-straight-getters -general-defensive-copies
+# XJC arguments: -informaticum-xjc-properties -properties-adopt-getters
 # Successful: true
 === FILE catalogue/collections/Collections.java ===
 
 package catalogue.collections;
 
 import java.io.Serializable;
-import java.util.ArrayList;
 import java.util.List;
 import javax.xml.bind.annotation.XmlAccessType;
 import javax.xml.bind.annotation.XmlAccessorType;
@@ -69,8 +68,8 @@ public class Collections {
      * <li>this field represents an optional value</li>
      * <li>this method neither checks for {@code null} value nor returns an alternative value</li>
      * <li>hence, your application code either must handle {@code null} values appropriately or must ensure valid (i.e., non-{@code null}) instances at all times (even if unmarshalled from unknown, untrustworthy XML sources)</li>
-     * <li>if the current value is not {@code null}, a defensive copy of that value will be returned</li>
-     * <li>in particular, the defensive copy cannot be utilised to add/remove items</li>
+     * <li>if the current value is not {@code null}, a live reference of that value will be returned</li>
+     * <li>hence, any modification to the live reference will affect {@code this} instance and may cause unexpected/nondeterministic behaviour</li>
      * </ul>
      * 
      * @implNote The implementation of this method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process.<br/>For your information, the description of the former implementation was:<blockquote><del>Gets the value of the optionalStrings property.
@@ -97,7 +96,7 @@ public class Collections {
      *     the value of collection field {@link catalogue.collections.Collections#optionalStrings optionalStrings}
      */
     public List<String> getOptionalStrings() {
-        return ((this.optionalStrings == null)?null:new ArrayList<>(this.optionalStrings));
+        return this.optionalStrings;
     }
 
     /**
@@ -105,8 +104,8 @@ public class Collections {
      * <li>this field represents a required value</li>
      * <li>this method neither checks for {@code null} value nor returns an alternative value</li>
      * <li>hence, your application code either must handle {@code null} values appropriately or must ensure valid (i.e., non-{@code null}) instances at all times (even if unmarshalled from unknown, untrustworthy XML sources)</li>
-     * <li>if the current value is not {@code null}, a defensive copy of that value will be returned</li>
-     * <li>in particular, the defensive copy cannot be utilised to add/remove items</li>
+     * <li>if the current value is not {@code null}, a live reference of that value will be returned</li>
+     * <li>hence, any modification to the live reference will affect {@code this} instance and may cause unexpected/nondeterministic behaviour</li>
      * </ul>
      * 
      * @implNote The implementation of this method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process.<br/>For your information, the description of the former implementation was:<blockquote><del>Gets the value of the requiredStrings property.
@@ -133,7 +132,7 @@ public class Collections {
      *     the value of collection field {@link catalogue.collections.Collections#requiredStrings requiredStrings}
      */
     public List<String> getRequiredStrings() {
-        return ((this.requiredStrings == null)?null:new ArrayList<>(this.requiredStrings));
+        return this.requiredStrings;
     }
 
     /**
@@ -141,8 +140,8 @@ public class Collections {
      * <li>this field represents a required value</li>
      * <li>this method neither checks for {@code null} value nor returns an alternative value</li>
      * <li>hence, your application code either must handle {@code null} values appropriately or must ensure valid (i.e., non-{@code null}) instances at all times (even if unmarshalled from unknown, untrustworthy XML sources)</li>
-     * <li>if the current value is not {@code null}, a defensive copy of that value will be returned</li>
-     * <li>in particular, the defensive copy cannot be utilised to add/remove items</li>
+     * <li>if the current value is not {@code null}, a live reference of that value will be returned</li>
+     * <li>hence, any modification to the live reference will affect {@code this} instance and may cause unexpected/nondeterministic behaviour</li>
      * </ul>
      * 
      * @implNote The implementation of this method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process.<br/>For your information, the description of the former implementation was:<blockquote><del>Gets the value of the boundedInts property.
@@ -169,7 +168,7 @@ public class Collections {
      *     the value of collection field {@link catalogue.collections.Collections#boundedInts boundedInts}
      */
     public List<Integer> getBoundedInts() {
-        return ((this.boundedInts == null)?null:new ArrayList<>(this.boundedInts));
+        return this.boundedInts;
     }
 
     /**
@@ -177,8 +176,8 @@ public class Collections {
      * <li>this field represents an optional value</li>
      * <li>this method neither checks for {@code null} value nor returns an alternative value</li>
      * <li>hence, your application code either must handle {@code null} values appropriately or must ensure valid (i.e., non-{@code null}) instances at all times (even if unmarshalled from unknown, untrustworthy XML sources)</li>
-     * <li>if the current value is not {@code null}, a defensive copy of that value will be returned</li>
-     * <li>in particular, the defensive copy cannot be utilised to add/remove items</li>
+     * <li>if the current value is not {@code null}, a live reference of that value will be returned</li>
+     * <li>hence, any modification to the live reference will affect {@code this} instance and may cause unexpected/nondeterministic behaviour</li>
      * </ul>
      * 
      * @implNote The implementation of this method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process.<br/>For your information, the description of the former implementation was:<blockquote><del>Gets the value of the items property.
@@ -205,7 +204,7 @@ public class Collections {
      *     the value of collection field {@link catalogue.collections.Collections#items items}
      */
     public List<Item> getItems() {
-        return ((this.items == null)?null:new ArrayList<>(this.items));
+        return this.items;
     }
 
     /**
@@ -213,8 +212,8 @@ public class Collections {
      * <li>this field represents an optional value</li>
      * <li>this method neither checks for {@code null} value nor returns an alternative value</li>
      * <li>hence, your application code either must handle {@code null} values appropriately or must ensure valid (i.e., non-{@code null}) instances at all times (even if unmarshalled from unknown, untrustworthy XML sources)</li>
-     * <li>if the current value is not {@code null}, a defensive copy of that value will be returned</li>
-     * <li>in particular, the defensive copy cannot be utilised to add/remove items</li>
+     * <li>if the current value is not {@code null}, a live reference of that value will be returned</li>
+     * <li>hence, any modification to the live reference will affect {@code this} instance and may cause unexpected/nondeterministic behaviour</li>
      * </ul>
      * 
      * @implNote The implementation of this method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process.<br/>For your information, the description of the former implementation was:<blockquote><del>Gets the value of the textOrNumber property.
@@ -242,7 +241,7 @@ public class Collections {
      *     the value of collection field {@link catalogue.collections.Collections#textOrNumber textOrNumber}
      */
     public List<Serializable> getTextOrNumber() {
-        return ((this.textOrNumber == null)?null:new ArrayList<>(this.textOrNumber));
+        return this.textOrNumber;
     }
 
 }
@@ -391,7 +390,6 @@ public class ObjectFactory {
 
 package catalogue.collections;
 
-import java.util.ArrayList;
 import java.util.List;
 import javax.xml.bind.annotation.XmlAccessType;
 import javax.xml.bind.annotation.XmlAccessorType;
@@ -430,8 +428,8 @@ public class SingleCollection {
      * <li>this field represents an optional value</li>
      * <li>this method neither checks for {@code null} value nor returns an alternative value</li>
      * <li>hence, your application code either must handle {@code null} values appropriately or must ensure valid (i.e., non-{@code null}) instances at all times (even if unmarshalled from unknown, untrustworthy XML sources)</li>
-     * <li>if the current value is not {@code null}, a defensive copy of that value will be returned</li>
-     * <li>in particular, the defensive copy cannot be utilised to add/remove items</li>
+     * <li>if the current value is not {@code null}, a live reference of that value will be returned</li>
+     * <li>hence, any modification to the live reference will affect {@code this} instance and may cause unexpected/nondeterministic behaviour</li>
      * </ul>
      * 
      * @implNote The implementation of this method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process.<br/>For your information, the description of the former implementation was:<blockquote><del>Gets the value of the values property.
@@ -458,7 +456,7 @@ public class SingleCollection {
      *     the value of collection field {@link catalogue.collections.SingleCollection#values values}
      */
     public List<String> getValues() {
-        return ((this.values == null)?null:new ArrayList<>(this.values));
+        return this.values;
     }
 
 }
@@ -568,7 +566,6 @@ public class Address {
 
 package catalogue.elements;
 
-import java.util.ArrayList;
 import java.util.List;
 import javax.xml.bind.JAXBElement;
 import javax.xml.bind.annotation.XmlAccessType;
@@ -711,8 +708,8 @@ public class Customer {
      * <li>this field represents an optional value</li>
      * <li>this method neither checks for {@code null} value nor returns an alternative value</li>
      * <li>hence, your application code either must handle {@code null} values appropriately or must ensure valid (i.e., non-{@code null}) instances at all times (even if unmarshalled from unknown, untrustworthy XML sources)</li>
-     * <li>if the current value is not {@code null}, a defensive copy of that value will be returned</li>
-     * <li>in particular, the defensive copy cannot be utilised to add/remove items</li>
+     * <li>if the current value is not {@code null}, a live reference of that value will be returned</li>
+     * <li>hence, any modification to the live reference will affect {@code this} instance and may cause unexpected/nondeterministic behaviour</li>
      * </ul>
      * 
      * @implNote The implementation of this method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process.<br/>For your information, the description of the former implementation was:<blockquote><del>Gets the value of the comment property.
@@ -739,7 +736,7 @@ public class Customer {
      *     the value of collection field {@link catalogue.elements.Customer#comment comment}
      */
     public List<String> getComment() {
-        return ((this.comment == null)?null:new ArrayList<>(this.comment));
+        return this.comment;
     }
 
     /**
@@ -1263,7 +1260,7 @@ public class Fields {
      *     the value of field {@link catalogue.fields.Fields#optionalDate optionalDate}
      */
     public XMLGregorianCalendar getOptionalDate() {
-        return ((this.optionalDate == null)?null:((XMLGregorianCalendar) this.optionalDate.clone()));
+        return this.optionalDate;
     }
 
     /**
@@ -1744,7 +1741,6 @@ public class FieldlessDerived
 
 package catalogue.inheritance;
 
-import java.util.ArrayList;
 import java.util.List;
 import javax.xml.bind.annotation.XmlAccessType;
 import javax.xml.bind.annotation.XmlAccessorType;
@@ -1810,8 +1806,8 @@ public class Leaf
      * <li>this field represents an optional value</li>
      * <li>this method neither checks for {@code null} value nor returns an alternative value</li>
      * <li>hence, your application code either must handle {@code null} values appropriately or must ensure valid (i.e., non-{@code null}) instances at all times (even if unmarshalled from unknown, untrustworthy XML sources)</li>
-     * <li>if the current value is not {@code null}, a defensive copy of that value will be returned</li>
-     * <li>in particular, the defensive copy cannot be utilised to add/remove items</li>
+     * <li>if the current value is not {@code null}, a live reference of that value will be returned</li>
+     * <li>hence, any modification to the live reference will affect {@code this} instance and may cause unexpected/nondeterministic behaviour</li>
      * </ul>
      * 
      * @implNote The implementation of this method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process.<br/>For your information, the description of the former implementation was:<blockquote><del>Gets the value of the tags property.
@@ -1838,7 +1834,7 @@ public class Leaf
      *     the value of collection field {@link catalogue.inheritance.Leaf#tags tags}
      */
     public List<String> getTags() {
-        return ((this.tags == null)?null:new ArrayList<>(this.tags));
+        return this.tags;
     }
 
 }
@@ -2099,7 +2095,6 @@ public class ObjectFactory {
 
 package catalogue.nested;
 
-import java.util.ArrayList;
 import java.util.List;
 import javax.xml.bind.annotation.XmlAccessType;
 import javax.xml.bind.annotation.XmlAccessorType;
@@ -2246,8 +2241,8 @@ public class Outer {
      * <li>this field represents an optional value</li>
      * <li>this method neither checks for {@code null} value nor returns an alternative value</li>
      * <li>hence, your application code either must handle {@code null} values appropriately or must ensure valid (i.e., non-{@code null}) instances at all times (even if unmarshalled from unknown, untrustworthy XML sources)</li>
-     * <li>if the current value is not {@code null}, a defensive copy of that value will be returned</li>
-     * <li>in particular, the defensive copy cannot be utilised to add/remove items</li>
+     * <li>if the current value is not {@code null}, a live reference of that value will be returned</li>
+     * <li>hence, any modification to the live reference will affect {@code this} instance and may cause unexpected/nondeterministic behaviour</li>
      * </ul>
      * 
      * @implNote The implementation of this method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process.<br/>For your information, the description of the former implementation was:<blockquote><del>Gets the value of the inners property.
@@ -2274,7 +2269,7 @@ public class Outer {
      *     the value of collection field {@link catalogue.nested.Outer#inners inners}
      */
     public List<Outer.Inners> getInners() {
-        return ((this.inners == null)?null:new ArrayList<>(this.inners));
+        return this.inners;
     }
 
     /**
@@ -2517,7 +2512,6 @@ package catalogue.nested;
 
 package catalogue.primitives;
 
-import java.util.ArrayList;
 import java.util.List;
 import javax.xml.bind.annotation.XmlAccessType;
 import javax.xml.bind.annotation.XmlAccessorType;
@@ -2588,7 +2582,7 @@ public class Binaries {
      *     the value of field {@link catalogue.primitives.Binaries#base64 base64}
      */
     public byte[] getBase64() {
-        return ((this.base64 == null)?null:((byte[]) this.base64 .clone()));
+        return this.base64;
     }
 
     /**
@@ -2615,7 +2609,7 @@ public class Binaries {
      *     the value of field {@link catalogue.primitives.Binaries#optionalBase64 optionalBase64}
      */
     public byte[] getOptionalBase64() {
-        return ((this.optionalBase64 == null)?null:((byte[]) this.optionalBase64 .clone()));
+        return this.optionalBase64;
     }
 
     /**
@@ -2642,7 +2636,7 @@ public class Binaries {
      *     the value of field {@link catalogue.primitives.Binaries#hex hex}
      */
     public byte[] getHex() {
-        return ((this.hex == null)?null:((byte[]) this.hex.clone()));
+        return this.hex;
     }
 
     /**
@@ -2662,8 +2656,8 @@ public class Binaries {
      * <li>this field represents an optional value</li>
      * <li>this method neither checks for {@code null} value nor returns an alternative value</li>
      * <li>hence, your application code either must handle {@code null} values appropriately or must ensure valid (i.e., non-{@code null}) instances at all times (even if unmarshalled from unknown, untrustworthy XML sources)</li>
-     * <li>if the current value is not {@code null}, a defensive copy of that value will be returned</li>
-     * <li>in particular, the defensive copy cannot be utilised to add/remove items</li>
+     * <li>if the current value is not {@code null}, a live reference of that value will be returned</li>
+     * <li>hence, any modification to the live reference will affect {@code this} instance and may cause unexpected/nondeterministic behaviour</li>
      * </ul>
      * 
      * @implNote The implementation of this method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process.<br/>For your information, the description of the former implementation was:<blockquote><del>Gets the value of the base64S property.
@@ -2689,7 +2683,7 @@ public class Binaries {
      *     the value of collection field {@link catalogue.primitives.Binaries#base64S base64S}
      */
     public List<byte[]> getBase64S() {
-        return ((this.base64S == null)?null:new ArrayList<>(this.base64S));
+        return this.base64S;
     }
 
     /**
@@ -2697,8 +2691,8 @@ public class Binaries {
      * <li>this field represents a required value</li>
      * <li>this method neither checks for {@code null} value nor returns an alternative value</li>
      * <li>hence, your application code either must handle {@code null} values appropriately or must ensure valid (i.e., non-{@code null}) instances at all times (even if unmarshalled from unknown, untrustworthy XML sources)</li>
-     * <li>if the current value is not {@code null}, a defensive copy of that value will be returned</li>
-     * <li>in particular, the defensive copy cannot be utilised to add/remove items</li>
+     * <li>if the current value is not {@code null}, a live reference of that value will be returned</li>
+     * <li>hence, any modification to the live reference will affect {@code this} instance and may cause unexpected/nondeterministic behaviour</li>
      * </ul>
      * 
      * @implNote The implementation of this method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process.<br/>For your information, the description of the former implementation was:<blockquote><del>Gets the value of the ints property.
@@ -2725,7 +2719,7 @@ public class Binaries {
      *     the value of collection field {@link catalogue.primitives.Binaries#ints ints}
      */
     public List<Integer> getInts() {
-        return ((this.ints == null)?null:new ArrayList<>(this.ints));
+        return this.ints;
     }
 
 }

@@ -38,7 +38,7 @@ import static de.informaticum.xjc.plugins.i18n.PropertyPluginMessages.REFACTORED
 import static de.informaticum.xjc.plugins.i18n.PropertyPluginMessages.REMOVED_SETTERS_COMMENT;
 import static de.informaticum.xjc.plugins.i18n.PropertyPluginMessages.REMOVED_SETTERS_IMPLNOTE;
 import static de.informaticum.xjc.plugins.i18n.PropertyPluginMessages.REMOVE_SETTERS_DESCRIPTION;
-import static de.informaticum.xjc.plugins.i18n.PropertyPluginMessages.STRAIGHT_GETTERS_DESCRIPTION;
+import static de.informaticum.xjc.plugins.i18n.PropertyPluginMessages.ADOPT_GETTERS_DESCRIPTION;
 import static de.informaticum.xjc.util.CodeModelAnalysis.$null;
 import static de.informaticum.xjc.util.CodeModelAnalysis.$this;
 import static de.informaticum.xjc.util.CodeModelAnalysis.deoptionalisedTypeFor;
@@ -102,13 +102,13 @@ extends AssignmentPlugin {
     private static final String OPTION_NAME = "informaticum-xjc-properties";
     private static final CommandLineArgument FINAL_GETTERS      = new CommandLineArgument("properties-final-getters",      FINAL_GETTERS_DESCRIPTION.text());
     private static final CommandLineArgument FINAL_SETTERS      = new CommandLineArgument("properties-final-setters",      FINAL_SETTERS_DESCRIPTION.text());
-    private static final CommandLineArgument STRAIGHT_GETTERS   = new CommandLineArgument("properties-straight-getters",   STRAIGHT_GETTERS_DESCRIPTION.text());
-    private static final CommandLineArgument OPTIONAL_GETTERS   = new CommandLineArgument("properties-optional-getters",   OPTIONAL_GETTERS_DESCRIPTION.format(STRAIGHT_GETTERS));
+    private static final CommandLineArgument ADOPT_GETTERS   = new CommandLineArgument("properties-adopt-getters",   ADOPT_GETTERS_DESCRIPTION.text());
+    private static final CommandLineArgument OPTIONAL_GETTERS   = new CommandLineArgument("properties-optional-getters",   OPTIONAL_GETTERS_DESCRIPTION.format(ADOPT_GETTERS));
     private static final CommandLineArgument OPTIONAL_ORDEFAULT = new CommandLineArgument("properties-optional-ordefault", OPTIONAL_ORDEFAULT_DESCRIPTION.format(OPTIONAL_GETTERS));
     private static final CommandLineArgument COLLECTION_SETTERS = new CommandLineArgument("properties-collection-setters", COLLECTION_SETTERS_DESCRIPTION.text());
     private static final CommandLineArgument REMOVE_SETTERS     = new CommandLineArgument("properties-remove-setters",     REMOVE_SETTERS_DESCRIPTION.format(FINAL_SETTERS, COLLECTION_SETTERS));
     private static final CommandLineArgument PRIVATE_FIELDS     = new CommandLineArgument("properties-private-fields",     PRIVATE_FIELDS_DESCRIPTION.text());
-    private static final CommandLineArgument FINAL_FIELDS       = new CommandLineArgument("properties-final-fields",       FINAL_FIELDS_DESCRIPTION.format(STRAIGHT_GETTERS));
+    private static final CommandLineArgument FINAL_FIELDS       = new CommandLineArgument("properties-final-fields",       FINAL_FIELDS_DESCRIPTION.format(ADOPT_GETTERS));
     // TODO: What about unsetter?
 
     @Override
@@ -128,7 +128,7 @@ extends AssignmentPlugin {
     @Override
     public final List<XjcOption> getPluginArguments() {
         final var args = asList(PRIVATE_FIELDS, FINAL_FIELDS,                                          // field options
-                                STRAIGHT_GETTERS, OPTIONAL_GETTERS, OPTIONAL_ORDEFAULT, FINAL_GETTERS, // getter options
+                                ADOPT_GETTERS, OPTIONAL_GETTERS, OPTIONAL_ORDEFAULT, FINAL_GETTERS, // getter options
                                 COLLECTION_SETTERS, FINAL_SETTERS, REMOVE_SETTERS);                    // setter options
         return concat(super.getPluginArguments().stream(), args.stream()).collect(toList());
     }
@@ -149,11 +149,11 @@ extends AssignmentPlugin {
     public final boolean prepareRun() {
         final var result = super.prepareRun();
         // For all collection fields, the out-of-the-box-getters create modifiable empty collection instances if there
-        // is no value assigned. That becomes impossible if fields are final and, thus, {@link #STRAIGHT_GETTERS} must
+        // is no value assigned. That becomes impossible if fields are final and, thus, {@link #ADOPT_GETTERS} must
         // be enabled too. Similarly, the out-of-the-box-getters' implementation is inconsistent with the idea of optional
-        // getters and, thus, {@link #STRAIGHT_GETTERS} must be enabled too.
-        FINAL_FIELDS.activates(STRAIGHT_GETTERS);
-        OPTIONAL_GETTERS.activates(STRAIGHT_GETTERS);
+        // getters and, thus, {@link #ADOPT_GETTERS} must be enabled too.
+        FINAL_FIELDS.activates(ADOPT_GETTERS);
+        OPTIONAL_GETTERS.activates(ADOPT_GETTERS);
         // Skip {@link #FINAL_SETTERS} and {@link #COLLECTION_SETTERS} if setter methods shall be removed.
         REMOVE_SETTERS.deactivates(FINAL_SETTERS, COLLECTION_SETTERS);
         return result;
@@ -163,7 +163,7 @@ extends AssignmentPlugin {
     protected final boolean runClass(final ClassOutline clazz) {
         PRIVATE_FIELDS.doOnActivation(this::setFieldsPrivate, clazz);
         FINAL_FIELDS.doOnActivation(this::setFieldsFinal, clazz);
-        STRAIGHT_GETTERS.doOnActivation(this::refactorGetter, clazz);
+        ADOPT_GETTERS.doOnActivation(this::refactorGetter, clazz);
         FINAL_GETTERS.doOnActivation(this::setGettersFinal, clazz); // finalise after refactoring (or Javadoc gets messed up), but before optional getters (modifiers will be copied)
         OPTIONAL_ORDEFAULT.doOnActivation(this::generateOrDefaultGetters, clazz);
         REMOVE_SETTERS.doOnActivation(this::removeSetter, clazz);

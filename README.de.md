@@ -1150,9 +1150,9 @@ Legen Sie das Plugin einfach in den Classpath von [`wsdl2java`](https://cxf.apac
 Die Parameter des Plugins sind:
 
 * `-properties-private-fields`: Ändert die Sichtbarkeit der generierten Felder auf `private`. Standard: false
-* `-properties-final-fields`: Macht die generierten Felder `final` (aktiviert automatisch die Option `-properties-straight-getters`). Standard: false
-* `-properties-straight-getters`: Baut die Getter-Methoden von Collection-Feldern so um, dass sie den Wert unmittelbar zurückgeben, d. h. ohne vorherige implizite Zuweisung an das Feld, falls dessen Wert `null` ist. Standard: false
-* `-properties-optional-getters`: Ersetzt den Rückgabetyp `T` der Getter-Methoden optionaler Felder ohne Default-Wert durch `OptionalDouble`/`OptionalInt`/`OptionalLong`/`Optional<T>` (aktiviert automatisch die Option `-properties-straight-getters`). Standard: false
+* `-properties-final-fields`: Macht die generierten Felder `final` (aktiviert automatisch die Option `-properties-adopt-getters`). Standard: false
+* `-properties-adopt-getters`: Baut die Getter-Methoden von Collection-Feldern so um, dass sie den Wert unmittelbar zurückgeben, d. h. ohne vorherige implizite Zuweisung an das Feld, falls dessen Wert `null` ist. Standard: false
+* `-properties-optional-getters`: Ersetzt den Rückgabetyp `T` der Getter-Methoden optionaler Felder ohne Default-Wert durch `OptionalDouble`/`OptionalInt`/`OptionalLong`/`Optional<T>` (aktiviert automatisch die Option `-properties-adopt-getters`). Standard: false
 * `-properties-optional-ordefault`: Erzeugt `#getXxxOrDefault(T)`-Methoden für alle optionalen Getter und außerdem `#getXxxOrEmpty()`-Methoden für alle optionalen Collection-Getter (ohne Wirkung, wenn `-properties-optional-getters` deaktiviert ist). Standard: false
 * `-properties-final-getters`: Macht die Getter-Methoden `final`. Standard: false
 * `-properties-collection-setters`: Erzeugt Setter-Methoden für Collection-Felder. Standard: false
@@ -1291,7 +1291,7 @@ public class Person {
 
 #### `-properties-final-fields`
 
-Die Felder werden `final` (und `-properties-straight-getters` wird aktiviert). Hinweis: Finale Felder müssen in jedem Konstruktor genau einmal zugewiesen werden; der generierte Code kompiliert daher nur, wenn die Setter entfernt werden (`-properties-remove-setters`) und Konstruktoren die Felder zuweisen (z. B. die des Construction-Plugins).
+Die Felder werden `final` (und `-properties-adopt-getters` wird aktiviert). Hinweis: Finale Felder müssen in jedem Konstruktor genau einmal zugewiesen werden; der generierte Code kompiliert daher nur, wenn die Setter entfernt werden (`-properties-remove-setters`) und Konstruktoren die Felder zuweisen (z. B. die des Construction-Plugins).
 
 Ohne diesen Parameter (`-informaticum-xjc-properties`):
 
@@ -1325,7 +1325,7 @@ public class Person {
 }
 ```
 
-#### `-properties-straight-getters`
+#### `-properties-adopt-getters`
 
 Die Collection-Getter liefern den Wert des Feldes unmittelbar, d. h. ohne dem Feld bei `null` zuvor eine neue Liste zuzuweisen.
 
@@ -1348,7 +1348,7 @@ public class Person {
 }
 ```
 
-Mit diesem Parameter (`-informaticum-xjc-properties -properties-straight-getters`):
+Mit diesem Parameter (`-informaticum-xjc-properties -properties-adopt-getters`):
 
 ```java
 public class Person {
@@ -1366,7 +1366,7 @@ public class Person {
 
 #### `-properties-optional-getters`
 
-Die Getter optionaler Felder (ohne Default-Wert) liefern ein `Optional` (und `-properties-straight-getters` wird aktiviert).
+Die Getter optionaler Felder (ohne Default-Wert) liefern ein `Optional` (und `-properties-adopt-getters` wird aktiviert).
 
 Ohne diesen Parameter (`-informaticum-xjc-properties`):
 
@@ -1617,13 +1617,13 @@ Die gemeinsamen Parameter sind:
 
 ### Parameter im Einzelnen
 
-Alle Beispiele beruhen auf dem [Beispielschema](#beispielschema), erzeugt vom Properties-Plugin mit `-properties-straight-getters` und `-properties-collection-setters`. (Javadoc ist weggelassen, und `[...]` steht für unveränderten Code.)
+Alle Beispiele beruhen auf dem [Beispielschema](#beispielschema), erzeugt vom Properties-Plugin mit `-properties-adopt-getters` und `-properties-collection-setters`. (Javadoc ist weggelassen, und `[...]` steht für unveränderten Code.)
 
 #### `-general-initialise-collections`
 
 Collection-Feldern wird nie `null` zugewiesen, sondern stattdessen eine leere Collection. (So weist z. B. auch der Default-Konstruktor des Construction-Plugins dann eine leere Liste zu.)
 
-Ohne diesen Parameter (`-informaticum-xjc-properties -properties-straight-getters -properties-collection-setters`):
+Ohne diesen Parameter (`-informaticum-xjc-properties -properties-adopt-getters -properties-collection-setters`):
 
 ```java
 public class Person {
@@ -1643,7 +1643,7 @@ public class Person {
 }
 ```
 
-Mit diesem Parameter (`-informaticum-xjc-properties -properties-straight-getters -properties-collection-setters -general-initialise-collections`):
+Mit diesem Parameter (`-informaticum-xjc-properties -properties-adopt-getters -properties-collection-setters -general-initialise-collections`):
 
 ```java
 public class Person {
@@ -1667,7 +1667,7 @@ public class Person {
 
 Die (vom Properties-Plugin umgebauten) Getter liefern unveränderbare Sichten auf Collections. Da eine solche Sicht jede Änderung der zugrunde liegenden Collection widerspiegelt, wird auch `-general-defensive-copies` aktiviert: Die Setter (und Konstruktoren) speichern Kopien, sodass die gespeicherte Collection nie die des Aufrufers ist.
 
-Ohne diesen Parameter (`-informaticum-xjc-properties -properties-straight-getters -properties-collection-setters`):
+Ohne diesen Parameter (`-informaticum-xjc-properties -properties-adopt-getters -properties-collection-setters`):
 
 ```java
 public class Person {
@@ -1687,7 +1687,7 @@ public class Person {
 }
 ```
 
-Mit diesem Parameter (`-informaticum-xjc-properties -properties-straight-getters -properties-collection-setters -general-unmodifiable-collections`):
+Mit diesem Parameter (`-informaticum-xjc-properties -properties-adopt-getters -properties-collection-setters -general-unmodifiable-collections`):
 
 ```java
 public class Person {
@@ -1711,7 +1711,7 @@ public class Person {
 
 Der von den Plugins erzeugte oder umgebaute Code speichert und liefert defensive Kopien veränderlicher Werte, z. B. von Collections und Arrays. Code, den kein Plugin erzeugt oder umbaut, bleibt unverändert, z. B. die von `xjc` selbst erzeugten Setter (hier `#setPhoto(byte[])`), da keine Option des Properties-Plugins sie umbaut. (So kopieren z. B. auch die Konstruktoren und Builder des Construction-Plugins dann die übergebenen Werte.)
 
-Ohne diesen Parameter (`-informaticum-xjc-properties -properties-straight-getters -properties-collection-setters`):
+Ohne diesen Parameter (`-informaticum-xjc-properties -properties-adopt-getters -properties-collection-setters`):
 
 ```java
 public class Person {
@@ -1739,7 +1739,7 @@ public class Person {
 }
 ```
 
-Mit diesem Parameter (`-informaticum-xjc-properties -properties-straight-getters -properties-collection-setters -general-defensive-copies`):
+Mit diesem Parameter (`-informaticum-xjc-properties -properties-adopt-getters -properties-collection-setters -general-defensive-copies`):
 
 ```java
 public class Person {
@@ -1771,7 +1771,7 @@ public class Person {
 
 Collection-Parameter akzeptieren kovariante Collections (nach dem PECS-Prinzip). Da sich eine solche Collection nicht direkt einem Feld zuweisen lässt, wird auch `-general-defensive-copies` aktiviert.
 
-Ohne diesen Parameter (`-informaticum-xjc-properties -properties-straight-getters -properties-collection-setters`):
+Ohne diesen Parameter (`-informaticum-xjc-properties -properties-adopt-getters -properties-collection-setters`):
 
 ```java
 public class Person {
@@ -1799,7 +1799,7 @@ public class Person {
 }
 ```
 
-Mit diesem Parameter (`-informaticum-xjc-properties -properties-straight-getters -properties-collection-setters -general-pecs-parameters`):
+Mit diesem Parameter (`-informaticum-xjc-properties -properties-adopt-getters -properties-collection-setters -general-pecs-parameters`):
 
 ```java
 public class Person {

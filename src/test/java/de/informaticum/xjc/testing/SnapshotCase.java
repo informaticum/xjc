@@ -68,7 +68,7 @@ public final class SnapshotCase {
 
     private static final List<String> BOILERPLATE_OPTIONS = List.of("-boilerplate-equals", "-boilerplate-hashCode", "-boilerplate-toString");
 
-    private static final List<String> PROPERTIES_OPTIONS = List.of("-properties-private-fields", "-properties-final-fields", "-properties-straight-getters",
+    private static final List<String> PROPERTIES_OPTIONS = List.of("-properties-private-fields", "-properties-final-fields", "-properties-adopt-getters",
                                                                    "-properties-optional-getters", "-properties-optional-ordefault", "-properties-final-getters",
                                                                    "-properties-collection-setters", "-properties-final-setters", "-properties-remove-setters");
 
@@ -113,8 +113,8 @@ public final class SnapshotCase {
         cases.add(new SnapshotCase("properties", CATALOGUE, PROPERTIES));
         PROPERTIES_OPTIONS.forEach(o -> cases.add(new SnapshotCase(name(o), CATALOGUE, PROPERTIES, o)));
         GENERAL_OPTIONS.forEach(o -> cases.add(new SnapshotCase("properties" + o, CATALOGUE, PROPERTIES, o)));
-        // collection getter refactorings: straight/optional getters combined with each general option
-        GENERAL_OPTIONS.forEach(o -> cases.add(new SnapshotCase("properties-straight-getters" + o, CATALOGUE, PROPERTIES, "-properties-straight-getters", o)));
+        // collection getter refactorings: adopted/optional getters combined with each general option
+        GENERAL_OPTIONS.forEach(o -> cases.add(new SnapshotCase("properties-adopt-getters" + o, CATALOGUE, PROPERTIES, "-properties-adopt-getters", o)));
         GENERAL_OPTIONS.forEach(o -> cases.add(new SnapshotCase("properties-optional-getters" + o, CATALOGUE, PROPERTIES, "-properties-optional-getters", o)));
         cases.add(new SnapshotCase("properties-optional-getters-ordefault", CATALOGUE, PROPERTIES, "-properties-optional-getters", "-properties-optional-ordefault"));
         cases.add(new SnapshotCase("properties-optional-getters-ordefault-general-unmodifiable-collections", CATALOGUE, PROPERTIES, "-properties-optional-getters",

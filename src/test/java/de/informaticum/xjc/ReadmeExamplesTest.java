@@ -42,7 +42,7 @@ public class ReadmeExamplesTest {
 
     private static final String PROPERTIES = "-informaticum-xjc-properties";
 
-    private static final List<String> GENERAL = List.of(PROPERTIES, "-properties-straight-getters", "-properties-collection-setters");
+    private static final List<String> GENERAL = List.of(PROPERTIES, "-properties-adopt-getters", "-properties-collection-setters");
 
     /**
      * Each option of the README to the XJC arguments of its example without and with that option.
@@ -65,7 +65,7 @@ public class ReadmeExamplesTest {
         example("-construction-remove-default-factories", List.of(CONSTRUCTION)),
         example("-properties-private-fields", List.of(PROPERTIES)),
         example("-properties-final-fields", List.of(PROPERTIES)),
-        example("-properties-straight-getters", List.of(PROPERTIES)),
+        example("-properties-adopt-getters", List.of(PROPERTIES)),
         example("-properties-optional-getters", List.of(PROPERTIES)),
         example("-properties-optional-ordefault", List.of(PROPERTIES, "-properties-optional-getters")),
         example("-properties-final-getters", List.of(PROPERTIES)),

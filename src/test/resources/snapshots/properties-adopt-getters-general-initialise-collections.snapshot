@@ -1,6 +1,6 @@
-# Snapshot of case: properties-straight-getters-general-initialise-collections
+# Snapshot of case: properties-adopt-getters-general-initialise-collections
 # Schemas: /xsd/fields.xsd /xsd/collections.xsd /xsd/inheritance.xsd /xsd/nested.xsd /xsd/elements.xsd /xsd/primitives.xsd
-# XJC arguments: -informaticum-xjc-properties -properties-straight-getters -general-initialise-collections
+# XJC arguments: -informaticum-xjc-properties -properties-adopt-getters -general-initialise-collections
 # Successful: true
 === FILE catalogue/collections/Collections.java ===
 

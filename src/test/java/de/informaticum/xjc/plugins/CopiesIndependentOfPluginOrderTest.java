@@ -14,7 +14,7 @@ import de.informaticum.xjc.testing.XjcRunner;
  */
 public class CopiesIndependentOfPluginOrderTest {
 
-    private static final String[] PROPERTIES = { "-informaticum-xjc-properties", "-properties-straight-getters" };
+    private static final String[] PROPERTIES = { "-informaticum-xjc-properties", "-properties-adopt-getters" };
 
     private static final String[] CONSTRUCTION = { "-informaticum-xjc-construction", "-construction-clone" };
 

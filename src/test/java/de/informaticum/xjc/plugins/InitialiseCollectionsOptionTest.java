@@ -21,7 +21,7 @@ public class InitialiseCollectionsOptionTest {
 
     private static final String[] PROPERTIES = { "-informaticum-xjc-properties", "-properties-collection-setters" };
 
-    private static final String[] STRAIGHT_GETTERS = { "-informaticum-xjc-properties", "-properties-straight-getters" };
+    private static final String[] ADOPT_GETTERS = { "-informaticum-xjc-properties", "-properties-adopt-getters" };
 
     private static final String[] OPTIONAL_GETTERS = { "-informaticum-xjc-properties", "-properties-optional-getters" };
 
@@ -55,14 +55,14 @@ public class InitialiseCollectionsOptionTest {
     }
 
     @Test
-    public void testStraightGetterWithoutOption() {
-        final var result = run(false, STRAIGHT_GETTERS);
+    public void testAdoptedGetterWithoutOption() {
+        final var result = run(false, ADOPT_GETTERS);
         assertThat(result.member(SINGLE_COLLECTION, "public List<String> getValues()")).contains("return this.values;");
     }
 
     @Test
-    public void testStraightGetterWithOption() {
-        final var result = run(true, STRAIGHT_GETTERS);
+    public void testAdoptedGetterWithOption() {
+        final var result = run(true, ADOPT_GETTERS);
         assertThat(result.member(SINGLE_COLLECTION, "public List<String> getValues()")).contains("return ((this.values == null)?new ArrayList<>():this.values);");
     }
 

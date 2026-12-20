@@ -51,7 +51,7 @@ public class GeneralOptionsWithoutEvaluatingPluginTest {
 
     @Test
     public void testGeneralOptionWithEvaluatingPluginTakesEffect() {
-        final var plugin = List.of("-informaticum-xjc-properties", "-properties-collection-setters", "-properties-straight-getters");
+        final var plugin = List.of("-informaticum-xjc-properties", "-properties-collection-setters", "-properties-adopt-getters");
         final var without = run(plugin);
         for (final var option : GENERAL_OPTIONS) {
             final var with = run(plugin, option);

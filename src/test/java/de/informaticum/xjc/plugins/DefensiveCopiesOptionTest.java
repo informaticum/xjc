@@ -23,7 +23,7 @@ public class DefensiveCopiesOptionTest {
 
     private static final String[] PROPERTIES = { "-informaticum-xjc-properties", "-properties-collection-setters" };
 
-    private static final String[] STRAIGHT_GETTERS = { "-informaticum-xjc-properties", "-properties-straight-getters" };
+    private static final String[] ADOPT_GETTERS = { "-informaticum-xjc-properties", "-properties-adopt-getters" };
 
     private static final String[] OPTIONAL_GETTERS = { "-informaticum-xjc-properties", "-properties-optional-getters" };
 
@@ -56,15 +56,15 @@ public class DefensiveCopiesOptionTest {
     }
 
     @Test
-    public void testStraightGettersWithoutOption() {
-        final var result = run(false, STRAIGHT_GETTERS);
+    public void testAdoptedGettersWithoutOption() {
+        final var result = run(false, ADOPT_GETTERS);
         assertThat(result.member(SINGLE_COLLECTION, "public List<String> getValues()")).contains("return this.values;");
         assertThat(result.member(BINARIES, "public byte[] getOptionalBase64()")).contains("return this.optionalBase64;");
     }
 
     @Test
-    public void testStraightGettersWithOption() {
-        final var result = run(true, STRAIGHT_GETTERS);
+    public void testAdoptedGettersWithOption() {
+        final var result = run(true, ADOPT_GETTERS);
         assertThat(result.member(SINGLE_COLLECTION, "public List<String> getValues()")).contains("return ((this.values == null)?null:new ArrayList<>(this.values));");
         assertThat(result.member(BINARIES, "public byte[] getOptionalBase64()"))
                   .contains("return ((this.optionalBase64 == null)?null:((byte[]) this.optionalBase64 .clone()));");

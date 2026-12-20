@@ -16,7 +16,11 @@ implements ResourceBundleEntry {
     /* B. Description of the XJC Plugin's Options */
     PRIVATE_FIELDS_DESCRIPTION,
     FINAL_FIELDS_DESCRIPTION,
-    STRAIGHT_GETTERS_DESCRIPTION,
+
+    /**
+     * The description of the XJC option {@code -properties-adopt-getters}.
+     */
+    ADOPT_GETTERS_DESCRIPTION,
     OPTIONAL_GETTERS_DESCRIPTION,
     OPTIONAL_ORDEFAULT_DESCRIPTION,
     FINAL_GETTERS_DESCRIPTION,
