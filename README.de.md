@@ -212,7 +212,7 @@ Alle Beispiele beruhen auf dem [Beispielschema](#beispielschema). (Javadoc ist w
 
 Die `QName`-Konstanten der Object-Factories werden `public`.
 
-Ohne diesen Parameter:
+Ohne diesen Parameter (`-informaticum-xjc-reuse`):
 
 ```java
 public class ObjectFactory {
@@ -224,7 +224,7 @@ public class ObjectFactory {
 }
 ```
 
-Mit diesem Parameter:
+Mit diesem Parameter (`-informaticum-xjc-reuse -reuse-qnames`):
 
 ```java
 public class ObjectFactory {
@@ -341,7 +341,7 @@ Alle Beispiele beruhen auf dem [Beispielschema](#beispielschema). (Javadoc ist w
 
 Erzeugt `#equals(Object)` auf Basis aller Felder. Da `#equals(Object)` und `#hashCode()` zueinander passen müssen, wird auch `-boilerplate-hashCode` aktiviert.
 
-Ohne diesen Parameter:
+Ohne diesen Parameter (`-informaticum-xjc-boilerplate`):
 
 ```java
 public class Person {
@@ -353,7 +353,7 @@ public class Person {
 }
 ```
 
-Mit diesem Parameter:
+Mit diesem Parameter (`-informaticum-xjc-boilerplate -boilerplate-equals`):
 
 ```java
 public class Person {
@@ -387,7 +387,7 @@ public class Person {
 
 Erzeugt `#hashCode()` auf Basis aller Felder. Da `#equals(Object)` und `#hashCode()` zueinander passen müssen, wird auch `-boilerplate-equals` aktiviert (das Ergebnis gleicht also dem von `-boilerplate-equals`).
 
-Ohne diesen Parameter:
+Ohne diesen Parameter (`-informaticum-xjc-boilerplate`):
 
 ```java
 public class Person {
@@ -399,7 +399,7 @@ public class Person {
 }
 ```
 
-Mit diesem Parameter:
+Mit diesem Parameter (`-informaticum-xjc-boilerplate -boilerplate-hashCode`):
 
 ```java
 public class Person {
@@ -420,7 +420,7 @@ public class Person {
 
 Erzeugt `#toString()`, das alle Felder auflistet.
 
-Ohne diesen Parameter:
+Ohne diesen Parameter (`-informaticum-xjc-boilerplate`):
 
 ```java
 public class Person {
@@ -432,7 +432,7 @@ public class Person {
 }
 ```
 
-Mit diesem Parameter:
+Mit diesem Parameter (`-informaticum-xjc-boilerplate -boilerplate-toString`):
 
 ```java
 public class Person {
@@ -591,7 +591,7 @@ Alle Beispiele beruhen auf dem [Beispielschema](#beispielschema). (Javadoc ist w
 
 Erzeugt einen expliziten Default-Konstruktor, der jedem Feld seinen Anfangswert zuweist.
 
-Ohne diesen Parameter:
+Ohne diesen Parameter (`-informaticum-xjc-construction`):
 
 ```java
 public class Person {
@@ -609,7 +609,7 @@ public class Person {
 }
 ```
 
-Mit diesem Parameter:
+Mit diesem Parameter (`-informaticum-xjc-construction -construction-default-constructor`):
 
 ```java
 public class Person {
@@ -637,7 +637,7 @@ public class Person {
 
 Ändert die Sichtbarkeit des Default-Konstruktors auf `protected` (und aktiviert `-construction-default-constructor`). Das geschieht nur, wenn es eine andere Möglichkeit gibt, die Klasse zu instanziieren, z. B. einen weiteren Konstruktor oder einen Builder; die Beispiele verwenden deshalb zusätzlich `-construction-values-constructor`.
 
-Ohne diesen Parameter:
+Ohne diesen Parameter (`-informaticum-xjc-construction -construction-values-constructor`):
 
 ```java
 public class Person {
@@ -657,7 +657,7 @@ public class Person {
 }
 ```
 
-Mit diesem Parameter:
+Mit diesem Parameter (`-informaticum-xjc-construction -construction-values-constructor -construction-hide-default-constructor`):
 
 ```java
 public class Person {
@@ -681,7 +681,7 @@ public class Person {
 
 Erzeugt einen Konstruktor mit einem Parameter je Feld (und aktiviert `-construction-default-constructor`). Pflichtfelder werden auf `null` geprüft.
 
-Ohne diesen Parameter:
+Ohne diesen Parameter (`-informaticum-xjc-construction`):
 
 ```java
 public class Person {
@@ -699,7 +699,7 @@ public class Person {
 }
 ```
 
-Mit diesem Parameter:
+Mit diesem Parameter (`-informaticum-xjc-construction -construction-values-constructor`):
 
 ```java
 public class Person {
@@ -735,7 +735,7 @@ public class Person {
 
 Erzeugt einen Konstruktor mit je einem Parameter nur für die Pflichtfelder (und aktiviert `-construction-default-constructor`); alle anderen Felder erhalten ihren Anfangswert.
 
-Ohne diesen Parameter:
+Ohne diesen Parameter (`-informaticum-xjc-construction`):
 
 ```java
 public class Person {
@@ -753,7 +753,7 @@ public class Person {
 }
 ```
 
-Mit diesem Parameter:
+Mit diesem Parameter (`-informaticum-xjc-construction -construction-basic-constructor`):
 
 ```java
 public class Person {
@@ -790,7 +790,7 @@ public class Person {
 
 Erzeugt einen Konstruktor, der die Werte einer übergebenen Instanz übernimmt (und aktiviert `-construction-default-constructor`).
 
-Ohne diesen Parameter:
+Ohne diesen Parameter (`-informaticum-xjc-construction`):
 
 ```java
 public class Person {
@@ -808,7 +808,7 @@ public class Person {
 }
 ```
 
-Mit diesem Parameter:
+Mit diesem Parameter (`-informaticum-xjc-construction -construction-copy-constructor`):
 
 ```java
 public class Person {
@@ -847,7 +847,7 @@ public class Person {
 
 Implementiert `Cloneable` und erzeugt `#clone()`. Collections und Arrays werden kopiert, ihre Elemente nicht (d. h. flache Kopien).
 
-Ohne diesen Parameter:
+Ohne diesen Parameter (`-informaticum-xjc-construction`):
 
 ```java
 public class Person {
@@ -857,7 +857,7 @@ public class Person {
 }
 ```
 
-Mit diesem Parameter:
+Mit diesem Parameter (`-informaticum-xjc-construction -construction-clone`):
 
 ```java
 public class Person implements Cloneable
@@ -886,7 +886,7 @@ public class Person implements Cloneable
 
 Erzeugt einen Builder, d. h. eine verschachtelte Klasse `Builder` mit einer `#withXyz(T)`-Methode je Feld, dazu `#builder()` und `#toBuilder()` (und aktiviert `-construction-values-constructor`, den der Builder verwendet).
 
-Ohne diesen Parameter:
+Ohne diesen Parameter (`-informaticum-xjc-construction`):
 
 ```java
 public class Person {
@@ -898,7 +898,7 @@ public class Person {
 }
 ```
 
-Mit diesem Parameter:
+Mit diesem Parameter (`-informaticum-xjc-construction -construction-builder`):
 
 ```java
 public class Person {
@@ -947,7 +947,7 @@ public class Person {
 
 Erzeugt je Feld eine Factory-Methode `#withXyz(T)`, die eine neue Instanz mit dem übergebenen Wert liefert (und aktiviert `-construction-builder`, den diese Methoden verwenden).
 
-Ohne diesen Parameter:
+Ohne diesen Parameter (`-informaticum-xjc-construction`):
 
 ```java
 public class Person {
@@ -959,7 +959,7 @@ public class Person {
 }
 ```
 
-Mit diesem Parameter:
+Mit diesem Parameter (`-informaticum-xjc-construction -construction-factory-withers`):
 
 ```java
 public class Person {
@@ -989,7 +989,7 @@ public class Person {
 
 Erzeugt zusätzliche Methoden, um einzelne Elemente von Collection-Feldern hinzuzufügen und zu entfernen, sowohl im Builder als auch als Factory-Methoden (sofern `-construction-builder` bzw. `-construction-factory-withers` aktiviert ist). Die Beispiele verwenden zusätzlich beide.
 
-Ohne diesen Parameter:
+Ohne diesen Parameter (`-informaticum-xjc-construction -construction-builder -construction-factory-withers`):
 
 ```java
 public class Person {
@@ -1016,7 +1016,7 @@ public class Person {
 }
 ```
 
-Mit diesem Parameter:
+Mit diesem Parameter (`-informaticum-xjc-construction -construction-builder -construction-factory-withers -construction-additional-withers`):
 
 ```java
 public class Person {
@@ -1071,7 +1071,7 @@ public class Person {
 Die Default-Factory-Methoden der Object-Factories werden `private`.
 JAXB findet sie weiterhin, `JAXBContext.newInstance("…")` mit dem Namen des Pakets funktioniert also unverändert.
 
-Ohne diesen Parameter:
+Ohne diesen Parameter (`-informaticum-xjc-construction`):
 
 ```java
 public class ObjectFactory {
@@ -1087,7 +1087,7 @@ public class ObjectFactory {
 }
 ```
 
-Mit diesem Parameter:
+Mit diesem Parameter (`-informaticum-xjc-construction -construction-hide-default-factories`):
 
 ```java
 public class ObjectFactory {
@@ -1109,7 +1109,7 @@ public class ObjectFactory {
 Entfernt die Default-Factory-Methoden der Object-Factories (und deaktiviert `-construction-hide-default-factories`).
 JAXB findet die Klassen eines Pakets über die Methoden seiner Object-Factory. `JAXBContext.newInstance("…")` mit dem Namen des Pakets kennt eine Klasse daher nur noch, wenn eine andere Factory-Methode (z. B. `createPerson(Person)` eines globalen Elements) oder eine andere bekannte Klasse auf sie verweist; übergeben Sie stattdessen die Klassen selbst (z. B. `JAXBContext.newInstance(Person.class)`) oder nutzen Sie `-construction-hide-default-factories`.
 
-Ohne diesen Parameter:
+Ohne diesen Parameter (`-informaticum-xjc-construction`):
 
 ```java
 public class ObjectFactory {
@@ -1125,7 +1125,7 @@ public class ObjectFactory {
 }
 ```
 
-Mit diesem Parameter:
+Mit diesem Parameter (`-informaticum-xjc-construction -construction-remove-default-factories`):
 
 ```java
 public class ObjectFactory {
@@ -1253,7 +1253,7 @@ Alle Beispiele beruhen auf dem [Beispielschema](#beispielschema). (Javadoc ist w
 
 Die Felder werden `private`.
 
-Ohne diesen Parameter:
+Ohne diesen Parameter (`-informaticum-xjc-properties`):
 
 ```java
 public class Person {
@@ -1269,7 +1269,7 @@ public class Person {
 }
 ```
 
-Mit diesem Parameter:
+Mit diesem Parameter (`-informaticum-xjc-properties -properties-private-fields`):
 
 ```java
 public class Person {
@@ -1289,7 +1289,7 @@ public class Person {
 
 Die Felder werden `final` (und `-properties-straight-getters` wird aktiviert). Hinweis: Finale Felder müssen in jedem Konstruktor genau einmal zugewiesen werden; der generierte Code kompiliert daher nur, wenn die Setter entfernt werden (`-properties-remove-setters`) und Konstruktoren die Felder zuweisen (z. B. die des Construction-Plugins).
 
-Ohne diesen Parameter:
+Ohne diesen Parameter (`-informaticum-xjc-properties`):
 
 ```java
 public class Person {
@@ -1305,7 +1305,7 @@ public class Person {
 }
 ```
 
-Mit diesem Parameter:
+Mit diesem Parameter (`-informaticum-xjc-properties -properties-final-fields`):
 
 ```java
 public class Person {
@@ -1325,7 +1325,7 @@ public class Person {
 
 Die Collection-Getter liefern den Wert des Feldes unmittelbar, d. h. ohne dem Feld bei `null` zuvor eine neue Liste zuzuweisen.
 
-Ohne diesen Parameter:
+Ohne diesen Parameter (`-informaticum-xjc-properties`):
 
 ```java
 public class Person {
@@ -1344,7 +1344,7 @@ public class Person {
 }
 ```
 
-Mit diesem Parameter:
+Mit diesem Parameter (`-informaticum-xjc-properties -properties-straight-getters`):
 
 ```java
 public class Person {
@@ -1364,7 +1364,7 @@ public class Person {
 
 Die Getter optionaler Felder (ohne Default-Wert) liefern ein `Optional` (und `-properties-straight-getters` wird aktiviert).
 
-Ohne diesen Parameter:
+Ohne diesen Parameter (`-informaticum-xjc-properties`):
 
 ```java
 public class Person {
@@ -1393,7 +1393,7 @@ public class Person {
 }
 ```
 
-Mit diesem Parameter:
+Mit diesem Parameter (`-informaticum-xjc-properties -properties-optional-getters`):
 
 ```java
 public class Person {
@@ -1423,7 +1423,7 @@ public class Person {
 
 Erzeugt zu jedem optionalen Getter eine zusätzliche Methode `#getXxxOrDefault(T)` und zu jedem optionalen Collection-Getter eine zusätzliche Methode `#getXxxOrEmpty()` (nur zusammen mit `-properties-optional-getters`, das die Beispiele zusätzlich verwenden).
 
-Ohne diesen Parameter:
+Ohne diesen Parameter (`-informaticum-xjc-properties -properties-optional-getters`):
 
 ```java
 public class Person {
@@ -1435,7 +1435,7 @@ public class Person {
 }
 ```
 
-Mit diesem Parameter:
+Mit diesem Parameter (`-informaticum-xjc-properties -properties-optional-getters -properties-optional-ordefault`):
 
 ```java
 public class Person {
@@ -1463,7 +1463,7 @@ public class Person {
 
 Die Getter werden `final` (hier gezeigt an `#getName()`).
 
-Ohne diesen Parameter:
+Ohne diesen Parameter (`-informaticum-xjc-properties`):
 
 ```java
 public class Person {
@@ -1479,7 +1479,7 @@ public class Person {
 }
 ```
 
-Mit diesem Parameter:
+Mit diesem Parameter (`-informaticum-xjc-properties -properties-final-getters`):
 
 ```java
 public class Person {
@@ -1499,7 +1499,7 @@ public class Person {
 
 Erzeugt einen Setter für jedes Collection-Feld.
 
-Ohne diesen Parameter:
+Ohne diesen Parameter (`-informaticum-xjc-properties`):
 
 ```java
 public class Person {
@@ -1511,7 +1511,7 @@ public class Person {
 }
 ```
 
-Mit diesem Parameter:
+Mit diesem Parameter (`-informaticum-xjc-properties -properties-collection-setters`):
 
 ```java
 public class Person {
@@ -1531,7 +1531,7 @@ public class Person {
 
 Die Setter werden `final` (hier gezeigt an `#setName(String)`).
 
-Ohne diesen Parameter:
+Ohne diesen Parameter (`-informaticum-xjc-properties`):
 
 ```java
 public class Person {
@@ -1547,7 +1547,7 @@ public class Person {
 }
 ```
 
-Mit diesem Parameter:
+Mit diesem Parameter (`-informaticum-xjc-properties -properties-final-setters`):
 
 ```java
 public class Person {
@@ -1567,7 +1567,7 @@ public class Person {
 
 Entfernt alle Setter (und deaktiviert `-properties-final-setters` und `-properties-collection-setters`).
 
-Ohne diesen Parameter:
+Ohne diesen Parameter (`-informaticum-xjc-properties`):
 
 ```java
 public class Person {
@@ -1587,7 +1587,7 @@ public class Person {
 }
 ```
 
-Mit diesem Parameter:
+Mit diesem Parameter (`-informaticum-xjc-properties -properties-remove-setters`):
 
 ```java
 public class Person {
@@ -1619,7 +1619,7 @@ Alle Beispiele beruhen auf dem [Beispielschema](#beispielschema), erzeugt vom Pr
 
 Collection-Feldern wird nie `null` zugewiesen, sondern stattdessen eine leere Collection. (So weist z. B. auch der Default-Konstruktor des Construction-Plugins dann eine leere Liste zu.)
 
-Ohne diesen Parameter:
+Ohne diesen Parameter (`-informaticum-xjc-properties -properties-straight-getters -properties-collection-setters`):
 
 ```java
 public class Person {
@@ -1639,7 +1639,7 @@ public class Person {
 }
 ```
 
-Mit diesem Parameter:
+Mit diesem Parameter (`-informaticum-xjc-properties -properties-straight-getters -properties-collection-setters -general-initialise-collections`):
 
 ```java
 public class Person {
@@ -1663,7 +1663,7 @@ public class Person {
 
 Die (vom Properties-Plugin umgebauten) Getter liefern unveränderbare Sichten auf Collections.
 
-Ohne diesen Parameter:
+Ohne diesen Parameter (`-informaticum-xjc-properties -properties-straight-getters -properties-collection-setters`):
 
 ```java
 public class Person {
@@ -1683,7 +1683,7 @@ public class Person {
 }
 ```
 
-Mit diesem Parameter:
+Mit diesem Parameter (`-informaticum-xjc-properties -properties-straight-getters -properties-collection-setters -general-unmodifiable-collections`):
 
 ```java
 public class Person {
@@ -1707,7 +1707,7 @@ public class Person {
 
 Der von den Plugins erzeugte oder umgebaute Code speichert und liefert defensive Kopien veränderlicher Werte, z. B. von Collections und Arrays. Code, den kein Plugin erzeugt oder umbaut, bleibt unverändert, z. B. die von `xjc` selbst erzeugten Setter (hier `#setPhoto(byte[])`), da keine Option des Properties-Plugins sie umbaut. (So kopieren z. B. auch die Konstruktoren und Builder des Construction-Plugins dann die übergebenen Werte.)
 
-Ohne diesen Parameter:
+Ohne diesen Parameter (`-informaticum-xjc-properties -properties-straight-getters -properties-collection-setters`):
 
 ```java
 public class Person {
@@ -1735,7 +1735,7 @@ public class Person {
 }
 ```
 
-Mit diesem Parameter:
+Mit diesem Parameter (`-informaticum-xjc-properties -properties-straight-getters -properties-collection-setters -general-defensive-copies`):
 
 ```java
 public class Person {
@@ -1767,7 +1767,7 @@ public class Person {
 
 Collection-Parameter akzeptieren kovariante Collections (nach dem PECS-Prinzip). Da sich eine solche Collection nicht direkt einem Feld zuweisen lässt, wird auch `-general-defensive-copies` aktiviert.
 
-Ohne diesen Parameter:
+Ohne diesen Parameter (`-informaticum-xjc-properties -properties-straight-getters -properties-collection-setters`):
 
 ```java
 public class Person {
@@ -1795,7 +1795,7 @@ public class Person {
 }
 ```
 
-Mit diesem Parameter:
+Mit diesem Parameter (`-informaticum-xjc-properties -properties-straight-getters -properties-collection-setters -general-pecs-parameters`):
 
 ```java
 public class Person {

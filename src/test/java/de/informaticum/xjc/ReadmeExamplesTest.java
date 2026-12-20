@@ -119,8 +119,7 @@ public class ReadmeExamplesTest {
         }
     }
 
-    private static String javaBlockAfter(final String section, final String label, final String option) {
-        final var start = section.indexOf("\n" + label + "\n");
+    private static String javaBlockFrom(final String section, final int start, final String label, final String option) {
         assertThat(start).as("label '%s' of option %s", label, option).isNotNegative();
         final var block = JAVA_BLOCK.matcher(section.substring(start));
         assertThat(block.find()).as("Java example after '%s' of option %s", label, option).isTrue();
@@ -137,10 +136,16 @@ public class ReadmeExamplesTest {
             final var next = text.substring(sections.end()).split("\n#{2,4} ", 2)[0];
             assertThat(EXAMPLES).as("%s: option %s", readme, option).containsKey(option);
             final var args = EXAMPLES.get(option);
+            // the label names the XJC arguments of the example without the option, e.g., "Without this parameter (`-a`):"
+            final var withoutLabel = without.substring(0, without.length() - 1) + " (`" + String.join(" ", args.get(0)) + "`):";
+            assertThat(next).as("%s: label of the example of %s without the option", readme, option).contains("\n" + withoutLabel + "\n");
             assertThat(generated(args.get(0))).as("%s: example of %s without the option", readme, option)
-                                              .containsAll(relevantLines(javaBlockAfter(next, without, option)));
+                                              .containsAll(relevantLines(javaBlockFrom(next, next.indexOf("\n" + withoutLabel + "\n"), withoutLabel, option)));
+            // the label names the XJC arguments of the example with the option, e.g., "With this parameter (`-a -b`):"
+            final var withLabel = with.substring(0, with.length() - 1) + " (`" + String.join(" ", args.get(1)) + "`):";
+            assertThat(next).as("%s: label of the example of %s with the option", readme, option).contains("\n" + withLabel + "\n");
             assertThat(generated(args.get(1))).as("%s: example of %s with the option", readme, option)
-                                              .containsAll(relevantLines(javaBlockAfter(next, with, option)));
+                                              .containsAll(relevantLines(javaBlockFrom(next, next.indexOf("\n" + withLabel + "\n"), withLabel, option)));
         }
         assertThat(found).as("%s: presented options", readme).containsExactlyInAnyOrderElementsOf(EXAMPLES.keySet());
     }
