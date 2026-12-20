@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+ ! Catalogue schema: the global binding customisation collectionType="java.util.LinkedList" only.
+ ! Kept apart from the main catalogue, because global binding customisations apply to all schemas of an XJC run (see EagerCollectionClassTest).
+ !-->
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+           xmlns:jaxb="http://java.sun.com/xml/ns/jaxb" jaxb:version="2.1"
+           targetNamespace="urn:informaticum:xjc:test:collectiontype:linkedlist"
+           xmlns="urn:informaticum:xjc:test:collectiontype:linkedlist"
+           elementFormDefault="qualified">
+
+  <xs:annotation>
+    <xs:appinfo>
+      <jaxb:globalBindings collectionType="java.util.LinkedList"/>
+      <jaxb:schemaBindings>
+        <jaxb:package name="catalogue.collectiontype.linkedlist"/>
+      </jaxb:schemaBindings>
+    </xs:appinfo>
+  </xs:annotation>
+
+  <xs:complexType name="Order">
+    <xs:sequence>
+      <xs:element name="items" type="xs:string" minOccurs="0" maxOccurs="unbounded"/>
+    </xs:sequence>
+  </xs:complexType>
+
+</xs:schema>

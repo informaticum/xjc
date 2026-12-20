@@ -25,6 +25,7 @@ import static de.informaticum.xjc.util.CodeModelAnalysis.render;
 import static de.informaticum.xjc.util.CodeModelAnalysis.sameRendering;
 import static de.informaticum.xjc.util.CodeRetrofit.javadocBreak;
 import static de.informaticum.xjc.util.CodeRetrofit.javadocSection;
+import static de.informaticum.xjc.util.OutlineAnalysis.eagerCollectionClassOf;
 import static de.informaticum.xjc.util.OutlineAnalysis.isOptional;
 import static de.informaticum.xjc.util.OutlineAnalysis.isRequired;
 import static de.informaticum.xjc.util.OutlineAnalysis.javadocNameOf;
@@ -152,7 +153,9 @@ extends AdoptAnnotationsPlugin {
 
     /**
      * Returns {@linkplain de.informaticum.xjc.util.OutlineAnalysis#defaultExpressionFor(FieldOutline, boolean, boolean) the default value for the given field if such a value
-     * exists}. The collection initialisation behaviour therefore is controlled by {@link #NOTNULL_COLLECTIONS}. Since the default value is meant to be stored within a field, a
+     * exists}. The collection initialisation behaviour therefore is controlled by {@link #NOTNULL_COLLECTIONS}, except for a collection field that XJC instantiates eagerly
+     * (see {@link de.informaticum.xjc.util.OutlineAnalysis#eagerCollectionClassOf(FieldOutline)}): Such field always is initialised like XJC does, i.e., by an empty instance of
+     * the configured collection class (e.g., {@code new Vector<>()}). Since the default value is meant to be stored within a field, a
      * collection default value always is a modifiable collection, regardless of {@link #UNMODIFIABLE_COLLECTIONS}: The stored collection is owned by the instance alone, and JAXB's
      * unmarshalling as well as the generated builders add their elements to the collection they find within the field.
      *
@@ -163,7 +166,8 @@ extends AdoptAnnotationsPlugin {
      * @see de.informaticum.xjc.util.OutlineAnalysis#defaultExpressionFor(FieldOutline, boolean, boolean)
      */
     protected static final Optional<JExpression> defaultExpressionFor(final FieldOutline field) {
-        return OutlineAnalysis.defaultExpressionFor(field, NOTNULL_COLLECTIONS.isActivated(), false);
+        // a collection field that XJC instantiates eagerly (see OutlineAnalysis#eagerCollectionClassOf(FieldOutline)) is initialised like XJC does, i.e., never 'null'
+        return OutlineAnalysis.defaultExpressionFor(field, NOTNULL_COLLECTIONS.isActivated() || eagerCollectionClassOf(field).isPresent(), false);
     }
 
     /**

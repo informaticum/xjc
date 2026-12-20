@@ -1369,6 +1369,7 @@ public class Person {
 #### `-properties-final-fields`
 
 Die Felder werden `final` (und `-properties-adopt-getters` wird aktiviert). Hinweis: Finale Felder müssen in jedem Konstruktor genau einmal zugewiesen werden; der generierte Code kompiliert daher nur, wenn die Setter entfernt werden (`-properties-remove-setters`) und Konstruktoren die Felder zuweisen (z. B. die des Construction-Plugins).
+Legt XJC ein Collection-Feld schon bei der Deklaration an (globale Binding-Anpassung `collectionType` mit einer anderen Klasse als `java.util.ArrayList`, z. B. `protected List<String> values = new Vector<String>();`), entfällt diese Initialisierung, sobald die Klasse Konstruktoren hat; diese initialisieren das Feld dann (z. B. `this.values = new Vector<>();`).
 
 Ohne diesen Parameter (`-informaticum-xjc-properties`):
 
@@ -1738,6 +1739,7 @@ Alle Beispiele beruhen auf dem [Beispielschema](#beispielschema), erzeugt vom Pr
 #### `-general-initialise-collections`
 
 Collection-Feldern wird nie `null` zugewiesen, sondern stattdessen eine leere Collection. (So weist z. B. auch der Default-Konstruktor des Construction-Plugins dann eine leere Liste zu.)
+Legt XJC ein Collection-Feld schon bei der Deklaration an (globale Binding-Anpassung `collectionType` mit einer anderen Klasse als `java.util.ArrayList`), initialisieren die Konstruktoren und Builder dieses Feld immer ebenso, d. h. mit einer leeren Instanz der konfigurierten Collection-Klasse (z. B. `new Vector<>()`), auch ohne diesen Parameter. (Kopien entstehen weiterhin als `java.util.ArrayList`.)
 
 Ohne diesen Parameter (`-informaticum-xjc-properties -properties-adopt-getters -properties-collection-setters`):
 

@@ -1,11 +1,13 @@
 package de.informaticum.xjc.util;
 
+import static com.sun.codemodel.JExpr._new;
 import static com.sun.codemodel.JExpr.lit;
 import static de.informaticum.xjc.util.CodeModelAnalysis.deoptionalisedTypeFor;
 import static de.informaticum.xjc.util.CodeModelAnalysis.emptyImmutableInstanceOf;
 import static de.informaticum.xjc.util.CodeModelAnalysis.emptyModifiableInstanceOf;
 import static de.informaticum.xjc.util.Lenience.LENIENT;
 import static de.informaticum.xjc.util.Lenience.LENIENT_BREAKPOINT_MESSAGE;
+import static de.informaticum.xjc.util.ReflectionUtil.readInternalField;
 import static java.util.Arrays.stream;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.slf4j.LoggerFactory.getLogger;
@@ -17,6 +19,7 @@ import java.util.Map;
 import java.util.Map.Entry;
 import java.util.Optional;
 import java.util.function.Predicate;
+import com.sun.codemodel.JClass;
 import com.sun.codemodel.JDefinedClass;
 import com.sun.codemodel.JExpression;
 import com.sun.codemodel.JFieldVar;
@@ -24,6 +27,8 @@ import com.sun.codemodel.JMethod;
 import com.sun.codemodel.JType;
 import com.sun.codemodel.JVar;
 import com.sun.tools.xjc.generator.bean.field.IsSetField;
+import com.sun.tools.xjc.generator.bean.field.IsSetFieldRenderer;
+import com.sun.tools.xjc.generator.bean.field.UntypedListFieldRenderer;
 import com.sun.tools.xjc.model.CAttributePropertyInfo;
 import com.sun.tools.xjc.model.CElementPropertyInfo;
 import com.sun.tools.xjc.model.CReferencePropertyInfo;
@@ -137,6 +142,49 @@ public enum OutlineAnalysis {
     }
 
     /**
+     * @see #eagerCollectionClassOf(FieldOutline)
+     */
+    /*pkg*/ static final String CORE_FIELD = "core";
+
+    /**
+     * @see #eagerCollectionClassOf(FieldOutline)
+     */
+    /*pkg*/ static final String CORE_LIST_FIELD = "coreList";
+
+    /**
+     * The collection class that XJC instantiates lazily (i.e., within the getter); XJC instantiates any other collection class eagerly (i.e., at the field's declaration).
+     *
+     * @see #eagerCollectionClassOf(FieldOutline)
+     * @see com.sun.tools.xjc.generator.bean.field.UntypedListField
+     */
+    /*pkg*/ static final String LAZILY_INSTANTIATED_COLLECTION_CLASS = "java.util.ArrayList";
+
+    /**
+     * Returns the collection class that XJC instantiates eagerly (i.e., at the field's declaration, e.g., {@code protected List<String> values = new Vector<String>();}) for this
+     * field. XJC does so for each collection class that is configured by the global binding customisation (or the property customisation) {@code collectionType} other than
+     * {@value #LAZILY_INSTANTIATED_COLLECTION_CLASS} (and other than {@code indexed}). This is the only way to learn the configured collection class: XJC keeps it within the
+     * field renderer of the property (possibly wrapped by an {@link IsSetFieldRenderer}), which is read reflectively.
+     *
+     * @param field
+     *            the field to analyse
+     * @return an {@link Optional} holding the eagerly instantiated collection class (e.g., {@code java.util.Vector}); the {@linkplain Optional#empty() empty Optional} if XJC
+     *         does not instantiate this field eagerly
+     */
+    public static final Optional<JClass> eagerCollectionClassOf(final FieldOutline field) {
+        var renderer = field.getPropertyInfo().realization;
+        if (renderer instanceof IsSetFieldRenderer) {
+            renderer = readInternalField(IsSetFieldRenderer.class, CORE_FIELD, renderer);
+        }
+        if (renderer instanceof UntypedListFieldRenderer) {
+            final JClass $coreList = readInternalField(UntypedListFieldRenderer.class, CORE_LIST_FIELD, renderer);
+            if (!LAZILY_INSTANTIATED_COLLECTION_CLASS.equals($coreList.fullName())) {
+                return Optional.of($coreList);
+            }
+        }
+        return Optional.empty();
+    }
+
+    /**
      * Returns {@code true} iff this field is an indexed property, i.e., a collection property that XJC maps onto an array (global binding customisation
      * {@code collectionType="indexed"}) instead of a {@link java.util.List}. XJC generates its own indexed getter and setter methods for such properties, which already copy the
      * array and never return {@code null}.
@@ -183,6 +231,7 @@ public enum OutlineAnalysis {
      * <dd><a href="https://docs.oracle.com/javase/tutorial/java/nutsandbolts/datatypes.html">the according Java default value</a> is chosen,</dd>
      * <dt>for any collection type (but not for {@linkplain #isIndexed(FieldOutline) indexed properties})</dt>
      * <dd>if requested (see parameter {@code initCollections}), the according {@linkplain de.informaticum.xjc.util.CodeModelAnalysis#emptyModifiableInstanceOf(JType) modifiable}
+     * (of the {@linkplain #eagerCollectionClassOf(FieldOutline) collection class configured for XJC}, if any)
      * or {@linkplain de.informaticum.xjc.util.CodeModelAnalysis#emptyImmutableInstanceOf(JType) unmodifiable} empty instance will be chosen (see parameter
      * {@code unmodifiableCollections}),</dd>
      * <dt>in any other case</dt>
@@ -242,7 +291,12 @@ public enum OutlineAnalysis {
         else if ($raw.equals($model.LONG   )) { return Optional.of(lit(DEFAULT_LONG   )); }
         else if ($raw.equals($model.SHORT  )) { return Optional.of(lit(DEFAULT_SHORT  )); }
         else if (property.isCollection() && !isIndexed(field) && initCollections) {
-            return Optional.of(unmodifiableCollections ? emptyImmutableInstanceOf($raw) : emptyModifiableInstanceOf($raw));
+            if (unmodifiableCollections) {
+                return Optional.of(emptyImmutableInstanceOf($raw));
+            } else {
+                // respect the collection class configured for XJC (e.g., java.util.Vector), if any
+                return Optional.of(eagerCollectionClassOf(field).<JExpression>map($coreList -> _new($coreList.narrow(new JClass[0]))).orElseGet(() -> emptyModifiableInstanceOf($raw)));
+            }
         } else {
             return Optional.empty();
         }

@@ -68,7 +68,7 @@ public class Collections implements Cloneable
      * 
      */
     @Generated(value = "com.sun.tools.xjc.Driver", comments = (((("JAXB RI v2.3.5")+" In order to increase code robustness, this field has been set 'private' by the de.informaticum.xjc.plugins.PropertyPlugin during the JAXB/XJC code generating process."))+" In order to increase code robustness, this field has been set 'final' by the de.informaticum.xjc.plugins.PropertyPlugin during the JAXB/XJC code generating process."))
-    private final List<String> optionalStrings = new Vector<String>();
+    private final List<String> optionalStrings;
     /**
      * @implNote In order to increase code robustness, this field has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the access modifier is {@code private} now.
      * 
@@ -77,7 +77,7 @@ public class Collections implements Cloneable
      */
     @XmlElement(required = true)
     @Generated(value = "com.sun.tools.xjc.Driver", comments = (((("JAXB RI v2.3.5")+" In order to increase code robustness, this field has been set 'private' by the de.informaticum.xjc.plugins.PropertyPlugin during the JAXB/XJC code generating process."))+" In order to increase code robustness, this field has been set 'final' by the de.informaticum.xjc.plugins.PropertyPlugin during the JAXB/XJC code generating process."))
-    private final List<String> requiredStrings = new Vector<String>();
+    private final List<String> requiredStrings;
     /**
      * @implNote In order to increase code robustness, this field has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the access modifier is {@code private} now.
      * 
@@ -86,7 +86,7 @@ public class Collections implements Cloneable
      */
     @XmlElement(type = Integer.class)
     @Generated(value = "com.sun.tools.xjc.Driver", comments = (((("JAXB RI v2.3.5")+" In order to increase code robustness, this field has been set 'private' by the de.informaticum.xjc.plugins.PropertyPlugin during the JAXB/XJC code generating process."))+" In order to increase code robustness, this field has been set 'final' by the de.informaticum.xjc.plugins.PropertyPlugin during the JAXB/XJC code generating process."))
-    private final List<Integer> boundedInts = new Vector<Integer>();
+    private final List<Integer> boundedInts;
     /**
      * @implNote In order to increase code robustness, this field has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the access modifier is {@code private} now.
      * 
@@ -94,7 +94,7 @@ public class Collections implements Cloneable
      * 
      */
     @Generated(value = "com.sun.tools.xjc.Driver", comments = (((("JAXB RI v2.3.5")+" In order to increase code robustness, this field has been set 'private' by the de.informaticum.xjc.plugins.PropertyPlugin during the JAXB/XJC code generating process."))+" In order to increase code robustness, this field has been set 'final' by the de.informaticum.xjc.plugins.PropertyPlugin during the JAXB/XJC code generating process."))
-    private final List<Item> items = new Vector<Item>();
+    private final List<Item> items;
     /**
      * @implNote In order to increase code robustness, this field has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the access modifier is {@code private} now.
      * 
@@ -106,17 +106,17 @@ public class Collections implements Cloneable
         @XmlElement(name = "number", type = Integer.class)
     })
     @Generated(value = "com.sun.tools.xjc.Driver", comments = (((("JAXB RI v2.3.5")+" In order to increase code robustness, this field has been set 'private' by the de.informaticum.xjc.plugins.PropertyPlugin during the JAXB/XJC code generating process."))+" In order to increase code robustness, this field has been set 'final' by the de.informaticum.xjc.plugins.PropertyPlugin during the JAXB/XJC code generating process."))
-    private final List<Serializable> textOrNumber = new Vector<Serializable>();
+    private final List<Serializable> textOrNumber;
 
     /**
      * <p>Creates a new instance of this class. In detail, all declared fields are assigned in succession.</p>
      * 
      * <ul>
-     * <li>{@link catalogue.collections.Collections#optionalStrings optionalStrings} will be initialised with {@code new java.util.ArrayList<>()}</li>
-     * <li>{@link catalogue.collections.Collections#requiredStrings requiredStrings} will be initialised with {@code new java.util.ArrayList<>()}</li>
-     * <li>{@link catalogue.collections.Collections#boundedInts boundedInts} will be initialised with {@code new java.util.ArrayList<>()}</li>
-     * <li>{@link catalogue.collections.Collections#items items} will be initialised with {@code new java.util.ArrayList<>()}</li>
-     * <li>{@link catalogue.collections.Collections#textOrNumber textOrNumber} will be initialised with {@code new java.util.ArrayList<>()}</li>
+     * <li>{@link catalogue.collections.Collections#optionalStrings optionalStrings} will be initialised with {@code new java.util.Vector<>()}</li>
+     * <li>{@link catalogue.collections.Collections#requiredStrings requiredStrings} will be initialised with {@code new java.util.Vector<>()}</li>
+     * <li>{@link catalogue.collections.Collections#boundedInts boundedInts} will be initialised with {@code new java.util.Vector<>()}</li>
+     * <li>{@link catalogue.collections.Collections#items items} will be initialised with {@code new java.util.Vector<>()}</li>
+     * <li>{@link catalogue.collections.Collections#textOrNumber textOrNumber} will be initialised with {@code new java.util.Vector<>()}</li>
      * </ul>
      * 
      * @implNote In order to increase code robustness, this constructor has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the access modifier is {@code protected} now. (Note, since JAX-B's reflective instantiation bases on a default constructor, it has not been removed entirely. Likewise, it cannot be set to {@code private} because the similarly kept sub-classes' constructors must have access to this constructor.) In order to create instances of this class, use any other constructor of this class or the {@linkplain catalogue.collections.Collections.Builder embedded builder}.
@@ -125,60 +125,60 @@ public class Collections implements Cloneable
     @Generated(value = "de.informaticum.xjc.plugins.ConstructionPlugin", comments = (("This actual default constructor has been generated by one of the informaticum's XJC plug-ins during the JAXB/XJC code generating process.")+" In order to increase code robustness, this constructor has been set 'protected' by the de.informaticum.xjc.plugins.ConstructionPlugin during the JAXB/XJC code generating process."))
     protected Collections() {
         // below fields are assigned with their according initial value
-        this.optionalStrings = new ArrayList<>();
-        this.requiredStrings = new ArrayList<>();
-        this.boundedInts = new ArrayList<>();
-        this.items = new ArrayList<>();
-        this.textOrNumber = new ArrayList<>();
+        this.optionalStrings = new Vector<>();
+        this.requiredStrings = new Vector<>();
+        this.boundedInts = new Vector<>();
+        this.items = new Vector<>();
+        this.textOrNumber = new Vector<>();
     }
 
     /**
      * <p>Creates a new instance of this class. In detail, all declared fields are assigned in succession.</p>
      * 
      * <ul>
-     * <li>{@link catalogue.collections.Collections#optionalStrings optionalStrings} will be initialised with {@code new java.util.ArrayList<>()}</li>
-     * <li>{@link catalogue.collections.Collections#items items} will be initialised with {@code new java.util.ArrayList<>()}</li>
-     * <li>{@link catalogue.collections.Collections#textOrNumber textOrNumber} will be initialised with {@code new java.util.ArrayList<>()}</li>
+     * <li>{@link catalogue.collections.Collections#optionalStrings optionalStrings} will be initialised with {@code new java.util.Vector<>()}</li>
+     * <li>{@link catalogue.collections.Collections#items items} will be initialised with {@code new java.util.Vector<>()}</li>
+     * <li>{@link catalogue.collections.Collections#textOrNumber textOrNumber} will be initialised with {@code new java.util.Vector<>()}</li>
      * </ul>
      * 
      * @param requiredStrings
-     *     new value for {@link catalogue.collections.Collections#requiredStrings requiredStrings} (can be {@code null} because field is defaulted (using the value {@code new java.util.ArrayList<>()}))
+     *     new value for {@link catalogue.collections.Collections#requiredStrings requiredStrings} (can be {@code null} because field is defaulted (using the value {@code new java.util.Vector<>()}))
      * @param boundedInts
-     *     new value for {@link catalogue.collections.Collections#boundedInts boundedInts} (can be {@code null} because field is defaulted (using the value {@code new java.util.ArrayList<>()}))
+     *     new value for {@link catalogue.collections.Collections#boundedInts boundedInts} (can be {@code null} because field is defaulted (using the value {@code new java.util.Vector<>()}))
      */
     @Generated(value = "de.informaticum.xjc.plugins.ConstructionPlugin", comments = "This actual required-values constructor has been generated by one of the informaticum's XJC plug-ins during the JAXB/XJC code generating process.")
     public Collections(final List<? extends String> requiredStrings, final List<? extends Integer> boundedInts) {
         // below fields are assigned with their according parameter
-        this.requiredStrings = ((requiredStrings == null)?new ArrayList<>():new ArrayList<>(requiredStrings));
-        this.boundedInts = ((boundedInts == null)?new ArrayList<>():new ArrayList<>(boundedInts));
+        this.requiredStrings = ((requiredStrings == null)?new Vector<>():new ArrayList<>(requiredStrings));
+        this.boundedInts = ((boundedInts == null)?new Vector<>():new ArrayList<>(boundedInts));
         // below fields are assigned with their according initial value
-        this.optionalStrings = new ArrayList<>();
-        this.items = new ArrayList<>();
-        this.textOrNumber = new ArrayList<>();
+        this.optionalStrings = new Vector<>();
+        this.items = new Vector<>();
+        this.textOrNumber = new Vector<>();
     }
 
     /**
      * <p>Creates a new instance of this class. In detail, all declared fields are assigned in succession.</p>
      * 
      * @param textOrNumber
-     *     new value for {@link catalogue.collections.Collections#textOrNumber textOrNumber} (can be {@code null} because field is defaulted (using the value {@code new java.util.ArrayList<>()}))
+     *     new value for {@link catalogue.collections.Collections#textOrNumber textOrNumber} (can be {@code null} because field is defaulted (using the value {@code new java.util.Vector<>()}))
      * @param requiredStrings
-     *     new value for {@link catalogue.collections.Collections#requiredStrings requiredStrings} (can be {@code null} because field is defaulted (using the value {@code new java.util.ArrayList<>()}))
+     *     new value for {@link catalogue.collections.Collections#requiredStrings requiredStrings} (can be {@code null} because field is defaulted (using the value {@code new java.util.Vector<>()}))
      * @param boundedInts
-     *     new value for {@link catalogue.collections.Collections#boundedInts boundedInts} (can be {@code null} because field is defaulted (using the value {@code new java.util.ArrayList<>()}))
+     *     new value for {@link catalogue.collections.Collections#boundedInts boundedInts} (can be {@code null} because field is defaulted (using the value {@code new java.util.Vector<>()}))
      * @param optionalStrings
-     *     new value for {@link catalogue.collections.Collections#optionalStrings optionalStrings} (can be {@code null} because field is defaulted (using the value {@code new java.util.ArrayList<>()}))
+     *     new value for {@link catalogue.collections.Collections#optionalStrings optionalStrings} (can be {@code null} because field is defaulted (using the value {@code new java.util.Vector<>()}))
      * @param items
-     *     new value for {@link catalogue.collections.Collections#items items} (can be {@code null} because field is defaulted (using the value {@code new java.util.ArrayList<>()}))
+     *     new value for {@link catalogue.collections.Collections#items items} (can be {@code null} because field is defaulted (using the value {@code new java.util.Vector<>()}))
      */
     @Generated(value = "de.informaticum.xjc.plugins.ConstructionPlugin", comments = "This actual all-values constructor has been generated by one of the informaticum's XJC plug-ins during the JAXB/XJC code generating process.")
     public Collections(final List<? extends String> optionalStrings, final List<? extends String> requiredStrings, final List<? extends Integer> boundedInts, final List<? extends Item> items, final List<? extends Serializable> textOrNumber) {
         // below fields are assigned with their according parameter
-        this.optionalStrings = ((optionalStrings == null)?new ArrayList<>():new ArrayList<>(optionalStrings));
-        this.requiredStrings = ((requiredStrings == null)?new ArrayList<>():new ArrayList<>(requiredStrings));
-        this.boundedInts = ((boundedInts == null)?new ArrayList<>():new ArrayList<>(boundedInts));
-        this.items = ((items == null)?new ArrayList<>():new ArrayList<>(items));
-        this.textOrNumber = ((textOrNumber == null)?new ArrayList<>():new ArrayList<>(textOrNumber));
+        this.optionalStrings = ((optionalStrings == null)?new Vector<>():new ArrayList<>(optionalStrings));
+        this.requiredStrings = ((requiredStrings == null)?new Vector<>():new ArrayList<>(requiredStrings));
+        this.boundedInts = ((boundedInts == null)?new Vector<>():new ArrayList<>(boundedInts));
+        this.items = ((items == null)?new Vector<>():new ArrayList<>(items));
+        this.textOrNumber = ((textOrNumber == null)?new Vector<>():new ArrayList<>(textOrNumber));
     }
 
     /**
@@ -807,11 +807,11 @@ public class Collections implements Cloneable
      * @implNote This method has been generated by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In comparison to the usual behaviour within default JAXB/XJC generated classes (where the collection accessor methods return references to live lists that support modification), this method implements the obvious, preferred, and direct way to update the value of this collection field.
      * 
      * @param optionalStrings
-     *     new value for {@link catalogue.collections.Collections#optionalStrings optionalStrings} (can be {@code null} because field is defaulted (using the value {@code new java.util.ArrayList<>()}))
+     *     new value for {@link catalogue.collections.Collections#optionalStrings optionalStrings} (can be {@code null} because field is defaulted (using the value {@code new java.util.Vector<>()}))
      */
     @Generated(value = "de.informaticum.xjc.plugins.PropertyPlugin", comments = "This actual setter method has been generated by one of the informaticum's XJC plug-ins during the JAXB/XJC code generating process.")
     public void setOptionalStrings(final List<? extends String> optionalStrings) {
-        this.optionalStrings = ((optionalStrings == null)?new ArrayList<>():new ArrayList<>(optionalStrings));
+        this.optionalStrings = ((optionalStrings == null)?new Vector<>():new ArrayList<>(optionalStrings));
     }
 
     /**
@@ -820,11 +820,11 @@ public class Collections implements Cloneable
      * @implNote This method has been generated by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In comparison to the usual behaviour within default JAXB/XJC generated classes (where the collection accessor methods return references to live lists that support modification), this method implements the obvious, preferred, and direct way to update the value of this collection field.
      * 
      * @param requiredStrings
-     *     new value for {@link catalogue.collections.Collections#requiredStrings requiredStrings} (can be {@code null} because field is defaulted (using the value {@code new java.util.ArrayList<>()}))
+     *     new value for {@link catalogue.collections.Collections#requiredStrings requiredStrings} (can be {@code null} because field is defaulted (using the value {@code new java.util.Vector<>()}))
      */
     @Generated(value = "de.informaticum.xjc.plugins.PropertyPlugin", comments = "This actual setter method has been generated by one of the informaticum's XJC plug-ins during the JAXB/XJC code generating process.")
     public void setRequiredStrings(final List<? extends String> requiredStrings) {
-        this.requiredStrings = ((requiredStrings == null)?new ArrayList<>():new ArrayList<>(requiredStrings));
+        this.requiredStrings = ((requiredStrings == null)?new Vector<>():new ArrayList<>(requiredStrings));
     }
 
     /**
@@ -833,11 +833,11 @@ public class Collections implements Cloneable
      * @implNote This method has been generated by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In comparison to the usual behaviour within default JAXB/XJC generated classes (where the collection accessor methods return references to live lists that support modification), this method implements the obvious, preferred, and direct way to update the value of this collection field.
      * 
      * @param boundedInts
-     *     new value for {@link catalogue.collections.Collections#boundedInts boundedInts} (can be {@code null} because field is defaulted (using the value {@code new java.util.ArrayList<>()}))
+     *     new value for {@link catalogue.collections.Collections#boundedInts boundedInts} (can be {@code null} because field is defaulted (using the value {@code new java.util.Vector<>()}))
      */
     @Generated(value = "de.informaticum.xjc.plugins.PropertyPlugin", comments = "This actual setter method has been generated by one of the informaticum's XJC plug-ins during the JAXB/XJC code generating process.")
     public void setBoundedInts(final List<? extends Integer> boundedInts) {
-        this.boundedInts = ((boundedInts == null)?new ArrayList<>():new ArrayList<>(boundedInts));
+        this.boundedInts = ((boundedInts == null)?new Vector<>():new ArrayList<>(boundedInts));
     }
 
     /**
@@ -846,11 +846,11 @@ public class Collections implements Cloneable
      * @implNote This method has been generated by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In comparison to the usual behaviour within default JAXB/XJC generated classes (where the collection accessor methods return references to live lists that support modification), this method implements the obvious, preferred, and direct way to update the value of this collection field.
      * 
      * @param items
-     *     new value for {@link catalogue.collections.Collections#items items} (can be {@code null} because field is defaulted (using the value {@code new java.util.ArrayList<>()}))
+     *     new value for {@link catalogue.collections.Collections#items items} (can be {@code null} because field is defaulted (using the value {@code new java.util.Vector<>()}))
      */
     @Generated(value = "de.informaticum.xjc.plugins.PropertyPlugin", comments = "This actual setter method has been generated by one of the informaticum's XJC plug-ins during the JAXB/XJC code generating process.")
     public void setItems(final List<? extends Item> items) {
-        this.items = ((items == null)?new ArrayList<>():new ArrayList<>(items));
+        this.items = ((items == null)?new Vector<>():new ArrayList<>(items));
     }
 
     /**
@@ -859,11 +859,11 @@ public class Collections implements Cloneable
      * @implNote This method has been generated by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In comparison to the usual behaviour within default JAXB/XJC generated classes (where the collection accessor methods return references to live lists that support modification), this method implements the obvious, preferred, and direct way to update the value of this collection field.
      * 
      * @param textOrNumber
-     *     new value for {@link catalogue.collections.Collections#textOrNumber textOrNumber} (can be {@code null} because field is defaulted (using the value {@code new java.util.ArrayList<>()}))
+     *     new value for {@link catalogue.collections.Collections#textOrNumber textOrNumber} (can be {@code null} because field is defaulted (using the value {@code new java.util.Vector<>()}))
      */
     @Generated(value = "de.informaticum.xjc.plugins.PropertyPlugin", comments = "This actual setter method has been generated by one of the informaticum's XJC plug-ins during the JAXB/XJC code generating process.")
     public void setTextOrNumber(final List<? extends Serializable> textOrNumber) {
-        this.textOrNumber = ((textOrNumber == null)?new ArrayList<>():new ArrayList<>(textOrNumber));
+        this.textOrNumber = ((textOrNumber == null)?new Vector<>():new ArrayList<>(textOrNumber));
     }
 
 
@@ -876,11 +876,11 @@ public class Collections implements Cloneable
     @Generated(value = "de.informaticum.xjc.plugins.ConstructionPlugin", comments = "This actual nested builder has been generated by one of the informaticum's XJC plug-ins during the JAXB/XJC code generating process.")
     public static class Builder {
 
-        protected List<String> optionalStrings = new ArrayList<>();
-        protected List<String> requiredStrings = new ArrayList<>();
-        protected List<Integer> boundedInts = new ArrayList<>();
-        protected List<Item> items = new ArrayList<>();
-        protected List<Serializable> textOrNumber = new ArrayList<>();
+        protected List<String> optionalStrings = new Vector<>();
+        protected List<String> requiredStrings = new Vector<>();
+        protected List<Integer> boundedInts = new Vector<>();
+        protected List<Item> items = new Vector<>();
+        protected List<Serializable> textOrNumber = new Vector<>();
 
         /**
          * <p>Creates a new instance of this embedded builder.</p>
@@ -1635,32 +1635,32 @@ public class SingleCollection implements Cloneable
      * 
      */
     @Generated(value = "com.sun.tools.xjc.Driver", comments = (((("JAXB RI v2.3.5")+" In order to increase code robustness, this field has been set 'private' by the de.informaticum.xjc.plugins.PropertyPlugin during the JAXB/XJC code generating process."))+" In order to increase code robustness, this field has been set 'final' by the de.informaticum.xjc.plugins.PropertyPlugin during the JAXB/XJC code generating process."))
-    private final List<String> values = new Vector<String>();
+    private final List<String> values;
 
     /**
      * <p>Creates a new instance of this class. In detail, all declared fields are assigned in succession.</p>
      * 
      * <ul>
-     * <li>{@link catalogue.collections.SingleCollection#values values} will be initialised with {@code new java.util.ArrayList<>()}</li>
+     * <li>{@link catalogue.collections.SingleCollection#values values} will be initialised with {@code new java.util.Vector<>()}</li>
      * </ul>
      * 
      */
     @Generated(value = "de.informaticum.xjc.plugins.ConstructionPlugin", comments = "This actual default constructor has been generated by one of the informaticum's XJC plug-ins during the JAXB/XJC code generating process.")
     public SingleCollection() {
         // below fields are assigned with their according initial value
-        this.values = new ArrayList<>();
+        this.values = new Vector<>();
     }
 
     /**
      * <p>Creates a new instance of this class. In detail, all declared fields are assigned in succession.</p>
      * 
      * @param values
-     *     new value for {@link catalogue.collections.SingleCollection#values values} (can be {@code null} because field is defaulted (using the value {@code new java.util.ArrayList<>()}))
+     *     new value for {@link catalogue.collections.SingleCollection#values values} (can be {@code null} because field is defaulted (using the value {@code new java.util.Vector<>()}))
      */
     @Generated(value = "de.informaticum.xjc.plugins.ConstructionPlugin", comments = "This actual all-values constructor has been generated by one of the informaticum's XJC plug-ins during the JAXB/XJC code generating process.")
     public SingleCollection(final List<? extends String> values) {
         // below fields are assigned with their according parameter
-        this.values = ((values == null)?new ArrayList<>():new ArrayList<>(values));
+        this.values = ((values == null)?new Vector<>():new ArrayList<>(values));
     }
 
     /**
@@ -1868,11 +1868,11 @@ public class SingleCollection implements Cloneable
      * @implNote This method has been generated by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In comparison to the usual behaviour within default JAXB/XJC generated classes (where the collection accessor methods return references to live lists that support modification), this method implements the obvious, preferred, and direct way to update the value of this collection field.
      * 
      * @param values
-     *     new value for {@link catalogue.collections.SingleCollection#values values} (can be {@code null} because field is defaulted (using the value {@code new java.util.ArrayList<>()}))
+     *     new value for {@link catalogue.collections.SingleCollection#values values} (can be {@code null} because field is defaulted (using the value {@code new java.util.Vector<>()}))
      */
     @Generated(value = "de.informaticum.xjc.plugins.PropertyPlugin", comments = "This actual setter method has been generated by one of the informaticum's XJC plug-ins during the JAXB/XJC code generating process.")
     public void setValues(final List<? extends String> values) {
-        this.values = ((values == null)?new ArrayList<>():new ArrayList<>(values));
+        this.values = ((values == null)?new Vector<>():new ArrayList<>(values));
     }
 
 
@@ -1885,7 +1885,7 @@ public class SingleCollection implements Cloneable
     @Generated(value = "de.informaticum.xjc.plugins.ConstructionPlugin", comments = "This actual nested builder has been generated by one of the informaticum's XJC plug-ins during the JAXB/XJC code generating process.")
     public static class Builder {
 
-        protected List<String> values = new ArrayList<>();
+        protected List<String> values = new Vector<>();
 
         /**
          * <p>Creates a new instance of this embedded builder.</p>
@@ -2524,7 +2524,7 @@ public class Customer implements Cloneable
      * 
      */
     @Generated(value = "com.sun.tools.xjc.Driver", comments = (((("JAXB RI v2.3.5")+" In order to increase code robustness, this field has been set 'private' by the de.informaticum.xjc.plugins.PropertyPlugin during the JAXB/XJC code generating process."))+" In order to increase code robustness, this field has been set 'final' by the de.informaticum.xjc.plugins.PropertyPlugin during the JAXB/XJC code generating process."))
-    private final List<String> comment = new Vector<String>();
+    private final List<String> comment;
     /**
      * @implNote In order to increase code robustness, this field has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the access modifier is {@code private} now.
      * 
@@ -2542,7 +2542,7 @@ public class Customer implements Cloneable
      * <li>{@link catalogue.elements.Customer#name name} will be initialised with {@code null}</li>
      * <li>{@link catalogue.elements.Customer#homeAddress homeAddress} will be initialised with {@code null}</li>
      * <li>{@link catalogue.elements.Customer#workAddress workAddress} will be initialised with {@code null}</li>
-     * <li>{@link catalogue.elements.Customer#comment comment} will be initialised with {@code new java.util.ArrayList<>()}</li>
+     * <li>{@link catalogue.elements.Customer#comment comment} will be initialised with {@code new java.util.Vector<>()}</li>
      * <li>{@link catalogue.elements.Customer#nickname nickname} will be initialised with {@code null}</li>
      * </ul>
      * 
@@ -2555,7 +2555,7 @@ public class Customer implements Cloneable
         this.name = null;
         this.homeAddress = null;
         this.workAddress = null;
-        this.comment = new ArrayList<>();
+        this.comment = new Vector<>();
         this.nickname = null;
     }
 
@@ -2564,7 +2564,7 @@ public class Customer implements Cloneable
      * 
      * <ul>
      * <li>{@link catalogue.elements.Customer#workAddress workAddress} will be initialised with {@code null}</li>
-     * <li>{@link catalogue.elements.Customer#comment comment} will be initialised with {@code new java.util.ArrayList<>()}</li>
+     * <li>{@link catalogue.elements.Customer#comment comment} will be initialised with {@code new java.util.Vector<>()}</li>
      * <li>{@link catalogue.elements.Customer#nickname nickname} will be initialised with {@code null}</li>
      * </ul>
      * 
@@ -2592,7 +2592,7 @@ public class Customer implements Cloneable
         }
         // below fields are assigned with their according initial value
         this.workAddress = null;
-        this.comment = new ArrayList<>();
+        this.comment = new Vector<>();
         this.nickname = null;
     }
 
@@ -2604,7 +2604,7 @@ public class Customer implements Cloneable
      * @param nickname
      *     new value for {@link catalogue.elements.Customer#nickname nickname} (can be {@code null} because field is optional)
      * @param comment
-     *     new value for {@link catalogue.elements.Customer#comment comment} (can be {@code null} because field is defaulted (using the value {@code new java.util.ArrayList<>()}))
+     *     new value for {@link catalogue.elements.Customer#comment comment} (can be {@code null} because field is defaulted (using the value {@code new java.util.Vector<>()}))
      * @param workAddress
      *     new value for {@link catalogue.elements.Customer#workAddress workAddress} (can be {@code null} because field is optional)
      * @param homeAddress
@@ -2628,7 +2628,7 @@ public class Customer implements Cloneable
             this.homeAddress = ((Address) homeAddress.clone());
         }
         this.workAddress = ((workAddress == null)?null:((Address) workAddress.clone()));
-        this.comment = ((comment == null)?new ArrayList<>():new ArrayList<>(comment));
+        this.comment = ((comment == null)?new Vector<>():new ArrayList<>(comment));
         this.nickname = nickname;
     }
 
@@ -3113,11 +3113,11 @@ public class Customer implements Cloneable
      * @implNote This method has been generated by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In comparison to the usual behaviour within default JAXB/XJC generated classes (where the collection accessor methods return references to live lists that support modification), this method implements the obvious, preferred, and direct way to update the value of this collection field.
      * 
      * @param comment
-     *     new value for {@link catalogue.elements.Customer#comment comment} (can be {@code null} because field is defaulted (using the value {@code new java.util.ArrayList<>()}))
+     *     new value for {@link catalogue.elements.Customer#comment comment} (can be {@code null} because field is defaulted (using the value {@code new java.util.Vector<>()}))
      */
     @Generated(value = "de.informaticum.xjc.plugins.PropertyPlugin", comments = "This actual setter method has been generated by one of the informaticum's XJC plug-ins during the JAXB/XJC code generating process.")
     public void setComment(final List<? extends String> comment) {
-        this.comment = ((comment == null)?new ArrayList<>():new ArrayList<>(comment));
+        this.comment = ((comment == null)?new Vector<>():new ArrayList<>(comment));
     }
 
 
@@ -3133,7 +3133,7 @@ public class Customer implements Cloneable
         protected String name = null;
         protected Address homeAddress = null;
         protected Address workAddress = null;
-        protected List<String> comment = new ArrayList<>();
+        protected List<String> comment = new Vector<>();
         protected JAXBElement<String> nickname = null;
 
         /**
@@ -5613,7 +5613,7 @@ public class Customised implements Cloneable
      * 
      */
     @Generated(value = "com.sun.tools.xjc.Driver", comments = (((("JAXB RI v2.3.5")+" In order to increase code robustness, this field has been set 'private' by the de.informaticum.xjc.plugins.PropertyPlugin during the JAXB/XJC code generating process."))+" In order to increase code robustness, this field has been set 'final' by the de.informaticum.xjc.plugins.PropertyPlugin during the JAXB/XJC code generating process."))
-    private final List<String> values = new Vector<String>();
+    private final List<String> values;
     /**
      * 
      * 
@@ -5628,7 +5628,7 @@ public class Customised implements Cloneable
      * <ul>
      * <li>{@link catalogue.globalbindings.Customised#name name} will be initialised with {@code null}</li>
      * <li>{@link catalogue.globalbindings.Customised#optionalCount optionalCount} will be initialised with {@code null}</li>
-     * <li>{@link catalogue.globalbindings.Customised#values values} will be initialised with {@code new java.util.ArrayList<>()}</li>
+     * <li>{@link catalogue.globalbindings.Customised#values values} will be initialised with {@code new java.util.Vector<>()}</li>
      * </ul>
      * 
      * @implNote In order to increase code robustness, this constructor has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the access modifier is {@code protected} now. (Note, since JAX-B's reflective instantiation bases on a default constructor, it has not been removed entirely. Likewise, it cannot be set to {@code private} because the similarly kept sub-classes' constructors must have access to this constructor.) In order to create instances of this class, use any other constructor of this class or the {@linkplain catalogue.globalbindings.Customised.Builder embedded builder}.
@@ -5639,7 +5639,7 @@ public class Customised implements Cloneable
         // below fields are assigned with their according initial value
         this.name = null;
         this.optionalCount = null;
-        this.values = new ArrayList<>();
+        this.values = new Vector<>();
     }
 
     /**
@@ -5647,7 +5647,7 @@ public class Customised implements Cloneable
      * 
      * <ul>
      * <li>{@link catalogue.globalbindings.Customised#optionalCount optionalCount} will be initialised with {@code null}</li>
-     * <li>{@link catalogue.globalbindings.Customised#values values} will be initialised with {@code new java.util.ArrayList<>()}</li>
+     * <li>{@link catalogue.globalbindings.Customised#values values} will be initialised with {@code new java.util.Vector<>()}</li>
      * </ul>
      * 
      * @param name
@@ -5667,14 +5667,14 @@ public class Customised implements Cloneable
         }
         // below fields are assigned with their according initial value
         this.optionalCount = null;
-        this.values = new ArrayList<>();
+        this.values = new Vector<>();
     }
 
     /**
      * <p>Creates a new instance of this class. In detail, all declared fields are assigned in succession.</p>
      * 
      * @param values
-     *     new value for {@link catalogue.globalbindings.Customised#values values} (can be {@code null} because field is defaulted (using the value {@code new java.util.ArrayList<>()}))
+     *     new value for {@link catalogue.globalbindings.Customised#values values} (can be {@code null} because field is defaulted (using the value {@code new java.util.Vector<>()}))
      * @param name
      *     new value for {@link catalogue.globalbindings.Customised#name name} (cannot be {@code null} because field is required)
      * @param optionalCount
@@ -5693,7 +5693,7 @@ public class Customised implements Cloneable
             this.name = name;
         }
         this.optionalCount = optionalCount;
-        this.values = ((values == null)?new ArrayList<>():new ArrayList<>(values));
+        this.values = ((values == null)?new Vector<>():new ArrayList<>(values));
     }
 
     /**
@@ -6039,11 +6039,11 @@ public class Customised implements Cloneable
      * @implNote This method has been generated by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In comparison to the usual behaviour within default JAXB/XJC generated classes (where the collection accessor methods return references to live lists that support modification), this method implements the obvious, preferred, and direct way to update the value of this collection field.
      * 
      * @param values
-     *     new value for {@link catalogue.globalbindings.Customised#values values} (can be {@code null} because field is defaulted (using the value {@code new java.util.ArrayList<>()}))
+     *     new value for {@link catalogue.globalbindings.Customised#values values} (can be {@code null} because field is defaulted (using the value {@code new java.util.Vector<>()}))
      */
     @Generated(value = "de.informaticum.xjc.plugins.PropertyPlugin", comments = "This actual setter method has been generated by one of the informaticum's XJC plug-ins during the JAXB/XJC code generating process.")
     public void setValues(final List<? extends String> values) {
-        this.values = ((values == null)?new ArrayList<>():new ArrayList<>(values));
+        this.values = ((values == null)?new Vector<>():new ArrayList<>(values));
     }
 
 
@@ -6058,7 +6058,7 @@ public class Customised implements Cloneable
 
         protected String name = null;
         protected Integer optionalCount = null;
-        protected List<String> values = new ArrayList<>();
+        protected List<String> values = new Vector<>();
 
         /**
          * <p>Creates a new instance of this embedded builder.</p>
@@ -7415,14 +7415,14 @@ public class Leaf
      * 
      */
     @Generated(value = "com.sun.tools.xjc.Driver", comments = (((("JAXB RI v2.3.5")+" In order to increase code robustness, this field has been set 'private' by the de.informaticum.xjc.plugins.PropertyPlugin during the JAXB/XJC code generating process."))+" In order to increase code robustness, this field has been set 'final' by the de.informaticum.xjc.plugins.PropertyPlugin during the JAXB/XJC code generating process."))
-    private final List<String> tags = new Vector<String>();
+    private final List<String> tags;
 
     /**
      * <p>Creates a new instance of this class. In detail, the default constructor of the super class is called, and then all declared fields are assigned in succession.</p>
      * 
      * <ul>
      * <li>{@link catalogue.inheritance.Leaf#count count} will be initialised with {@code 0}</li>
-     * <li>{@link catalogue.inheritance.Leaf#tags tags} will be initialised with {@code new java.util.ArrayList<>()}</li>
+     * <li>{@link catalogue.inheritance.Leaf#tags tags} will be initialised with {@code new java.util.Vector<>()}</li>
      * </ul>
      * 
      * @implNote In order to increase code robustness, this constructor has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the access modifier is {@code protected} now. (Note, since JAX-B's reflective instantiation bases on a default constructor, it has not been removed entirely. Likewise, it cannot be set to {@code private} because the similarly kept sub-classes' constructors must have access to this constructor.) In order to create instances of this class, use any other constructor of this class or the {@linkplain catalogue.inheritance.Leaf.Builder embedded builder}.
@@ -7432,14 +7432,14 @@ public class Leaf
     protected Leaf() {
         // below fields are assigned with their according initial value
         this.count = 0;
-        this.tags = new ArrayList<>();
+        this.tags = new Vector<>();
     }
 
     /**
      * <p>Creates a new instance of this class. In detail, the required-values constructor of the super class is called, and then all declared fields are assigned in succession.</p>
      * 
      * <ul>
-     * <li>{@link catalogue.inheritance.Leaf#tags tags} will be initialised with {@code new java.util.ArrayList<>()}</li>
+     * <li>{@link catalogue.inheritance.Leaf#tags tags} will be initialised with {@code new java.util.Vector<>()}</li>
      * </ul>
      * 
      * @param count
@@ -7458,7 +7458,7 @@ public class Leaf
         // below fields are assigned with their according parameter
         this.count = count;
         // below fields are assigned with their according initial value
-        this.tags = new ArrayList<>();
+        this.tags = new Vector<>();
     }
 
     /**
@@ -7471,7 +7471,7 @@ public class Leaf
      * @param id
      *     new value for {@link catalogue.inheritance.AbstractBase#id id} (cannot be {@code null} because field is required)
      * @param tags
-     *     new value for {@link catalogue.inheritance.Leaf#tags tags} (can be {@code null} because field is defaulted (using the value {@code new java.util.ArrayList<>()}))
+     *     new value for {@link catalogue.inheritance.Leaf#tags tags} (can be {@code null} because field is defaulted (using the value {@code new java.util.Vector<>()}))
      * @throws IllegalArgumentException
      *     iff a given argument is invalid (e.g., illegally {@code null})
      */
@@ -7483,7 +7483,7 @@ public class Leaf
         super(id, name);
         // below fields are assigned with their according parameter
         this.count = count;
-        this.tags = ((tags == null)?new ArrayList<>():new ArrayList<>(tags));
+        this.tags = ((tags == null)?new Vector<>():new ArrayList<>(tags));
     }
 
     /**
@@ -7762,11 +7762,11 @@ public class Leaf
      * @implNote This method has been generated by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In comparison to the usual behaviour within default JAXB/XJC generated classes (where the collection accessor methods return references to live lists that support modification), this method implements the obvious, preferred, and direct way to update the value of this collection field.
      * 
      * @param tags
-     *     new value for {@link catalogue.inheritance.Leaf#tags tags} (can be {@code null} because field is defaulted (using the value {@code new java.util.ArrayList<>()}))
+     *     new value for {@link catalogue.inheritance.Leaf#tags tags} (can be {@code null} because field is defaulted (using the value {@code new java.util.Vector<>()}))
      */
     @Generated(value = "de.informaticum.xjc.plugins.PropertyPlugin", comments = "This actual setter method has been generated by one of the informaticum's XJC plug-ins during the JAXB/XJC code generating process.")
     public void setTags(final List<? extends String> tags) {
-        this.tags = ((tags == null)?new ArrayList<>():new ArrayList<>(tags));
+        this.tags = ((tags == null)?new Vector<>():new ArrayList<>(tags));
     }
 
 
@@ -7782,7 +7782,7 @@ public class Leaf
     {
 
         protected int count = 0;
-        protected List<String> tags = new ArrayList<>();
+        protected List<String> tags = new Vector<>();
 
         /**
          * <p>Creates a new instance of this embedded builder.</p>
@@ -8519,7 +8519,7 @@ public class Outer implements Cloneable
      * 
      */
     @Generated(value = "com.sun.tools.xjc.Driver", comments = (((("JAXB RI v2.3.5")+" In order to increase code robustness, this field has been set 'private' by the de.informaticum.xjc.plugins.PropertyPlugin during the JAXB/XJC code generating process."))+" In order to increase code robustness, this field has been set 'final' by the de.informaticum.xjc.plugins.PropertyPlugin during the JAXB/XJC code generating process."))
-    private final List<Outer.Inners> inners = new Vector<Outer.Inners>();
+    private final List<Outer.Inners> inners;
     /**
      * @implNote In order to increase code robustness, this field has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the access modifier is {@code private} now.
      * 
@@ -8535,7 +8535,7 @@ public class Outer implements Cloneable
      * <ul>
      * <li>{@link catalogue.nested.Outer#colour colour} will be initialised with {@code null}</li>
      * <li>{@link catalogue.nested.Outer#inner inner} will be initialised with {@code null}</li>
-     * <li>{@link catalogue.nested.Outer#inners inners} will be initialised with {@code new java.util.ArrayList<>()}</li>
+     * <li>{@link catalogue.nested.Outer#inners inners} will be initialised with {@code new java.util.Vector<>()}</li>
      * <li>{@link catalogue.nested.Outer#size size} will be initialised with {@code null}</li>
      * </ul>
      * 
@@ -8547,7 +8547,7 @@ public class Outer implements Cloneable
         // below fields are assigned with their according initial value
         this.colour = null;
         this.inner = null;
-        this.inners = new ArrayList<>();
+        this.inners = new Vector<>();
         this.size = null;
     }
 
@@ -8555,7 +8555,7 @@ public class Outer implements Cloneable
      * <p>Creates a new instance of this class. In detail, all declared fields are assigned in succession.</p>
      * 
      * <ul>
-     * <li>{@link catalogue.nested.Outer#inners inners} will be initialised with {@code new java.util.ArrayList<>()}</li>
+     * <li>{@link catalogue.nested.Outer#inners inners} will be initialised with {@code new java.util.Vector<>()}</li>
      * <li>{@link catalogue.nested.Outer#size size} will be initialised with {@code null}</li>
      * </ul>
      * 
@@ -8582,7 +8582,7 @@ public class Outer implements Cloneable
             this.inner = ((Outer.Inner) inner.clone());
         }
         // below fields are assigned with their according initial value
-        this.inners = new ArrayList<>();
+        this.inners = new Vector<>();
         this.size = null;
     }
 
@@ -8592,7 +8592,7 @@ public class Outer implements Cloneable
      * @param colour
      *     new value for {@link catalogue.nested.Outer#colour colour} (cannot be {@code null} because field is required)
      * @param inners
-     *     new value for {@link catalogue.nested.Outer#inners inners} (can be {@code null} because field is defaulted (using the value {@code new java.util.ArrayList<>()}))
+     *     new value for {@link catalogue.nested.Outer#inners inners} (can be {@code null} because field is defaulted (using the value {@code new java.util.Vector<>()}))
      * @param size
      *     new value for {@link catalogue.nested.Outer#size size} (can be {@code null} because field is optional)
      * @param inner
@@ -8615,7 +8615,7 @@ public class Outer implements Cloneable
         } else {
             this.inner = ((Outer.Inner) inner.clone());
         }
-        this.inners = ((inners == null)?new ArrayList<>():new ArrayList<>(inners));
+        this.inners = ((inners == null)?new Vector<>():new ArrayList<>(inners));
         this.size = size;
     }
 
@@ -9028,11 +9028,11 @@ public class Outer implements Cloneable
      * @implNote This method has been generated by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In comparison to the usual behaviour within default JAXB/XJC generated classes (where the collection accessor methods return references to live lists that support modification), this method implements the obvious, preferred, and direct way to update the value of this collection field.
      * 
      * @param inners
-     *     new value for {@link catalogue.nested.Outer#inners inners} (can be {@code null} because field is defaulted (using the value {@code new java.util.ArrayList<>()}))
+     *     new value for {@link catalogue.nested.Outer#inners inners} (can be {@code null} because field is defaulted (using the value {@code new java.util.Vector<>()}))
      */
     @Generated(value = "de.informaticum.xjc.plugins.PropertyPlugin", comments = "This actual setter method has been generated by one of the informaticum's XJC plug-ins during the JAXB/XJC code generating process.")
     public void setInners(final List<? extends Outer.Inners> inners) {
-        this.inners = ((inners == null)?new ArrayList<>():new ArrayList<>(inners));
+        this.inners = ((inners == null)?new Vector<>():new ArrayList<>(inners));
     }
 
 
@@ -9047,7 +9047,7 @@ public class Outer implements Cloneable
 
         protected Colour colour = null;
         protected Outer.Inner inner = null;
-        protected List<Outer.Inners> inners = new ArrayList<>();
+        protected List<Outer.Inners> inners = new Vector<>();
         protected String size = null;
 
         /**
@@ -10348,7 +10348,7 @@ public class Binaries implements Cloneable
      */
     @XmlElement(name = "base64s")
     @Generated(value = "com.sun.tools.xjc.Driver", comments = (((("JAXB RI v2.3.5")+" In order to increase code robustness, this field has been set 'private' by the de.informaticum.xjc.plugins.PropertyPlugin during the JAXB/XJC code generating process."))+" In order to increase code robustness, this field has been set 'final' by the de.informaticum.xjc.plugins.PropertyPlugin during the JAXB/XJC code generating process."))
-    private final List<byte[]> base64S = new Vector<byte[]>();
+    private final List<byte[]> base64S;
     /**
      * @implNote In order to increase code robustness, this field has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the access modifier is {@code private} now.
      * 
@@ -10358,7 +10358,7 @@ public class Binaries implements Cloneable
     @XmlList
     @XmlElement(type = Integer.class)
     @Generated(value = "com.sun.tools.xjc.Driver", comments = (((("JAXB RI v2.3.5")+" In order to increase code robustness, this field has been set 'private' by the de.informaticum.xjc.plugins.PropertyPlugin during the JAXB/XJC code generating process."))+" In order to increase code robustness, this field has been set 'final' by the de.informaticum.xjc.plugins.PropertyPlugin during the JAXB/XJC code generating process."))
-    private final List<Integer> ints = new Vector<Integer>();
+    private final List<Integer> ints;
 
     /**
      * <p>Creates a new instance of this class. In detail, all declared fields are assigned in succession.</p>
@@ -10367,8 +10367,8 @@ public class Binaries implements Cloneable
      * <li>{@link catalogue.primitives.Binaries#base64 base64} will be initialised with {@code null}</li>
      * <li>{@link catalogue.primitives.Binaries#optionalBase64 optionalBase64} will be initialised with {@code null}</li>
      * <li>{@link catalogue.primitives.Binaries#hex hex} will be initialised with {@code null}</li>
-     * <li>{@link catalogue.primitives.Binaries#base64S base64S} will be initialised with {@code new java.util.ArrayList<>()}</li>
-     * <li>{@link catalogue.primitives.Binaries#ints ints} will be initialised with {@code new java.util.ArrayList<>()}</li>
+     * <li>{@link catalogue.primitives.Binaries#base64S base64S} will be initialised with {@code new java.util.Vector<>()}</li>
+     * <li>{@link catalogue.primitives.Binaries#ints ints} will be initialised with {@code new java.util.Vector<>()}</li>
      * </ul>
      * 
      * @implNote In order to increase code robustness, this constructor has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the access modifier is {@code protected} now. (Note, since JAX-B's reflective instantiation bases on a default constructor, it has not been removed entirely. Likewise, it cannot be set to {@code private} because the similarly kept sub-classes' constructors must have access to this constructor.) In order to create instances of this class, use any other constructor of this class or the {@linkplain catalogue.primitives.Binaries.Builder embedded builder}.
@@ -10380,8 +10380,8 @@ public class Binaries implements Cloneable
         this.base64 = null;
         this.optionalBase64 = null;
         this.hex = null;
-        this.base64S = new ArrayList<>();
-        this.ints = new ArrayList<>();
+        this.base64S = new Vector<>();
+        this.ints = new Vector<>();
     }
 
     /**
@@ -10389,11 +10389,11 @@ public class Binaries implements Cloneable
      * 
      * <ul>
      * <li>{@link catalogue.primitives.Binaries#optionalBase64 optionalBase64} will be initialised with {@code null}</li>
-     * <li>{@link catalogue.primitives.Binaries#base64S base64S} will be initialised with {@code new java.util.ArrayList<>()}</li>
+     * <li>{@link catalogue.primitives.Binaries#base64S base64S} will be initialised with {@code new java.util.Vector<>()}</li>
      * </ul>
      * 
      * @param ints
-     *     new value for {@link catalogue.primitives.Binaries#ints ints} (can be {@code null} because field is defaulted (using the value {@code new java.util.ArrayList<>()}))
+     *     new value for {@link catalogue.primitives.Binaries#ints ints} (can be {@code null} because field is defaulted (using the value {@code new java.util.Vector<>()}))
      * @param base64
      *     new value for {@link catalogue.primitives.Binaries#base64 base64} (cannot be {@code null} because field is required)
      * @param hex
@@ -10416,23 +10416,23 @@ public class Binaries implements Cloneable
         } else {
             this.hex = ((byte[]) hex.clone());
         }
-        this.ints = ((ints == null)?new ArrayList<>():new ArrayList<>(ints));
+        this.ints = ((ints == null)?new Vector<>():new ArrayList<>(ints));
         // below fields are assigned with their according initial value
         this.optionalBase64 = null;
-        this.base64S = new ArrayList<>();
+        this.base64S = new Vector<>();
     }
 
     /**
      * <p>Creates a new instance of this class. In detail, all declared fields are assigned in succession.</p>
      * 
      * @param ints
-     *     new value for {@link catalogue.primitives.Binaries#ints ints} (can be {@code null} because field is defaulted (using the value {@code new java.util.ArrayList<>()}))
+     *     new value for {@link catalogue.primitives.Binaries#ints ints} (can be {@code null} because field is defaulted (using the value {@code new java.util.Vector<>()}))
      * @param optionalBase64
      *     new value for {@link catalogue.primitives.Binaries#optionalBase64 optionalBase64} (can be {@code null} because field is optional)
      * @param base64
      *     new value for {@link catalogue.primitives.Binaries#base64 base64} (cannot be {@code null} because field is required)
      * @param base64S
-     *     new value for {@link catalogue.primitives.Binaries#base64S base64S} (can be {@code null} because field is defaulted (using the value {@code new java.util.ArrayList<>()}))
+     *     new value for {@link catalogue.primitives.Binaries#base64S base64S} (can be {@code null} because field is defaulted (using the value {@code new java.util.Vector<>()}))
      * @param hex
      *     new value for {@link catalogue.primitives.Binaries#hex hex} (cannot be {@code null} because field is required)
      * @throws IllegalArgumentException
@@ -10454,8 +10454,8 @@ public class Binaries implements Cloneable
         } else {
             this.hex = ((byte[]) hex.clone());
         }
-        this.base64S = ((base64S == null)?new ArrayList<>():new ArrayList<>(base64S));
-        this.ints = ((ints == null)?new ArrayList<>():new ArrayList<>(ints));
+        this.base64S = ((base64S == null)?new Vector<>():new ArrayList<>(base64S));
+        this.ints = ((ints == null)?new Vector<>():new ArrayList<>(ints));
     }
 
     /**
@@ -10976,11 +10976,11 @@ public class Binaries implements Cloneable
      * @implNote This method has been generated by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In comparison to the usual behaviour within default JAXB/XJC generated classes (where the collection accessor methods return references to live lists that support modification), this method implements the obvious, preferred, and direct way to update the value of this collection field.
      * 
      * @param base64S
-     *     new value for {@link catalogue.primitives.Binaries#base64S base64S} (can be {@code null} because field is defaulted (using the value {@code new java.util.ArrayList<>()}))
+     *     new value for {@link catalogue.primitives.Binaries#base64S base64S} (can be {@code null} because field is defaulted (using the value {@code new java.util.Vector<>()}))
      */
     @Generated(value = "de.informaticum.xjc.plugins.PropertyPlugin", comments = "This actual setter method has been generated by one of the informaticum's XJC plug-ins during the JAXB/XJC code generating process.")
     public void setBase64S(final List<? extends byte[]> base64S) {
-        this.base64S = ((base64S == null)?new ArrayList<>():new ArrayList<>(base64S));
+        this.base64S = ((base64S == null)?new Vector<>():new ArrayList<>(base64S));
     }
 
     /**
@@ -10989,11 +10989,11 @@ public class Binaries implements Cloneable
      * @implNote This method has been generated by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In comparison to the usual behaviour within default JAXB/XJC generated classes (where the collection accessor methods return references to live lists that support modification), this method implements the obvious, preferred, and direct way to update the value of this collection field.
      * 
      * @param ints
-     *     new value for {@link catalogue.primitives.Binaries#ints ints} (can be {@code null} because field is defaulted (using the value {@code new java.util.ArrayList<>()}))
+     *     new value for {@link catalogue.primitives.Binaries#ints ints} (can be {@code null} because field is defaulted (using the value {@code new java.util.Vector<>()}))
      */
     @Generated(value = "de.informaticum.xjc.plugins.PropertyPlugin", comments = "This actual setter method has been generated by one of the informaticum's XJC plug-ins during the JAXB/XJC code generating process.")
     public void setInts(final List<? extends Integer> ints) {
-        this.ints = ((ints == null)?new ArrayList<>():new ArrayList<>(ints));
+        this.ints = ((ints == null)?new Vector<>():new ArrayList<>(ints));
     }
 
 
@@ -11009,8 +11009,8 @@ public class Binaries implements Cloneable
         protected byte[] base64 = null;
         protected byte[] optionalBase64 = null;
         protected byte[] hex = null;
-        protected List<byte[]> base64S = new ArrayList<>();
-        protected List<Integer> ints = new ArrayList<>();
+        protected List<byte[]> base64S = new Vector<>();
+        protected List<Integer> ints = new Vector<>();
 
         /**
          * <p>Creates a new instance of this embedded builder.</p>

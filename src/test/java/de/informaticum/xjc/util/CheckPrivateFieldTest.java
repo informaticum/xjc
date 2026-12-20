@@ -6,6 +6,8 @@ import static de.informaticum.xjc.util.CodeModelAnalysis.JDOC_FIELD;
 import static de.informaticum.xjc.util.CodeModelAnalysis.OUTER_FIELD;
 import static de.informaticum.xjc.util.CodeRetrofit.ANNOTATION_MEMBERS;
 import static de.informaticum.xjc.util.CodeRetrofit.BODY_FIELD;
+import static de.informaticum.xjc.util.OutlineAnalysis.CORE_FIELD;
+import static de.informaticum.xjc.util.OutlineAnalysis.CORE_LIST_FIELD;
 import static java.lang.reflect.Modifier.isPrivate;
 import static java.util.Arrays.asList;
 import static org.assertj.core.api.Assertions.assertThat;
@@ -13,6 +15,8 @@ import java.util.List;
 import com.sun.codemodel.JAnnotationUse;
 import com.sun.codemodel.JDocComment;
 import com.sun.codemodel.JMethod;
+import com.sun.tools.xjc.generator.bean.field.IsSetFieldRenderer;
+import com.sun.tools.xjc.generator.bean.field.UntypedListFieldRenderer;
 import org.junit.Test;
 import org.junit.runner.RunWith;
 import org.junit.runners.Parameterized;
@@ -31,6 +35,8 @@ public class CheckPrivateFieldTest {
             {JMethod.class, BODY_FIELD, "com.sun.codemodel.JBlock"},
             {JMethod.class, JDOC_FIELD, "com.sun.codemodel.JDocComment"},
             {JMethod.class, OUTER_FIELD, "com.sun.codemodel.JDefinedClass"},
+            {IsSetFieldRenderer.class, CORE_FIELD, "com.sun.tools.xjc.generator.bean.field.FieldRenderer"},
+            {UntypedListFieldRenderer.class, CORE_LIST_FIELD, "com.sun.codemodel.JClass"},
         });
     }
 
