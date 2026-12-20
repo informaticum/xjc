@@ -295,9 +295,13 @@ In case you are using Maven and the CXF plugin, the configuration is:
 In result, you will see Code similar to:
 
 ```java
-public class SingleCollection {
+public class Person {
 
-    protected List<String> values;
+    @XmlElement(required = true)
+    protected String name;
+    protected String email;
+    protected List<String> nicknames;
+    protected byte[] photo;
 
     [...]
 
@@ -312,18 +316,18 @@ public class SingleCollection {
         if (!this.getClass().equals(other.getClass())) {
             return false;
         }
-        final SingleCollection that = ((SingleCollection) other);
-        return Objects.equals(this.values, that.values);
+        final Person that = ((Person) other);
+        return (((Objects.equals(this.name, that.name)&&Objects.equals(this.email, that.email))&&Objects.equals(this.nicknames, that.nicknames))&&Arrays.equals(this.photo, that.photo));
     }
 
     @Override
     public int hashCode() {
-        return Objects.hashCode(this.values);
+        return Arrays.hashCode(new int[] {Arrays.hashCode(this.photo), Arrays.hashCode(new Object[] {this.name, this.email, this.nicknames })});
     }
 
     @Override
     public String toString() {
-        return new StringJoiner(", ", "SingleCollection[", "]").add(("Values: "+ Objects.toString(this.values))).toString();
+        return new StringJoiner(", ", "Person[", "]").add(("Name: "+ Objects.toString(this.name))).add(("Email: "+ Objects.toString(this.email))).add(("Nicknames: "+ Objects.toString(this.nicknames))).add(("Photo: "+ Arrays.toString(this.photo))).toString();
     }
 
 }
@@ -509,44 +513,70 @@ In case you are using Maven and the CXF plugin, the configuration is:
 In result, you will see Code similar to:
 
 ```java
-public class SingleCollection {
+public class Person {
 
-    protected List<String> values;
+    @XmlElement(required = true)
+    protected String name;
+    protected String email;
+    protected List<String> nicknames;
+    protected byte[] photo;
 
-    public SingleCollection() {
+    public Person() {
         // below fields are assigned with their according initial value
-        this.values = null;
+        this.name = null;
+        this.email = null;
+        this.nicknames = null;
+        this.photo = null;
     }
 
-    public SingleCollection(final List<String> values) {
+    public Person(final String name, final String email, final List<String> nicknames, final byte[] photo)
+        throws IllegalArgumentException
+    {
         // below fields are assigned with their according parameter
-        this.values = values;
+        if (name == null) {
+            throw new IllegalArgumentException("Required field 'name' cannot be assigned to null!");
+        } else {
+            this.name = name;
+        }
+        this.email = email;
+        this.nicknames = nicknames;
+        this.photo = photo;
     }
 
     [...]
 
-    public SingleCollection.Builder toBuilder() {
-        return new SingleCollection.Builder(this);
+    public Person.Builder toBuilder()
+        throws IllegalArgumentException
+    {
+        return new Person.Builder(this);
     }
 
-    public static SingleCollection.Builder builder() {
-        return new SingleCollection.Builder();
+    public static Person.Builder builder() {
+        return new Person.Builder();
     }
 
     public static class Builder {
 
-        protected List<String> values = null;
-
         [...]
 
-        public SingleCollection build() {
-            return new SingleCollection(this.values);
+        public Person build()
+            throws IllegalArgumentException
+        {
+            return new Person(this.name, this.email, this.nicknames, this.photo);
         }
 
-        public SingleCollection.Builder withValues(final List<String> values) {
-            this.values = ((values == null)?null:new ArrayList<>(values));
+        public Person.Builder withName(final String name)
+            throws IllegalArgumentException
+        {
+            if (name == null) {
+                throw new IllegalArgumentException("Required field 'name' cannot be assigned to null!");
+            } else {
+                this.name = name;
+            }
             return this;
         }
+
+        [...]
 
     }
 
@@ -1172,30 +1202,44 @@ In case you are using Maven and the CXF plugin, the configuration is:
 In result, you will see Code similar to:
 
 ```java
-public class Fields {
+public class Person {
 
-    [...]
-    protected String optionalString;
-    [...]
+    @XmlElement(required = true)
+    protected String name;
+    protected String email;
+    protected List<String> nicknames;
+    protected byte[] photo;
 
-    public Optional<String> getOptionalString() {
-        return ((this.optionalString == null)?Optional.empty():Optional.of(this.optionalString));
+    public String getName() {
+        return this.name;
     }
 
-    [...]
+    public void setName(String value) {
+        this.name = value;
+    }
 
-}
-```
+    public Optional<String> getEmail() {
+        return ((this.email == null)?Optional.empty():Optional.of(this.email));
+    }
 
-```java
-public class SingleCollection {
+    public void setEmail(String value) {
+        this.email = value;
+    }
 
-    protected List<String> values;
+    public Optional<List<String>> getNicknames() {
+        return ((this.nicknames == null)?Optional.empty():Optional.of(this.nicknames));
+    }
 
-    [...]
+    public Optional<byte[]> getPhoto() {
+        return ((this.photo == null)?Optional.empty():Optional.of(this.photo));
+    }
 
-    public void setValues(final List<String> values) {
-        this.values = values;
+    public void setPhoto(byte[] value) {
+        this.photo = value;
+    }
+
+    public void setNicknames(final List<String> nicknames) {
+        this.nicknames = nicknames;
     }
 
 }
