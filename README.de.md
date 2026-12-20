@@ -1949,6 +1949,29 @@ public class Person {
 }
 ```
 
+## Globale Binding-Anpassungen von JAXB
+
+Einige globale Binding-Anpassungen von JAXB (`<jaxb:globalBindings …/>`, sie gelten für alle Schemas eines `xjc`-Laufs) verändern den von `xjc` erzeugten Code so, dass die Plugins damit umgehen müssen.
+Die folgende Tabelle nennt diese Anpassungen und wie sich die Plugins und ihre Optionen abhängig vom Wert der Anpassung verhalten.
+
+| Anpassung | Wert | Wirkung auf die Plugins |
+|---|---|---|
+| `collectionType` (auch je Property: `<jaxb:property collectionType="…"/>`) | nicht angegeben oder `java.util.ArrayList` | `xjc` legt die Collection erst im Getter an (lazy). Leere Collections und Kopien der Plugins sind Instanzen von `java.util.ArrayList`. |
+| | eine andere Collection-Klasse, z. B. `java.util.Vector` oder `java.util.LinkedList` | `xjc` legt die Collection schon bei der Deklaration des Feldes an (z. B. `protected List<String> values = new Vector<String>();`). Die Plugins behalten diese Klasse bei: Leere Collections (z. B. der Konstruktoren, der Adder der Builder und von `-general-initialise-collections`) und Kopien (z. B. von `-general-defensive-copies`, `clone()` und der Builder) sind Instanzen der konfigurierten Klasse; Kopien entstehen per Sammeln in eine neue Instanz (z. B. `values.stream().collect(Collectors.toCollection(java.util.Vector::new))`), da `xjc` von dieser Klasse nur einen Default-Konstruktor verlangt. Die Konstruktoren und Builder initialisieren ein solches Feld wie `xjc`, also nie mit `null`, auch ohne `-general-initialise-collections`. `-properties-final-fields` entfernt die Initialisierung bei der Deklaration, sobald die Klasse Konstruktoren hat (die das Feld dann zuweisen). |
+| | `indexed` | Collections werden zu Arrays mit indizierten Zugriffsmethoden von `xjc`. Alle Collection-spezifischen Umbauten überspringen diese Properties, siehe [Indizierte Properties](#indizierte-properties). |
+| `generateIsSetMethod` | `true` | `xjc` erzeugt `isSetXyz()` für jede Property und `unsetXyz()` für Collections und für optionale Attribute eines Typs mit primitivem Java-Gegenstück; ein solches Attribut erhält ein Feld vom Wrapper-Typ (z. B. `Long`), aber Getter und Setter vom primitiven Typ (z. B. `setQuantity(long)`). `-properties-final-setters` und `-properties-remove-setters` erfassen auch diese primitiven Setter und die `unsetXyz()`-Methoden; die `isSetXyz()`-Methoden bleiben unverändert. |
+| `optionalProperty` | `wrapper` (Standard) | Keine besondere Wirkung. |
+| | `isSet` | Wie `generateIsSetMethod="true"`. |
+| | `primitive` | Kaum verwendbar: Bis Version 3 bricht `xjc` selbst ab, sobald eine optionale Eigenschaft einen Typ ohne primitives Gegenstück hat, z. B. `xs:string` (auch ohne jedes Plugin). |
+| `generateValueClass` | `true` (Standard) | Keine besondere Wirkung. |
+| | `false` | `xjc` erzeugt je Typ ein Interface (z. B. `Order`) und eine Implementierungsklasse (z. B. `OrderImpl`). **Von mehreren Optionen nicht unterstützt:** Die Plugins bauen nur die Implementierungsklassen um. Mit einer Property eines generierten Typs brechen `-properties-adopt-getters`, `-properties-final-getters`, `-properties-final-setters`, `-properties-remove-setters` (und alle Optionen, die sie aktivieren) den `xjc`-Lauf ab; andernfalls kompiliert der generierte Code mit `-properties-remove-setters` und `-properties-optional-getters` nicht. Der Code der übrigen Optionen kompiliert, ist aber nur an den Implementierungsklassen deklariert und verwendet in seinen Signaturen die Implementierungstypen (z. B. `withParent(BaseImpl parent)`). |
+| `fixedAttributeAsConstantProperty` | `true` | Feste Attribute werden zu Konstanten (z. B. `public final static String VERSION = "1.0";`). Die Plugins lassen sie unverändert (keine Konstruktor-Parameter, keine Felder im Builder, nicht Teil von `equals(Object)`/`hashCode()`/`toString()`). |
+| `generateElementProperty` | `true` | Properties werden zu `JAXBElement<T>` (wie es `xjc` auch für optionale `nillable` Elemente tut). Die Plugins behandeln sie wie andere Einzelwerte; da `JAXBElement` weder ein Array noch `Cloneable` noch eine Collection ist, kopiert `-general-defensive-copies` es nicht. |
+| `javaType` (auch `xjc:javaType`) | ein eigener Java-Typ mit Adapter | Felder erhalten den eigenen Typ. Die Plugins kopieren nur Arrays, `Cloneable`-Typen und Collections; Werte jedes anderen eigenen Typs kopiert `-general-defensive-copies` nicht. |
+| `generateElementClass` | `true` | `xjc` erzeugt zusätzliche Element-Klassen; die Plugins behandeln sie wie alle anderen generierten Klassen. |
+
+Die übrigen globalen Binding-Anpassungen brauchen keine besondere Behandlung: Die Namens-Anpassungen (`underscoreBinding`, `enableJavaNamingConventions`, `xjc:simple`) werden automatisch befolgt, da die Plugins die Namen ihrer Methoden (z. B. `withXyz(…)`, `getXyzOrDefault(…)`) aus den Property-Namen von `xjc` ableiten; Enums bauen die Plugins nicht um (`typesafeEnumClass`, `typesafeEnumBase`, `typesafeEnumMemberName`, `typesafeEnumMaxMembers`); und alle anderen Anpassungen (z. B. `choiceContentProperty`, `mapSimpleTypeDef`, `localScoping`, `serializable`, `xjc:superClass`, `xjc:superInterface`) ändern nur die Typen oder die Struktur, die die Plugins von `xjc` übernehmen.
+
 ## Indizierte Properties
 
 Bildet XJC wiederholte Elemente auf Arrays statt auf Listen ab (globale Binding-Anpassung `collectionType="indexed"`), erzeugt es für diese Properties eigene indizierte Getter- und Setter-Methoden (z. B. `getNames()`, `getNames(int)`, `getNamesLength()`, `setNames(String[])`, `setNames(int, String)`).
