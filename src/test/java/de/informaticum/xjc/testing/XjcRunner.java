@@ -19,6 +19,7 @@ import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.SortedMap;
 import java.util.TreeMap;
 import java.util.stream.Stream;
@@ -391,11 +392,32 @@ public final class XjcRunner {
          *             {@code [compiler.err.doesnt.exist]})
          */
         public CompiledClasses compile() {
+            return this.compile(Map.of());
+        }
+
+        /**
+         * Compiles all generated Java sources together with the given additional sources (e.g., a user-written implementation class the generated code refers to; using the
+         * current test classpath) and returns a class loader for the compiled classes.
+         *
+         * @param additionalSources
+         *            additional Java sources, keyed by their relative path (e.g., {@code "smoke/MyPerson.java"})
+         * @return the compiled classes; to be closed after usage (removes the temporary directories)
+         * @throws AssertionError
+         *             if the code does not compile (listing all compiler diagnostics, each prefixed by its locale-independent diagnostic code in brackets, e.g.,
+         *             {@code [compiler.err.doesnt.exist]})
+         */
+        public CompiledClasses compile(final Map<String, String> additionalSources) {
             try {
                 final var sourceDir = Files.createTempDirectory("xjc-runner-sources");
                 final var classDir = Files.createTempDirectory("xjc-runner-classes");
                 this.writeTo(sourceDir);
-                final var javaFiles = this.sources.keySet().stream().filter(p -> p.endsWith(".java")).map(sourceDir::resolve).map(Path::toFile).collect(toList());
+                for (final var additional : additionalSources.entrySet()) {
+                    final var path = sourceDir.resolve(additional.getKey());
+                    Files.createDirectories(path.getParent());
+                    Files.writeString(path, additional.getValue(), UTF_8);
+                }
+                final var javaFiles = Stream.concat(this.sources.keySet().stream(), additionalSources.keySet().stream()).filter(p -> p.endsWith(".java")).map(sourceDir::resolve)
+                                            .map(Path::toFile).collect(toList());
                 final var compiler = ToolProvider.getSystemJavaCompiler();
                 final var diagnostics = new DiagnosticCollector<JavaFileObject>();
                 try (final var fileManager = compiler.getStandardFileManager(diagnostics, null, UTF_8)) {
