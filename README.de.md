@@ -66,9 +66,9 @@ Jede Zeile liest sich als: „Ist die Zeilen-Option gesetzt, dann ist die Spalte
 | `-properties-final-setters` | `PT` | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ⛔ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ➖ | 🗑️ | ✅ | ✅ | ✅ | ✅ |
 | `-properties-remove-setters` | `PR` | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | 🗑️ | 🗑️ | 🗑️ | ➖ | ✅ | ✅ | ✅ | ✅ |
 | `-general-initialise-collections` | `GI` | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ⚠️ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ➖ | ✅ | ✅ | ✅ |
-| `-general-unmodifiable-collections` | `GU` | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ➖ | ⚡ | ✅ |
-| `-general-defensive-copies` | `GD` | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ➖ | ✅ |
-| `-general-pecs-parameters` | `GP` | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ⚡ | ➖ |
+| `-general-unmodifiable-collections` | `GU` | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ⭐ | ✨ | ✅ | ✅ | ✅ | ⭐ | ✅ | ✅ | ✅ | ➖ | ⚡ | ✅ |
+| `-general-defensive-copies` | `GD` | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ⭐ | ✨ | ✅ | ✅ | ✅ | ⭐ | ✅ | ✅ | ✅ | ✅ | ➖ | ✅ |
+| `-general-pecs-parameters` | `GP` | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ⭐ | ✨ | ✅ | ✅ | ✅ | ⭐ | ✅ | ✅ | ✅ | ✅ | ⚡ | ➖ |
 
 ¹ nur zusammen mit `-general-defensive-copies` (oder einer Option, die sie aktiviert)
 
@@ -77,6 +77,7 @@ Jede Zeile liest sich als: „Ist die Zeilen-Option gesetzt, dann ist die Spalte
 - **`-properties-final-fields` ⛔ `-properties-collection-setters`, `-properties-adopt-setters`, `-properties-final-setters`, `-construction-clone`**: Diese Setter bzw. `#clone()` weisen den finalen Feldern zu, der generierte Code kompiliert deshalb nicht.
 - **`-properties-remove-setters` 🗑️ `-properties-collection-setters`, `-properties-adopt-setters`, `-properties-final-setters`**: Entfernte Setter lassen sich weder erzeugen noch übernehmen noch `final` machen; die entfernende Option hat Vorrang.
 - **`-construction-remove-default-factories` 🗑️ `-construction-hide-default-factories`**: Entfernte Factory-Methoden lassen sich nicht verbergen; die entfernende Option hat Vorrang.
+- **`-general-defensive-copies`, `-general-unmodifiable-collections`, `-general-pecs-parameters` ⭐ `-properties-adopt-getters`, `-properties-adopt-setters`**: Die allgemeinen Optionen wirken nur auf Code, den die Plugins erzeugen oder übernehmen; ohne diese Optionen geben die Getter von `xjc` weiterhin die internen Collections und Arrays heraus, und die Setter von `xjc` speichern weiterhin die Werte des Aufrufers.
 - **`-properties-collection-setters` ⭐ `-properties-adopt-getters`**: Mit defensiven Kopien speichern die Collection-Setter Kopien, die Getter von `xjc` geben aber weiterhin die interne Collection heraus.
 - **`-properties-adopt-setters` ⭐ `-general-defensive-copies`**: Ohne defensive Kopien weisen die übernommenen Setter wie bisher zu; die Option bleibt wirkungslos.
 - **`-properties-optional-getters` ⚠️ `-general-initialise-collections`**: Mit initialisierten Collections liefern die Collection-Getter den Collection-Typ statt `Optional`, da eine solche Collection nie `null` ist.
@@ -1721,7 +1722,7 @@ Die gemeinsamen Parameter sind:
 
 * `-general-initialise-collections`: Jedes Mal, wenn eine Collection initialisiert wird, soll der generierte Code eine leere Collection-Instanz anlegen (statt sie `null` zu lassen); jedes Mal, wenn einem Collection-Feld ein übergebener Wert/Parameter zugewiesen wird, soll der generierte Code auf `null` prüfen und stattdessen eine leere Collection-Instanz verwenden. Standard: false
 * `-general-unmodifiable-collections`: Wo immer möglich, soll der generierte Code Collections als unveränderbar behandeln (aktiviert automatisch die Option `-general-defensive-copies`). Standard: false
-* `-general-defensive-copies`: Wo immer möglich, soll der generierte Code defensive Kopien anlegen; aufgrund der Art, wie Java Instanzen kopiert/klont, liefert der aktuelle generische Code für manche Felder (z. B. mehrdimensionale Arrays) allerdings womöglich keine perfekten tiefen Kopien. Standard: false
+* `-general-defensive-copies`: Wo immer möglich, soll der generierte Code defensive Kopien anlegen; aufgrund der Art, wie Java Instanzen kopiert/klont, liefert der aktuelle generische Code für manche Felder (z. B. mehrdimensionale Arrays) allerdings womöglich keine perfekten tiefen Kopien; die Getter und Setter, die XJC selbst erzeugt, bauen nur die Optionen `-properties-adopt-getters` und `-properties-adopt-setters` des Properties-Plugins um, die dringend empfohlen werden (auch zusammen mit dem Construction-Plugin). Standard: false
 * `-general-pecs-parameters`: Wo sinnvoll, werden generische Parameter auf ihre PECS-Variante erweitert (aktiviert automatisch die Option `-general-defensive-copies`). Standard: false
 
 ### Parameter im Einzelnen
@@ -2075,3 +2076,82 @@ public class Person {
 
 Hinweis: Hier gibt der Collection-Getter statt einer Kopie eine unveränderbare Sicht heraus; auch das ist sicher, da der Setter eine eigene Kopie speichert (der Array-Getter gibt weiterhin eine Kopie heraus, da es für Arrays keine unveränderbare Sicht gibt).
 Auch dieser Collection-Getter kann `null` liefern, und Elemente der zurückgegebenen Collection hinzuzufügen, wirft eine `UnsupportedOperationException`; stattdessen ist der Collection-Setter zu verwenden.
+
+## Empfehlung: Defensive Kopien mit dem Construction-Plugin
+
+Wer Konstruktoren (oder Builder) mit defensiven Kopien allein mit dem Construction-Plugin erzeugt, also die `xjc`-Argumente `-informaticum-xjc-construction -construction-values-constructor -general-defensive-copies` nutzt, sollte **dringend** zusätzlich das Properties-Plugin mit `-properties-adopt-getters` und `-properties-adopt-setters` angeben.
+Ohne diese Optionen speichert der Konstruktor zwar Kopien, Getter und Setter sind aber weiterhin die von `xjc`: Die Getter geben die interne Collection und das interne Array heraus, und der Setter speichert das Array des Aufrufers, sodass jeder Aufrufer den Zustand der Instanz verändern kann.
+Dasselbe gilt für `-general-unmodifiable-collections`, da diese Option `-general-defensive-copies` aktiviert (der übernommene Collection-Getter gibt dann statt einer Kopie eine unveränderbare Sicht heraus).
+
+Generierter Code (`-informaticum-xjc-construction -construction-values-constructor -general-defensive-copies`):
+
+```java
+public class Person {
+
+    [...]
+
+    public Person(final String name, final String email, final List<String> nicknames, final byte[] photo)
+        throws IllegalArgumentException
+    {
+        [...]
+        this.nicknames = ((nicknames == null)?null:new ArrayList<>(nicknames));
+        this.photo = ((photo == null)?null:((byte[]) photo.clone()));
+    }
+
+    [...]
+
+    public List<String> getNicknames() {
+        if (nicknames == null) {
+            nicknames = new ArrayList<String>();
+        }
+        return this.nicknames;
+    }
+
+    public byte[] getPhoto() {
+        return photo;
+    }
+
+    public void setPhoto(byte[] value) {
+        this.photo = value;
+    }
+
+    [...]
+
+}
+```
+
+Generierter Code mit den dringend empfohlenen Optionen (`-informaticum-xjc-construction -construction-values-constructor -general-defensive-copies -informaticum-xjc-properties -properties-adopt-getters -properties-adopt-setters`):
+
+```java
+public class Person {
+
+    [...]
+
+    public Person(final String name, final String email, final List<String> nicknames, final byte[] photo)
+        throws IllegalArgumentException
+    {
+        [...]
+        this.nicknames = ((nicknames == null)?null:new ArrayList<>(nicknames));
+        this.photo = ((photo == null)?null:((byte[]) photo.clone()));
+    }
+
+    [...]
+
+    public List<String> getNicknames() {
+        return ((this.nicknames == null)?null:new ArrayList<>(this.nicknames));
+    }
+
+    public byte[] getPhoto() {
+        return ((this.photo == null)?null:((byte[]) this.photo.clone()));
+    }
+
+    public void setPhoto(byte[] value) {
+        this.photo = ((value == null)?null:((byte[]) value.clone()));
+    }
+
+    [...]
+
+}
+```
+
+Hinweis: Die übernommenen Getter ändern die Semantik der Collection-Getter: Sie können `null` liefern, und Elemente, die der zurückgegebenen Collection hinzugefügt werden, ändern die Instanz nicht mehr.

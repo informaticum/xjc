@@ -219,6 +219,7 @@ public class ReadmeExamplesTest {
         assertExamples("README.md", "Without this parameter:", "With this parameter:");
         assertResults("README.md", "In result, you will see Code similar to:");
         assertLabelledExamples("README.md", "## Recommendation: Defensive Copies in Collection Setters Together With Adopted Getters", 3);
+        assertLabelledExamples("README.md", "## Recommendation: Defensive Copies With the Construction Plugin", 2);
     }
 
     @Test
@@ -227,6 +228,7 @@ public class ReadmeExamplesTest {
         assertExamples("README.de.md", "Ohne diesen Parameter:", "Mit diesem Parameter:");
         assertResults("README.de.md", "Im Ergebnis sehen Sie Code ähnlich diesem:");
         assertLabelledExamples("README.de.md", "## Empfehlung: Defensive Kopien in den Collection-Settern zusammen mit übernommenen Gettern", 3);
+        assertLabelledExamples("README.de.md", "## Empfehlung: Defensive Kopien mit dem Construction-Plugin", 2);
     }
 
 }
