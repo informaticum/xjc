@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+ ! Catalogue schema: the global binding customisation generateValueClass="false" with a property of a generated type, i.e., an interface and an implementation class per type
+ ! (here with inheritance and a reference to another generated type).
+ ! Kept apart from the main catalogue, because global binding customisations apply to all schemas of an XJC run (see ImplementationTypedFieldTest).
+ !-->
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+           xmlns:jaxb="http://java.sun.com/xml/ns/jaxb" jaxb:version="2.1"
+           targetNamespace="urn:informaticum:xjc:test:valueclassreference"
+           xmlns="urn:informaticum:xjc:test:valueclassreference"
+           elementFormDefault="qualified">
+
+  <xs:annotation>
+    <xs:appinfo>
+      <jaxb:globalBindings generateValueClass="false"/>
+      <jaxb:schemaBindings>
+        <jaxb:package name="catalogue.valueclassreference"/>
+      </jaxb:schemaBindings>
+    </xs:appinfo>
+  </xs:annotation>
+
+  <xs:complexType name="Base">
+    <xs:sequence>
+      <xs:element name="id" type="xs:string"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="Order">
+    <xs:complexContent>
+      <xs:extension base="Base">
+        <xs:sequence>
+          <xs:element name="count" type="xs:int" minOccurs="0"/>
+          <xs:element name="parent" type="Base" minOccurs="0"/>
+          <xs:element name="items" type="xs:string" minOccurs="0" maxOccurs="unbounded"/>
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+
+</xs:schema>
