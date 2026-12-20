@@ -10,6 +10,10 @@ Die Plugins werden in der Reihenfolge ihrer Ausführung vorgestellt.
 Unabhängig von der Reihenfolge der `xjc`-Argumente laufen die Plugins immer in dieser Reihenfolge (trace, reuse, boilerplate, construction, properties), da einige von ihnen auf dem Code aufbauen, den ein vorheriges erzeugt hat.
 (Die `xjc`-Plugins anderer Anbieter behalten ihren Platz in der durch die `xjc`-Argumente vorgegebenen Reihenfolge.)
 
+Jedes Plugin muss über sein eigenes `xjc`-Argument aktiviert werden (z. B. `-informaticum-xjc-properties`), und mit Ausnahme des Trace-Plugins erzeugt oder ändert es nur dann Code, wenn zusätzlich mindestens eine seiner eigenen Optionen angegeben ist (z. B. `-properties-final-fields`); die `-general-*`-Optionen bestimmen nur, wie der Code erzeugt wird, nicht aber, ob.
+Ein Plugin, das ohne eine seiner eigenen Optionen aktiviert wird, wird als Warnung gemeldet.
+Eine Option hingegen, die ohne Aktivierung ihres Plugins angegeben wird, ist eine Fehlbedienung: Sie bleibt völlig wirkungslos und wird nicht gemeldet.
+
 ## Beispielschema
 
 Die Beispiele zu den einzelnen Parametern beruhen auf dem folgenden XML-Schema, erzeugt in das Paket `example` (d. h. mit den `xjc`-Argumenten `-p example`). Es deklariert eine Klasse `Person` mit dem Pflichtfeld `name`, dem optionalen Feld `email`, dem Collection-Feld `nicknames` und dem optionalen Array-Feld `photo` (Binärdaten, d. h. `byte[]`):

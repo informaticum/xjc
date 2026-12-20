@@ -29,7 +29,8 @@ import static de.informaticum.xjc.util.OutlineAnalysis.isOptional;
 import static de.informaticum.xjc.util.OutlineAnalysis.isRequired;
 import static de.informaticum.xjc.util.OutlineAnalysis.javadocNameOf;
 import static de.informaticum.xjc.util.OutlineAnalysis.outlineOf;
-import static java.util.Arrays.asList;
+import static java.util.function.Predicate.not;
+import static java.util.stream.Collectors.toList;
 import static org.assertj.core.api.Assertions.assertThat;
 import java.util.Collection;
 import java.util.LinkedHashMap;
@@ -96,6 +97,11 @@ extends AdoptAnnotationsPlugin {
     protected static final CommandLineArgument PECS_PARAMETERS = new CommandLineArgument("general-pecs-parameters", PECS_PARAMETERS_DESCRIPTION.format(DEFENSIVE_COPIES));
 
     /**
+     * The general XJC options, which only decide <em>how</em> the code is generated, but not <em>whether</em>.
+     */
+    private static final List<XjcOption> GENERAL_ARGUMENTS = List.of(PECS_PARAMETERS, NOTNULL_COLLECTIONS, DEFENSIVE_COPIES, UNMODIFIABLE_COLLECTIONS);
+
+    /**
      * @implNote If you extend this {@link AssignmentPlugin} you probably override this method. If you do so, you must
      *           <ul>
      *           <li>include {@link #NOTNULL_COLLECTIONS} if you reuse {@link #defaultExpressionFor(FieldOutline)}, {@link #defaultResultExpressionFor(FieldOutline)},
@@ -108,7 +114,16 @@ extends AdoptAnnotationsPlugin {
      */
     @Override
     public List<XjcOption> getPluginArguments() {
-        return asList(PECS_PARAMETERS, NOTNULL_COLLECTIONS, DEFENSIVE_COPIES, UNMODIFIABLE_COLLECTIONS);
+        return GENERAL_ARGUMENTS;
+    }
+
+    /**
+     * @implNote This implementation excludes the general XJC options (i.e., {@link #NOTNULL_COLLECTIONS}, {@link #DEFENSIVE_COPIES}, {@link #UNMODIFIABLE_COLLECTIONS}, and
+     *           {@link #PECS_PARAMETERS}), since they only decide <em>how</em> the code is generated, but not <em>whether</em>.
+     */
+    @Override
+    public List<XjcOption> getGeneratingArguments() {
+        return super.getGeneratingArguments().stream().filter(not(GENERAL_ARGUMENTS::contains)).collect(toList());
     }
 
     @Override

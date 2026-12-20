@@ -1,5 +1,6 @@
 package de.informaticum.xjc.api;
 
+import static de.informaticum.xjc.api.i18n.BasePluginMessages.PLUGIN_WITHOUT_OPTION;
 import static de.informaticum.xjc.util.CustomizableOutlineComparator.sorted;
 import static de.informaticum.xjc.util.Lenience.LENIENT;
 import static de.informaticum.xjc.util.Lenience.LENIENT_BREAKPOINT_MESSAGE;
@@ -14,6 +15,7 @@ import java.util.List;
 import java.util.OptionalInt;
 import java.util.function.Consumer;
 import com.sun.codemodel.JDefinedClass;
+import com.sun.tools.xjc.AbortException;
 import com.sun.tools.xjc.BadCommandLineException;
 import com.sun.tools.xjc.Options;
 import com.sun.tools.xjc.Plugin;
@@ -73,6 +75,17 @@ implements InitialisedOutline, InitialisedOptions, InitialisedErrorHandler {
     }
 
     /**
+     * Returns the plug-in arguments that decide <em>whether</em> this plug-in generates or modifies any code. In contrast, the remaining plug-in arguments only decide <em>how</em>
+     * this plug-in does so. Thus, if this plug-in is activated but none of these arguments, this plug-in neither generates nor modifies any code.
+     *
+     * @return the plug-in arguments that decide whether this plug-in generates or modifies any code
+     * @implSpec This default implementation returns all {@linkplain #getPluginArguments() plug-in arguments}.
+     */
+    public List<XjcOption> getGeneratingArguments() {
+        return this.getPluginArguments();
+    }
+
+    /**
      * @implNote This implementation additionally {@linkplain #sortActivePlugins(List) sorts} the {@linkplain Options#activePlugins activated plug-ins} according to their
      *           {@linkplain #getExecutionPosition() execution positions}.
      */
@@ -113,9 +126,25 @@ implements InitialisedOutline, InitialisedOptions, InitialisedErrorHandler {
         return plugins.stream().map(Plugin::getOptionName).collect(toList());
     }
 
+    private static final List<String> argumentNamesOf(final List<? extends XjcOption> arguments) {
+        return arguments.stream().map(XjcOption::getArgument).collect(toList());
+    }
+
+    /**
+     * @implNote This implementation warns if this plug-in has been activated, but none of its {@linkplain #getGeneratingArguments() generating arguments}, since then this
+     *           plug-in neither generates nor modifies any code. (This is reported as a warning only, not as an error, since such an activation is useless, but harmless.)
+     */
     @Override
     public void postProcessModel(final Model model, final ErrorHandler errorHandler) {
         super.postProcessModel(model, errorHandler);
+        final var generating = this.getGeneratingArguments();
+        if (!generating.isEmpty() && generating.stream().noneMatch(XjcOption::isActivated)) {
+            try {
+                errorHandler.warning(new SAXParseException(PLUGIN_WITHOUT_OPTION.format(this.getCLIOptionName(), argumentNamesOf(generating)), null));
+            } catch (final SAXException abort) {
+                throw new AbortException();
+            }
+        }
         // TODO: consider model manipulation ... (e.g., CPropertyInfo#setName(boolean, String))
     }
 

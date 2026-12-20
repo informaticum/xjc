@@ -8,11 +8,12 @@ import de.informaticum.xjc.testing.XjcRunner;
 import de.informaticum.xjc.testing.XjcRunner.XjcResult;
 
 /**
- * Proof of a known flaw: The general options ({@code -general-initialise-collections}, {@code -general-unmodifiable-collections}, {@code -general-defensive-copies},
+ * Proof of the intended behaviour: The general options ({@code -general-initialise-collections}, {@code -general-unmodifiable-collections}, {@code -general-defensive-copies},
  * {@code -general-pecs-parameters}) only take effect if a plug-in that evaluates them is activated (i.e., the properties or the construction plug-in). Nevertheless, XJC accepts
  * them silently, even if no such plug-in is activated -- neither an error nor a warning is reported, and the generated code is the same as without the option.
  * <p>
- * This test is green as long as the flaw exists. When fixing it, it must be rewritten to prove that such an option is reported (e.g., as a warning or an error).
+ * Such an option is a misuse by the user, which is deliberately not reported (cf. {@link ArgumentOfInactivePluginTest}). (In contrast, an activated evaluating plug-in without
+ * any of its own options is reported as a warning, cf. {@link PluginWithoutOptionTest}.)
  */
 public class GeneralOptionsWithoutEvaluatingPluginTest {
 
@@ -23,7 +24,7 @@ public class GeneralOptionsWithoutEvaluatingPluginTest {
                                                                               List.of("-informaticum-xjc-boilerplate", "-boilerplate-equals", "-boilerplate-hashCode",
                                                                                       "-boilerplate-toString"),
                                                                               List.of("-informaticum-xjc-trace"),
-                                                                              List.of("-informaticum-xjc-reuse"));
+                                                                              List.of("-informaticum-xjc-reuse", "-reuse-qnames"));
 
     private static XjcResult run(final List<String> plugins, final String... options) {
         final var args = new ArrayList<>(plugins);

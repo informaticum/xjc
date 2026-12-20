@@ -5,11 +5,12 @@ import org.junit.Test;
 import de.informaticum.xjc.testing.XjcRunner;
 
 /**
- * Proof of a known flaw: XJC offers each unknown command line argument to all plug-ins, activated or not. Thus, a plug-in argument (e.g., {@code -properties-final-fields}) is
- * accepted even if the according plug-in has not been activated (e.g., by {@code -informaticum-xjc-properties}). Then, XJC does not report an unrecognised parameter, but the
- * argument has no effect at all, since only activated plug-ins run -- the argument is silently ignored.
+ * Proof of the intended behaviour: XJC offers each unknown command line argument to all plug-ins, activated or not. Thus, a plug-in argument (e.g.,
+ * {@code -properties-final-fields}) is accepted even if the according plug-in has not been activated (e.g., by {@code -informaticum-xjc-properties}). Then, XJC does not report
+ * an unrecognised parameter, but the argument has no effect at all, since only activated plug-ins run -- the argument is silently ignored.
  * <p>
- * This test is green as long as the flaw exists. When fixing it, it must be rewritten to prove that such an argument is reported (e.g., as a warning or an error).
+ * Such an argument is a misuse by the user, which is deliberately not reported: If no plug-in of the informaticum is activated, XJC does not call any of their methods after
+ * parsing the command line. Further, the static activation state of the options may stem from a previous run within the same JVM, which would result in false alarms.
  */
 public class ArgumentOfInactivePluginTest {
 

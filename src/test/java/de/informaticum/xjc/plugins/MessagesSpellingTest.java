@@ -5,6 +5,7 @@ import java.util.ArrayList;
 import java.util.List;
 import org.junit.Test;
 import de.informaticum.xjc.api.ResourceBundleEntry;
+import de.informaticum.xjc.api.i18n.BasePluginMessages;
 import de.informaticum.xjc.api.i18n.PluginWithXjcOptionsMessages;
 import de.informaticum.xjc.plugins.i18n.AssignmentPluginMessages;
 import de.informaticum.xjc.plugins.i18n.BoilerplatePluginMessages;
@@ -25,6 +26,7 @@ public class MessagesSpellingTest {
         entries.addAll(List.of(PropertyPluginMessages.values()));
         entries.addAll(List.of(AssignmentPluginMessages.values()));
         entries.addAll(List.of(PluginWithXjcOptionsMessages.values()));
+        entries.addAll(List.of(BasePluginMessages.values()));
         return entries;
     }
 
