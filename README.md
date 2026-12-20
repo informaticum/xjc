@@ -19,7 +19,7 @@ Which options combine well, which are strongly recommended together, and which a
 
 This matrix shows for each option of the informaticum's XJC plugins (row) how it combines with each other option (column): whether the combination is possible, whether the column option is strongly recommended once the row option is given, or whether the combination is discouraged.
 
-Each option only takes effect if its plugin is activated (e.g., `-informaticum-xjc-properties`); the `-general-*` options take effect with the properties or the construction plugin. A plugin activated without any of its own options is reported as a warning. The recommendations follow the descriptions of the options.
+Each option only takes effect if its plugin is activated (e.g., `-informaticum-xjc-properties`); the `-general-*` options take effect with the properties or the construction plugin. A plugin activated without any of its own options is reported as a warning. The recommendations follow the descriptions of the options and the recommendation sections at the end of this document.
 
 ### Legend
 
@@ -61,7 +61,7 @@ Read each row as: "Given the row option, the column option is …".
 | `-properties-optional-getters` | `PO` | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ⚡ | ➖ | ✅ | ✅ | ✅ | ✅ | ✅ | ⚠️ | ✅ | ✅ | ✅ |
 | `-properties-optional-ordefault` | `PD` | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ⭐ | ➖ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
 | `-properties-final-getters` | `PI` | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ➖ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
-| `-properties-collection-setters` | `PC` | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ⛔ | ✅ | ✅ | ✅ | ✅ | ➖ | ✅ | 🗑️ | ✅ | ✅ | ✅ | ✅ |
+| `-properties-collection-setters` | `PC` | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ⛔ | ⭐¹ | ✨¹ | ✅ | ✅ | ➖ | ✅ | 🗑️ | ✅ | ✅ | ✅ | ✅ |
 | `-properties-final-setters` | `PT` | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ⛔ | ✅ | ✅ | ✅ | ✅ | ✅ | ➖ | 🗑️ | ✅ | ✅ | ✅ | ✅ |
 | `-properties-remove-setters` | `PR` | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | 🗑️ | 🗑️ | ➖ | ✅ | ✅ | ✅ | ✅ |
 | `-general-initialise-collections` | `GI` | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ⚠️ | ✅ | ✅ | ✅ | ✅ | ✅ | ➖ | ✅ | ✅ | ✅ |
@@ -69,11 +69,14 @@ Read each row as: "Given the row option, the column option is …".
 | `-general-defensive-copies` | `GD` | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ➖ | ✅ |
 | `-general-pecs-parameters` | `GP` | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ⚡ | ➖ |
 
+¹ only together with `-general-defensive-copies` (or an option that activates it)
+
 ### Reasons
 
 - **`-properties-final-fields` ⛔ `-properties-collection-setters`, `-properties-final-setters`, `-construction-clone`**: These setters resp. `#clone()` assign the final fields, so the generated code does not compile.
 - **`-properties-remove-setters` 🗑️ `-properties-collection-setters`, `-properties-final-setters`**: Removed setters can be neither generated nor made final; the removing option takes precedence.
 - **`-construction-remove-default-factories` 🗑️ `-construction-hide-default-factories`**: Removed factory methods cannot be hidden; the removing option takes precedence.
+- **`-properties-collection-setters` ⭐ `-properties-adopt-getters`**: With defensive copies, the collection setters store copies, but the getters of `xjc` still hand out the internal collection.
 - **`-properties-optional-getters` ⚠️ `-general-initialise-collections`**: With initialised collections, the collection getters return the collection type instead of `Optional`, since such a collection is never `null`.
 - **`-properties-optional-ordefault` ⭐ `-properties-optional-getters`**: Without optional getters, there is nothing to derive `#getXxxOrDefault(T)` resp. `#getXxxOrEmpty()` from; the option has no effect.
 - **`-construction-additional-withers` ⭐ `-construction-builder`**: Without builder (resp. factory withers), there is nothing to add withers to; the option has no effect.
@@ -1221,7 +1224,7 @@ The plugin parameter(s) are:
 * `-properties-optional-getters`: Replaces return type `T` of optional default-less fields' getter methods with `OptionalDouble`/`OptionalInt`/`OptionalLong`/`Optional<T>` (automatically activates option `-properties-adopt-getters`). Default: false
 * `-properties-optional-ordefault`: Generates `#getXxxOrDefault(T)` methods for all optional getters and also generates `#getXxxOrEmpty()` methods for all optional collection getters (has no effect if `-properties-optional-getters` is deactivated). Default: false
 * `-properties-final-getters`: Makes the getter methods `final`. Default: false
-* `-properties-collection-setters`: Generates setter methods for collection fields. Default: false
+* `-properties-collection-setters`: Generates setter methods for collection fields (together with option `-general-defensive-copies`, option `-properties-adopt-getters` is strongly recommended, since otherwise the getters still return the internal collections and arrays). Default: false
 * `-properties-final-setters`: Makes the setter methods `final`. Default: false
 * `-properties-remove-setters`: Removes all property setters (automatically deactivates options `-properties-final-setters` and `-properties-collection-setters`). Default: false
 * further, the [general parameters](#general-parameters-of-the-construction-and-properties-plugin) are respected
@@ -1934,3 +1937,100 @@ The configuration is:
 ```
 
 Do not use both, the CXF option `markGenerated` and the `xjc` argument `-mark-generated`, at once; otherwise, `xjc` annotates each element twice (and a warning is reported).
+
+## Recommendation: Defensive Copies in Collection Setters Together With Adopted Getters
+
+If you generate collection setters and defensive copies, i.e., `xjc` arguments `-informaticum-xjc-properties -properties-collection-setters -general-defensive-copies`, it is **strongly recommended** to add `-properties-adopt-getters`.
+Without it, the setters store copies, but the getters are still those of `xjc`: they hand out the internal collection (and the internal array), so any caller can modify the instance's state.
+
+The same recommendation applies to `-general-unmodifiable-collections`, i.e., `xjc` arguments `-informaticum-xjc-properties -properties-collection-setters -general-unmodifiable-collections`, since this option activates `-general-defensive-copies`.
+
+Generated code (`-informaticum-xjc-properties -properties-collection-setters -general-defensive-copies` or `-informaticum-xjc-properties -properties-collection-setters -general-unmodifiable-collections`):
+
+```java
+public class Person {
+
+    [...]
+
+    public List<String> getNicknames() {
+        if (nicknames == null) {
+            nicknames = new ArrayList<String>();
+        }
+        return this.nicknames;
+    }
+
+    public byte[] getPhoto() {
+        return photo;
+    }
+
+    [...]
+
+    public void setNicknames(final List<String> nicknames) {
+        this.nicknames = ((nicknames == null)?null:new ArrayList<>(nicknames));
+    }
+
+    [...]
+
+}
+```
+
+### `-general-defensive-copies` and `-properties-adopt-getters`
+
+Generated code with the strongly recommended option (`-informaticum-xjc-properties -properties-collection-setters -general-defensive-copies -properties-adopt-getters`):
+
+```java
+public class Person {
+
+    [...]
+
+    public List<String> getNicknames() {
+        return ((this.nicknames == null)?null:new ArrayList<>(this.nicknames));
+    }
+
+    public byte[] getPhoto() {
+        return ((this.photo == null)?null:((byte[]) this.photo.clone()));
+    }
+
+    [...]
+
+    public void setNicknames(final List<String> nicknames) {
+        this.nicknames = ((nicknames == null)?null:new ArrayList<>(nicknames));
+    }
+
+    [...]
+
+}
+```
+
+Note, the adopted getters change the semantics of the collection getters: they may return `null`, and adding elements to the returned collection does not modify the instance anymore; use the collection setter instead.
+
+### `-general-unmodifiable-collections` and `-properties-adopt-getters`
+
+Generated code with the strongly recommended option (`-informaticum-xjc-properties -properties-collection-setters -general-unmodifiable-collections -properties-adopt-getters`):
+
+```java
+public class Person {
+
+    [...]
+
+    public List<String> getNicknames() {
+        return ((this.nicknames == null)?null:Collections.unmodifiableList(this.nicknames));
+    }
+
+    public byte[] getPhoto() {
+        return ((this.photo == null)?null:((byte[]) this.photo.clone()));
+    }
+
+    [...]
+
+    public void setNicknames(final List<String> nicknames) {
+        this.nicknames = ((nicknames == null)?null:new ArrayList<>(nicknames));
+    }
+
+    [...]
+
+}
+```
+
+Note, here the collection getter returns an unmodifiable view instead of a copy; this is safe as well, since the setter stores a copy of its own (the array getter still returns a copy, since there is no unmodifiable view of an array).
+The collection getter may return `null`, too, and adding elements to the returned collection throws an `UnsupportedOperationException`; use the collection setter instead.
