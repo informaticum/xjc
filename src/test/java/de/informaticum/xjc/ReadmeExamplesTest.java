@@ -221,6 +221,7 @@ public class ReadmeExamplesTest {
         assertLabelledExamples("README.md", "## Recommendation: Defensive Copies in Collection Setters Together With Adopted Getters", 3);
         assertLabelledExamples("README.md", "## Recommendation: Defensive Copies With the Construction Plugin", 2);
         assertLabelledExamples("README.md", "## Recommendation: Initialised Collections With a Default Constructor", 2);
+        assertLabelledExamples("README.md", "## Recommendation: Final Fields With Removed Setters and a Constructor", 2);
     }
 
     @Test
@@ -231,6 +232,7 @@ public class ReadmeExamplesTest {
         assertLabelledExamples("README.de.md", "## Empfehlung: Defensive Kopien in den Collection-Settern zusammen mit übernommenen Gettern", 3);
         assertLabelledExamples("README.de.md", "## Empfehlung: Defensive Kopien mit dem Construction-Plugin", 2);
         assertLabelledExamples("README.de.md", "## Empfehlung: Initialisierte Collections mit Default-Konstruktor", 2);
+        assertLabelledExamples("README.de.md", "## Empfehlung: Finale Felder mit entfernten Settern und einem Konstruktor", 2);
     }
 
 }

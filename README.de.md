@@ -56,7 +56,7 @@ Jede Zeile liest sich als: „Ist die Zeilen-Option gesetzt, dann ist die Spalte
 | `-construction-hide-default-factories` | `CX` | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ➖ | 🗑️ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
 | `-construction-remove-default-factories` | `CR` | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | 🗑️ | ➖ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
 | `-properties-private-fields` | `PP` | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ➖ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
-| `-properties-final-fields` | `PF` | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ⛔ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ➖ | ⚡ | ✅ | ✅ | ✅ | ⛔ | ⛔ | ⛔ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| `-properties-final-fields` | `PF` | ✅ | ✅ | ✅ | ✅ | ⭐ | ✨ | ✨ | ✨ | ✨ | ⛔ | ✨ | ✨ | ✅ | ✅ | ✅ | ✅ | ➖ | ⚡ | ✅ | ✅ | ✅ | ⛔ | ⛔ | ⛔ | ⭐ | ✅ | ✅ | ✅ | ✅ |
 | `-properties-adopt-getters` | `PG` | ✅ | ✅ | ✅ | ✅ | ⭐¹ | ✨¹ | ✨¹ | ✨¹ | ✨¹ | ✅ | ✨¹ | ✨¹ | ✅ | ✅ | ✅ | ✅ | ✅ | ➖ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
 | `-properties-optional-getters` | `PO` | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ⚡ | ➖ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ⚠️ | ✅ | ✅ | ✅ |
 | `-properties-optional-ordefault` | `PD` | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ⭐ | ➖ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
@@ -76,6 +76,7 @@ Jede Zeile liest sich als: „Ist die Zeilen-Option gesetzt, dann ist die Spalte
 
 ### Gründe
 
+- **`-properties-final-fields` ⭐ `-properties-remove-setters`, `-construction-default-constructor`**: Andernfalls kompiliert der generierte Code nicht: Die Setter von `xjc` weisen den finalen Feldern zu, und ohne Konstruktor werden die finalen Felder nicht initialisiert.
 - **`-properties-final-fields` ⛔ `-properties-collection-setters`, `-properties-adopt-setters`, `-properties-final-setters`, `-construction-clone`**: Diese Setter bzw. `#clone()` weisen den finalen Feldern zu, der generierte Code kompiliert deshalb nicht.
 - **`-properties-remove-setters` 🗑️ `-properties-collection-setters`, `-properties-adopt-setters`, `-properties-final-setters`**: Entfernte Setter lassen sich weder erzeugen noch übernehmen noch `final` machen; die entfernende Option hat Vorrang.
 - **`-construction-remove-default-factories` 🗑️ `-construction-hide-default-factories`**: Entfernte Factory-Methoden lassen sich nicht verbergen; die entfernende Option hat Vorrang.
@@ -1225,7 +1226,7 @@ Legen Sie das Plugin einfach in den Classpath von [`wsdl2java`](https://cxf.apac
 Die Parameter des Plugins sind:
 
 * `-properties-private-fields`: Ändert die Sichtbarkeit der generierten Felder auf `private`. Standard: false
-* `-properties-final-fields`: Macht die generierten Felder `final` (aktiviert automatisch die Option `-properties-adopt-getters`). Standard: false
+* `-properties-final-fields`: Macht die generierten Felder `final` (aktiviert automatisch die Option `-properties-adopt-getters`); dringend empfohlen zusammen mit `-properties-remove-setters` und einem Konstruktor des Construction-Plugins (z. B. `-construction-default-constructor`), da der generierte Code sonst nicht kompiliert; aus demselben Grund nicht mit `-properties-collection-setters`, `-properties-adopt-setters` oder `-construction-clone` kombinieren. Standard: false
 * `-properties-adopt-getters`: Baut die Getter-Methoden von Collection-Feldern so um, dass sie den Wert unmittelbar zurückgeben, d. h. ohne vorherige implizite Zuweisung an das Feld, falls dessen Wert `null` ist. Standard: false
 * `-properties-optional-getters`: Ersetzt den Rückgabetyp `T` der Getter-Methoden optionaler Felder ohne Default-Wert durch `OptionalDouble`/`OptionalInt`/`OptionalLong`/`Optional<T>` (aktiviert automatisch die Option `-properties-adopt-getters`). Standard: false
 * `-properties-optional-ordefault`: Erzeugt `#getXxxOrDefault(T)`-Methoden für alle optionalen Getter und außerdem `#getXxxOrEmpty()`-Methoden für alle optionalen Collection-Getter (ohne Wirkung, wenn `-properties-optional-getters` deaktiviert ist). Standard: false
@@ -2223,3 +2224,61 @@ public class Person {
 
 }
 ```
+
+## Empfehlung: Finale Felder mit entfernten Settern und einem Konstruktor
+
+Wer die generierten Felder `final` macht, also die `xjc`-Argumente `-informaticum-xjc-properties -properties-final-fields` nutzt, sollte **dringend** zusätzlich `-properties-remove-setters` und einen Konstruktor des Construction-Plugins angeben, z. B. `-construction-default-constructor` (oder eine Option, die ihn aktiviert, z. B. `-construction-values-constructor`).
+Andernfalls kompiliert der generierte Code nicht: Die von `xjc` erzeugten Setter weisen den finalen Feldern zu, und ohne Konstruktor werden die finalen Felder gar nicht initialisiert.
+Aus demselben Grund ist `-properties-final-fields` nicht mit `-properties-collection-setters`, `-properties-adopt-setters` oder `-construction-clone` zu kombinieren, da auch diese den finalen Feldern zuweisen.
+
+Ohne Konstruktor meldet `javac` für jedes finale Feld „variable … not initialized in the default constructor“.
+
+Generierter Code, der nicht kompiliert (`-informaticum-xjc-properties -properties-final-fields -properties-remove-setters`):
+
+```java
+public class Person {
+
+    [...]
+
+    protected final String name;
+
+    [...]
+
+    protected final List<String> nicknames;
+
+    [...]
+
+    // (kein Konstruktor, d. h. nur der implizite Default-Konstruktor, der die final-Felder nicht initialisiert)
+
+}
+```
+
+Generierter Code mit der dringend empfohlenen Option (`-informaticum-xjc-properties -properties-final-fields -properties-remove-setters -informaticum-xjc-construction -construction-default-constructor`):
+
+```java
+public class Person {
+
+    [...]
+
+    protected final String name;
+
+    [...]
+
+    protected final List<String> nicknames;
+
+    [...]
+
+    public Person() {
+        // below fields are assigned with their according initial value
+        this.name = null;
+        this.email = null;
+        this.nicknames = null;
+        this.photo = null;
+    }
+
+    [...]
+
+}
+```
+
+(Mit `-general-initialise-collections` initialisiert der Default-Konstruktor das Collection-Feld mit einer leeren Collection statt mit `null`.)
