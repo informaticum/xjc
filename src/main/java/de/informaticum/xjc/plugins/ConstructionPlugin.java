@@ -34,6 +34,7 @@ import static de.informaticum.xjc.plugins.i18n.ConstructionPluginMessages.BUILDE
 import static de.informaticum.xjc.plugins.i18n.ConstructionPluginMessages.BUILDER_BLUEPRINT_CONSTRUCTOR_COMMENT;
 import static de.informaticum.xjc.plugins.i18n.ConstructionPluginMessages.BUILDER_BUILD_ABSTRACT_IMPLNOTE;
 import static de.informaticum.xjc.plugins.i18n.ConstructionPluginMessages.BUILDER_BUILD_COMMENT;
+import static de.informaticum.xjc.plugins.i18n.ConstructionPluginMessages.BUILDER_BUILD_IMPLCLASS_IMPLNOTE;
 import static de.informaticum.xjc.plugins.i18n.ConstructionPluginMessages.BUILDER_BUILD_IMPLNOTE;
 import static de.informaticum.xjc.plugins.i18n.ConstructionPluginMessages.BUILDER_BUILD_JAVADOC;
 import static de.informaticum.xjc.plugins.i18n.ConstructionPluginMessages.BUILDER_BUILD_RELAY_THROWS;
@@ -174,6 +175,8 @@ extends AssignmentPlugin {
     private static final String BECAUSE_NESTED_BUILDER_ALREADY_EXISTS = "such a builder (coincidentally?) already exists";
     private static final String MODIFY_FACTORY = "Set {} of factory method [{}#{}(...)] to [{}].";
     private static final String REMOVE_FACTORY = "Remove factory method [{}#{}(...)].";
+    private static final String SKIP_FACTORY = "Skip factory method [{}#{}(...)], because it is the only one creating an instance of the user-specified implementation class [{}].";
+    private static final String USE_IMPLEMENTATION_CLASS = "Builder of [{}] creates an instance of the user-specified implementation class [{}].";
     private static final String defoult = "default";
     private static final String required_values = "required-values";
     private static final String all_values = "all-values";
@@ -539,7 +542,12 @@ extends AssignmentPlugin {
             javadocSection($Builder).append(BUILDER_IMPLNOTE.text());
             // (A.4++) Implement embedded Builder's #build() method [XyzClass.Builder#build()]
             javadocSection($build).append(BUILDER_BUILD_IMPLNOTE.format(javadocNameOf(clazz), javadocNameOf($valCtor)));
-            $build.body()._return(superAndGeneratedPropertiesOf(clazz).values().stream().map($p -> $this.ref($p)).reduce(_new($ImplClass), JInvocation::arg, JInvocation::arg));
+            // a user-specified implementation class (JAXB class customisation implClass) is the one and only class to instantiate (as the object factory does)
+            if (clazz.implRef != $ImplClass) {
+                LOG.info(USE_IMPLEMENTATION_CLASS, fullNameOf(clazz), clazz.implRef.fullName());
+                javadocSection($build).append(BUILDER_BUILD_IMPLCLASS_IMPLNOTE.format(clazz.implRef.fullName(), javadocNameOf(clazz)));
+            }
+            $build.body()._return(superAndGeneratedPropertiesOf(clazz).values().stream().map($p -> $this.ref($p)).reduce(_new(clazz.implRef), JInvocation::arg, JInvocation::arg));
             relayThrows($valCtor, $build, BUILDER_BUILD_RELAY_THROWS.text());
 {
             // (B.1++) Generate/Implement static #builder() method [XyzClass#builder()]
@@ -754,6 +762,11 @@ extends AssignmentPlugin {
     private final void hideDefaultFactory(final ClassOutline clazz, final Optional<? extends JDefinedClass> $Builder) {
         final var $ObjectFactory = clazz._package().objectFactory();
         final var $factoryLookup = getMethod($ObjectFactory, guessFactoryName(clazz));
+        // the factory method of a user-specified implementation class (JAXB class customisation implClass) is the only one creating an instance of that class
+        if (clazz.implRef != clazz.implClass && $factoryLookup.isPresent()) {
+            LOG.info(SKIP_FACTORY, $ObjectFactory.fullName(), $factoryLookup.get().name(), clazz.implRef.fullName());
+            return;
+        }
         $factoryLookup.ifPresent($factory -> {
             final var anyOtherConstructorExists = !getConstructors(clazz, c -> c.params().size() > 0).isEmpty();
             LOG.info(MODIFY_FACTORY, "accessibility", $ObjectFactory.fullName(), $factory.name(), "private");
@@ -775,6 +788,11 @@ extends AssignmentPlugin {
     private final void removeDefaultFactory(final ClassOutline clazz) {
         final var $ObjectFactory = clazz._package().objectFactory();
         final var $factoryLookup = getMethod($ObjectFactory, guessFactoryName(clazz));
+        // the factory method of a user-specified implementation class (JAXB class customisation implClass) is the only one creating an instance of that class
+        if (clazz.implRef != clazz.implClass && $factoryLookup.isPresent()) {
+            LOG.info(SKIP_FACTORY, $ObjectFactory.fullName(), $factoryLookup.get().name(), clazz.implRef.fullName());
+            return;
+        }
         $factoryLookup.ifPresent($factory -> {
             LOG.info(REMOVE_FACTORY, $ObjectFactory.fullName(), $factory.name());
             $ObjectFactory.methods().remove($factory);

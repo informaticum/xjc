@@ -2,8 +2,8 @@
 <!--
  ! Catalogue schema: the class customisation implClass (a user-written implementation class of a generated type), without any global binding
  ! customisation, and a property of that type.
- ! The user-written class catalogue.implclass.MyCustomerImpl does not exist; thus, the generated code is checked but not compiled
- ! (see ImplClassFieldTest and ImplClassIgnoredTest).
+ ! The user-written class catalogue.implclass.MyCustomerImpl does not exist here; the tests supply it where they compile the generated code
+ ! (see ImplClassFieldTest and ImplClassRespectedTest).
  !-->
 <xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
            xmlns:jaxb="http://java.sun.com/xml/ns/jaxb" jaxb:version="2.1"
