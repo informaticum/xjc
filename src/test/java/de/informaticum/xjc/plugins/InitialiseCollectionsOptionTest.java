@@ -73,10 +73,14 @@ public class InitialiseCollectionsOptionTest {
                   .contains("return ((this.values == null)?Optional.empty():Optional.of(this.values));");
     }
 
+    /**
+     * Proof of the intended behaviour: With {@code -general-initialise-collections}, collection fields are not default-less, and so {@code -properties-optional-getters} keeps
+     * the collection type of their getters (the collection is never {@code null}, thus there is no need for an {@link java.util.Optional}). The README documents this effect,
+     * including the changed return type when adding or removing the option.
+     */
     @Test
     public void testOptionalGetterWithOption() {
         final var result = run(true, OPTIONAL_GETTERS);
-        // a collection never is null, thus there is no need for an Optional
         assertThat(result.source(SINGLE_COLLECTION)).doesNotContain("Optional<List<String>> getValues()");
         assertThat(result.member(SINGLE_COLLECTION, "public List<String> getValues()")).contains("return ((this.values == null)?new ArrayList<>():this.values);");
     }

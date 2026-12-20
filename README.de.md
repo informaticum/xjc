@@ -84,7 +84,7 @@ Jede Zeile liest sich als: „Ist die Zeilen-Option gesetzt, dann ist die Spalte
 - **`-properties-collection-setters` ⭐ `-properties-adopt-getters`**: Mit defensiven Kopien speichern die Collection-Setter Kopien, die Getter von `xjc` geben aber weiterhin die interne Collection heraus.
 - **`-properties-adopt-setters` ⭐ `-general-defensive-copies`**: Ohne defensive Kopien weisen die übernommenen Setter wie bisher zu; die Option bleibt wirkungslos.
 - **`-general-initialise-collections` ⭐ `-construction-default-constructor` (mit `-properties-adopt-getters`)**: Nur der Default-Konstruktor initialisiert die Felder; andernfalls liefern die übernommenen Getter jedes Mal eine neue Collection, die nicht gespeichert wird, sodass hinzugefügte Elemente verloren gehen.
-- **`-properties-optional-getters` ⚠️ `-general-initialise-collections`**: Mit initialisierten Collections liefern die Collection-Getter den Collection-Typ statt `Optional`, da eine solche Collection nie `null` ist.
+- **`-properties-optional-getters` ⚠️ `-general-initialise-collections`**: Mit initialisierten Collections liefern die Collection-Getter den Collection-Typ statt `Optional`, da eine solche Collection nie `null` ist (so gewollt; das Hinzufügen oder Entfernen von `-general-initialise-collections` ändert damit den Rückgabetyp, siehe den Hinweis zu Optional-Gettern mit initialisierten Collections am Ende).
 - **`-properties-optional-ordefault` ⭐ `-properties-optional-getters`**: Ohne Optional-Getter gibt es nichts, woraus `#getXxxOrDefault(T)` bzw. `#getXxxOrEmpty()` entstehen könnten; die Option bleibt wirkungslos.
 - **`-construction-additional-withers` ⭐ `-construction-builder`**: Ohne Builder (bzw. Factory-Wither) gibt es nichts, wozu Wither ergänzt werden könnten; die Option bleibt wirkungslos.
 - **`-construction-hide-default-constructor` ⭐ `-construction-values-constructor`**: Der Default-Konstruktor wird nur verborgen, wenn es eine andere Möglichkeit gibt, die Klasse zu instanziieren.
@@ -1228,7 +1228,7 @@ Die Parameter des Plugins sind:
 * `-properties-private-fields`: Ändert die Sichtbarkeit der generierten Felder auf `private`. Standard: false
 * `-properties-final-fields`: Macht die generierten Felder `final` (aktiviert automatisch die Option `-properties-adopt-getters`); dringend empfohlen zusammen mit `-properties-remove-setters` und einem Konstruktor des Construction-Plugins (z. B. `-construction-default-constructor`), da der generierte Code sonst nicht kompiliert; aus demselben Grund nicht mit `-properties-collection-setters`, `-properties-adopt-setters` oder `-construction-clone` kombinieren. Standard: false
 * `-properties-adopt-getters`: Baut die Getter-Methoden von Collection-Feldern so um, dass sie den Wert unmittelbar zurückgeben, d. h. ohne vorherige implizite Zuweisung an das Feld, falls dessen Wert `null` ist. Standard: false
-* `-properties-optional-getters`: Ersetzt den Rückgabetyp `T` der Getter-Methoden optionaler Felder ohne Default-Wert durch `OptionalDouble`/`OptionalInt`/`OptionalLong`/`Optional<T>` (aktiviert automatisch die Option `-properties-adopt-getters`). Standard: false
+* `-properties-optional-getters`: Ersetzt den Rückgabetyp `T` der Getter-Methoden optionaler Felder ohne Default-Wert durch `OptionalDouble`/`OptionalInt`/`OptionalLong`/`Optional<T>` (aktiviert automatisch die Option `-properties-adopt-getters`); Hinweis: Mit `-general-initialise-collections` sind Collection-Felder nicht ohne Default-Wert, ihre Getter liefern daher weiterhin den Collection-Typ (nie `null`) statt `Optional`. Standard: false
 * `-properties-optional-ordefault`: Erzeugt `#getXxxOrDefault(T)`-Methoden für alle optionalen Getter und außerdem `#getXxxOrEmpty()`-Methoden für alle optionalen Collection-Getter (ohne Wirkung, wenn `-properties-optional-getters` deaktiviert ist). Standard: false
 * `-properties-final-getters`: Macht die Getter-Methoden `final`. Standard: false
 * `-properties-collection-setters`: Erzeugt Setter-Methoden für Collection-Felder (zusammen mit Option `-general-defensive-copies` wird Option `-properties-adopt-getters` dringend empfohlen, da die Getter sonst weiterhin die internen Collections und Arrays herausgeben). Standard: false
@@ -1445,6 +1445,7 @@ public class Person {
 #### `-properties-optional-getters`
 
 Die Getter optionaler Felder (ohne Default-Wert) liefern ein `Optional` (und `-properties-adopt-getters` wird aktiviert).
+Mit `-general-initialise-collections` behalten die Collection-Getter stattdessen den Collection-Typ, siehe den Hinweis zu Optional-Gettern mit initialisierten Collections am Ende.
 
 Ohne diesen Parameter (`-informaticum-xjc-properties`):
 
@@ -1727,7 +1728,7 @@ Daher teilen sie sich einige gemeinsame Parameter, die sich auf den Code auswirk
 (Diese Parameter haben keine Wirkung, solange nicht mindestens eines der beiden Plugins aktiviert ist.)
 Die gemeinsamen Parameter sind:
 
-* `-general-initialise-collections`: Jedes Mal, wenn eine Collection initialisiert wird, soll der generierte Code eine leere Collection-Instanz anlegen (statt sie `null` zu lassen); jedes Mal, wenn einem Collection-Feld ein übergebener Wert/Parameter zugewiesen wird, soll der generierte Code auf `null` prüfen und stattdessen eine leere Collection-Instanz verwenden; die Felder selbst initialisiert nur der Default-Konstruktor des Construction-Plugins (`-construction-default-constructor`), der zusammen mit `-properties-adopt-getters` dringend empfohlen wird, da diese Getter sonst eine neue Collection-Instanz liefern, die nicht gespeichert wird. Standard: false
+* `-general-initialise-collections`: Jedes Mal, wenn eine Collection initialisiert wird, soll der generierte Code eine leere Collection-Instanz anlegen (statt sie `null` zu lassen); jedes Mal, wenn einem Collection-Feld ein übergebener Wert/Parameter zugewiesen wird, soll der generierte Code auf `null` prüfen und stattdessen eine leere Collection-Instanz verwenden; die Felder selbst initialisiert nur der Default-Konstruktor des Construction-Plugins (`-construction-default-constructor`), der zusammen mit `-properties-adopt-getters` dringend empfohlen wird, da diese Getter sonst eine neue Collection-Instanz liefern, die nicht gespeichert wird; zusammen mit `-properties-optional-getters` liefern die Collection-Getter daher den Collection-Typ (nie `null`) statt `Optional`. Standard: false
 * `-general-unmodifiable-collections`: Wo immer möglich, soll der generierte Code Collections als unveränderbar behandeln (aktiviert automatisch die Option `-general-defensive-copies`). Standard: false
 * `-general-defensive-copies`: Wo immer möglich, soll der generierte Code defensive Kopien anlegen; aufgrund der Art, wie Java Instanzen kopiert/klont, liefert der aktuelle generische Code für manche Felder (z. B. mehrdimensionale Arrays) allerdings womöglich keine perfekten tiefen Kopien; die Getter und Setter, die XJC selbst erzeugt, bauen nur die Optionen `-properties-adopt-getters` und `-properties-adopt-setters` des Properties-Plugins um, die dringend empfohlen werden (auch zusammen mit dem Construction-Plugin). Standard: false
 * `-general-pecs-parameters`: Wo sinnvoll, werden generische Parameter auf ihre PECS-Variante erweitert (aktiviert automatisch die Option `-general-defensive-copies`). Standard: false
@@ -2293,3 +2294,66 @@ public class Person {
 ```
 
 (Mit `-general-initialise-collections` initialisiert der Default-Konstruktor das Collection-Feld mit einer leeren Collection statt mit `null`.)
+
+## Hinweis: Optional-Getter mit initialisierten Collections
+
+Kombiniert man die Optional-Getter des Properties-Plugins mit initialisierten Collections, d. h. die `xjc`-Argumente `-informaticum-xjc-properties -properties-optional-getters -general-initialise-collections`, liefern die Getter der Collection-Felder den Collection-Typ statt eines `Optional`.
+Das ist so gewollt: `-properties-optional-getters` baut nur die Getter optionaler Felder **ohne Default-Wert** um, und `-general-initialise-collections` gibt jedem Collection-Feld einen Default-Wert (eine leere Collection).
+Eine solche Collection fehlt also nie, sondern ist höchstens leer, und ein `Optional` wäre überflüssig; der Getter liefert stattdessen die Collection (nie `null`).
+Die Getter aller übrigen optionalen Felder (z. B. `email`) liefern weiterhin ein `Optional`.
+Hinweis: Das Hinzufügen oder Entfernen von `-general-initialise-collections` ändert daher den Rückgabetyp der Collection-Getter, und Code, der sie aufruft, muss angepasst werden (z. B. `person.getNicknames().ifPresent(...)` bzw. `person.getNicknames().forEach(...)`).
+(Damit die Collection gespeichert wird, zusätzlich den Default-Konstruktor des Construction-Plugins verwenden, siehe die Empfehlung zu initialisierten Collections oben.)
+
+Generierter Code (`-informaticum-xjc-properties -properties-optional-getters`):
+
+```java
+public class Person {
+
+    [...]
+
+    protected String email;
+    protected List<String> nicknames;
+
+    [...]
+
+    public Optional<String> getEmail() {
+        return ((this.email == null)?Optional.empty():Optional.of(this.email));
+    }
+
+    [...]
+
+    public Optional<List<String>> getNicknames() {
+        return ((this.nicknames == null)?Optional.empty():Optional.of(this.nicknames));
+    }
+
+    [...]
+
+}
+```
+
+Generierter Code mit initialisierten Collections (`-informaticum-xjc-properties -properties-optional-getters -general-initialise-collections`):
+
+```java
+public class Person {
+
+    [...]
+
+    protected String email;
+    protected List<String> nicknames;
+
+    [...]
+
+    public Optional<String> getEmail() {
+        return ((this.email == null)?Optional.empty():Optional.of(this.email));
+    }
+
+    [...]
+
+    public List<String> getNicknames() {
+        return ((this.nicknames == null)?new ArrayList<>():this.nicknames);
+    }
+
+    [...]
+
+}
+```
