@@ -46,11 +46,15 @@ public class JDefinedClassBasedInterfaceCandidateTest {
         return $Interface;
     }
 
+    /**
+     * Proof of the fix of a known flaw: The messages named the rejected class a "generated class", although a class of the code model may also be a hidden class (e.g.,
+     * created by the {@code IncludeSourcesPlugin}), and the message on a non-interface did not name the class.
+     */
     @Test
     public void rejectsNullAndNonInterfaces() {
-        assertThatIllegalArgumentException().isThrownBy(() -> new JDefinedClassBasedInterfaceCandidate(null)).withMessage("The given generated class must be not null!");
+        assertThatIllegalArgumentException().isThrownBy(() -> new JDefinedClassBasedInterfaceCandidate(null)).withMessage("The given code-model class must be not null!");
         assertThatIllegalArgumentException().isThrownBy(() -> new JDefinedClassBasedInterfaceCandidate(this.$Person))
-                                            .withMessage("The given generated class must represent an interface!");
+                                            .withMessage("The given code-model class [test.Person] must represent an interface!");
     }
 
     @Test

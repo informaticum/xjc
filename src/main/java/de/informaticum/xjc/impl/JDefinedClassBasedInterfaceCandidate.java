@@ -13,6 +13,7 @@ import static de.informaticum.xjc.impl.Compliance.bindTypeArguments;
 import static de.informaticum.xjc.impl.Compliance.isSubType;
 import static de.informaticum.xjc.util.CodeModelAnalysis.allThrows;
 import static de.informaticum.xjc.util.IterationUtil.iterableOf;
+import static java.lang.String.format;
 import static java.util.Arrays.asList;
 import static org.slf4j.LoggerFactory.getLogger;
 import java.util.ArrayList;
@@ -52,10 +53,10 @@ implements InterfaceCandidate {
      */
     public JDefinedClassBasedInterfaceCandidate(final JDefinedClass $Candidate) {
         if ($Candidate == null) {
-            throw new IllegalArgumentException("The given generated class must be not null!");
+            throw new IllegalArgumentException("The given code-model class must be not null!");
         }
         if (!$Candidate.isInterface()) {
-            throw new IllegalArgumentException("The given generated class must represent an interface!");
+            throw new IllegalArgumentException(format("The given code-model class [%s] must represent an interface!", $Candidate.fullName()));
         }
         this.$Candidate = $Candidate;
     }

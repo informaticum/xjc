@@ -113,7 +113,7 @@ public class AutoInterfacesPluginTest {
     public void reportsCandidateThatIsNoInterface() {
         final var result = runSmoke(String.class.getName());
         assertThat(result.isSuccessful()).isFalse();
-        assertThat(result.errors()).extracting(Throwable::getMessage).containsExactly("The given generated class must represent an interface!");
+        assertThat(result.errors()).extracting(Throwable::getMessage).containsExactly("The given class [java.lang.String] must represent an interface!");
     }
 
     @Test

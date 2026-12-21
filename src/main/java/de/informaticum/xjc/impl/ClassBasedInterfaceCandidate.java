@@ -2,6 +2,7 @@ package de.informaticum.xjc.impl;
 
 import static de.informaticum.xjc.impl.Compliance.bindTypeArguments;
 import static de.informaticum.xjc.impl.Compliance.isSubType;
+import static java.lang.String.format;
 import static java.lang.reflect.Modifier.isAbstract;
 import static java.util.Arrays.asList;
 import static org.slf4j.LoggerFactory.getLogger;
@@ -59,10 +60,10 @@ implements InterfaceCandidate {
      */
     public ClassBasedInterfaceCandidate(final Class<?> candidate) {
         if (candidate == null) {
-            throw new IllegalArgumentException("The given generated class must be not null!");
+            throw new IllegalArgumentException("The given class must be not null!");
         }
         if (!candidate.isInterface()) {
-            throw new IllegalArgumentException("The given generated class must represent an interface!");
+            throw new IllegalArgumentException(format("The given class [%s] must represent an interface!", candidate.getName()));
         }
         this.candidate = candidate;
     }

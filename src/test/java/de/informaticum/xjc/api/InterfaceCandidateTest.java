@@ -37,7 +37,7 @@ public class InterfaceCandidateTest {
     public void ofNameOfRuntimeClass() {
         assertThat(InterfaceCandidate.of(HasName.class.getName())).isInstanceOf(ClassBasedInterfaceCandidate.class);
         assertThatIllegalArgumentException().isThrownBy(() -> InterfaceCandidate.of("java.lang.String"))
-                                            .withMessage("The given generated class must represent an interface!");
+                                            .withMessage("The given class [java.lang.String] must represent an interface!");
     }
 
     @Test

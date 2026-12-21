@@ -16,11 +16,14 @@ import de.informaticum.xjc.testing.interfaces.NamesGetter;
  */
 public class ClassBasedInterfaceCandidateTest {
 
+    /**
+     * Proof of the fix of a known flaw: The messages named the rejected runtime class a "generated class", and the message on a non-interface did not name the class.
+     */
     @Test
     public void rejectsNullAndNonInterfaces() {
-        assertThatIllegalArgumentException().isThrownBy(() -> new ClassBasedInterfaceCandidate(null)).withMessage("The given generated class must be not null!");
+        assertThatIllegalArgumentException().isThrownBy(() -> new ClassBasedInterfaceCandidate(null)).withMessage("The given class must be not null!");
         assertThatIllegalArgumentException().isThrownBy(() -> new ClassBasedInterfaceCandidate(String.class))
-                                            .withMessage("The given generated class must represent an interface!");
+                                            .withMessage("The given class [java.lang.String] must represent an interface!");
     }
 
     @Test
