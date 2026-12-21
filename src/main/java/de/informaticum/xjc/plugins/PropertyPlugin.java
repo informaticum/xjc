@@ -1,5 +1,6 @@
 package de.informaticum.xjc.plugins;
 
+import static com.sun.codemodel.JExpr.cast;
 import static com.sun.codemodel.JMod.FINAL;
 import static com.sun.codemodel.JMod.PUBLIC;
 import static com.sun.codemodel.JOp.cond;
@@ -54,6 +55,7 @@ import static de.informaticum.xjc.util.CodeModelAnalysis.sameRendering;
 import static de.informaticum.xjc.util.CodeModelAnalysis.unmodifiableViewFactoryFor;
 import static de.informaticum.xjc.util.CodeRetrofit.eraseBody;
 import static de.informaticum.xjc.util.CodeRetrofit.javadocSection;
+import static de.informaticum.xjc.util.OutlineAnalysis.accessorTypesOf;
 import static de.informaticum.xjc.util.OutlineAnalysis.eagerCollectionClassOf;
 import static de.informaticum.xjc.util.OutlineAnalysis.filter;
 import static de.informaticum.xjc.util.OutlineAnalysis.fullNameOf;
@@ -256,7 +258,7 @@ extends AssignmentPlugin {
                 continue;
             }
             final var setterName = guessSetterName(field);
-            final var $lookup = getMethod(clazz, setterName, $field.type());
+            final var $lookup = accessorTypesOf(field, $field).stream().map($t -> getMethod(clazz, setterName, $t)).flatMap(Optional::stream).findFirst();
             if ($lookup.isEmpty()) {
                 LOG.warn(SKIP_ADOPTED_SETTER, fullNameOf(clazz), setterName, $field.type(), $field.name());
                 continue;
@@ -266,7 +268,10 @@ extends AssignmentPlugin {
             LOG.info(REFACTOR_SETTER, fullNameOf(clazz), setterName, $field.type());
             this.appendGeneratedAnnotation($ImplClass, $setter, ADOPTED_SETTER_COMMENT.format(PropertyPlugin.class.getName()));
             javadocSection($setter).append(ADOPTED_SETTER_IMPLNOTE.text());
-            eraseBody($setter).assign($this.ref($field), cond($value.eq($null), $null, effectiveExpressionForNonNull($field.type(), $value)));
+            // the setter's parameter may have the exposed type instead of the field's type (see OutlineAnalysis#accessorTypesOf(FieldOutline, JFieldVar)), so cast it as XJC
+            // does (e.g., "(BaseImpl) value") before copying (the exposed type, e.g., an interface, may lack the copying method, e.g., clone())
+            final var $stored = $value.type().equals($field.type()) ? $value : cast($field.type(), $value);
+            eraseBody($setter).assign($this.ref($field), cond($value.eq($null), $null, effectiveExpressionForNonNull($field.type(), $stored)));
         }
     }
 
@@ -441,7 +446,7 @@ extends AssignmentPlugin {
             assertThat(isCollectionType($field.type())).isTrue();
             final var setterName = guessSetterName(field);
             // 0/4: Skip as necessary
-            final var $lookup = getMethod(clazz, setterName, $field.type());
+            final var $lookup = accessorTypesOf(field, $field).stream().map($t -> getMethod(clazz, setterName, $t)).flatMap(Optional::stream).findFirst();
             if ($lookup.isPresent()) {
                 LOG.warn(SKIP_SETTER, fullNameOf(clazz), setterName, $field.type(), $field.name(), BECAUSE_METHOD_ALREADY_EXISTS);
                 continue;
