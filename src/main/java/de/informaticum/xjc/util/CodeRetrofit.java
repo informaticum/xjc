@@ -7,12 +7,15 @@ import static de.informaticum.xjc.util.ReflectionUtil.readInternalField;
 import static de.informaticum.xjc.util.ReflectionUtil.writeInternalField;
 import static java.lang.String.format;
 import static org.assertj.core.api.Assertions.assertThat;
+import java.util.Comparator;
 import java.util.LinkedHashMap;
 import java.util.Map;
+import java.util.TreeMap;
 import com.sun.codemodel.JAnnotatable;
 import com.sun.codemodel.JAnnotationUse;
 import com.sun.codemodel.JAnnotationValue;
 import com.sun.codemodel.JBlock;
+import com.sun.codemodel.JClass;
 import com.sun.codemodel.JCommentPart;
 import com.sun.codemodel.JDocComment;
 import com.sun.codemodel.JDocCommentable;
@@ -209,6 +212,26 @@ public enum CodeRetrofit {
         assertThat($members).isNotNull();
         $members.putAll($annotation.getAnnotationMembers());
         return $copy;
+    }
+
+    /**
+     * Sorts the {@code @throws} tags of the given method's Javadoc by the exceptions' full names, for the current tags as well as for all further tags. Without, the order of
+     * several {@code @throws} tags is not deterministic, since {@link JDocComment} holds them within a {@link java.util.HashMap} keyed by the exception classes (which do not
+     * override {@link Object#hashCode()}).
+     *
+     * @param $method
+     *            the method whose Javadoc shall sort its {@code @throws} tags
+     * @return the given method
+     */
+    public static final JMethod sortJavadocThrows(final JMethod $method) {
+        final var $javadoc = $method.javadoc();
+        final Map<JClass, JCommentPart> $current = readInternalField(JDocComment.class, CodeModelAnalysis.ATTHROWS_FIELD, $javadoc);
+        if (!($current instanceof TreeMap)) {
+            final var $sorted = new TreeMap<JClass, JCommentPart>(Comparator.comparing(JClass::fullName));
+            $sorted.putAll($current);
+            writeInternalField(JDocComment.class, CodeModelAnalysis.ATTHROWS_FIELD, $javadoc, $sorted);
+        }
+        return $method;
     }
 
 }

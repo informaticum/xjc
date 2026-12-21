@@ -53,6 +53,20 @@ public class CodeRetrofitTest {
     }
 
     @Test
+    public void testSortJavadocThrows() {
+        final var $IllegalStateException = this.model.ref(IllegalStateException.class);
+        final var $IOException = this.model.ref(java.io.IOException.class);
+        final var $IllegalArgumentException = this.model.ref(IllegalArgumentException.class);
+        this.$origin.javadoc().addThrows($IllegalStateException).append("state");
+        assertThat(CodeRetrofit.sortJavadocThrows(this.$origin)).isSameAs(this.$origin);
+        this.$origin.javadoc().addThrows($IllegalArgumentException).append("argument");
+        this.$origin.javadoc().addThrows($IOException).append("io");
+        // sorted by the exceptions' full names, regardless of the order of addition; repeated sorting keeps the tags
+        assertThat(CodeModelAnalysis.allJavadocThrows(CodeRetrofit.sortJavadocThrows(this.$origin)).keySet()).containsExactly($IOException, $IllegalArgumentException,
+                                                                                                                              $IllegalStateException);
+    }
+
+    @Test
     public void testEraseBody() {
         this.$origin.body().directStatement("doSomething();");
         final var $body = CodeRetrofit.eraseBody(this.$origin);

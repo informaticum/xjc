@@ -23,6 +23,11 @@ implements ResourceBundleEntry {
     BUILDER_DESCRIPTION,
     FACTORY_WITHER_DESCRIPTION,
     ADDITIONAL_WITHER_DESCRIPTION,
+
+    /**
+     * The description of the XJC option {@code -construction-binary-withers}.
+     */
+    BINARY_WITHER_DESCRIPTION,
     HIDDEN_FACTORIES_DESCRIPTION,
     REMOVE_FACTORIES_DESCRIPTION,
 
@@ -55,6 +60,27 @@ implements ResourceBundleEntry {
     BUILDER_ILLEGAL_BLUEPRINT,
     BUILDER_WITHER_JAVADOC,
     BUILDER_WITHER_COMMENT,
+
+    /**
+     * The Javadoc of a binary "wither"-method that reads a {@link java.nio.ByteBuffer}.
+     */
+    BUILDER_BYTEBUFFER_WITHER_JAVADOC,
+
+    /**
+     * The Javadoc of a binary "wither"-method that reads an {@link java.io.InputStream}.
+     */
+    BUILDER_INPUTSTREAM_WITHER_JAVADOC,
+
+    /**
+     * The {@code @throws} text of a binary "wither"-method that reads an {@link java.io.InputStream}.
+     */
+    BUILDER_INPUTSTREAM_WITHER_THROWS,
+    BUILDER_BINARY_WITHER_IMPLNOTE,
+
+    /**
+     * The comment within the {@code @Generated} annotation of a binary "wither"-method.
+     */
+    BUILDER_BINARY_WITHER_COMMENT,
     BUILDER_WITHER_RETURN,
     BUILDER_ADDER_JAVADOC,
     BUILDER_ADDER_COMMENT,

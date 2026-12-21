@@ -2,6 +2,7 @@ package de.informaticum.xjc.plugins;
 
 import static com.sun.codemodel.JExpr._new;
 import static com.sun.codemodel.JExpr.cast;
+import static com.sun.codemodel.JExpr.invoke;
 import static com.sun.codemodel.JExpr.lit;
 import static com.sun.codemodel.JMod.ABSTRACT;
 import static com.sun.codemodel.JMod.FINAL;
@@ -20,6 +21,12 @@ import static de.informaticum.xjc.plugins.i18n.ConstructionPluginMessages.ADDER_
 import static de.informaticum.xjc.plugins.i18n.ConstructionPluginMessages.ADDER_JAVADOC;
 import static de.informaticum.xjc.plugins.i18n.ConstructionPluginMessages.ADDER_RETURN;
 import static de.informaticum.xjc.plugins.i18n.ConstructionPluginMessages.ADDITIONAL_WITHER_DESCRIPTION;
+import static de.informaticum.xjc.plugins.i18n.ConstructionPluginMessages.BINARY_WITHER_DESCRIPTION;
+import static de.informaticum.xjc.plugins.i18n.ConstructionPluginMessages.BUILDER_BINARY_WITHER_COMMENT;
+import static de.informaticum.xjc.plugins.i18n.ConstructionPluginMessages.BUILDER_BINARY_WITHER_IMPLNOTE;
+import static de.informaticum.xjc.plugins.i18n.ConstructionPluginMessages.BUILDER_BYTEBUFFER_WITHER_JAVADOC;
+import static de.informaticum.xjc.plugins.i18n.ConstructionPluginMessages.BUILDER_INPUTSTREAM_WITHER_JAVADOC;
+import static de.informaticum.xjc.plugins.i18n.ConstructionPluginMessages.BUILDER_INPUTSTREAM_WITHER_THROWS;
 import static de.informaticum.xjc.plugins.i18n.ConstructionPluginMessages.ALTERNATIVE_BUILDER;
 import static de.informaticum.xjc.plugins.i18n.ConstructionPluginMessages.ALTERNATIVE_CONSTRUCTORS;
 import static de.informaticum.xjc.plugins.i18n.ConstructionPluginMessages.ALTERNATIVE_INSTANTIATION;
@@ -98,6 +105,7 @@ import static de.informaticum.xjc.plugins.i18n.ConstructionPluginMessages.WITHER
 import static de.informaticum.xjc.plugins.i18n.ConstructionPluginMessages.WITHER_JAVADOC;
 import static de.informaticum.xjc.plugins.i18n.ConstructionPluginMessages.WITHER_RETURN;
 import static de.informaticum.xjc.util.CodeModelAnalysis.$null;
+import static de.informaticum.xjc.util.CodeModelAnalysis.allThrows;
 import static de.informaticum.xjc.util.CodeModelAnalysis.$super;
 import static de.informaticum.xjc.util.CodeModelAnalysis.$this;
 import static de.informaticum.xjc.util.CodeModelAnalysis.cloneExpressionFor;
@@ -110,6 +118,7 @@ import static de.informaticum.xjc.util.CodeRetrofit.COPY_JAVADOC;
 import static de.informaticum.xjc.util.CodeRetrofit.javadocSection;
 import static de.informaticum.xjc.util.CodeRetrofit.relayParamDoc;
 import static de.informaticum.xjc.util.CodeRetrofit.relayThrows;
+import static de.informaticum.xjc.util.CodeRetrofit.sortJavadocThrows;
 import static de.informaticum.xjc.util.Lenience.LENIENT;
 import static de.informaticum.xjc.util.Lenience.LENIENT_BREAKPOINT_MESSAGE;
 import static de.informaticum.xjc.util.OutlineAnalysis.declareAtInterface;
@@ -140,6 +149,9 @@ import static java.util.stream.Collectors.toList;
 import static java.util.stream.Stream.concat;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.slf4j.LoggerFactory.getLogger;
+import java.io.IOException;
+import java.io.InputStream;
+import java.nio.ByteBuffer;
 import java.util.AbstractMap.SimpleImmutableEntry;
 import java.util.List;
 import java.util.Map.Entry;
@@ -149,8 +161,10 @@ import java.util.function.Consumer;
 import java.util.function.Function;
 import java.util.function.Predicate;
 import com.sun.codemodel.JBlock;
+import com.sun.codemodel.JClass;
 import com.sun.codemodel.JDefinedClass;
 import com.sun.codemodel.JExpression;
+import com.sun.codemodel.JFieldVar;
 import com.sun.codemodel.JInvocation;
 import com.sun.codemodel.JMethod;
 import com.sun.tools.xjc.outline.ClassOutline;
@@ -206,6 +220,7 @@ extends AssignmentPlugin {
     private static final CommandLineArgument GENERATE_BUILDER              = new CommandLineArgument("construction-builder",                  BUILDER_DESCRIPTION.format(GENERATE_VALUES_CONSTRUCTOR));
     private static final CommandLineArgument GENERATE_FACTORY_WITHER       = new CommandLineArgument("construction-factory-withers",          FACTORY_WITHER_DESCRIPTION.format(GENERATE_BUILDER));
     private static final CommandLineArgument GENERATE_ADDITIONAL_WITHER    = new CommandLineArgument("construction-additional-withers",       ADDITIONAL_WITHER_DESCRIPTION.format(GENERATE_BUILDER, GENERATE_FACTORY_WITHER));
+    private static final CommandLineArgument GENERATE_BINARY_WITHER        = new CommandLineArgument("construction-binary-withers",           BINARY_WITHER_DESCRIPTION.format(GENERATE_BUILDER, GENERATE_FACTORY_WITHER));
     private static final CommandLineArgument HIDE_DEFAULT_FACTORIES        = new CommandLineArgument("construction-hide-default-factories",   HIDDEN_FACTORIES_DESCRIPTION.text());
     private static final CommandLineArgument REMOVE_DEFAULT_FACTORIES      = new CommandLineArgument("construction-remove-default-factories", REMOVE_FACTORIES_DESCRIPTION.format(HIDE_DEFAULT_FACTORIES));
 
@@ -214,6 +229,11 @@ extends AssignmentPlugin {
      * {@link #accordingAssignmentAndJavadoc(Entry, JMethod, JExpression, Optional, JExpression)}: prevents default values.
      */
     private static final Optional<JExpression> WITHOUT_DEFAULT_VALUE = Optional.empty();
+
+    /**
+     * The suffix of the binary "wither"-methods (e.g., {@code withDocumentFrom(ByteBuffer)}).
+     */
+    private static final String FROM = "From";
 
     @Override
     public final Entry<String, String> getOptionEntry() {
@@ -236,6 +256,7 @@ extends AssignmentPlugin {
                                 GENERATE_COPY_CONSTRUCTOR,                                             // copy constructor options
                                 GENERATE_CLONE,                                                        // clone options
                                 GENERATE_BUILDER, GENERATE_FACTORY_WITHER, GENERATE_ADDITIONAL_WITHER, // builder/factory method options
+                                GENERATE_BINARY_WITHER,                                                // binary builder/factory method options
                                 HIDE_DEFAULT_FACTORIES, REMOVE_DEFAULT_FACTORIES);                     // ObjectFactory options
         return concat(super.getPluginArguments().stream(), args.stream()).collect(toList());
     }
@@ -245,6 +266,8 @@ extends AssignmentPlugin {
         final var result = super.prepareRun();
         // Factory wither-methods require embedded Builder.
         GENERATE_FACTORY_WITHER.activates(GENERATE_BUILDER);
+        // Binary wither-methods are methods of the embedded Builder (and, only if factory wither-methods are generated, also factory methods).
+        GENERATE_BINARY_WITHER.activates(GENERATE_BUILDER);
         // Builders refer to the according all-value constructor, so {@link #GENERATE_VALUES_CONSTRUCTOR} must be
         // activated.
         GENERATE_BUILDER.activates(GENERATE_VALUES_CONSTRUCTOR);
@@ -612,6 +635,13 @@ extends AssignmentPlugin {
             accordingAssignmentAndJavadoc(property, $wither, $witherParam, WITHOUT_DEFAULT_VALUE, cloneExpressionFor(property.getValue().type(), $storedWitherParam, eagerCollectionClassOf(field)).orElse($storedWitherParam));
             $wither.body()._return($this);
 }
+            if (GENERATE_BINARY_WITHER.isActivated() && this.isBinaryType($field.type())) {
+                // (F.1) Generate Builder's binary "wither"-methods for declared byte[] property
+                // [XyzClass.Builder#withAbcFrom(ByteBuffer), XyzClass.Builder#withAbcFrom(InputStream)]
+                this.generateBinaryBuilderWither(clazz, $Builder, property, modifiers, this.reference(ByteBuffer.class),
+                                                 $source -> invoke(this.remainingBytesOf(clazz)).arg($source));
+                this.generateBinaryBuilderWither(clazz, $Builder, property, modifiers, this.reference(InputStream.class), $source -> $source.invoke("readAllBytes"));
+            }
             if (GENERATE_ADDITIONAL_WITHER.isActivated() && field.getPropertyInfo().isCollection() && !isIndexed(field)) {
 {
                 // (D.1) Generate Builder's "adder"-method for declared Collection<T> property [XyzClass.Builder#addAbc(T)]
@@ -655,6 +685,20 @@ extends AssignmentPlugin {
             $wither.body()._return($this);
             relayThrows(getMethod($SuperBuilder, guessWitherName(field), parameterTypeOf(field, $field)).get(), $wither);
 }
+            if (GENERATE_BINARY_WITHER.isActivated() && this.isBinaryType($field.type())) {
+                // (F.1++) Override Builder's binary "wither"-methods for each inherited byte[] property [XyzClass.Builder#withAbcFrom(ByteBuffer), ...]
+                for (final var $SourceType : List.of(this.reference(ByteBuffer.class), this.reference(InputStream.class))) {
+                    final var $superWither = getMethod($SuperBuilder, guessWitherName(field) + FROM, $SourceType).get();
+                    final var $binaryWither = $Builder.method(modifiers & ~ABSTRACT, $Builder, $superWither.name());
+                    sortJavadocThrows($binaryWither); // deterministic order of the several @throws tags (IOException, IllegalArgumentException)
+                    $binaryWither.annotate(Override.class);
+                    this.hijackGeneratedAnnotation($ImplClass, $binaryWither, ConstructionPlugin.class, BUILDER_BINARY_WITHER_COMMENT.text());
+                    final var $binaryWitherParam = $binaryWither.param(FINAL, $SourceType, $field.name());
+                    $binaryWither.body().invoke($super, $binaryWither).arg($binaryWitherParam);
+                    $binaryWither.body()._return($this);
+                    relayThrows($superWither, $binaryWither);
+                }
+            }
             if (GENERATE_ADDITIONAL_WITHER.isActivated() && field.getPropertyInfo().isCollection() && !isIndexed(field)) {
 {
                 // (D.1++) Override Builder's "adder"-method for each inherited Collection<T> property [XyzClass.Builder#addAbc(T)]
@@ -679,6 +723,76 @@ extends AssignmentPlugin {
             }
         }
         return $Builder;
+    }
+
+    /**
+     * Generates a binary "wither"-method of the embedded builder for the given {@code byte[]} property, which reads the bytes of the given source into a new array and stores
+     * this array (without a further copy, since nobody else knows it). As usual, the assignment does not use the default value, and it rejects {@code null} for a required
+     * field.
+     */
+    private final void generateBinaryBuilderWither(final ClassOutline clazz, final JDefinedClass $Builder, final Entry<FieldOutline, JFieldVar> property, final int modifiers,
+                                                   final JClass $SourceType, final Function<JExpression, JExpression> read) {
+        final var field = property.getKey();
+        final var $field = property.getValue();
+        final var stream = $SourceType.equals(this.reference(InputStream.class));
+        final var $binaryWither = $Builder.method(modifiers & ~ABSTRACT, $Builder, guessWitherName(field) + FROM);
+        sortJavadocThrows($binaryWither); // deterministic order of the several @throws tags (IOException, IllegalArgumentException)
+        this.hijackGeneratedAnnotation(clazz.getImplClass(), $binaryWither, ConstructionPlugin.class, BUILDER_BINARY_WITHER_COMMENT.text());
+        final var javadoc = stream ? BUILDER_INPUTSTREAM_WITHER_JAVADOC : BUILDER_BYTEBUFFER_WITHER_JAVADOC;
+        javadocSection($binaryWither).append(javadoc.format(javadocNameOf(field.parent().getImplClass()), javadocNameOf($field)));
+        javadocSection($binaryWither).append(BUILDER_BINARY_WITHER_IMPLNOTE.text());
+        javadocSection($binaryWither.javadoc().addReturn()).append(BUILDER_WITHER_RETURN.text());
+        final var $binaryWitherParam = $binaryWither.param(FINAL, $SourceType, $field.name());
+        if (stream) {
+            final var $IOException = this.reference(IOException.class);
+            $binaryWither._throws($IOException);
+            javadocSection($binaryWither.javadoc().addThrows($IOException)).append(BUILDER_INPUTSTREAM_WITHER_THROWS.text());
+        }
+        accordingAssignmentAndJavadoc(property, $binaryWither, $binaryWitherParam, WITHOUT_DEFAULT_VALUE, read.apply($binaryWitherParam));
+        $binaryWither.body()._return($this);
+    }
+
+    /**
+     * Generates a binary "wither" factory method for the given {@code byte[]} property, which utilises the according binary "wither"-method of the embedded builder.
+     */
+    private final void generateBinaryWither(final ClassOutline clazz, final JDefinedClass $Builder, final Entry<FieldOutline, JFieldVar> property, final int modifiers,
+                                            final JClass $SourceType, final boolean inherited) {
+        final var field = property.getKey();
+        final var $field = property.getValue();
+        final var $ImplClass = clazz.getImplClass();
+        final var $implClassToBuilder = getMethod($ImplClass, toBuilder).get();
+        final var $builderBuild = getMethod($Builder, build).get();
+        final var $builderWither = getMethod($Builder, guessWitherName(field) + FROM, $SourceType).get();
+        final var $builderWitherParam = $builderWither.params().get(0);
+        final var $wither = $ImplClass.method(modifiers, $ImplClass, $builderWither.name());
+        sortJavadocThrows($wither); // deterministic order of the several @throws tags (IOException, IllegalArgumentException)
+        final var $witherParam = $wither.param(FINAL, $builderWitherParam.type(), $builderWitherParam.name());
+        if ($SourceType.equals(this.reference(InputStream.class))) {
+            // a checked exception must be declared, even by an abstract method (and by the declaration at a separate interface)
+            $wither._throws(IOException.class);
+        }
+        if (inherited) {
+            $wither.annotate(Override.class);
+        } else {
+            javadocSection($wither).append(WITHER_JAVADOC.format(javadocNameOf(field.parent().getImplClass()), javadocNameOf($field)));
+            javadocSection($wither.javadoc().addReturn()).append(WITHER_RETURN.text());
+            relayParamDoc($builderWither, $wither, $builderWitherParam);
+        }
+        this.hijackGeneratedAnnotation($ImplClass, $wither, ConstructionPlugin.class, WITHER_COMMENT.text());
+        if ($wither.mods().isAbstract()) {
+            javadocSection($wither).append(WITHER_ABSTRACT_IMPLNOTE.text());
+        } else {
+            final var code = String.format("this.%s().%s(%s).%s()", $implClassToBuilder.name(), $builderWither.name(), $witherParam.name(), $builderBuild.name());
+            javadocSection($wither).append(WITHER_IMPLNOTE.format(javadocNameOf($Builder), code));
+            $wither.body()._return($this.invoke($implClassToBuilder).invoke($builderWither).arg($witherParam).invoke($builderBuild));
+            if (inherited) {
+                relayThrows($builderWither, $wither);
+            } else {
+                relayThrows($builderWither, $wither, COPY_JAVADOC);
+            }
+        }
+        // a separate interface (generateValueClass="false") declares the new method, too (returning the interface, and declaring the checked exception)
+        declareAtInterface(clazz, $wither, clazz.ref).ifPresent($declaration -> allThrows($wither).forEach($declaration::_throws));
     }
 
     private final void generateWithers(final ClassOutline clazz, final JDefinedClass $Builder) {
@@ -724,6 +838,12 @@ extends AssignmentPlugin {
                 }
             }
 }
+            if (GENERATE_BINARY_WITHER.isActivated() && this.isBinaryType($field.type())) {
+                // D.0/2: Generate binary "wither" factory methods [XyzClass#withAbcFrom(ByteBuffer), XyzClass#withAbcFrom(InputStream)]
+                for (final var $SourceType : List.of(this.reference(ByteBuffer.class), this.reference(InputStream.class))) {
+                    this.generateBinaryWither(clazz, $Builder, property, modifiers, $SourceType, inheritedProperties.containsKey(field));
+                }
+            }
             if (GENERATE_ADDITIONAL_WITHER.isActivated() && field.getPropertyInfo().isCollection() && !isIndexed(field)) {
 {
                 // B.0/2: Preliminary

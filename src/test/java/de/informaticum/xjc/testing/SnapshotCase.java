@@ -83,7 +83,7 @@ public final class SnapshotCase {
                                                                      "-construction-basic-constructor", "-construction-values-constructor",
                                                                      "-construction-copy-constructor", "-construction-clone", "-construction-builder",
                                                                      "-construction-factory-withers", "-construction-additional-withers",
-                                                                     "-construction-hide-default-factories", "-construction-remove-default-factories");
+                                                                     "-construction-binary-withers", "-construction-hide-default-factories", "-construction-remove-default-factories");
 
     /**
      * Known option combinations that make the generated code of a case uncompilable and that are documented as incompatible (e.g., {@code clone()} with final fields):

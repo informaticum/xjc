@@ -61,6 +61,7 @@ public class ReadmeExamplesTest {
         example("-construction-builder", List.of(CONSTRUCTION)),
         example("-construction-factory-withers", List.of(CONSTRUCTION)),
         example("-construction-additional-withers", List.of(CONSTRUCTION, "-construction-builder", "-construction-factory-withers")),
+        example("-construction-binary-withers", List.of(CONSTRUCTION, "-construction-builder")),
         example("-construction-hide-default-factories", List.of(CONSTRUCTION)),
         example("-construction-remove-default-factories", List.of(CONSTRUCTION)),
         example("-properties-private-fields", List.of(PROPERTIES)),
