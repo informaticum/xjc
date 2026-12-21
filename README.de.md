@@ -1729,7 +1729,7 @@ Daher teilen sie sich einige gemeinsame Parameter, die sich auf den Code auswirk
 Die gemeinsamen Parameter sind:
 
 * `-general-initialise-collections`: Jedes Mal, wenn eine Collection initialisiert wird, soll der generierte Code eine leere Collection-Instanz anlegen (statt sie `null` zu lassen); jedes Mal, wenn einem Collection-Feld ein übergebener Wert/Parameter zugewiesen wird, soll der generierte Code auf `null` prüfen und stattdessen eine leere Collection-Instanz verwenden; die Felder selbst initialisiert nur der Default-Konstruktor des Construction-Plugins (`-construction-default-constructor`), der zusammen mit `-properties-adopt-getters` dringend empfohlen wird, da diese Getter sonst eine neue Collection-Instanz liefern, die nicht gespeichert wird; zusammen mit `-properties-optional-getters` liefern die Collection-Getter daher den Collection-Typ (nie `null`) statt `Optional`. Standard: false
-* `-general-unmodifiable-collections`: Wo immer möglich, soll der generierte Code Collections als unveränderbar behandeln (aktiviert automatisch die Option `-general-defensive-copies`). Standard: false
+* `-general-unmodifiable-collections`: Wo immer möglich, soll der generierte Code Collections als unveränderbar behandeln (aktiviert automatisch die Option `-general-defensive-copies`); zusammen ist die gespeicherte Collection eine defensive Kopie, und die Getter geben eine schreibgeschützte Sicht auf sie heraus (keinen Schnappschuss), sodass niemand außerhalb der Instanz ihren Zustand verändern kann. Standard: false
 * `-general-defensive-copies`: Wo immer möglich, soll der generierte Code defensive Kopien anlegen; aufgrund der Art, wie Java Instanzen kopiert/klont, liefert der aktuelle generische Code für manche Felder (z. B. mehrdimensionale Arrays) allerdings womöglich keine perfekten tiefen Kopien; die Getter und Setter, die XJC selbst erzeugt, bauen nur die Optionen `-properties-adopt-getters` und `-properties-adopt-setters` des Properties-Plugins um, die dringend empfohlen werden (auch zusammen mit dem Construction-Plugin). Standard: false
 * `-general-pecs-parameters`: Wo sinnvoll, werden generische Parameter auf ihre PECS-Variante erweitert (aktiviert automatisch die Option `-general-defensive-copies`). Standard: false
 
@@ -1785,6 +1785,9 @@ public class Person {
 #### `-general-unmodifiable-collections`
 
 Die (vom Properties-Plugin umgebauten) Getter liefern unveränderbare Sichten auf Collections. Da eine solche Sicht jede Änderung der zugrunde liegenden Collection widerspiegelt, wird auch `-general-defensive-copies` aktiviert: Die Setter (und Konstruktoren) speichern Kopien, sodass die gespeicherte Collection nie die des Aufrufers ist.
+Zusammen kann niemand außerhalb der Instanz ihren Zustand verändern: weder über die übergebene Collection (sie wird kopiert) noch über die herausgegebene (sie ist schreibgeschützt).
+Auch der von `#getXxxOrDefault(T)` und `#getXxxOrEmpty()` herausgegebene Default-Wert (siehe `-properties-optional-ordefault`) ist eine unveränderbare Sicht, sodass sich alle Getter einer Property gleich verhalten.
+Hinweis: Der Getter gibt eine Sicht heraus, keinen Schnappschuss: Er kopiert die gespeicherte Collection nicht bei jedem Aufruf und würde daher eine Änderung innerhalb der gespeicherten Collection widerspiegeln. Die Plugins verändern eine gespeicherte Collection aber nie, sondern ersetzen sie (z. B. speichert ein Setter eine neue Kopie, und eine zuvor herausgegebene Sicht zeigt weiter den früheren Inhalt); nur `jaxb` selbst fügt beim Unmarshalling die Elemente in die gespeicherte Collection ein.
 
 Ohne diesen Parameter (`-informaticum-xjc-properties -properties-adopt-getters -properties-collection-setters`):
 

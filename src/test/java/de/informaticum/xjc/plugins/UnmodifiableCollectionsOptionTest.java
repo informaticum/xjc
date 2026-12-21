@@ -44,6 +44,10 @@ public class UnmodifiableCollectionsOptionTest {
         assertThat(result.member(SINGLE_COLLECTION, "public List<String> getValues()")).contains("return this.values;");
     }
 
+    /**
+     * Proof of the intended behaviour: Together with the defensive copies that this option activates, the adopted getter hands out a read-only view of the stored collection
+     * (which itself is a copy), not a snapshot; so nobody outside the instance can modify its state, without copying on each call.
+     */
     @Test
     public void testAdoptedGetterWithOption() {
         final var result = run(true, ADOPT_GETTERS);
