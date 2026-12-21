@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+ ! Catalogue schema: reference properties that hold JAXBElement values, i.e., a substitution group, a repeated choice of
+ ! elements of the same type (list of JAXBElement), mixed content, and a lax wildcard (lists of Serializable resp. Object).
+ !-->
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+           xmlns:jaxb="http://java.sun.com/xml/ns/jaxb" jaxb:version="2.1"
+           targetNamespace="urn:informaticum:xjc:test:references"
+           xmlns="urn:informaticum:xjc:test:references"
+           elementFormDefault="qualified">
+
+  <xs:annotation>
+    <xs:appinfo>
+      <jaxb:schemaBindings>
+        <jaxb:package name="catalogue.references"/>
+      </jaxb:schemaBindings>
+    </xs:appinfo>
+  </xs:annotation>
+
+  <xs:complexType name="Card">
+    <xs:sequence>
+      <xs:element name="number" type="xs:string"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:element name="payment" type="Card"/>
+  <xs:element name="creditCard" type="Card" substitutionGroup="payment"/>
+  <xs:element name="voucher" type="Card" substitutionGroup="payment"/>
+
+  <xs:complexType name="Contact">
+    <xs:sequence>
+      <xs:element ref="payment"/>
+      <xs:choice maxOccurs="unbounded">
+        <xs:element name="home" type="xs:string"/>
+        <xs:element name="work" type="xs:string"/>
+      </xs:choice>
+      <xs:element name="note" minOccurs="0">
+        <xs:complexType mixed="true">
+          <xs:sequence>
+            <xs:element name="em" type="xs:string" minOccurs="0" maxOccurs="unbounded"/>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:any processContents="lax" minOccurs="0" maxOccurs="unbounded" namespace="##other"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:element name="contact" type="Contact"/>
+
+</xs:schema>

@@ -37,6 +37,7 @@ import com.sun.tools.xjc.model.CAttributePropertyInfo;
 import com.sun.tools.xjc.model.CElementPropertyInfo;
 import com.sun.tools.xjc.model.CReferencePropertyInfo;
 import com.sun.tools.xjc.model.CValuePropertyInfo;
+import com.sun.tools.xjc.outline.Aspect;
 import com.sun.tools.xjc.outline.ClassOutline;
 import com.sun.tools.xjc.outline.CustomizableOutline;
 import com.sun.tools.xjc.outline.FieldOutline;
@@ -366,6 +367,38 @@ public enum OutlineAnalysis {
     public static final List<JType> accessorTypesOf(final FieldOutline field, final JFieldVar $field) {
         final var $exposed = field.getRawType();
         return $exposed.equals($field.type()) ? List.of($field.type()) : List.of($field.type(), $exposed);
+    }
+
+    /**
+     * Returns {@code true} iff this field is a reference property, i.e., XJC models it by a {@link CReferencePropertyInfo} (annotated with {@code @XmlElementRef},
+     * {@code @XmlElementRefs}, {@code @XmlMixed}, or {@code @XmlAnyElement}). Only such a field may hold {@link javax.xml.bind.JAXBElement} values, either as a single value
+     * (e.g., an optional nillable element, an element reference, or a substitution group) or as items of a list (e.g., a repeated choice of elements of the same type, mixed
+     * content, or a lax wildcard).
+     *
+     * @param field
+     *            the field to analyse
+     * @return {@code true} if this field is a reference property; {@code false} otherwise
+     */
+    public static final boolean isReferenceProperty(final FieldOutline field) {
+        return field.getPropertyInfo() instanceof CReferencePropertyInfo;
+    }
+
+    /**
+     * Returns {@code true} iff this field is a list that may contain binary data ({@code byte[]}, the only array type XJC uses for the items of a list), i.e., a repeated element
+     * of type {@code xs:base64Binary} or {@code xs:hexBinary}, or a repeated choice of several elements with at least one of them.
+     *
+     * @param field
+     *            the field to analyse
+     * @return {@code true} if this field is a list that may contain binary data; {@code false} otherwise
+     */
+    public static final boolean holdsBinaryItems(final FieldOutline field) {
+        final var property = field.getPropertyInfo();
+        if (!property.isCollection() || isIndexed(field)) {
+            return false;
+        }
+        final var $bytes = outlineOf(field).getCodeModel().BYTE.array();
+        return field.getRawType().boxify().getTypeParameters().stream().anyMatch($bytes::equals)
+            || property.ref().stream().anyMatch(type -> $bytes.equals(type.toType(outlineOf(field), Aspect.EXPOSED)));
     }
 
     /**

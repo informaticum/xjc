@@ -421,6 +421,8 @@ Alle Beispiele beruhen auf dem [Beispielschema](#beispielschema). (Javadoc ist w
 
 Erzeugt `#equals(Object)` auf Basis aller Felder. Da `#equals(Object)` und `#hashCode()` zueinander passen müssen, wird auch `-boilerplate-hashCode` aktiviert.
 
+`JAXBElement` überschreibt weder `#equals(Object)` noch `#hashCode()` noch `#toString()`. Felder, die `JAXBElement`-Werte enthalten können (Reference-Properties, z. B. ein optionales `nillable` Element, eine Element-Referenz, eine Substitutionsgruppe, eine wiederholte Choice aus Elementen desselben Typs, Mixed Content oder eine Wildcard mit `lax`), werden deshalb über eine zusätzliche private Methode `contentEquals(Object, Object)` (bzw. `contentHashCode(Object)`) verglichen: Zwei `JAXBElement`s sind gleich, wenn Elementname, deklarierter Typ, `nil`-Zustand und Wert gleich sind; der Scope zählt nicht, da er im XML-Dokument nicht vorkommt. Listen werden Element für Element ebenso verglichen. Dasselbe gilt für Listen mit Binärdaten (z. B. `List<byte[]>`), da auch Arrays keine dieser Methoden überschreiben: Binärdaten werden Byte für Byte verglichen. Zwei aus demselben Dokument unmarshallte Instanzen sind damit gleich.
+
 Ohne diesen Parameter (`-informaticum-xjc-boilerplate`):
 
 ```java
@@ -499,6 +501,8 @@ public class Person {
 #### `-boilerplate-toString`
 
 Erzeugt `#toString()`, das alle Felder auflistet.
+
+Ein `JAXBElement`-Wert (siehe `-boilerplate-equals`) erscheint über eine zusätzliche private Methode `contentToString(Object)` als lokaler Elementname mit Wert (oder `nil`), z. B. `Nickname: nickname=JD` oder `HomeOrWork: [home=A, work=B]`, ebenso Binärdaten in einer Liste, z. B. `Attachment: [[1, 2], [3]]`.
 
 Ohne diesen Parameter (`-informaticum-xjc-boilerplate`):
 
@@ -1968,7 +1972,7 @@ Die folgende Tabelle nennt diese Anpassungen und wie sich die Plugins und ihre O
 | `generateValueClass` | `true` (Standard) | Keine besondere Wirkung. |
 | | `false` | `xjc` erzeugt je Typ ein Interface (z. B. `Order`) und eine Implementierungsklasse (z. B. `OrderImpl`); das Interface ist die API (die Object-Factory gibt es heraus). Die Plugins bauen die Implementierungsklassen um und passen die Interfaces entsprechend an: Entfernte Setter (`-properties-remove-setters`) werden aus dem Interface entfernt, geänderte Rückgabetypen (`-properties-optional-getters`) deklariert das Interface mit, und neue Methoden (z. B. Collection-Setter, `getXyzOrDefault(…)`, Wither, `clone()`) deklariert das Interface ebenfalls (z. B. `Order withCount(Integer count);`). Parameter eines generierten Typs erhalten den Interface-Typ, und der Wert wird beim Speichern auf den Implementierungstyp gecastet, wie es der Setter von `xjc` tut (z. B. `Order withParent(Base parent);`); eine fremde Implementierung eines solchen Interfaces scheitert daher zur Laufzeit (`ClassCastException`), wie beim Setter von `xjc`. Allein der Builder (`OrderImpl.Builder`, `builder()`, `toBuilder()`) bleibt an der Implementierungsklasse, da er auf die Implementierungsklasse verweist. |
 | `fixedAttributeAsConstantProperty` | `true` | Feste Attribute werden zu Konstanten (z. B. `public final static String VERSION = "1.0";`). Die Plugins lassen sie unverändert (keine Konstruktor-Parameter, keine Felder im Builder, nicht Teil von `equals(Object)`/`hashCode()`/`toString()`). |
-| `generateElementProperty` | `true` | Properties werden zu `JAXBElement<T>` (wie es `xjc` auch für optionale `nillable` Elemente tut). Die Plugins behandeln sie wie andere Einzelwerte; da `JAXBElement` weder ein Array noch `Cloneable` noch eine Collection ist, kopiert `-general-defensive-copies` es nicht. |
+| `generateElementProperty` | `true` | Properties werden zu `JAXBElement<T>` (wie es `xjc` auch für optionale `nillable` Elemente tut). Die Plugins behandeln sie wie andere Einzelwerte; da `JAXBElement` weder ein Array noch `Cloneable` noch eine Collection ist, kopiert `-general-defensive-copies` es nicht. `-boilerplate-equals`, `-boilerplate-hashCode` und `-boilerplate-toString` verarbeiten sie nach ihrem Inhalt (Elementname, deklarierter Typ, `nil`-Zustand und Wert), wie jedes `JAXBElement`. |
 | `javaType` (auch `xjc:javaType`) | ein eigener Java-Typ mit Adapter | Felder erhalten den eigenen Typ. Die Plugins kopieren nur Arrays, `Cloneable`-Typen und Collections; Werte jedes anderen eigenen Typs kopiert `-general-defensive-copies` nicht. |
 | `generateElementClass` | `true` | `xjc` erzeugt für jedes globale Element eine zusätzliche Element-Klasse (z. B. `Origin extends JAXBElement<Point>`, auch `Label extends JAXBElement<String>` für ein Element mit einfachem Typ). Die Plugins lassen diese Element-Klassen unberührt, da sie keine Properties haben (nur ihre `QName`-Konstante `NAME` und zwei Konstruktoren); die Klassen der Typen (z. B. `Point`) bauen und erweitern die Plugins wie gewohnt. Der `QName` jedes globalen Elements wandert aus der ObjectFactory in seine Element-Klasse (`protected final static QName NAME`); `-reuse-qnames` macht diese Konstanten nicht `public`, da die Option nur die `QName`-Konstanten der ObjectFactories betrifft. |
 
