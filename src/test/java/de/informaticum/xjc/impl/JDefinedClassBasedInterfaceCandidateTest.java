@@ -205,4 +205,77 @@ public class JDefinedClassBasedInterfaceCandidateTest {
         assertThat(new JDefinedClassBasedInterfaceCandidate($NamedGetter).isCompliedBy(this.$Person)).as("parameterised super interface").isFalse();
     }
 
+    @Test
+    public void parameterOfTypeVariableDoesNotComplyWithItsErasure()
+    throws Exception {
+        final var $Box = this.model._class("test.Box");
+        $Box.method(PUBLIC, void.class, "setValue").param($Box.generify("T"), "value");
+        final var $ObjectSetter = this.anInterface("ObjectSetter");
+        $ObjectSetter.method(PUBLIC, void.class, "setValue").param(Object.class, "value");
+        assertThat(new JDefinedClassBasedInterfaceCandidate($ObjectSetter).isCompliedBy($Box)).isFalse();
+        final var $NumberBox = this.model._class("test.NumberBox");
+        $NumberBox.method(PUBLIC, void.class, "setValue").param($NumberBox.generify("N", Number.class), "value");
+        final var $NumberSetter = this.anInterface("NumberSetter");
+        $NumberSetter.method(PUBLIC, void.class, "setValue").param(Number.class, "value");
+        assertThat(new JDefinedClassBasedInterfaceCandidate($NumberSetter).isCompliedBy($NumberBox)).isFalse();
+    }
+
+    /**
+     * Proof of the fix of a known flaw: Type variables were compared by their names, so that two distinct type variables of the same name were taken for the same type. Here,
+     * {@code Box<T> extends Base<String>} inherits {@code setValue(T)} of {@code Base<T>} (i.e., {@code setValue(String)}) and declares {@code T getValue()} with its own
+     * {@code T}. Thus, {@code Box} does not comply with {@code Property<V>}, but the type variable {@code T} of {@code Base} was taken for the type variable {@code T} of
+     * {@code Box}, and {@code implements Property<T>} was added, which does not compile.
+     */
+    @Test
+    public void distinctTypeVariablesOfTheSameNameDiffer()
+    throws Exception {
+        final var $Base = this.model._class("test.Base");
+        $Base.method(PUBLIC, void.class, "setValue").param($Base.generify("T"), "value");
+        final var $Box = this.model._class("test.Box");
+        $Box._extends($Base.narrow(String.class));
+        $Box.method(PUBLIC, $Box.generify("T"), "getValue");
+        final var $Property = this.anInterface("Property");
+        final var $V = $Property.generify("V");
+        $Property.method(PUBLIC, void.class, "setValue").param($V, "value");
+        $Property.method(PUBLIC, $V, "getValue");
+        assertThat(new JDefinedClassBasedInterfaceCandidate($Property).isCompliedBy($Box)).isFalse();
+    }
+
+    /**
+     * Proof of the fix of a known flaw: The compliance check failed with a {@link NullPointerException} on the return type of an unbounded type variable (here {@code T}
+     * of {@code Box<T>}), since the code model fails on the interfaces of such a type variable. This exception aborted the whole XJC run.
+     */
+    @Test
+    public void returnTypeOfUnboundedTypeVariable()
+    throws Exception {
+        final var $Box = this.model._class("test.Box");
+        $Box.method(PUBLIC, $Box.generify("T"), "getValue");
+        final var $TextGetter = this.anInterface("TextGetter");
+        $TextGetter.method(PUBLIC, CharSequence.class, "getValue");
+        assertThat(new JDefinedClassBasedInterfaceCandidate($TextGetter).isCompliedBy($Box)).isFalse();
+        final var $ObjectGetter = this.anInterface("ObjectGetter");
+        $ObjectGetter.method(PUBLIC, Object.class, "getValue");
+        assertThat(new JDefinedClassBasedInterfaceCandidate($ObjectGetter).isCompliedBy($Box)).isTrue();
+        final var $NumberBox = this.model._class("test.NumberBox");
+        $NumberBox.method(PUBLIC, $NumberBox.generify("N", Number.class), "getValue");
+        final var $NumberGetter = this.anInterface("NumberGetter");
+        $NumberGetter.method(PUBLIC, Number.class, "getValue");
+        assertThat(new JDefinedClassBasedInterfaceCandidate($NumberGetter).isCompliedBy($NumberBox)).isTrue();
+    }
+
+    @Test
+    public void typeParameterOfCandidateBindsTypeVariableOfClass()
+    throws Exception {
+        final var $Box = this.model._class("test.Box");
+        final var $T = $Box.generify("T");
+        $Box.method(PUBLIC, void.class, "setValue").param($T, "value");
+        final var $Setter = this.anInterface("Setter");
+        final var $V = $Setter.generify("V");
+        $Setter.method(PUBLIC, void.class, "setValue").param($V, "value");
+        final var candidate = new JDefinedClassBasedInterfaceCandidate($Setter);
+        assertThat(candidate.isCompliedBy($Box)).isTrue();
+        candidate.addInterfaceInto($Box);
+        assertThat($Box._implements()).toIterable().extracting(c -> c.fullName()).containsExactly("test.Setter<T>");
+    }
+
 }

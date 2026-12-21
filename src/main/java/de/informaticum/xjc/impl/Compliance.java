@@ -209,12 +209,12 @@ final class Compliance {
         final var $E = (JClass) $Expected;
         final var $A = (JClass) $Actual;
         if (!covariant) {
-            return $E.erasure().fullName().equals($A.erasure().fullName()) && unifyArguments($E, $A, variables, bindings, false);
+            return isSameErasure($E, $A) && unifyArguments($E, $A, variables, bindings, false);
         } else if (isObject($E)) {
             return true;
         } else {
             for (final var $Super : superTypes($A)) {
-                if ($E.erasure().fullName().equals($Super.erasure().fullName())) {
+                if (isSameErasure($E, $Super)) {
                     // a raw expected type is a super type of each parameterisation; otherwise, the type arguments must be contained (which fails conservatively for super
                     // types whose type arguments are unknown, see #superTypes(JClass))
                     return !$E.isParameterized() || unifyArguments($E, $Super, variables, bindings, true);
@@ -260,6 +260,28 @@ final class Compliance {
         return $Class.fullName().startsWith("? super ");
     }
 
+    /**
+     * Checks whether the erasures of both given classes are the same. Two classes (other than type variables) are compared by their names, since the code model represents
+     * the very same class in different ways (e.g., as {@link JDefinedClass}, as referenced runtime class, or as {@linkplain com.sun.codemodel.JDirectClass unknown class}),
+     * and these representations do not equal each other. In contrast, two type variables are the same only if they are identical, since distinct type variables (e.g., of a
+     * class and of its super class) may share their name.
+     *
+     * @param $One
+     *            the one class
+     * @param $Other
+     *            the other class
+     * @return {@code true} iff the erasures of both given classes are the same
+     */
+    private static boolean isSameErasure(final JClass $One, final JClass $Other) {
+        final var $one = $One.erasure();
+        final var $other = $Other.erasure();
+        if ($one instanceof JTypeVar || $other instanceof JTypeVar) {
+            return $one == $other;
+        } else {
+            return $one.fullName().equals($other.fullName());
+        }
+    }
+
     private static boolean isObject(final JClass $Class) {
         return !$Class.isParameterized() && Object.class.getName().equals($Class.fullName());
     }
@@ -267,15 +289,23 @@ final class Compliance {
     /**
      * @return the given class and all its super classes and super interfaces, as far as known by the code model: the code model does not substitute the
      *         type parameters of super types (e.g., {@code Names<String>} extends {@code ArrayList<T>}), and a runtime class's super types are raw types; thus, a
-     *         parameterised super type only matches by its erasure (see {@link #unify(JType, JType, Set, Map, boolean)})
+     *         parameterised super type only matches by its erasure (see {@link #unify(JType, JType, Set, Map, boolean)}); the super types of a type variable are the super
+     *         types of its bound ({@link Object} if unbounded)
      */
     private static List<JClass> superTypes(final JClass $Class) {
         final var result = new ArrayList<JClass>();
         final var visited = new HashSet<String>();
+        final var visitedVariables = newSetFromMap(new IdentityHashMap<JTypeVar, Boolean>());
         final var queue = new ArrayDeque<JClass>(List.of($Class));
         while (!queue.isEmpty()) {
             final var $Current = queue.poll();
-            if (visited.add($Current.fullName())) {
+            if ($Current instanceof JTypeVar) {
+                // the code model fails on the interfaces of an unbounded type variable; its bound is its only direct super type anyway
+                if (visitedVariables.add((JTypeVar) $Current)) {
+                    result.add($Current);
+                    queue.add($Current._extends());
+                }
+            } else if (visited.add($Current.fullName())) {
                 result.add($Current);
                 if ($Current._extends() != null) {
                     queue.add($Current._extends());
@@ -294,8 +324,7 @@ final class Compliance {
      * @return {@code true} iff the erasure of the given super type is a super type of the given sub-type (or the very same type)
      */
     static boolean isSubType(final JClass $Sub, final JClass $Super) {
-        final var name = $Super.erasure().fullName();
-        return superTypes($Sub).stream().anyMatch($Type -> $Type.erasure().fullName().equals(name));
+        return superTypes($Sub).stream().anyMatch($Type -> isSameErasure($Type, $Super));
     }
 
     /**
@@ -319,10 +348,13 @@ final class Compliance {
     }
 
     private static boolean isSubClass(final JClass $Sub, final JClass $Super) {
-        final var name = $Super.erasure().fullName();
         for (var $Current = $Sub; $Current != null; $Current = $Current._extends()) {
-            if ($Current.erasure().fullName().equals(name)) {
+            if (isSameErasure($Current, $Super)) {
                 return true;
+            }
+            if ($Current instanceof JTypeVar && isObject($Current._extends())) {
+                // the super class of an unbounded type variable is Object, whose super class is unknown to the code model (it is Object again)
+                return isSameErasure($Current._extends(), $Super);
             }
         }
         return false;
