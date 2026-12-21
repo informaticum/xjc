@@ -51,6 +51,11 @@ implements ResourceBundleEntry {
      */
     ADOPT_SETTERS_DESCRIPTION,
     REMOVE_SETTERS_DESCRIPTION,
+
+    /**
+     * The description of the XJC option {@code -properties-binary-assignments}.
+     */
+    BINARY_ASSIGNMENTS_DESCRIPTION,
     FINAL_SETTERS_DESCRIPTION,
 
     /* C. Main Javadoc Contents and Javadoc Supply (@param, @throws, etc.) */
@@ -156,6 +161,37 @@ implements ResourceBundleEntry {
      * The comment within the {@code @Generated} annotation of a binary view method.
      */
     BINARY_VIEW_COMMENT,
+
+    /**
+     * The Javadoc of a binary assignment method that reads a {@link java.nio.ByteBuffer}.
+     */
+    BYTEBUFFER_ASSIGNMENT_JAVADOC,
+
+    /**
+     * The {@code @param} text of the {@link java.nio.ByteBuffer} to read.
+     */
+    BYTEBUFFER_ASSIGNMENT_PARAM,
+
+    /**
+     * The Javadoc of a binary assignment method that reads an {@link java.io.InputStream}.
+     */
+    INPUTSTREAM_ASSIGNMENT_JAVADOC,
+
+    /**
+     * The {@code @param} text of the {@link java.io.InputStream} to read.
+     */
+    INPUTSTREAM_ASSIGNMENT_PARAM,
+
+    /**
+     * The {@code @throws} text of a binary assignment method that reads an {@link java.io.InputStream}.
+     */
+    INPUTSTREAM_ASSIGNMENT_THROWS,
+    BINARY_ASSIGNMENT_IMPLNOTE,
+
+    /**
+     * The comment within the {@code @Generated} annotation of a binary assignment method.
+     */
+    BINARY_ASSIGNMENT_COMMENT,
     COLLECTION_SETTER_JAVADOC,
     COLLECTION_SETTER_IMPLNOTE,
     COLLECTION_SETTER_COMMENT,

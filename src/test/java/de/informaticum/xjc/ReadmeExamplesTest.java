@@ -74,6 +74,7 @@ public class ReadmeExamplesTest {
         example("-properties-adopt-setters", List.of(PROPERTIES, "-general-defensive-copies")),
         example("-properties-final-setters", List.of(PROPERTIES)),
         example("-properties-remove-setters", List.of(PROPERTIES)),
+        example("-properties-binary-assignments", List.of(PROPERTIES)),
         example("-general-initialise-collections", GENERAL),
         example("-general-unmodifiable-collections", GENERAL),
         example("-general-defensive-copies", GENERAL),

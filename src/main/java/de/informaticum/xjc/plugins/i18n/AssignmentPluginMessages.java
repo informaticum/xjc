@@ -53,6 +53,27 @@ implements ResourceBundleEntry {
      */
     COPY_FREE_STREAM_COMMENT,
 
+    /**
+     * The Javadoc of the helper method that reads the remaining bytes of a buffer.
+     */
+    REMAINING_BYTES_JAVADOC,
+
+    /**
+     * The {@code @param} text of the buffer to read.
+     */
+    REMAINING_BYTES_PARAM,
+
+    /**
+     * The {@code @return} text of the helper method that reads the remaining bytes of a buffer.
+     */
+    REMAINING_BYTES_RETURN,
+    REMAINING_BYTES_IMPLNOTE,
+
+    /**
+     * The comment within the {@code @Generated} annotation of the helper method that reads the remaining bytes of a buffer.
+     */
+    REMAINING_BYTES_COMMENT,
+
     ;
 
     private static final ResourceBundle RB = defaultLocalisedBundleFor(AssignmentPluginMessages.class);

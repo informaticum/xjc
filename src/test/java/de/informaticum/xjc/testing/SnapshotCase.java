@@ -77,7 +77,7 @@ public final class SnapshotCase {
     private static final List<String> PROPERTIES_OPTIONS = List.of("-properties-private-fields", "-properties-final-fields", "-properties-adopt-getters",
                                                                    "-properties-optional-getters", "-properties-optional-ordefault", "-properties-final-getters",
                                                                    "-properties-binary-views", "-properties-collection-setters", "-properties-adopt-setters", "-properties-final-setters",
-                                                                   "-properties-remove-setters");
+                                                                   "-properties-binary-assignments", "-properties-remove-setters");
 
     private static final List<String> CONSTRUCTION_OPTIONS = List.of("-construction-default-constructor", "-construction-hide-default-constructor",
                                                                      "-construction-basic-constructor", "-construction-values-constructor",
@@ -133,7 +133,8 @@ public final class SnapshotCase {
         cases.add(new SnapshotCase("properties-optional-getters-ordefault-general-unmodifiable-collections", CATALOGUE, PROPERTIES, "-properties-optional-getters",
                                    "-properties-optional-ordefault", "-general-unmodifiable-collections"));
         cases.add(new SnapshotCase("properties-remove-setters-vs-setter-options", CATALOGUE, PROPERTIES, "-properties-remove-setters", "-properties-final-setters",
-                                   "-properties-collection-setters", "-properties-adopt-setters", "-general-defensive-copies"));
+                                   "-properties-collection-setters", "-properties-adopt-setters", "-properties-binary-assignments",
+                                   "-general-defensive-copies"));
         cases.add(new SnapshotCase("properties-collection-setters-general-all", CATALOGUE, concat(PROPERTIES, List.of("-properties-collection-setters"), GENERAL_OPTIONS)));
         cases.add(new SnapshotCase("properties-all-but-remove-setters", CATALOGUE,
                                    concat(PROPERTIES, PROPERTIES_OPTIONS.stream().filter(o -> !o.equals("-properties-remove-setters")).collect(toList()), GENERAL_OPTIONS)));

@@ -25,6 +25,11 @@ import static de.informaticum.xjc.plugins.i18n.AssignmentPluginMessages.NOTNULL_
 import static de.informaticum.xjc.plugins.i18n.AssignmentPluginMessages.OPTIONAL_FIELD;
 import static de.informaticum.xjc.plugins.i18n.AssignmentPluginMessages.PECS_PARAMETERS_DESCRIPTION;
 import static de.informaticum.xjc.plugins.i18n.AssignmentPluginMessages.PRIMITIVE_FIELD;
+import static de.informaticum.xjc.plugins.i18n.AssignmentPluginMessages.REMAINING_BYTES_COMMENT;
+import static de.informaticum.xjc.plugins.i18n.AssignmentPluginMessages.REMAINING_BYTES_IMPLNOTE;
+import static de.informaticum.xjc.plugins.i18n.AssignmentPluginMessages.REMAINING_BYTES_JAVADOC;
+import static de.informaticum.xjc.plugins.i18n.AssignmentPluginMessages.REMAINING_BYTES_PARAM;
+import static de.informaticum.xjc.plugins.i18n.AssignmentPluginMessages.REMAINING_BYTES_RETURN;
 import static de.informaticum.xjc.plugins.i18n.AssignmentPluginMessages.REQUIRED_FIELD;
 import static de.informaticum.xjc.plugins.i18n.AssignmentPluginMessages.UNMODIFIABLE_COLLECTIONS_DESCRIPTION;
 import static de.informaticum.xjc.util.CodeModelAnalysis.$null;
@@ -51,6 +56,7 @@ import java.io.ByteArrayInputStream;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.OutputStream;
+import java.nio.ByteBuffer;
 import java.util.Collection;
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -86,6 +92,12 @@ extends AdoptAnnotationsPlugin {
      * The name of the private static helper method that returns a stream over a {@code byte[]} without copying it (see {@link #copyFreeInputStreamOf(ClassOutline)}).
      */
     protected static final String COPY_FREE_INPUT_STREAM_OF = "copyFreeInputStreamOf";
+
+    /**
+     * The name of the private static helper method that reads the remaining bytes of a {@link ByteBuffer} into a new {@code byte[]} (see
+     * {@link #remainingBytesOf(ClassOutline)}).
+     */
+    protected static final String REMAINING_BYTES_OF = "remainingBytesOf";
 
     /**
      * The size of the chunks the stream of {@link #copyFreeInputStreamOf(ClassOutline)} transfers to another stream.
@@ -229,6 +241,36 @@ extends AdoptAnnotationsPlugin {
         $loop.assign($n, $read);
         $body._return($total);
         $method.body()._return(_new($Stream).arg($param));
+        return $method;
+    }
+
+    /**
+     * Returns the private static helper method of the given class that reads the remaining bytes of a given {@link ByteBuffer} into a new {@code byte[]}, and generates that
+     * method if it does not exist yet. As usual for NIO (e.g., {@link ByteBuffer#put(ByteBuffer)}), the buffer's position is advanced to its limit.
+     *
+     * @param clazz
+     *            the class to hold the helper method
+     * @return the helper method
+     */
+    protected final JMethod remainingBytesOf(final ClassOutline clazz) {
+        final var $ImplClass = clazz.getImplClass();
+        final var $ByteBuffer = this.reference(ByteBuffer.class);
+        final var $existing = $ImplClass.getMethod(REMAINING_BYTES_OF, new JType[] { $ByteBuffer });
+        if ($existing != null) {
+            return $existing;
+        }
+        LOG.info(GENERATE_HELPER, fullNameOf(clazz), REMAINING_BYTES_OF + "(ByteBuffer)");
+        final var $bytes = this.codeModel().BYTE.array();
+        final var $method = $ImplClass.method(PRIVATE | STATIC, $bytes, REMAINING_BYTES_OF);
+        final var $buffer = $method.param(FINAL, $ByteBuffer, "buffer");
+        this.hijackGeneratedAnnotation($ImplClass, $method, this.getClass(), REMAINING_BYTES_COMMENT.format(REMAINING_BYTES_OF));
+        $method.javadoc().append(REMAINING_BYTES_JAVADOC.text());
+        $method.javadoc().addParam($buffer).append(REMAINING_BYTES_PARAM.text());
+        $method.javadoc().addReturn().append(REMAINING_BYTES_RETURN.text());
+        javadocSection($method).append(REMAINING_BYTES_IMPLNOTE.format(REMAINING_BYTES_OF));
+        final var $result = $method.body().decl(FINAL, $bytes, "bytes", newArray(this.codeModel().BYTE, $buffer.invoke("remaining")));
+        $method.body().invoke($buffer, "get").arg($result);
+        $method.body()._return($result);
         return $method;
     }
 

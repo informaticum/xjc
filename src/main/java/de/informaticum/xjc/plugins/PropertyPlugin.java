@@ -7,7 +7,12 @@ import static com.sun.codemodel.JMod.FINAL;
 import static com.sun.codemodel.JMod.PUBLIC;
 import static com.sun.codemodel.JOp.cond;
 import static de.informaticum.xjc.plugins.BoilerplatePlugin.BECAUSE_METHOD_ALREADY_EXISTS;
+import static de.informaticum.xjc.plugins.i18n.PropertyPluginMessages.BINARY_ASSIGNMENTS_DESCRIPTION;
+import static de.informaticum.xjc.plugins.i18n.PropertyPluginMessages.BINARY_ASSIGNMENT_COMMENT;
+import static de.informaticum.xjc.plugins.i18n.PropertyPluginMessages.BINARY_ASSIGNMENT_IMPLNOTE;
 import static de.informaticum.xjc.plugins.i18n.PropertyPluginMessages.BINARY_VIEWS_DESCRIPTION;
+import static de.informaticum.xjc.plugins.i18n.PropertyPluginMessages.BYTEBUFFER_ASSIGNMENT_JAVADOC;
+import static de.informaticum.xjc.plugins.i18n.PropertyPluginMessages.BYTEBUFFER_ASSIGNMENT_PARAM;
 import static de.informaticum.xjc.plugins.i18n.PropertyPluginMessages.BINARY_VIEW_COMMENT;
 import static de.informaticum.xjc.plugins.i18n.PropertyPluginMessages.BINARY_VIEW_IMPLNOTE;
 import static de.informaticum.xjc.plugins.i18n.PropertyPluginMessages.BYTEBUFFER_VIEW_JAVADOC;
@@ -26,6 +31,9 @@ import static de.informaticum.xjc.plugins.i18n.PropertyPluginMessages.FINAL_SETT
 import static de.informaticum.xjc.plugins.i18n.PropertyPluginMessages.FINAL_SETTER_COMMENT;
 import static de.informaticum.xjc.plugins.i18n.PropertyPluginMessages.FINAL_SETTER_IMPLNOTE;
 import static de.informaticum.xjc.plugins.i18n.PropertyPluginMessages.GETTER_COMMENT;
+import static de.informaticum.xjc.plugins.i18n.PropertyPluginMessages.INPUTSTREAM_ASSIGNMENT_JAVADOC;
+import static de.informaticum.xjc.plugins.i18n.PropertyPluginMessages.INPUTSTREAM_ASSIGNMENT_PARAM;
+import static de.informaticum.xjc.plugins.i18n.PropertyPluginMessages.INPUTSTREAM_ASSIGNMENT_THROWS;
 import static de.informaticum.xjc.plugins.i18n.PropertyPluginMessages.INPUTSTREAM_VIEW_JAVADOC;
 import static de.informaticum.xjc.plugins.i18n.PropertyPluginMessages.INPUTSTREAM_VIEW_RETURN;
 import static de.informaticum.xjc.plugins.i18n.PropertyPluginMessages.KEPT_GETTERS_ADOPTED;
@@ -97,6 +105,7 @@ import static java.util.stream.Stream.concat;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.slf4j.LoggerFactory.getLogger;
 import java.io.ByteArrayInputStream;
+import java.io.IOException;
 import java.io.InputStream;
 import java.nio.ByteBuffer;
 import java.util.AbstractMap.SimpleImmutableEntry;
@@ -140,6 +149,9 @@ extends AssignmentPlugin {
     private static final String GENERATE_VIEW = "Generate view method [{}#{}()] for property [{}].";
     private static final String SKIP_VIEW = "Skip creation of view method [{}#{}()] for property [{}] because {}.";
 
+    private static final String GENERATE_ASSIGNMENT = "Generate assignment method [{}#{}({})] for property [{}].";
+    private static final String SKIP_ASSIGNMENT = "Skip creation of assignment method [{}#{}({})] for property [{}] because {}.";
+
     private static final String GENERATE_SETTER = "Generate setter method [{}#{}({})] for property [{}].";
     private static final String SKIP_SETTER = "Skip creation of setter method [{}#{}({})] for property [{}] because {}.";
     private static final String REMOVE_EAGER_INSTANTIATION = "Remove the eager instantiation of final field [{}#{}], because the constructors assign it.";
@@ -158,7 +170,9 @@ extends AssignmentPlugin {
     private static final CommandLineArgument OPTIONAL_ORDEFAULT = new CommandLineArgument("properties-optional-ordefault", OPTIONAL_ORDEFAULT_DESCRIPTION.format(OPTIONAL_GETTERS));
     private static final CommandLineArgument COLLECTION_SETTERS = new CommandLineArgument("properties-collection-setters", COLLECTION_SETTERS_DESCRIPTION.format(ADOPT_GETTERS, DEFENSIVE_COPIES));
     private static final CommandLineArgument ADOPT_SETTERS   = new CommandLineArgument("properties-adopt-setters",   ADOPT_SETTERS_DESCRIPTION.format(DEFENSIVE_COPIES));
-    private static final CommandLineArgument REMOVE_SETTERS     = new CommandLineArgument("properties-remove-setters",     REMOVE_SETTERS_DESCRIPTION.format(FINAL_SETTERS, COLLECTION_SETTERS, ADOPT_SETTERS));
+    private static final CommandLineArgument BINARY_ASSIGNMENTS = new CommandLineArgument("properties-binary-assignments", BINARY_ASSIGNMENTS_DESCRIPTION.text());
+    private static final CommandLineArgument REMOVE_SETTERS     = new CommandLineArgument("properties-remove-setters",     REMOVE_SETTERS_DESCRIPTION.format(FINAL_SETTERS, COLLECTION_SETTERS, ADOPT_SETTERS,
+                                                                                                                                                BINARY_ASSIGNMENTS));
     private static final CommandLineArgument PRIVATE_FIELDS     = new CommandLineArgument("properties-private-fields",     PRIVATE_FIELDS_DESCRIPTION.text());
     private static final CommandLineArgument FINAL_FIELDS       = new CommandLineArgument("properties-final-fields",       FINAL_FIELDS_DESCRIPTION.format(ADOPT_GETTERS));
     // TODO: What about unsetter?
@@ -182,7 +196,8 @@ extends AssignmentPlugin {
         final var args = asList(PRIVATE_FIELDS, FINAL_FIELDS,                                          // field options
                                 ADOPT_GETTERS, OPTIONAL_GETTERS, OPTIONAL_ORDEFAULT, FINAL_GETTERS, // getter options
                                 BINARY_VIEWS,                                                       // view options
-                                COLLECTION_SETTERS, ADOPT_SETTERS, FINAL_SETTERS, REMOVE_SETTERS);  // setter options
+                                COLLECTION_SETTERS, ADOPT_SETTERS, FINAL_SETTERS, REMOVE_SETTERS,   // setter options
+                                BINARY_ASSIGNMENTS);                                                // assignment options
         return concat(super.getPluginArguments().stream(), args.stream()).collect(toList());
     }
 
@@ -207,8 +222,9 @@ extends AssignmentPlugin {
         // getters and, thus, {@link #ADOPT_GETTERS} must be enabled too.
         FINAL_FIELDS.activates(ADOPT_GETTERS);
         OPTIONAL_GETTERS.activates(ADOPT_GETTERS);
-        // Skip {@link #FINAL_SETTERS}, {@link #COLLECTION_SETTERS}, and {@link #ADOPT_SETTERS} if setter methods shall be removed.
-        REMOVE_SETTERS.deactivates(FINAL_SETTERS, COLLECTION_SETTERS, ADOPT_SETTERS);
+        // Skip {@link #FINAL_SETTERS}, {@link #COLLECTION_SETTERS}, {@link #ADOPT_SETTERS}, and {@link #BINARY_ASSIGNMENTS} if setter methods shall be removed (the binary
+        // assignments accompany the setters).
+        REMOVE_SETTERS.deactivates(FINAL_SETTERS, COLLECTION_SETTERS, ADOPT_SETTERS, BINARY_ASSIGNMENTS);
         return result;
     }
 
@@ -235,6 +251,7 @@ extends AssignmentPlugin {
         if (!extensible) {
             FINAL_SETTERS.doOnActivation(this::setSettersFinal, clazz); // finalise after collection-setter creation and setter refactoring (or Javadoc gets messed up)
         }
+        BINARY_ASSIGNMENTS.doOnActivation(this::generateBinaryAssignments, clazz); // after the setters are finalised (modifiers will be copied)
         return true;
     }
 
@@ -260,7 +277,7 @@ extends AssignmentPlugin {
             var message = OPTIONS_SKIP_EXTENDED_CLASS.format(skipped, fullNameOf(clazz), userClassNames);
             if (REMOVE_SETTERS.isActivated()) {
                 message += " " + KEPT_SETTERS_AS_GENERATED.format("-" + REMOVE_SETTERS.getArgument(), "-" + ADOPT_SETTERS.getArgument(), "-" + COLLECTION_SETTERS.getArgument(),
-                                                                  "-" + FINAL_SETTERS.getArgument());
+                                                                  "-" + FINAL_SETTERS.getArgument(), "-" + BINARY_ASSIGNMENTS.getArgument());
             }
             if (FINAL_FIELDS.isActivated()) {
                 message += " " + KEPT_GETTERS_ADOPTED.format("-" + FINAL_FIELDS.getArgument(), "-" + ADOPT_GETTERS.getArgument());
@@ -595,6 +612,60 @@ extends AssignmentPlugin {
         }
         // a separate interface (generateValueClass="false") declares the new method, too
         declareAtInterface(accessor.clazz, $view, $view.type());
+    }
+
+    private final void generateBinaryAssignments(final ClassOutline clazz) {
+        for (final var setter : generatedSettersOf(clazz).entrySet()) {
+            final var accessor = new PropertyAccessor(setter);
+            if (this.isBinaryType(accessor.$field.type())) {
+                final var $ByteBuffer = this.reference(ByteBuffer.class);
+                final var $InputStream = this.reference(InputStream.class);
+                this.generateBinaryAssignment(accessor, $ByteBuffer, BYTEBUFFER_ASSIGNMENT_JAVADOC.format(javadocNameOf(accessor.clazz), accessor.$field.name()),
+                                              BYTEBUFFER_ASSIGNMENT_PARAM.text(), $source -> invoke(this.remainingBytesOf(accessor.clazz)).arg($source));
+                final var $fromStream = this.generateBinaryAssignment(accessor, $InputStream,
+                                                                      INPUTSTREAM_ASSIGNMENT_JAVADOC.format(javadocNameOf(accessor.clazz), accessor.$field.name()),
+                                                                      INPUTSTREAM_ASSIGNMENT_PARAM.text(), $source -> $source.invoke("readAllBytes"));
+                $fromStream.ifPresent($m -> {
+                    final var $IOException = this.reference(IOException.class);
+                    $m._throws($IOException);
+                    javadocSection($m.javadoc().addThrows($IOException)).append(INPUTSTREAM_ASSIGNMENT_THROWS.text());
+                    // a separate interface (generateValueClass="false") declares the new method, too
+                    declareAtInterface(accessor.clazz, $m, $m.type()).ifPresent($i -> $i._throws($IOException));
+                });
+            }
+        }
+    }
+
+    /**
+     * Generates an assignment method for the given {@code byte[]} property, which reads the bytes of the given source into a new array and stores this array (without a further
+     * copy, since nobody else knows it). A {@code null} source assigns {@code null}, as the setter does.
+     */
+    private final Optional<JMethod> generateBinaryAssignment(final PropertyAccessor accessor, final JClass $SourceType, final String javadoc, final String paramJavadoc,
+                                                             final Function<JExpression, JExpression> read) {
+        final var methodName = "assign" + accessor.field.getPropertyInfo().getName(true) + "From";
+        // 0/4: Skip as necessary
+        final var $lookup = getMethod(accessor.clazz, methodName, $SourceType);
+        if ($lookup.isPresent()) {
+            LOG.warn(SKIP_ASSIGNMENT, fullNameOf(accessor.clazz), methodName, $SourceType.name(), accessor.$field.name(), BECAUSE_METHOD_ALREADY_EXISTS);
+            return Optional.empty();
+        }
+        // 1/4: Declare
+        LOG.info(GENERATE_ASSIGNMENT, fullNameOf(accessor.clazz), methodName, $SourceType.name(), accessor.$field.name());
+        final var $assignment = accessor.$ImplClass.method(accessor.$method.mods().getValue(), this.codeModel().VOID, methodName);
+        final var $source = $assignment.param(FINAL, $SourceType, accessor.$field.name());
+        // 2/4: Annotate
+        this.hijackGeneratedAnnotation(accessor.$ImplClass, $assignment, PropertyPlugin.class, BINARY_ASSIGNMENT_COMMENT.text());
+        // 3/4: Document
+        javadocSection($assignment).append(javadoc);
+        javadocSection($assignment).append(BINARY_ASSIGNMENT_IMPLNOTE.text());
+        javadocSection($assignment.javadoc().addParam($source)).append(paramJavadoc);
+        // 4/4: Implement
+        $assignment.body().assign($this.ref(accessor.$field), cond($source.eq($null), $null, read.apply($source)));
+        if (!$SourceType.equals(this.reference(InputStream.class))) {
+            // a separate interface (generateValueClass="false") declares the new method, too (the stream variant declares its exception before)
+            declareAtInterface(accessor.clazz, $assignment, $assignment.type());
+        }
+        return Optional.of($assignment);
     }
 
     private final void generateCollectionSetters(final ClassOutline clazz) {

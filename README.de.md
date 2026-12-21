@@ -38,38 +38,39 @@ Jede Option wirkt nur, wenn ihr Plugin aktiviert ist (z. B. `-informaticum-xjc-p
 
 Jede Zeile liest sich als: „Ist die Zeilen-Option gesetzt, dann ist die Spalten-Option …“.
 
-| | | `RQ` | `BE` | `BH` | `BT` | `CD` | `CH` | `CV` | `CB` | `CC` | `CL` | `CU` | `CF` | `CA` | `CX` | `CR` | `PP` | `PF` | `PG` | `PO` | `PD` | `PI` | `PV` | `PC` | `PS` | `PT` | `PR` | `GI` | `GU` | `GD` | `GP` |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| `-reuse-qnames` | `RQ` | ➖ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
-| `-boilerplate-equals` | `BE` | ✅ | ➖ | ⚡ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
-| `-boilerplate-hashCode` | `BH` | ✅ | ⚡ | ➖ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
-| `-boilerplate-toString` | `BT` | ✅ | ✅ | ✅ | ➖ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
-| `-construction-default-constructor` | `CD` | ✅ | ✅ | ✅ | ✅ | ➖ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
-| `-construction-hide-default-constructor` | `CH` | ✅ | ✅ | ✅ | ✅ | ⚡ | ➖ | ⭐ | ✨ | ✅ | ✅ | ✨ | ✨ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
-| `-construction-values-constructor` | `CV` | ✅ | ✅ | ✅ | ✅ | ⚡ | ✅ | ➖ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
-| `-construction-basic-constructor` | `CB` | ✅ | ✅ | ✅ | ✅ | ⚡ | ✅ | ✅ | ➖ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
-| `-construction-copy-constructor` | `CC` | ✅ | ✅ | ✅ | ✅ | ⚡ | ✅ | ✅ | ✅ | ➖ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
-| `-construction-clone` | `CL` | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ➖ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ⛔ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
-| `-construction-builder` | `CU` | ✅ | ✅ | ✅ | ✅ | ⚡ | ✅ | ⚡ | ✅ | ✅ | ✅ | ➖ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
-| `-construction-factory-withers` | `CF` | ✅ | ✅ | ✅ | ✅ | ⚡ | ✅ | ⚡ | ✅ | ✅ | ✅ | ⚡ | ➖ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
-| `-construction-additional-withers` | `CA` | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ⭐ | ✨ | ➖ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
-| `-construction-hide-default-factories` | `CX` | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ➖ | 🗑️ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
-| `-construction-remove-default-factories` | `CR` | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | 🗑️ | ➖ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
-| `-properties-private-fields` | `PP` | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ➖ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
-| `-properties-final-fields` | `PF` | ✅ | ✅ | ✅ | ✅ | ⭐ | ✨ | ✨ | ✨ | ✨ | ⛔ | ✨ | ✨ | ✅ | ✅ | ✅ | ✅ | ➖ | ⚡ | ✅ | ✅ | ✅ | ✅ | ⛔ | ⛔ | ⛔ | ⭐ | ✅ | ✅ | ✅ | ✅ |
-| `-properties-adopt-getters` | `PG` | ✅ | ✅ | ✅ | ✅ | ⭐¹ | ✨¹ | ✨¹ | ✨¹ | ✨¹ | ✅ | ✨¹ | ✨¹ | ✅ | ✅ | ✅ | ✅ | ✅ | ➖ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
-| `-properties-optional-getters` | `PO` | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ⚡ | ➖ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ⚠️ | ✅ | ✅ | ✅ |
-| `-properties-optional-ordefault` | `PD` | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ⭐ | ➖ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
-| `-properties-final-getters` | `PI` | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ➖ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
-| `-properties-binary-views` | `PV` | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ➖ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
-| `-properties-collection-setters` | `PC` | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ⛔ | ⭐² | ✨² | ✅ | ✅ | ✅ | ➖ | ✅ | ✅ | 🗑️ | ✅ | ✅ | ✅ | ✅ |
-| `-properties-adopt-setters` | `PS` | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ⛔ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ➖ | ✅ | 🗑️ | ✅ | ✨ | ⭐ | ✨ |
-| `-properties-final-setters` | `PT` | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ⛔ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ➖ | 🗑️ | ✅ | ✅ | ✅ | ✅ |
-| `-properties-remove-setters` | `PR` | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | 🗑️ | 🗑️ | 🗑️ | ➖ | ✅ | ✅ | ✅ | ✅ |
-| `-general-initialise-collections` | `GI` | ✅ | ✅ | ✅ | ✅ | ⭐³ | ✨³ | ✨³ | ✨³ | ✨³ | ✅ | ✨³ | ✨³ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ⚠️ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ➖ | ✅ | ✅ | ✅ |
-| `-general-unmodifiable-collections` | `GU` | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ⭐ | ✨ | ✅ | ✅ | ✅ | ✅ | ⭐ | ✅ | ✅ | ✅ | ➖ | ⚡ | ✅ |
-| `-general-defensive-copies` | `GD` | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ⭐ | ✨ | ✅ | ✅ | ✅ | ✅ | ⭐ | ✅ | ✅ | ✅ | ✅ | ➖ | ✅ |
-| `-general-pecs-parameters` | `GP` | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ⭐ | ✨ | ✅ | ✅ | ✅ | ✅ | ⭐ | ✅ | ✅ | ✅ | ✅ | ⚡ | ➖ |
+| | | `RQ` | `BE` | `BH` | `BT` | `CD` | `CH` | `CV` | `CB` | `CC` | `CL` | `CU` | `CF` | `CA` | `CX` | `CR` | `PP` | `PF` | `PG` | `PO` | `PD` | `PI` | `PV` | `PC` | `PS` | `PT` | `PR` | `PA` | `GI` | `GU` | `GD` | `GP` |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| `-reuse-qnames` | `RQ` | ➖ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| `-boilerplate-equals` | `BE` | ✅ | ➖ | ⚡ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| `-boilerplate-hashCode` | `BH` | ✅ | ⚡ | ➖ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| `-boilerplate-toString` | `BT` | ✅ | ✅ | ✅ | ➖ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| `-construction-default-constructor` | `CD` | ✅ | ✅ | ✅ | ✅ | ➖ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| `-construction-hide-default-constructor` | `CH` | ✅ | ✅ | ✅ | ✅ | ⚡ | ➖ | ⭐ | ✨ | ✅ | ✅ | ✨ | ✨ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| `-construction-values-constructor` | `CV` | ✅ | ✅ | ✅ | ✅ | ⚡ | ✅ | ➖ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| `-construction-basic-constructor` | `CB` | ✅ | ✅ | ✅ | ✅ | ⚡ | ✅ | ✅ | ➖ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| `-construction-copy-constructor` | `CC` | ✅ | ✅ | ✅ | ✅ | ⚡ | ✅ | ✅ | ✅ | ➖ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| `-construction-clone` | `CL` | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ➖ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ⛔ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| `-construction-builder` | `CU` | ✅ | ✅ | ✅ | ✅ | ⚡ | ✅ | ⚡ | ✅ | ✅ | ✅ | ➖ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| `-construction-factory-withers` | `CF` | ✅ | ✅ | ✅ | ✅ | ⚡ | ✅ | ⚡ | ✅ | ✅ | ✅ | ⚡ | ➖ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| `-construction-additional-withers` | `CA` | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ⭐ | ✨ | ➖ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| `-construction-hide-default-factories` | `CX` | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ➖ | 🗑️ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| `-construction-remove-default-factories` | `CR` | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | 🗑️ | ➖ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| `-properties-private-fields` | `PP` | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ➖ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| `-properties-final-fields` | `PF` | ✅ | ✅ | ✅ | ✅ | ⭐ | ✨ | ✨ | ✨ | ✨ | ⛔ | ✨ | ✨ | ✅ | ✅ | ✅ | ✅ | ➖ | ⚡ | ✅ | ✅ | ✅ | ✅ | ⛔ | ⛔ | ⛔ | ⭐ | ⛔ | ✅ | ✅ | ✅ | ✅ |
+| `-properties-adopt-getters` | `PG` | ✅ | ✅ | ✅ | ✅ | ⭐¹ | ✨¹ | ✨¹ | ✨¹ | ✨¹ | ✅ | ✨¹ | ✨¹ | ✅ | ✅ | ✅ | ✅ | ✅ | ➖ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| `-properties-optional-getters` | `PO` | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ⚡ | ➖ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ⚠️ | ✅ | ✅ | ✅ |
+| `-properties-optional-ordefault` | `PD` | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ⭐ | ➖ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| `-properties-final-getters` | `PI` | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ➖ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| `-properties-binary-views` | `PV` | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ➖ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| `-properties-collection-setters` | `PC` | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ⛔ | ⭐² | ✨² | ✅ | ✅ | ✅ | ➖ | ✅ | ✅ | 🗑️ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| `-properties-adopt-setters` | `PS` | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ⛔ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ➖ | ✅ | 🗑️ | ✅ | ✅ | ✨ | ⭐ | ✨ |
+| `-properties-final-setters` | `PT` | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ⛔ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ➖ | 🗑️ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| `-properties-remove-setters` | `PR` | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | 🗑️ | 🗑️ | 🗑️ | ➖ | 🗑️ | ✅ | ✅ | ✅ | ✅ |
+| `-properties-binary-assignments` | `PA` | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ⛔ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | 🗑️ | ➖ | ✅ | ✅ | ✅ | ✅ |
+| `-general-initialise-collections` | `GI` | ✅ | ✅ | ✅ | ✅ | ⭐³ | ✨³ | ✨³ | ✨³ | ✨³ | ✅ | ✨³ | ✨³ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ⚠️ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ➖ | ✅ | ✅ | ✅ |
+| `-general-unmodifiable-collections` | `GU` | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ⭐ | ✨ | ✅ | ✅ | ✅ | ✅ | ⭐ | ✅ | ✅ | ✅ | ✅ | ➖ | ⚡ | ✅ |
+| `-general-defensive-copies` | `GD` | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ⭐ | ✨ | ✅ | ✅ | ✅ | ✅ | ⭐ | ✅ | ✅ | ✅ | ✅ | ✅ | ➖ | ✅ |
+| `-general-pecs-parameters` | `GP` | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ⭐ | ✨ | ✅ | ✅ | ✅ | ✅ | ⭐ | ✅ | ✅ | ✅ | ✅ | ✅ | ⚡ | ➖ |
 
 ¹ nur zusammen mit `-general-initialise-collections`  
 ² nur zusammen mit `-general-defensive-copies` (oder einer Option, die sie aktiviert)  
@@ -78,8 +79,8 @@ Jede Zeile liest sich als: „Ist die Zeilen-Option gesetzt, dann ist die Spalte
 ### Gründe
 
 - **`-properties-final-fields` ⭐ `-properties-remove-setters`, `-construction-default-constructor`**: Andernfalls kompiliert der generierte Code nicht: Die Setter von `xjc` weisen den finalen Feldern zu, und ohne Konstruktor werden die finalen Felder nicht initialisiert.
-- **`-properties-final-fields` ⛔ `-properties-collection-setters`, `-properties-adopt-setters`, `-properties-final-setters`, `-construction-clone`**: Diese Setter bzw. `#clone()` weisen den finalen Feldern zu, der generierte Code kompiliert deshalb nicht.
-- **`-properties-remove-setters` 🗑️ `-properties-collection-setters`, `-properties-adopt-setters`, `-properties-final-setters`**: Entfernte Setter lassen sich weder erzeugen noch übernehmen noch `final` machen; die entfernende Option hat Vorrang.
+- **`-properties-final-fields` ⛔ `-properties-collection-setters`, `-properties-adopt-setters`, `-properties-final-setters`, `-properties-binary-assignments`, `-construction-clone`**: Diese Setter bzw. `#clone()` weisen den finalen Feldern zu, der generierte Code kompiliert deshalb nicht.
+- **`-properties-remove-setters` 🗑️ `-properties-collection-setters`, `-properties-adopt-setters`, `-properties-final-setters`, `-properties-binary-assignments`**: Entfernte Setter lassen sich weder erzeugen noch übernehmen noch `final` machen, und keine Zuweisungs-Methode begleitet sie; die entfernende Option hat Vorrang.
 - **`-construction-remove-default-factories` 🗑️ `-construction-hide-default-factories`**: Entfernte Factory-Methoden lassen sich nicht verbergen; die entfernende Option hat Vorrang.
 - **`-general-defensive-copies`, `-general-unmodifiable-collections`, `-general-pecs-parameters` ⭐ `-properties-adopt-getters`, `-properties-adopt-setters`**: Die allgemeinen Optionen wirken nur auf Code, den die Plugins erzeugen oder übernehmen; ohne diese Optionen geben die Getter von `xjc` weiterhin die internen Collections und Arrays heraus, und die Setter von `xjc` speichern weiterhin die Werte des Aufrufers.
 - **`-properties-collection-setters` ⭐ `-properties-adopt-getters`**: Mit defensiven Kopien speichern die Collection-Setter Kopien, die Getter von `xjc` geben aber weiterhin die interne Collection heraus.
@@ -1234,7 +1235,7 @@ Legen Sie das Plugin einfach in den Classpath von [`wsdl2java`](https://cxf.apac
 Die Parameter des Plugins sind:
 
 * `-properties-private-fields`: Ändert die Sichtbarkeit der generierten Felder auf `private`; nicht angewendet auf eine Klasse, die eine eigene Implementierungsklasse (JAXB-Klassen-Anpassung `implClass`) erweitert, was eine Warnung meldet. Standard: false
-* `-properties-final-fields`: Macht die generierten Felder `final` (aktiviert automatisch die Option `-properties-adopt-getters`); dringend empfohlen zusammen mit `-properties-remove-setters` und einem Konstruktor des Construction-Plugins (z. B. `-construction-default-constructor`), da der generierte Code sonst nicht kompiliert; aus demselben Grund nicht mit `-properties-collection-setters`, `-properties-adopt-setters` oder `-construction-clone` kombinieren; nicht angewendet auf eine Klasse, die eine eigene Implementierungsklasse (JAXB-Klassen-Anpassung `implClass`) erweitert, was eine Warnung meldet. Standard: false
+* `-properties-final-fields`: Macht die generierten Felder `final` (aktiviert automatisch die Option `-properties-adopt-getters`); dringend empfohlen zusammen mit `-properties-remove-setters` und einem Konstruktor des Construction-Plugins (z. B. `-construction-default-constructor`), da der generierte Code sonst nicht kompiliert; aus demselben Grund nicht mit `-properties-collection-setters`, `-properties-adopt-setters`, `-properties-binary-assignments` oder `-construction-clone` kombinieren; nicht angewendet auf eine Klasse, die eine eigene Implementierungsklasse (JAXB-Klassen-Anpassung `implClass`) erweitert, was eine Warnung meldet. Standard: false
 * `-properties-adopt-getters`: Baut die Getter-Methoden von Collection-Feldern so um, dass sie den Wert unmittelbar zurückgeben, d. h. ohne vorherige implizite Zuweisung an das Feld, falls dessen Wert `null` ist. Standard: false
 * `-properties-optional-getters`: Ersetzt den Rückgabetyp `T` der Getter-Methoden optionaler Felder ohne Default-Wert durch `OptionalDouble`/`OptionalInt`/`OptionalLong`/`Optional<T>` (aktiviert automatisch die Option `-properties-adopt-getters`); Hinweis: Mit `-general-initialise-collections` sind Collection-Felder nicht ohne Default-Wert, ihre Getter liefern daher weiterhin den Collection-Typ (nie `null`) statt `Optional`. Standard: false
 * `-properties-optional-ordefault`: Erzeugt `#getXxxOrDefault(T)`-Methoden für alle optionalen Getter und außerdem `#getXxxOrEmpty()`-Methoden für alle optionalen Collection-Getter (ohne Wirkung, wenn `-properties-optional-getters` deaktiviert ist). Standard: false
@@ -1243,7 +1244,8 @@ Die Parameter des Plugins sind:
 * `-properties-collection-setters`: Erzeugt Setter-Methoden für Collection-Felder (zusammen mit Option `-general-defensive-copies` wird Option `-properties-adopt-getters` dringend empfohlen, da die Getter sonst weiterhin die internen Collections und Arrays herausgeben). Standard: false
 * `-properties-adopt-setters`: Baut die Setter-Methoden von Einzelwert-Feldern so um, dass sie eine defensive Kopie des übergebenen Werts speichern (ohne Wirkung, wenn `-general-defensive-copies` deaktiviert ist). Standard: false
 * `-properties-final-setters`: Macht die Setter-Methoden `final`, einschließlich der Unset-Methoden, die XJC wegen der globalen Binding-Anpassung `generateIsSetMethod` erzeugt; nicht angewendet auf eine Klasse, die eine eigene Implementierungsklasse (JAXB-Klassen-Anpassung `implClass`) erweitert, was eine Warnung meldet. Standard: false
-* `-properties-remove-setters`: Entfernt alle Setter der Properties, einschließlich der Unset-Methoden, die XJC wegen der globalen Binding-Anpassung `generateIsSetMethod` erzeugt (deaktiviert automatisch die Optionen `-properties-final-setters`, `-properties-collection-setters` und `-properties-adopt-setters`); nicht angewendet auf eine Klasse, die eine eigene Implementierungsklasse (JAXB-Klassen-Anpassung `implClass`) erweitert, was eine Warnung meldet. Standard: false
+* `-properties-remove-setters`: Entfernt alle Setter der Properties, einschließlich der Unset-Methoden, die XJC wegen der globalen Binding-Anpassung `generateIsSetMethod` erzeugt (deaktiviert automatisch die Optionen `-properties-final-setters`, `-properties-collection-setters`, `-properties-adopt-setters` und `-properties-binary-assignments`); nicht angewendet auf eine Klasse, die eine eigene Implementierungsklasse (JAXB-Klassen-Anpassung `implClass`) erweitert, was eine Warnung meldet. Standard: false
+* `-properties-binary-assignments`: Erzeugt neben den Setter-Methoden aller `byte[]`-Felder `#assignXxxFrom(ByteBuffer)`- und `#assignXxxFrom(InputStream)`-Methoden, die die gelesenen Bytes ohne weitere Kopie speichern; wie bei NIO üblich, rückt die Position des Buffers bis zu seinem Limit vor, und der Stream wird bis zu seinem Ende gelesen, aber nicht geschlossen; sie sind `final`, wenn der Setter es ist (ohne Wirkung für Felder ohne Setter-Methode). Standard: false
 * außerdem werden die [gemeinsamen Parameter](#gemeinsame-parameter-von-construction-plugin-und-properties-plugin) berücksichtigt
 
 Falls Sie Maven und das CXF-Plugin verwenden, lautet die Konfiguration:
@@ -1771,7 +1773,7 @@ public class Person {
 
 #### `-properties-remove-setters`
 
-Entfernt alle Setter (und deaktiviert `-properties-final-setters`, `-properties-collection-setters` und `-properties-adopt-setters`).
+Entfernt alle Setter (und deaktiviert `-properties-final-setters`, `-properties-collection-setters`, `-properties-adopt-setters` und `-properties-binary-assignments`).
 Mit der globalen Binding-Anpassung `generateIsSetMethod="true"` werden auch die von XJC erzeugten Unset-Methoden (z. B. `unsetQuantity()`) entfernt; dasselbe gilt für Setter mit primitivem Parametertyp zu einem Feld des passenden Wrapper-Typs (z. B. `setQuantity(long)` zu `Long quantity`).
 
 Ohne diesen Parameter (`-informaticum-xjc-properties`):
@@ -1802,6 +1804,54 @@ public class Person {
     [...]
 
     // (keine Setter)
+
+}
+```
+
+#### `-properties-binary-assignments`
+
+Erzeugt neben dem Setter jedes `byte[]`-Felds zwei Zuweisungs-Methoden (hier gezeigt an `#setPhoto(byte[])`), die die Bytes der übergebenen Quelle in ein neues Array lesen und dieses Array ohne weitere Kopie speichern -- auch wenn der Setter eine defensive Kopie speichert (`-properties-adopt-setters` und `-general-defensive-copies`): `#assignPhotoFrom(ByteBuffer)` liest die verbleibenden Bytes des Buffers, `#assignPhotoFrom(InputStream)` liest den Stream bis zu seinem Ende (und wirft dessen `IOException`).
+Wie bei NIO üblich (z. B. `ByteBuffer#put(ByteBuffer)`), rückt die Position des Buffers bis zu seinem Limit vor; der Stream wird nicht geschlossen. Eine Quelle `null` weist `null` zu, wie der Setter, und die Methoden sind `final`, wenn der Setter es ist.
+Felder ohne Setter (z. B. `List<byte[]>` oder alle Felder mit `-properties-remove-setters`, das diese Option deaktiviert) und Felder anderer Typen mit Binärdaten (z. B. `JAXBElement<byte[]>` eines optionalen `nillable`-Elements) werden nicht berücksichtigt.
+
+Ohne diesen Parameter (`-informaticum-xjc-properties`):
+
+```java
+public class Person {
+
+    [...]
+
+    public void setPhoto(byte[] value) {
+        this.photo = value;
+    }
+
+    [...]
+
+}
+```
+
+Mit diesem Parameter (`-informaticum-xjc-properties -properties-binary-assignments`):
+
+```java
+public class Person {
+
+    [...]
+
+    public void assignPhotoFrom(final ByteBuffer photo) {
+        this.photo = ((photo == null)?null:remainingBytesOf(photo));
+    }
+
+    private static byte[] remainingBytesOf(final ByteBuffer buffer) {
+        final byte[] bytes = new byte[buffer.remaining()] ;
+        buffer.get(bytes);
+        return bytes;
+    }
+
+    public void assignPhotoFrom(final InputStream photo)
+        throws IOException
+    {
+        this.photo = ((photo == null)?null:photo.readAllBytes());
+    }
 
 }
 ```
@@ -2060,7 +2110,7 @@ Neben diesen globalen Binding-Anpassungen benennt die Klassen-Anpassung `<jaxb:c
 Der Builder des Construction-Plugins (und damit die Factory-Wither) erzeugt eine Instanz dieser Klasse über deren Werte-Konstruktor, den diese Klasse mit genau denselben Parametern bereitstellen muss (z. B. `public MyCustomerImpl(final String name) { super(name); }`; andernfalls kompiliert der generierte Code nicht).
 `-construction-hide-default-factories` und `-construction-remove-default-factories` lassen die Factory-Methode eines solchen Typs bestehen, da sie als einzige eine Instanz dieser Klasse erzeugt.
 Da eine solche Klasse die generierte Klasse (und deren generierte Oberklassen) erweitert und oft Getter und Setter überschreibt oder auf Felder zugreift, lassen `-properties-private-fields`, `-properties-final-fields`, `-properties-final-getters`, `-properties-final-setters` und `-properties-remove-setters` jede Klasse aus, die sie erweitert, und eine Warnung nennt die übersprungenen Optionen; alle anderen Klassen bleiben wie gewohnt betroffen.
-Hinweis: Die automatischen Aktivierungen und Deaktivierungen dieser Optionen gelten für alle Klassen, auch für eine übersprungene: Mit `-properties-remove-setters` bleiben die erhaltenen Setter einer solchen Klasse so, wie `xjc` sie erzeugt (da die Option `-properties-adopt-setters`, `-properties-collection-setters` und `-properties-final-setters` deaktiviert), und mit `-properties-final-fields` werden ihre Getter dennoch übernommen (da die Option `-properties-adopt-getters` aktiviert, was die selbst geschriebene Klasse nicht behindert); auch das sagt die Warnung.
+Hinweis: Die automatischen Aktivierungen und Deaktivierungen dieser Optionen gelten für alle Klassen, auch für eine übersprungene: Mit `-properties-remove-setters` bleiben die erhaltenen Setter einer solchen Klasse so, wie `xjc` sie erzeugt (da die Option `-properties-adopt-setters`, `-properties-collection-setters`, `-properties-final-setters` und `-properties-binary-assignments` deaktiviert), und mit `-properties-final-fields` werden ihre Getter dennoch übernommen (da die Option `-properties-adopt-getters` aktiviert, was die selbst geschriebene Klasse nicht behindert); auch das sagt die Warnung.
 Außerdem ändert `-properties-optional-getters` die Rückgabetypen der Getter einer solchen Klasse wie bei jeder anderen Klasse; eine selbst geschriebene Klasse, die einen solchen Getter überschreibt, muss den neuen Rückgabetyp deklarieren (z. B. `Optional<String>`).
 `xjc` deklariert ein Feld eines solchen Typs mit der selbst geschriebenen Klasse (z. B. `protected MyCustomerImpl customer;`), Getter und Setter aber mit der generierten Klasse (z. B. `setCustomer(Customer value)`, mit Cast des übergebenen Werts); die Optionen des Properties-Plugins finden diese Getter und Setter über beide Typen.
 
@@ -2361,7 +2411,7 @@ public class Person {
 
 Wer die generierten Felder `final` macht, also die `xjc`-Argumente `-informaticum-xjc-properties -properties-final-fields` nutzt, sollte **dringend** zusätzlich `-properties-remove-setters` und einen Konstruktor des Construction-Plugins angeben, z. B. `-construction-default-constructor` (oder eine Option, die ihn aktiviert, z. B. `-construction-values-constructor`).
 Andernfalls kompiliert der generierte Code nicht: Die von `xjc` erzeugten Setter weisen den finalen Feldern zu, und ohne Konstruktor werden die finalen Felder gar nicht initialisiert.
-Aus demselben Grund ist `-properties-final-fields` nicht mit `-properties-collection-setters`, `-properties-adopt-setters` oder `-construction-clone` zu kombinieren, da auch diese den finalen Feldern zuweisen.
+Aus demselben Grund ist `-properties-final-fields` nicht mit `-properties-collection-setters`, `-properties-adopt-setters`, `-properties-binary-assignments` oder `-construction-clone` zu kombinieren, da auch diese den finalen Feldern zuweisen.
 
 `#clone()` und finale Felder sind grundsätzlich unvereinbar: `Object#clone()` erzeugt die Kopie ohne Konstruktor, deshalb lassen sich die finalen Felder der Kopie danach nicht mehr belegen; ein Klon muss aber seine veränderlichen Werte (z. B. Collections und Arrays) kopieren, um von seinem Original unabhängig zu sein.
 Wie Effective Java, 3. Auflage, Item 13 (Override clone judiciously) ausführt, ist die `Cloneable`-Architektur unvereinbar mit finalen Feldern, die auf veränderliche Objekte verweisen.
