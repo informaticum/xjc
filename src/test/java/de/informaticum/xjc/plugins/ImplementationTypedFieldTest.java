@@ -3,10 +3,7 @@ package de.informaticum.xjc.plugins;
 import static de.informaticum.xjc.testing.XjcRunner.classOutline;
 import static de.informaticum.xjc.util.OutlineAnalysis.accessorTypesOf;
 import static java.util.Arrays.stream;
-import static java.util.regex.Pattern.compile;
-import static java.util.stream.Collectors.toSet;
 import static org.assertj.core.api.Assertions.assertThat;
-import static org.assertj.core.api.Assertions.catchThrowableOfType;
 import java.io.IOException;
 import java.io.UncheckedIOException;
 import org.junit.Test;
@@ -19,7 +16,7 @@ import de.informaticum.xjc.testing.XjcRunner.XjcResult;
  * implementation type (e.g., {@code protected BaseImpl parent;}), but the getter and setter with the exposed type (e.g., {@code Base getParent()},
  * {@code setParent(Base value)}). The getter and setter lookups of the plug-ins expected the field's type, failed by an assertion, and aborted the whole XJC run as soon as an
  * option needed them. Now, they also consider the exposed type ({@code FieldOutline#getRawType()}), and these options succeed. (With {@code -properties-remove-setters} and
- * {@code -properties-optional-getters}, the generated code still does not compile, because the interface keeps the original methods, see {@link ValueClassInterfacesTest}.)
+ * {@code -properties-optional-getters}, the interface is adapted, too, see {@link ValueClassInterfacesTest}.)
  */
 public class ImplementationTypedFieldTest {
 
@@ -72,22 +69,12 @@ public class ImplementationTypedFieldTest {
     }
 
     @Test
-    public void interfaceMismatchRemains() {
-        // the XJC run succeeds now, but the interface still declares the original methods (see ValueClassInterfacesTest)
-        for (final var arguments : new String[][] { { "-informaticum-xjc-properties", "-properties-remove-setters" },
-                                                    { "-informaticum-xjc-properties", "-properties-optional-getters" } }) {
-            final var result = run(arguments);
-            final var failure = catchThrowableOfType(() -> {
-                try (final var compiled = result.compile()) {
-                    assertThat(compiled).isNotNull();
-                } catch (final IOException e) {
-                    throw new UncheckedIOException(e);
-                }
-            }, AssertionError.class);
-            assertThat(failure).isNotNull();
-            assertThat(compile("\\[(compiler\\.err\\.[^\\]]+)\\]").matcher(failure.getMessage()).results().map(m -> m.group(1)).collect(toSet()))
-                .contains("compiler.err.does.not.override.abstract");
-        }
+    public void interfaceIsAdaptedToo() {
+        // the interface declares the refactored getter and no removed setter (see ValueClassInterfacesTest)
+        assertThat(runAndCompile("-informaticum-xjc-properties", "-properties-remove-setters").source("catalogue/valueclassreference/Order.java"))
+            .doesNotContain("setParent(");
+        assertThat(runAndCompile("-informaticum-xjc-properties", "-properties-optional-getters").source("catalogue/valueclassreference/Order.java"))
+            .contains("Optional<Base> getParent();");
     }
 
     @Test

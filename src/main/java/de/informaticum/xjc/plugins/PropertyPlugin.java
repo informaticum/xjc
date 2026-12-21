@@ -59,6 +59,7 @@ import static de.informaticum.xjc.util.CodeModelAnalysis.unmodifiableViewFactory
 import static de.informaticum.xjc.util.CodeRetrofit.eraseBody;
 import static de.informaticum.xjc.util.CodeRetrofit.javadocSection;
 import static de.informaticum.xjc.util.OutlineAnalysis.accessorTypesOf;
+import static de.informaticum.xjc.util.OutlineAnalysis.declareAtInterface;
 import static de.informaticum.xjc.util.OutlineAnalysis.eagerCollectionClassOf;
 import static de.informaticum.xjc.util.OutlineAnalysis.filter;
 import static de.informaticum.xjc.util.OutlineAnalysis.fullNameOf;
@@ -70,6 +71,7 @@ import static de.informaticum.xjc.util.OutlineAnalysis.getMethod;
 import static de.informaticum.xjc.util.OutlineAnalysis.guessSetterName;
 import static de.informaticum.xjc.util.OutlineAnalysis.isIndexed;
 import static de.informaticum.xjc.util.OutlineAnalysis.isOptional;
+import static de.informaticum.xjc.util.OutlineAnalysis.removeAtInterface;
 import static de.informaticum.xjc.util.OutlineAnalysis.javadocNameOf;
 import static de.informaticum.xjc.util.OutlineAnalysis.userClassesExtending;
 import static java.util.Arrays.asList;
@@ -343,6 +345,8 @@ extends AssignmentPlugin {
                 final var $setter = setter.getValue();
                 LOG.info(REMOVE_SETTER, fullNameOf(clazz), $setter.name());
                 $ImplClass.methods().remove($setter);
+                // a separate interface (generateValueClass="false") must not keep declaring the removed setter
+                removeAtInterface(clazz, $setter);
             }
         }
     }
@@ -457,6 +461,8 @@ extends AssignmentPlugin {
             : effectiveExpressionForNonNull(accessor.field, $type, $defaultValue);
         final var other = $type.isPrimitive() ? $defaultValue : cond($defaultValue.eq($null), $null, $nonNull);
         $getOrDefault.body()._return($this.invoke(accessor.$method).invoke("orElse").arg(other));
+        // a separate interface (generateValueClass="false") declares the new method, too
+        declareAtInterface(accessor.clazz, $getOrDefault, $getOrDefault.type());
         return $getOrDefault;
     }
 
@@ -489,6 +495,8 @@ extends AssignmentPlugin {
         javadocSection($getOrBuiltin.javadoc().addReturn()).append(ORBUILTIN_RETURN.format(javadocNameOf(accessor.clazz), javadocNameOf(accessor.$method), render($builtin)));
         // 4/4: Implement
         $getOrBuiltin.body()._return($this.invoke($getOrDefault).arg($builtin));
+        // a separate interface (generateValueClass="false") declares the new method, too
+        declareAtInterface(accessor.clazz, $getOrBuiltin, $getOrBuiltin.type());
         return Optional.of($getOrBuiltin);
     }
 
@@ -521,6 +529,8 @@ extends AssignmentPlugin {
             javadocSection($setter).append(COLLECTION_SETTER_IMPLNOTE.text());
             // 4/4: Implement
             accordingAssignmentAndJavadoc(property, $setter, $param);
+            // a separate interface (generateValueClass="false") declares the new setter, too
+            declareAtInterface(clazz, $setter, $setter.type());
         }
     }
 

@@ -110,6 +110,7 @@ import static de.informaticum.xjc.util.CodeRetrofit.relayParamDoc;
 import static de.informaticum.xjc.util.CodeRetrofit.relayThrows;
 import static de.informaticum.xjc.util.Lenience.LENIENT;
 import static de.informaticum.xjc.util.Lenience.LENIENT_BREAKPOINT_MESSAGE;
+import static de.informaticum.xjc.util.OutlineAnalysis.declareAtInterface;
 import static de.informaticum.xjc.util.OutlineAnalysis.eagerCollectionClassOf;
 import static de.informaticum.xjc.util.OutlineAnalysis.emptyModifiableCollectionFor;
 import static de.informaticum.xjc.util.OutlineAnalysis.filter;
@@ -125,6 +126,7 @@ import static de.informaticum.xjc.util.OutlineAnalysis.guessFactoryName;
 import static de.informaticum.xjc.util.OutlineAnalysis.guessRemoverName;
 import static de.informaticum.xjc.util.OutlineAnalysis.guessWithAdditionalName;
 import static de.informaticum.xjc.util.OutlineAnalysis.guessWitherName;
+import static de.informaticum.xjc.util.OutlineAnalysis.hasSeparateInterface;
 import static de.informaticum.xjc.util.OutlineAnalysis.guessWithoutSpecificName;
 import static de.informaticum.xjc.util.OutlineAnalysis.isIndexed;
 import static de.informaticum.xjc.util.OutlineAnalysis.javadocNameOf;
@@ -469,6 +471,13 @@ extends AssignmentPlugin {
             }
         }
         $body._return($replica);
+        // a separate interface (generateValueClass="false") is cloneable and declares the new method, too
+        if (hasSeparateInterface(clazz)) {
+            if (!this.reference(Cloneable.class).isAssignableFrom(clazz.ref)) {
+                clazz.ref._implements(Cloneable.class);
+            }
+            declareAtInterface(clazz, $clone, clazz.ref);
+        }
     }
 
     private final JDefinedClass generateBuilder(final ClassOutline clazz, final JMethod $valCtor) {
@@ -679,6 +688,8 @@ extends AssignmentPlugin {
             // A.1/2: Create "wither" factory method
             final var $wither = $ImplClass.method(modifiers, $ImplClass, guessWitherName(field));
             final var $witherParam = $wither.param(FINAL, $builderWitherParam.type(), $builderWitherParam.name());
+            // a separate interface (generateValueClass="false") declares the new method, too (returning the interface)
+            declareAtInterface(clazz, $wither, clazz.ref);
             if (inheritedProperties.containsKey(field)) {
                 $wither.annotate(Override.class);
             } else {
@@ -712,6 +723,8 @@ extends AssignmentPlugin {
                 // B.1/2: Create "adder" factory method
                 final var $adder = $ImplClass.method(modifiers, $ImplClass, guessWithAdditionalName(field));
                 final var $adderParam = $adder.param(FINAL, $builderAdderParam.type(), $builderAdderParam.name());
+                // a separate interface (generateValueClass="false") declares the new method, too (returning the interface)
+                declareAtInterface(clazz, $adder, clazz.ref);
                 if (inheritedProperties.containsKey(field)) {
                     $adder.annotate(Override.class);
                 } else {
@@ -737,6 +750,8 @@ extends AssignmentPlugin {
                 // C.1/2: Create "remover" factory method
                 final var $remover = $ImplClass.method(modifiers, $ImplClass, guessWithoutSpecificName(field));
                 final var $removerParam = $remover.param(FINAL, $builderRemoverParam.type(), $builderRemoverParam.name());
+                // a separate interface (generateValueClass="false") declares the new method, too (returning the interface)
+                declareAtInterface(clazz, $remover, clazz.ref);
                 if (inheritedProperties.containsKey(field)) {
                     $remover.annotate(Override.class);
                 } else {

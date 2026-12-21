@@ -9,6 +9,7 @@ import static de.informaticum.xjc.util.Lenience.LENIENT;
 import static de.informaticum.xjc.util.Lenience.LENIENT_BREAKPOINT_MESSAGE;
 import static de.informaticum.xjc.util.ReflectionUtil.readInternalField;
 import static java.util.Arrays.stream;
+import static java.util.stream.Collectors.toList;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.slf4j.LoggerFactory.getLogger;
 import java.util.AbstractMap.SimpleImmutableEntry;
@@ -20,11 +21,13 @@ import java.util.Map;
 import java.util.Map.Entry;
 import java.util.Optional;
 import java.util.function.Predicate;
+import java.util.regex.Pattern;
 import com.sun.codemodel.JClass;
 import com.sun.codemodel.JDefinedClass;
 import com.sun.codemodel.JExpression;
 import com.sun.codemodel.JFieldVar;
 import com.sun.codemodel.JMethod;
+import com.sun.codemodel.JMod;
 import com.sun.codemodel.JType;
 import com.sun.codemodel.JVar;
 import com.sun.tools.xjc.generator.bean.field.IsSetField;
@@ -223,6 +226,116 @@ public enum OutlineAnalysis {
             }
         }
         return userClasses;
+    }
+
+    /**
+     * Returns {@code true} iff XJC has generated a separate interface for the given class, i.e., with the global binding customisation {@code generateValueClass="false"}
+     * (code generation strategy {@code INTF_AND_IMPL}): Then, {@link ClassOutline#ref} is the interface (e.g., {@code Order}) and {@link ClassOutline#implClass} is the
+     * implementation class (e.g., {@code OrderImpl}). The interface is the API the users work with (the object factory hands it out); thus, each change of the implementation
+     * class' API must be applied to the interface, too (see the design decision D-55).
+     *
+     * @param clazz
+     *            the class to analyse
+     * @return {@code true} if XJC has generated a separate interface for the given class; {@code false} otherwise
+     */
+    public static final boolean hasSeparateInterface(final ClassOutline clazz) {
+        return clazz.ref != clazz.implClass;
+    }
+
+    /**
+     * Returns {@code true} iff the given type refers to an implementation class that has a {@linkplain #hasSeparateInterface(ClassOutline) separate interface} (e.g.,
+     * {@code OrderImpl}, {@code List<? extends OrderImpl>}, or the nested {@code OrderImpl.Builder}). Such a type does not belong to the API of an interface.
+     *
+     * @param outline
+     *            the outline to analyse
+     * @param $type
+     *            the type to analyse
+     * @return {@code true} if the given type refers to an implementation class with a separate interface; {@code false} otherwise
+     */
+    public static final boolean isImplementationType(final Outline outline, final JType $type) {
+        final var name = $type.fullName();
+        return outline.getClasses().stream().filter(OutlineAnalysis::hasSeparateInterface)
+                      .anyMatch(c -> Pattern.compile("(?<![\\w.$])" + Pattern.quote(c.implClass.fullName()) + "(?![\\w$])").matcher(name).find());
+    }
+
+    /**
+     * Removes the method of the given class' {@linkplain #hasSeparateInterface(ClassOutline) separate interface} (if any) that corresponds to the given method of the
+     * implementation class (same name and parameter types).
+     *
+     * @param clazz
+     *            the class whose method has been removed
+     * @param $method
+     *            the removed method of the implementation class
+     */
+    public static final void removeAtInterface(final ClassOutline clazz, final JMethod $method) {
+        if (hasSeparateInterface(clazz)) {
+            interfaceMethodOf(clazz, $method).ifPresent($declaration -> {
+                LOG.info("Remove method [{}#{}] of the interface according to its implementation class.", clazz.ref.fullName(), $declaration.name());
+                clazz.ref.methods().remove($declaration);
+            });
+        }
+    }
+
+    /**
+     * Sets the return type of the method of the given class' {@linkplain #hasSeparateInterface(ClassOutline) separate interface} (if any) that corresponds to the given
+     * method of the implementation class (same name and parameter types) onto the given method's return type.
+     *
+     * @param clazz
+     *            the class whose method has been refactored
+     * @param $method
+     *            the refactored method of the implementation class
+     */
+    public static final void retypeAtInterface(final ClassOutline clazz, final JMethod $method) {
+        if (hasSeparateInterface(clazz)) {
+            interfaceMethodOf(clazz, $method).ifPresent($declaration -> {
+                LOG.info("Set return type of method [{}#{}] of the interface to [{}] according to its implementation class.", clazz.ref.fullName(), $declaration.name(),
+                         $method.type().fullName());
+                $declaration.type($method.type());
+            });
+        }
+    }
+
+    /**
+     * Declares the given method of the implementation class at the given class' {@linkplain #hasSeparateInterface(ClassOutline) separate interface} (if any), with the given
+     * return type (e.g., the interface instead of the implementation class), unless the signature refers to an {@linkplain #isImplementationType(Outline, JType)
+     * implementation type}: Such a method remains at the implementation class only. (The declaration gets no Javadoc, since the Javadoc of the implementation class' method
+     * may refer to implementation types.)
+     *
+     * @param clazz
+     *            the class whose method has been generated
+     * @param $method
+     *            the generated method of the implementation class
+     * @param $returnType
+     *            the return type of the declaration at the interface
+     * @return an {@link Optional} holding the declaration at the interface; the {@linkplain Optional#empty() empty Optional} if there is no separate interface or if the
+     *         signature refers to an implementation type
+     */
+    public static final Optional<JMethod> declareAtInterface(final ClassOutline clazz, final JMethod $method, final JType $returnType) {
+        if (!hasSeparateInterface(clazz)) {
+            return Optional.empty();
+        }
+        final var outline = clazz.parent();
+        if (isImplementationType(outline, $returnType) || $method.params().stream().anyMatch($p -> isImplementationType(outline, $p.type()))) {
+            LOG.info("Skip declaration of method [{}#{}] at the interface, since its signature refers to an implementation type.", clazz.ref.fullName(), $method.name());
+            return Optional.empty();
+        }
+        final var $existing = interfaceMethodOf(clazz, $method);
+        if ($existing.isPresent()) {
+            return $existing;
+        }
+        LOG.info("Declare method [{}#{}] at the interface according to its implementation class.", clazz.ref.fullName(), $method.name());
+        final var $declaration = clazz.ref.method(JMod.NONE, $returnType, $method.name());
+        for (final var $param : $method.params()) {
+            $declaration.param($param.type(), $param.name());
+        }
+        return Optional.of($declaration);
+    }
+
+    private static final Optional<JMethod> interfaceMethodOf(final ClassOutline clazz, final JMethod $method) {
+        final var paramTypes = stream($method.listParamTypes()).map(JType::fullName).collect(toList());
+        return clazz.ref.methods().stream()
+                        .filter($m -> $m.name().equals($method.name()) && stream($m.listParamTypes()).map(JType::fullName).collect(toList()).equals(paramTypes))
+                        .findFirst();
     }
 
     /**

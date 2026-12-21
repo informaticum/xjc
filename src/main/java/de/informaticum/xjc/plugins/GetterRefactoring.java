@@ -44,6 +44,7 @@ import static de.informaticum.xjc.util.CodeRetrofit.eraseBody;
 import static de.informaticum.xjc.util.CodeRetrofit.eraseJavadoc;
 import static de.informaticum.xjc.util.CodeRetrofit.javadocBreak;
 import static de.informaticum.xjc.util.OutlineAnalysis.isRequired;
+import static de.informaticum.xjc.util.OutlineAnalysis.retypeAtInterface;
 import static org.assertj.core.api.Assertions.assertThat;
 import java.util.Optional;
 import java.util.function.Function;
@@ -214,6 +215,8 @@ import de.informaticum.xjc.util.CodeModelAnalysis;
     /*package*/ final void supersedeGetter(final GetterBricks bricks) {
         eraseBody(bricks.$getter)._return(this.returnExpression(bricks));
         this.returnType(bricks).ifPresent(t -> bricks.$getter.type(t));
+        // a separate interface (generateValueClass="false") must declare the getter's new return type, too
+        retypeAtInterface(bricks.clazz, bricks.$getter);
         this.supersedeJavadoc(bricks);
     }
 
