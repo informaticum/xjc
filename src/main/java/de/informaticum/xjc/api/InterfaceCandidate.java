@@ -1,5 +1,6 @@
 package de.informaticum.xjc.api;
 
+import static de.informaticum.xjc.util.ClassLoadingUtil.loadClass;
 import static java.lang.String.format;
 import javax.lang.model.SourceVersion;
 import com.sun.codemodel.JCodeModel;
@@ -98,6 +99,8 @@ public abstract interface InterfaceCandidate {
     /**
      * Creates an instance of {@link InterfaceCandidate} based on the given class name. (Note, that class must represent an interface!)
      *
+     * @implNote A runtime class is {@linkplain de.informaticum.xjc.util.ClassLoadingUtil#loadClass(String) loaded} the very same way as the super classes of the generated
+     *           classes are loaded on the compliance check.
      * @param candidate
      *            the given class name
      * @return the according instance of {@link InterfaceCandidate}
@@ -115,10 +118,11 @@ public abstract interface InterfaceCandidate {
         if (!SourceVersion.isName(candidate)) {
             throw new IllegalArgumentException(format("The given FQCN [%s] must be a syntactically valid qualified name in Java!", candidate));
         }
-        try {
+        final var loaded = loadClass(candidate);
+        if (loaded.isPresent()) {
             // Case 1/3: JRE class
-            return InterfaceCandidate.of(Class.forName(candidate));
-        } catch (final ClassNotFoundException notYetExisting) {
+            return InterfaceCandidate.of(loaded.get());
+        } else {
             return new InterfaceCandidate() {
                 @Override
                 public final String name() {

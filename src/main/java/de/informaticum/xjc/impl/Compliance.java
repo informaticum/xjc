@@ -27,6 +27,7 @@ import com.sun.codemodel.JDefinedClass;
 import com.sun.codemodel.JMethod;
 import com.sun.codemodel.JType;
 import com.sun.codemodel.JTypeVar;
+import de.informaticum.xjc.util.ClassLoadingUtil;
 import org.slf4j.Logger;
 
 /**
@@ -385,15 +386,11 @@ final class Compliance {
 
     private static Optional<Class<?>> loadClass(final JClass $Class) {
         final var name = $Class.erasure().binaryName();
-        for (final var loader : asList(Thread.currentThread().getContextClassLoader(), Compliance.class.getClassLoader())) {
-            try {
-                return Optional.of(Class.forName(name, false, loader));
-            } catch (final ClassNotFoundException | LinkageError notLoadable) {
-                continue;
-            }
+        final var loaded = ClassLoadingUtil.loadClass(name);
+        if (loaded.isEmpty()) {
+            LOG.warn(NOT_LOADABLE, name, $Class.fullName());
         }
-        LOG.warn(NOT_LOADABLE, name, $Class.fullName());
-        return Optional.empty();
+        return loaded;
     }
 
     private static List<Implementation> findImplementations(final Class<?> type, final JCodeModel $model, final String name, final int arity) {

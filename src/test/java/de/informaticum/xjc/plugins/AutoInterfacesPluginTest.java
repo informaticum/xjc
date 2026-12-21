@@ -6,8 +6,10 @@ import java.io.IOException;
 import java.io.UncheckedIOException;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 import org.junit.Test;
 import com.sun.codemodel.JClass;
+import de.informaticum.xjc.testing.IsolatedClasses;
 import de.informaticum.xjc.testing.XjcRunner;
 import de.informaticum.xjc.testing.XjcRunner.XjcResult;
 import de.informaticum.xjc.testing.interfaces.GenericMethod;
@@ -113,6 +115,24 @@ public class AutoInterfacesPluginTest {
                                      .containsExactly("The interface candidate 'no.such.Interface' is neither a loadable class nor a class of the code model; "
                                                       + "it is not added to any class (check its name and whether it is on the classpath of XJC).");
         assertThat(interfacesOf(result, PERSON)).isEmpty();
+    }
+
+    /**
+     * Proof of the fix of a known flaw: An interface candidate was loaded by the class loader of the plug-ins only, whereas the super classes of the generated classes are
+     * loaded by the context class loader first. Thus, an interface known by the context class loader only (e.g., a dependency of the project as set by a Maven plug-in) was
+     * not considered.
+     */
+    @Test
+    public void addsCandidateKnownByContextClassLoaderOnly()
+    throws Exception {
+        try (final var isolated = IsolatedClasses.compile(Map.of("isolated/HasName.java", "package isolated;\n"
+                                                                                          + "public interface HasName {\n"
+                                                                                          + "    String getName();\n"
+                                                                                          + "}\n"))) {
+            final var result = isolated.asContextClassLoader(() -> runSmoke("isolated.HasName"));
+            assertThat(result.isSuccessful()).isTrue();
+            assertThat(interfacesOf(result, PERSON)).containsExactly("isolated.HasName");
+        }
     }
 
     @Test
