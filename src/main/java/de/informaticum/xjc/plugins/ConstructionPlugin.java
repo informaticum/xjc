@@ -266,7 +266,8 @@ extends AssignmentPlugin {
         final var result = super.prepareRun();
         // Factory wither-methods require embedded Builder.
         GENERATE_FACTORY_WITHER.activates(GENERATE_BUILDER);
-        // Binary wither-methods are methods of the embedded Builder (and, only if factory wither-methods are generated, also factory methods).
+        // Additional and binary wither-methods are methods of the embedded Builder (and, only if factory wither-methods are generated, also factory methods).
+        GENERATE_ADDITIONAL_WITHER.activates(GENERATE_BUILDER);
         GENERATE_BINARY_WITHER.activates(GENERATE_BUILDER);
         // Builders refer to the according all-value constructor, so {@link #GENERATE_VALUES_CONSTRUCTOR} must be
         // activated.
