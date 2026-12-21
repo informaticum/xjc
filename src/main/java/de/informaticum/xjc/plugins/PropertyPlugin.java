@@ -19,8 +19,11 @@ import static de.informaticum.xjc.plugins.i18n.PropertyPluginMessages.FINAL_SETT
 import static de.informaticum.xjc.plugins.i18n.PropertyPluginMessages.FINAL_SETTER_COMMENT;
 import static de.informaticum.xjc.plugins.i18n.PropertyPluginMessages.FINAL_SETTER_IMPLNOTE;
 import static de.informaticum.xjc.plugins.i18n.PropertyPluginMessages.GETTER_COMMENT;
+import static de.informaticum.xjc.plugins.i18n.PropertyPluginMessages.KEPT_GETTERS_ADOPTED;
+import static de.informaticum.xjc.plugins.i18n.PropertyPluginMessages.KEPT_SETTERS_AS_GENERATED;
 import static de.informaticum.xjc.plugins.i18n.PropertyPluginMessages.OPTIONAL_GETTERS_DESCRIPTION;
 import static de.informaticum.xjc.plugins.i18n.PropertyPluginMessages.OPTIONAL_ORDEFAULT_DESCRIPTION;
+import static de.informaticum.xjc.plugins.i18n.PropertyPluginMessages.OPTIONS_SKIP_EXTENDED_CLASS;
 import static de.informaticum.xjc.plugins.i18n.PropertyPluginMessages.OPTION_DESCRIPTION;
 import static de.informaticum.xjc.plugins.i18n.PropertyPluginMessages.ORBUILTIN_COMMENT;
 import static de.informaticum.xjc.plugins.i18n.PropertyPluginMessages.ORBUILTIN_IMPLNOTE;
@@ -68,6 +71,7 @@ import static de.informaticum.xjc.util.OutlineAnalysis.guessSetterName;
 import static de.informaticum.xjc.util.OutlineAnalysis.isIndexed;
 import static de.informaticum.xjc.util.OutlineAnalysis.isOptional;
 import static de.informaticum.xjc.util.OutlineAnalysis.javadocNameOf;
+import static de.informaticum.xjc.util.OutlineAnalysis.userClassesExtending;
 import static java.util.Arrays.asList;
 import static java.util.function.Predicate.not;
 import static java.util.stream.Collectors.toList;
@@ -80,7 +84,10 @@ import java.util.List;
 import java.util.Map.Entry;
 import java.util.Optional;
 import java.util.OptionalInt;
+import java.util.stream.Stream;
+import com.sun.codemodel.JClass;
 import com.sun.codemodel.JMethod;
+import com.sun.tools.xjc.AbortException;
 import com.sun.tools.xjc.BadCommandLineException;
 import com.sun.tools.xjc.Options;
 import com.sun.tools.xjc.outline.ClassOutline;
@@ -89,6 +96,8 @@ import de.informaticum.xjc.api.XjcOption;
 import de.informaticum.xjc.util.CodeModelAnalysis;
 import de.informaticum.xjc.util.OutlineAnalysis;
 import org.slf4j.Logger;
+import org.xml.sax.SAXException;
+import org.xml.sax.SAXParseException;
 
 public final class PropertyPlugin
 extends AssignmentPlugin {
@@ -108,6 +117,7 @@ extends AssignmentPlugin {
     private static final String GENERATE_SETTER = "Generate setter method [{}#{}({})] for property [{}].";
     private static final String SKIP_SETTER = "Skip creation of setter method [{}#{}({})] for property [{}] because {}.";
     private static final String REMOVE_EAGER_INSTANTIATION = "Remove the eager instantiation of final field [{}#{}], because the constructors assign it.";
+    private static final String SKIP_FOR_USER_CLASS = "Skip the options {} for class [{}], because the user-specified implementation class(es) {} extend(s) it.";
     private static final String REMOVE_SETTER = "Remove setter method [{}#{}(...)].";
     private static final String REFACTOR_SETTER = "Refactor [{}#{}({})]: store a defensive copy of the given value.";
     private static final String SKIP_INDEXED_PROPERTY = "Skip {} for indexed property [{}#{}] because XJC's indexed accessor methods already copy the array.";
@@ -176,15 +186,62 @@ extends AssignmentPlugin {
 
     @Override
     protected final boolean runClass(final ClassOutline clazz) {
-        PRIVATE_FIELDS.doOnActivation(this::setFieldsPrivate, clazz);
-        FINAL_FIELDS.doOnActivation(this::setFieldsFinal, clazz);
+        // A user-specified implementation class (JAXB class customisation implClass) is an explicit specification of the user (D-54): The options that would hinder it to extend
+        // the given class (i.e., final or private members, removed setters) skip a class it extends (directly or as a generated super-class), and a warning names them.
+        final var extensible = this.keepExtensible(clazz);
+        if (!extensible) {
+            PRIVATE_FIELDS.doOnActivation(this::setFieldsPrivate, clazz);
+            FINAL_FIELDS.doOnActivation(this::setFieldsFinal, clazz);
+        }
         ADOPT_GETTERS.doOnActivation(this::refactorGetter, clazz);
-        FINAL_GETTERS.doOnActivation(this::setGettersFinal, clazz); // finalise after refactoring (or Javadoc gets messed up), but before optional getters (modifiers will be copied)
+        if (!extensible) {
+            FINAL_GETTERS.doOnActivation(this::setGettersFinal, clazz); // finalise after refactoring (or Javadoc gets messed up), but before optional getters (modifiers will be copied)
+        }
         OPTIONAL_ORDEFAULT.doOnActivation(this::generateOrDefaultGetters, clazz);
-        REMOVE_SETTERS.doOnActivation(this::removeSetter, clazz);
+        if (!extensible) {
+            REMOVE_SETTERS.doOnActivation(this::removeSetter, clazz);
+        }
         COLLECTION_SETTERS.doOnActivation(this::generateCollectionSetters, clazz);
         ADOPT_SETTERS.doOnActivation(this::refactorSetters, clazz);
-        FINAL_SETTERS.doOnActivation(this::setSettersFinal, clazz); // finalise after collection-setter creation and setter refactoring (or Javadoc gets messed up)
+        if (!extensible) {
+            FINAL_SETTERS.doOnActivation(this::setSettersFinal, clazz); // finalise after collection-setter creation and setter refactoring (or Javadoc gets messed up)
+        }
+        return true;
+    }
+
+    /**
+     * Checks whether a user-specified implementation class extends the given class (see {@link de.informaticum.xjc.util.OutlineAnalysis#userClassesExtending(ClassOutline)}),
+     * and if so, warns about the activated options that skip the given class to keep it extensible.
+     *
+     * @param clazz
+     *            the class to check
+     * @return {@code true} if the given class must be kept extensible; {@code false} otherwise
+     */
+    private final boolean keepExtensible(final ClassOutline clazz) {
+        final var userClasses = userClassesExtending(clazz);
+        if (userClasses.isEmpty()) {
+            return false;
+        }
+        final var skipped = Stream.of(PRIVATE_FIELDS, FINAL_FIELDS, FINAL_GETTERS, REMOVE_SETTERS, FINAL_SETTERS).filter(CommandLineArgument::isActivated)
+                                  .map(o -> "-" + o.getArgument()).collect(toList());
+        if (!skipped.isEmpty()) {
+            final var userClassNames = userClasses.stream().map(JClass::fullName).collect(toList());
+            LOG.warn(SKIP_FOR_USER_CLASS, skipped, fullNameOf(clazz), userClassNames);
+            // the automatic (de)activations of prepareRun() apply to all classes, also to a skipped one
+            var message = OPTIONS_SKIP_EXTENDED_CLASS.format(skipped, fullNameOf(clazz), userClassNames);
+            if (REMOVE_SETTERS.isActivated()) {
+                message += " " + KEPT_SETTERS_AS_GENERATED.format("-" + REMOVE_SETTERS.getArgument(), "-" + ADOPT_SETTERS.getArgument(), "-" + COLLECTION_SETTERS.getArgument(),
+                                                                  "-" + FINAL_SETTERS.getArgument());
+            }
+            if (FINAL_FIELDS.isActivated()) {
+                message += " " + KEPT_GETTERS_ADOPTED.format("-" + FINAL_FIELDS.getArgument(), "-" + ADOPT_GETTERS.getArgument());
+            }
+            try {
+                this.errorHandler().warning(new SAXParseException(message, null));
+            } catch (final SAXException abort) {
+                throw new AbortException();
+            }
+        }
         return true;
     }
 

@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+ ! Catalogue schema: the class customisation implClass for a type with a generated super-class (a user-written implementation class extends the generated class
+ ! and, indirectly, its generated super-class), and an unrelated type.
+ ! The user-written class catalogue.implclassinheritance.MyCustomerImpl does not exist here; the tests supply it where they compile the generated code
+ ! (see ImplClassKeptExtensibleTest).
+ !-->
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+           xmlns:jaxb="http://java.sun.com/xml/ns/jaxb" jaxb:version="2.1"
+           targetNamespace="urn:informaticum:xjc:test:implclassinheritance"
+           xmlns="urn:informaticum:xjc:test:implclassinheritance"
+           elementFormDefault="qualified">
+
+  <xs:annotation>
+    <xs:appinfo>
+      <jaxb:schemaBindings>
+        <jaxb:package name="catalogue.implclassinheritance"/>
+      </jaxb:schemaBindings>
+    </xs:appinfo>
+  </xs:annotation>
+
+  <xs:complexType name="Party">
+    <xs:sequence>
+      <xs:element name="id" type="xs:string"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="Customer">
+    <xs:annotation>
+      <xs:appinfo>
+        <jaxb:class implClass="catalogue.implclassinheritance.MyCustomerImpl"/>
+      </xs:appinfo>
+    </xs:annotation>
+    <xs:complexContent>
+      <xs:extension base="Party">
+        <xs:sequence>
+          <xs:element name="name" type="xs:string"/>
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+
+  <xs:complexType name="Supplier">
+    <xs:sequence>
+      <xs:element name="name" type="xs:string"/>
+    </xs:sequence>
+  </xs:complexType>
+
+</xs:schema>

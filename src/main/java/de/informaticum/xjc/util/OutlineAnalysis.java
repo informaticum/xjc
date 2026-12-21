@@ -12,6 +12,7 @@ import static java.util.Arrays.stream;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.slf4j.LoggerFactory.getLogger;
 import java.util.AbstractMap.SimpleImmutableEntry;
+import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -195,6 +196,33 @@ public enum OutlineAnalysis {
      */
     public static final JExpression emptyModifiableCollectionFor(final FieldOutline field) {
         return eagerCollectionClassOf(field).<JExpression>map($coreList -> _new($coreList.narrow(new JClass[0]))).orElseGet(() -> emptyModifiableInstanceOf(field.getRawType()));
+    }
+
+    /**
+     * Returns the user-specified implementation classes (JAXB class customisation {@code <jaxb:class implClass="…"/>}) that extend the given class, either directly (the given
+     * class is the generated class of a type with such customisation) or indirectly (the given class is a generated super-class of such a type). Such a user-specified class is
+     * an explicit specification of the user, and so the plug-ins must not hinder its use, e.g., by final or private members or removed methods of the classes it extends (see
+     * the design decision D-54).
+     *
+     * @param clazz
+     *            the class to analyse
+     * @return the user-specified implementation classes extending the given class; an empty list if there is none
+     * @see com.sun.tools.xjc.model.CClassInfo#getUserSpecifiedImplClass()
+     * @see ClassOutline#implRef
+     */
+    public static final List<JClass> userClassesExtending(final ClassOutline clazz) {
+        final var userClasses = new ArrayList<JClass>();
+        for (final var candidate : clazz.parent().getClasses()) {
+            if (candidate.target.getUserSpecifiedImplClass() != null) {
+                for (var current = candidate; current != null; current = current.getSuperClass()) {
+                    if (current == clazz) {
+                        userClasses.add(candidate.implRef);
+                        break;
+                    }
+                }
+            }
+        }
+        return userClasses;
     }
 
     /**
