@@ -2279,6 +2279,10 @@ Wer die generierten Felder `final` macht, also die `xjc`-Argumente `-informaticu
 Andernfalls kompiliert der generierte Code nicht: Die von `xjc` erzeugten Setter weisen den finalen Feldern zu, und ohne Konstruktor werden die finalen Felder gar nicht initialisiert.
 Aus demselben Grund ist `-properties-final-fields` nicht mit `-properties-collection-setters`, `-properties-adopt-setters` oder `-construction-clone` zu kombinieren, da auch diese den finalen Feldern zuweisen.
 
+`#clone()` und finale Felder sind grundsätzlich unvereinbar: `Object#clone()` erzeugt die Kopie ohne Konstruktor, deshalb lassen sich die finalen Felder der Kopie danach nicht mehr belegen; ein Klon muss aber seine veränderlichen Werte (z. B. Collections und Arrays) kopieren, um von seinem Original unabhängig zu sein.
+Wie Effective Java, 3. Auflage, Item 13 (Override clone judiciously) ausführt, ist die `Cloneable`-Architektur unvereinbar mit finalen Feldern, die auf veränderliche Objekte verweisen.
+Die Plugins unterstützen diese Kombination daher nicht; nutzen Sie bei finalen Feldern stattdessen den Copy-Konstruktor (`-construction-copy-constructor`), der die finalen Felder belegt und die Werte ebenfalls kopiert.
+
 Ohne Konstruktor meldet `javac` für jedes finale Feld „variable … not initialized in the default constructor“.
 
 Generierter Code, der nicht kompiliert (`-informaticum-xjc-properties -properties-final-fields -properties-remove-setters`):

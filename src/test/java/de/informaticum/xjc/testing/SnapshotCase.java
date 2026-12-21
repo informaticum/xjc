@@ -80,8 +80,9 @@ public final class SnapshotCase {
                                                                      "-construction-hide-default-factories", "-construction-remove-default-factories");
 
     /**
-     * Known bugs that make the generated code of a case uncompilable: case name to the exact set of locale-independent {@code javac} diagnostic codes, each prefixed by
-     * a short label of the according bug. When fixing such a bug, the according entries must be removed (and the case must compile).
+     * Known option combinations that make the generated code of a case uncompilable and that are documented as incompatible (e.g., {@code clone()} with final fields):
+     * case name to the exact set of locale-independent {@code javac} diagnostic codes, each prefixed by a short label of the according combination. When such a
+     * combination becomes supported, the according entries must be removed (and the case must compile).
      */
     public static final Map<String, Set<String>> KNOWN_COMPILE_FAILURES = Map.ofEntries(
         entry("all-plugins",                            Set.of("final-collection-fields/clone-of-final-fields compiler.err.cant.assign.val.to.var")),
