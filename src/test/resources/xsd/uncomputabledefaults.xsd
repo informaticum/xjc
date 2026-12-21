@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+ ! Catalogue schema: attribute defaults that XJC cannot represent in Java (types such as xs:dateTime and xs:duration, for which XJC creates no constant),
+ ! next to an attribute default that XJC can represent (xs:int). XJC itself omits such a default (see DefaultWithoutJavaRepresentationTest).
+ !-->
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+           xmlns:jaxb="http://java.sun.com/xml/ns/jaxb" jaxb:version="2.1"
+           targetNamespace="urn:informaticum:xjc:test:uncomputabledefaults"
+           xmlns="urn:informaticum:xjc:test:uncomputabledefaults"
+           elementFormDefault="qualified">
+
+  <xs:annotation>
+    <xs:appinfo>
+      <jaxb:schemaBindings>
+        <jaxb:package name="catalogue.uncomputabledefaults"/>
+      </jaxb:schemaBindings>
+    </xs:appinfo>
+  </xs:annotation>
+
+  <xs:complexType name="Event">
+    <xs:sequence>
+      <xs:element name="name" type="xs:string"/>
+    </xs:sequence>
+    <xs:attribute name="at" type="xs:dateTime" default="2020-01-01T00:00:00"/>
+    <xs:attribute name="span" type="xs:duration" default="PT1H"/>
+    <xs:attribute name="count" type="xs:int" default="3"/>
+  </xs:complexType>
+
+</xs:schema>
