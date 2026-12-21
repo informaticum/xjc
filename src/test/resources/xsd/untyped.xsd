@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+ ! Catalogue schema: elements without a type (xs:anyType) resp. of type xs:anySimpleType, whose content JAXB unmarshals as DOM element: as a single value, as an optional nillable
+ ! element (JAXBElement<Object>), as items of a list, within a repeated choice, and within mixed content; next to a reference (xs:IDREF), whose field is of type Object, too, but
+ ! never holds a DOM element (see UntypedElementsComparedByIdentityTest).
+ !-->
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+           xmlns:jaxb="http://java.sun.com/xml/ns/jaxb" jaxb:version="2.1"
+           targetNamespace="urn:informaticum:xjc:test:untyped"
+           xmlns="urn:informaticum:xjc:test:untyped"
+           elementFormDefault="qualified">
+
+  <xs:annotation>
+    <xs:appinfo>
+      <jaxb:schemaBindings>
+        <jaxb:package name="catalogue.untyped"/>
+      </jaxb:schemaBindings>
+    </xs:appinfo>
+  </xs:annotation>
+
+  <xs:complexType name="Single">
+    <xs:sequence>
+      <xs:element name="value"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="Simple">
+    <xs:sequence>
+      <xs:element name="value" type="xs:anySimpleType" minOccurs="0"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="Nillable">
+    <xs:sequence>
+      <xs:element name="value" type="xs:anyType" minOccurs="0" nillable="true"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="Repeated">
+    <xs:sequence>
+      <xs:element name="value" minOccurs="0" maxOccurs="unbounded"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="RepeatedChoice">
+    <xs:choice maxOccurs="unbounded">
+      <xs:element name="value"/>
+      <xs:element name="number" type="xs:int"/>
+    </xs:choice>
+  </xs:complexType>
+
+  <xs:complexType name="Mixed" mixed="true">
+    <xs:sequence>
+      <xs:element name="value" minOccurs="0"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="Reference">
+    <xs:sequence>
+      <xs:element name="target" type="xs:IDREF"/>
+    </xs:sequence>
+  </xs:complexType>
+
+</xs:schema>
