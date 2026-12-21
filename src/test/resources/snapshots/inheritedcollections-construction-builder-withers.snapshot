@@ -164,6 +164,8 @@ public abstract class AbstractContainer {
         /**
          * <p>Creates a new instance of this embedded builder, initialised with the values of the blueprint instance.</p>
          * 
+         * @implNote The given values are copied (e.g., collections and arrays) regardless of the option '-general-defensive-copies', since this builder modifies its collections (e.g., by its adders) and so must never share them with the blueprint instance or the caller.
+         * 
          * @param blueprint
          *     the blueprint instance to get all initial values from
          * @throws IllegalArgumentException
@@ -190,6 +192,8 @@ public abstract class AbstractContainer {
 
         /**
          * <p>Sets the value of {@link catalogue.inheritedcollections.AbstractContainer#entries entries}.</p>
+         * 
+         * @implNote The given values are copied (e.g., collections and arrays) regardless of the option '-general-defensive-copies', since this builder modifies its collections (e.g., by its adders) and so must never share them with the blueprint instance or the caller.
          * 
          * @param entries
          *     new value for {@link catalogue.inheritedcollections.AbstractContainer#entries entries} (can be {@code null} because field is optional)
@@ -456,6 +460,8 @@ public class Container
         /**
          * <p>Creates a new instance of this embedded builder, initialised with the values of the blueprint instance.</p>
          * 
+         * @implNote The given values are copied (e.g., collections and arrays) regardless of the option '-general-defensive-copies', since this builder modifies its collections (e.g., by its adders) and so must never share them with the blueprint instance or the caller.
+         * 
          * @param blueprint
          *     the blueprint instance to get all initial values from
          * @throws IllegalArgumentException
@@ -483,6 +489,8 @@ public class Container
 
         /**
          * <p>Sets the value of {@link catalogue.inheritedcollections.Container#numbers numbers}.</p>
+         * 
+         * @implNote The given values are copied (e.g., collections and arrays) regardless of the option '-general-defensive-copies', since this builder modifies its collections (e.g., by its adders) and so must never share them with the blueprint instance or the caller.
          * 
          * @param numbers
          *     new value for {@link catalogue.inheritedcollections.Container#numbers numbers} (can be {@code null} because field is optional)
@@ -751,6 +759,8 @@ public class SpecialContainer
 
         /**
          * <p>Creates a new instance of this embedded builder, initialised with the values of the blueprint instance.</p>
+         * 
+         * @implNote The given values are copied (e.g., collections and arrays) regardless of the option '-general-defensive-copies', since this builder modifies its collections (e.g., by its adders) and so must never share them with the blueprint instance or the caller.
          * 
          * @param blueprint
          *     the blueprint instance to get all initial values from

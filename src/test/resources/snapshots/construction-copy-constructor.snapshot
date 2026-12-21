@@ -88,6 +88,8 @@ public class Collections {
     /**
      * <p>Creates a new instance of this class. In detail, all declared fields are assigned in succession.</p>
      * 
+     * @implNote The values of the blueprint instance are copied (e.g., collections and arrays) regardless of the option '-general-defensive-copies', since a copy is meant to be independent of its blueprint (as a clone is).
+     * 
      * @param blueprint
      *     the blueprint instance
      * @throws IllegalArgumentException
@@ -100,19 +102,19 @@ public class Collections {
             throw new IllegalArgumentException("Required argument 'blueprint' must not be null!");
         }
         // below fields are assigned with their according blueprint value
-        this.optionalStrings = blueprint.optionalStrings;
+        this.optionalStrings = ((blueprint.optionalStrings == null)?null:new ArrayList<>(blueprint.optionalStrings));
         if (blueprint.requiredStrings == null) {
             throw new IllegalArgumentException("Required field 'requiredStrings' cannot be assigned to null!");
         } else {
-            this.requiredStrings = blueprint.requiredStrings;
+            this.requiredStrings = new ArrayList<>(blueprint.requiredStrings);
         }
         if (blueprint.boundedInts == null) {
             throw new IllegalArgumentException("Required field 'boundedInts' cannot be assigned to null!");
         } else {
-            this.boundedInts = blueprint.boundedInts;
+            this.boundedInts = new ArrayList<>(blueprint.boundedInts);
         }
-        this.items = blueprint.items;
-        this.textOrNumber = blueprint.textOrNumber;
+        this.items = ((blueprint.items == null)?null:new ArrayList<>(blueprint.items));
+        this.textOrNumber = ((blueprint.textOrNumber == null)?null:new ArrayList<>(blueprint.textOrNumber));
     }
 
     /**
@@ -316,6 +318,8 @@ public class Item {
     /**
      * <p>Creates a new instance of this class. In detail, all declared fields are assigned in succession.</p>
      * 
+     * @implNote The values of the blueprint instance are copied (e.g., collections and arrays) regardless of the option '-general-defensive-copies', since a copy is meant to be independent of its blueprint (as a clone is).
+     * 
      * @param blueprint
      *     the blueprint instance
      * @throws IllegalArgumentException
@@ -488,6 +492,8 @@ public class SingleCollection {
     /**
      * <p>Creates a new instance of this class. In detail, all declared fields are assigned in succession.</p>
      * 
+     * @implNote The values of the blueprint instance are copied (e.g., collections and arrays) regardless of the option '-general-defensive-copies', since a copy is meant to be independent of its blueprint (as a clone is).
+     * 
      * @param blueprint
      *     the blueprint instance
      * @throws IllegalArgumentException
@@ -500,7 +506,7 @@ public class SingleCollection {
             throw new IllegalArgumentException("Required argument 'blueprint' must not be null!");
         }
         // below fields are assigned with their according blueprint value
-        this.values = blueprint.values;
+        this.values = ((blueprint.values == null)?null:new ArrayList<>(blueprint.values));
     }
 
     /**
@@ -595,6 +601,8 @@ public class Address {
 
     /**
      * <p>Creates a new instance of this class. In detail, all declared fields are assigned in succession.</p>
+     * 
+     * @implNote The values of the blueprint instance are copied (e.g., collections and arrays) regardless of the option '-general-defensive-copies', since a copy is meant to be independent of its blueprint (as a clone is).
      * 
      * @param blueprint
      *     the blueprint instance
@@ -751,6 +759,8 @@ public class Customer {
     /**
      * <p>Creates a new instance of this class. In detail, all declared fields are assigned in succession.</p>
      * 
+     * @implNote The values of the blueprint instance are copied (e.g., collections and arrays) regardless of the option '-general-defensive-copies', since a copy is meant to be independent of its blueprint (as a clone is).
+     * 
      * @param blueprint
      *     the blueprint instance
      * @throws IllegalArgumentException
@@ -774,7 +784,7 @@ public class Customer {
             this.homeAddress = blueprint.homeAddress;
         }
         this.workAddress = blueprint.workAddress;
-        this.comment = blueprint.comment;
+        this.comment = ((blueprint.comment == null)?null:new ArrayList<>(blueprint.comment));
         this.nickname = blueprint.nickname;
     }
 
@@ -1057,6 +1067,8 @@ public class EmptyType {
     /**
      * <p>Creates a new instance of this class. In detail, all declared fields are assigned in succession.</p>
      * 
+     * @implNote The values of the blueprint instance are copied (e.g., collections and arrays) regardless of the option '-general-defensive-copies', since a copy is meant to be independent of its blueprint (as a clone is).
+     * 
      * @param blueprint
      *     the blueprint instance
      * @throws IllegalArgumentException
@@ -1212,6 +1224,8 @@ public class Fields {
     /**
      * <p>Creates a new instance of this class. In detail, all declared fields are assigned in succession.</p>
      * 
+     * @implNote The values of the blueprint instance are copied (e.g., collections and arrays) regardless of the option '-general-defensive-copies', since a copy is meant to be independent of its blueprint (as a clone is).
+     * 
      * @param blueprint
      *     the blueprint instance
      * @throws IllegalArgumentException
@@ -1241,7 +1255,7 @@ public class Fields {
         } else {
             this.requiredDecimal = blueprint.requiredDecimal;
         }
-        this.optionalDate = blueprint.optionalDate;
+        this.optionalDate = ((blueprint.optionalDate == null)?null:((XMLGregorianCalendar) blueprint.optionalDate.clone()));
         if (blueprint.nillableString == null) {
             throw new IllegalArgumentException("Required field 'nillableString' cannot be assigned to null!");
         } else {
@@ -1776,6 +1790,8 @@ public abstract class AbstractBase {
     /**
      * <p>Creates a new instance of this class. In detail, all declared fields are assigned in succession.</p>
      * 
+     * @implNote The values of the blueprint instance are copied (e.g., collections and arrays) regardless of the option '-general-defensive-copies', since a copy is meant to be independent of its blueprint (as a clone is).
+     * 
      * @param blueprint
      *     the blueprint instance
      * @throws IllegalArgumentException
@@ -1876,6 +1892,8 @@ public class DerivedFromFieldless
     /**
      * <p>Creates a new instance of this class. In detail, the copy constructor of the super class is called, and then all declared fields are assigned in succession.</p>
      * 
+     * @implNote The values of the blueprint instance are copied (e.g., collections and arrays) regardless of the option '-general-defensive-copies', since a copy is meant to be independent of its blueprint (as a clone is).
+     * 
      * @param blueprint
      *     the blueprint instance
      * @throws IllegalArgumentException
@@ -1964,6 +1982,8 @@ public class FieldlessBase {
     /**
      * <p>Creates a new instance of this class. In detail, all declared fields are assigned in succession.</p>
      * 
+     * @implNote The values of the blueprint instance are copied (e.g., collections and arrays) regardless of the option '-general-defensive-copies', since a copy is meant to be independent of its blueprint (as a clone is).
+     * 
      * @param blueprint
      *     the blueprint instance
      * @throws IllegalArgumentException
@@ -2021,6 +2041,8 @@ public class FieldlessDerived
 
     /**
      * <p>Creates a new instance of this class. In detail, the copy constructor of the super class is called, and then all declared fields are assigned in succession.</p>
+     * 
+     * @implNote The values of the blueprint instance are copied (e.g., collections and arrays) regardless of the option '-general-defensive-copies', since a copy is meant to be independent of its blueprint (as a clone is).
      * 
      * @param blueprint
      *     the blueprint instance
@@ -2095,6 +2117,8 @@ public class Leaf
     /**
      * <p>Creates a new instance of this class. In detail, the copy constructor of the super class is called, and then all declared fields are assigned in succession.</p>
      * 
+     * @implNote The values of the blueprint instance are copied (e.g., collections and arrays) regardless of the option '-general-defensive-copies', since a copy is meant to be independent of its blueprint (as a clone is).
+     * 
      * @param blueprint
      *     the blueprint instance
      * @throws IllegalArgumentException
@@ -2106,7 +2130,7 @@ public class Leaf
         super(blueprint);
         // below fields are assigned with their according blueprint value
         this.count = blueprint.count;
-        this.tags = blueprint.tags;
+        this.tags = ((blueprint.tags == null)?null:new ArrayList<>(blueprint.tags));
     }
 
     /**
@@ -2213,6 +2237,8 @@ public class Middle
 
     /**
      * <p>Creates a new instance of this class. In detail, the copy constructor of the super class is called, and then all declared fields are assigned in succession.</p>
+     * 
+     * @implNote The values of the blueprint instance are copied (e.g., collections and arrays) regardless of the option '-general-defensive-copies', since a copy is meant to be independent of its blueprint (as a clone is).
      * 
      * @param blueprint
      *     the blueprint instance
@@ -2545,6 +2571,8 @@ public class Outer {
     /**
      * <p>Creates a new instance of this class. In detail, all declared fields are assigned in succession.</p>
      * 
+     * @implNote The values of the blueprint instance are copied (e.g., collections and arrays) regardless of the option '-general-defensive-copies', since a copy is meant to be independent of its blueprint (as a clone is).
+     * 
      * @param blueprint
      *     the blueprint instance
      * @throws IllegalArgumentException
@@ -2567,7 +2595,7 @@ public class Outer {
         } else {
             this.inner = blueprint.inner;
         }
-        this.inners = blueprint.inners;
+        this.inners = ((blueprint.inners == null)?null:new ArrayList<>(blueprint.inners));
         this.size = blueprint.size;
     }
 
@@ -2732,6 +2760,8 @@ public class Outer {
         /**
          * <p>Creates a new instance of this class. In detail, all declared fields are assigned in succession.</p>
          * 
+         * @implNote The values of the blueprint instance are copied (e.g., collections and arrays) regardless of the option '-general-defensive-copies', since a copy is meant to be independent of its blueprint (as a clone is).
+         * 
          * @param blueprint
          *     the blueprint instance
          * @throws IllegalArgumentException
@@ -2844,6 +2874,8 @@ public class Outer {
             /**
              * <p>Creates a new instance of this class. In detail, all declared fields are assigned in succession.</p>
              * 
+             * @implNote The values of the blueprint instance are copied (e.g., collections and arrays) regardless of the option '-general-defensive-copies', since a copy is meant to be independent of its blueprint (as a clone is).
+             * 
              * @param blueprint
              *     the blueprint instance
              * @throws IllegalArgumentException
@@ -2922,6 +2954,8 @@ public class Outer {
 
         /**
          * <p>Creates a new instance of this class. In detail, all declared fields are assigned in succession.</p>
+         * 
+         * @implNote The values of the blueprint instance are copied (e.g., collections and arrays) regardless of the option '-general-defensive-copies', since a copy is meant to be independent of its blueprint (as a clone is).
          * 
          * @param blueprint
          *     the blueprint instance
@@ -3046,6 +3080,8 @@ public class Binaries {
     /**
      * <p>Creates a new instance of this class. In detail, all declared fields are assigned in succession.</p>
      * 
+     * @implNote The values of the blueprint instance are copied (e.g., collections and arrays) regardless of the option '-general-defensive-copies', since a copy is meant to be independent of its blueprint (as a clone is).
+     * 
      * @param blueprint
      *     the blueprint instance
      * @throws IllegalArgumentException
@@ -3061,19 +3097,19 @@ public class Binaries {
         if (blueprint.base64 == null) {
             throw new IllegalArgumentException("Required field 'base64' cannot be assigned to null!");
         } else {
-            this.base64 = blueprint.base64;
+            this.base64 = ((byte[]) blueprint.base64 .clone());
         }
-        this.optionalBase64 = blueprint.optionalBase64;
+        this.optionalBase64 = ((blueprint.optionalBase64 == null)?null:((byte[]) blueprint.optionalBase64 .clone()));
         if (blueprint.hex == null) {
             throw new IllegalArgumentException("Required field 'hex' cannot be assigned to null!");
         } else {
-            this.hex = blueprint.hex;
+            this.hex = ((byte[]) blueprint.hex.clone());
         }
-        this.base64S = blueprint.base64S;
+        this.base64S = ((blueprint.base64S == null)?null:new ArrayList<>(blueprint.base64S));
         if (blueprint.ints == null) {
             throw new IllegalArgumentException("Required field 'ints' cannot be assigned to null!");
         } else {
-            this.ints = blueprint.ints;
+            this.ints = new ArrayList<>(blueprint.ints);
         }
     }
 
@@ -3368,6 +3404,8 @@ public class Primitives {
 
     /**
      * <p>Creates a new instance of this class. In detail, all declared fields are assigned in succession.</p>
+     * 
+     * @implNote The values of the blueprint instance are copied (e.g., collections and arrays) regardless of the option '-general-defensive-copies', since a copy is meant to be independent of its blueprint (as a clone is).
      * 
      * @param blueprint
      *     the blueprint instance

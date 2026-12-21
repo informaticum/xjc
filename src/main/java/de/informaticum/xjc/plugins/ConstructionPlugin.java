@@ -36,6 +36,7 @@ import static de.informaticum.xjc.plugins.i18n.ConstructionPluginMessages.BUILDE
 import static de.informaticum.xjc.plugins.i18n.ConstructionPluginMessages.BUILDER_BUILD_COMMENT;
 import static de.informaticum.xjc.plugins.i18n.ConstructionPluginMessages.BUILDER_BUILD_IMPLCLASS_IMPLNOTE;
 import static de.informaticum.xjc.plugins.i18n.ConstructionPluginMessages.BUILDER_BUILD_IMPLNOTE;
+import static de.informaticum.xjc.plugins.i18n.ConstructionPluginMessages.BUILDER_COPIES_IMPLNOTE;
 import static de.informaticum.xjc.plugins.i18n.ConstructionPluginMessages.BUILDER_BUILD_JAVADOC;
 import static de.informaticum.xjc.plugins.i18n.ConstructionPluginMessages.BUILDER_BUILD_RELAY_THROWS;
 import static de.informaticum.xjc.plugins.i18n.ConstructionPluginMessages.BUILDER_BUILD_RETURN;
@@ -67,6 +68,7 @@ import static de.informaticum.xjc.plugins.i18n.ConstructionPluginMessages.CONSTR
 import static de.informaticum.xjc.plugins.i18n.ConstructionPluginMessages.CONSTRUCTOR_JAVADOC_END;
 import static de.informaticum.xjc.plugins.i18n.ConstructionPluginMessages.CONSTRUCTOR_JAVADOC_SUPER_CLASS;
 import static de.informaticum.xjc.plugins.i18n.ConstructionPluginMessages.COPY_CONSTRUCTOR_DESCRIPTION;
+import static de.informaticum.xjc.plugins.i18n.ConstructionPluginMessages.COPY_CONSTRUCTOR_COPIES_IMPLNOTE;
 import static de.informaticum.xjc.plugins.i18n.ConstructionPluginMessages.DEFAULT_CONSTRUCTOR_DESCRIPTION;
 import static de.informaticum.xjc.plugins.i18n.ConstructionPluginMessages.FACTORY_WITHER_DESCRIPTION;
 import static de.informaticum.xjc.plugins.i18n.ConstructionPluginMessages.HIDDEN_FACTORIES_DESCRIPTION;
@@ -375,6 +377,7 @@ extends AssignmentPlugin {
         $constructor.javadoc().append(CONSTRUCTOR_JAVADOC_END.text());
         javadocSection($constructor.javadoc().addParam($blueprint)).append(CONSTRUCTOR_BLUEPRINT_ARGUMENT.text());
         javadocSection($constructor.javadoc().addThrows(IllegalArgumentException.class)).append(CONSTRUCTOR_ILLEGAL_BLUEPRINT.text());
+        javadocSection($constructor).append(COPY_CONSTRUCTOR_COPIES_IMPLNOTE.text());
         // 4/4: Implement
         // (A) Firstly, call super constructor:
         $constructor._throws(IllegalArgumentException.class);
@@ -389,7 +392,8 @@ extends AssignmentPlugin {
             $constructor.body().directStatement("// below fields are assigned with their according blueprint value");
             for (final var property : fields) {
                 final var $field = property.getValue();
-                final var $nonNull = effectiveExpressionForNonNull(property.getKey(), $field.type(), $blueprint.ref($field));
+                // a copy is meant to be independent of its blueprint, and so it copies the values regardless of DEFENSIVE_COPIES (as clone() does)
+                final var $nonNull = cloneExpressionFor($field.type(), $blueprint.ref($field), eagerCollectionClassOf(property.getKey())).orElse($blueprint.ref($field));
                 accordingAssignment(property, $constructor, $blueprint.ref($field), WITHOUT_DEFAULT_VALUE, $nonNull);
             }
         }
@@ -510,6 +514,7 @@ extends AssignmentPlugin {
         final var $builderBlueprintConstructor = $Builder.constructor(PROTECTED/* keep protected, programmer must call Xyz#toBuilder() instead */);
         this.hijackGeneratedAnnotation($ImplClass, $builderBlueprintConstructor, ConstructionPlugin.class, BUILDER_BLUEPRINT_CONSTRUCTOR_COMMENT.text());
         javadocSection($builderBlueprintConstructor).append(BUILDER_BLUEPRINT_CONSTRUCTOR.text());
+        javadocSection($builderBlueprintConstructor).append(BUILDER_COPIES_IMPLNOTE.text());
         final var $blueprintParam = $builderBlueprintConstructor.param(FINAL, $ImplClass, "blueprint");
         javadocSection($builderBlueprintConstructor.javadoc().addParam($blueprintParam)).append(BUILDER_BLUEPRINT_ARGUMENT.text());
         // ... (A.4) including the #build() method [XyzClass.Builder#build()]
@@ -591,7 +596,8 @@ extends AssignmentPlugin {
             final var $field = property.getValue();
             // (A.1++) Generate field into embedded Builder (must be 'protected' to be accessible by sub-builders) [XyzClass.Builder]
             $Builder.field(PROTECTED, $field.type(), $field.name(), defaultExpressionFor(field).orElse($null));
-            // (A.3++) Declare blueprint constructor's field assignment (no defaults, collections must be modifiable) [XyzClass.Builder#Builder(XyzClass)]
+            // (A.3++) Declare blueprint constructor's field assignment (no defaults; always copied, since the builder's adders modify the stored collections, and so the
+            //         blueprint must never share them) [XyzClass.Builder#Builder(XyzClass)]
             accordingAssignment(property, $builderBlueprintConstructor, $blueprintParam.ref($field), WITHOUT_DEFAULT_VALUE, cloneExpressionFor(property.getValue().type(), $blueprintParam.ref($field), eagerCollectionClassOf(field)).orElse($blueprintParam.ref($field)));
 {
             // (C.1) Generate Builder's "wither"-method for declared property [XyzClass.Builder#withAbc(AbcType)]
@@ -600,7 +606,8 @@ extends AssignmentPlugin {
             javadocSection($wither).append(BUILDER_WITHER_JAVADOC.format(javadocNameOf(field.parent().getImplClass()), javadocNameOf($field)));
             javadocSection($wither.javadoc().addReturn()).append(BUILDER_WITHER_RETURN.text());
             final var $witherParam = $wither.param(FINAL, parameterTypeOf(field, $field), $field.name());
-            // assignment without defaults, collections must be modifiable
+            // assignment without defaults; always copied, since the builder's adders modify the stored collections, and so the caller's value must never be shared
+            javadocSection($wither).append(BUILDER_COPIES_IMPLNOTE.text());
             final var $storedWitherParam = storedExpressionOf(field, $field, $witherParam);
             accordingAssignmentAndJavadoc(property, $wither, $witherParam, WITHOUT_DEFAULT_VALUE, cloneExpressionFor(property.getValue().type(), $storedWitherParam, eagerCollectionClassOf(field)).orElse($storedWitherParam));
             $wither.body()._return($this);

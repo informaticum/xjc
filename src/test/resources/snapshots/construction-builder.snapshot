@@ -319,6 +319,8 @@ public class Collections {
         /**
          * <p>Creates a new instance of this embedded builder, initialised with the values of the blueprint instance.</p>
          * 
+         * @implNote The given values are copied (e.g., collections and arrays) regardless of the option '-general-defensive-copies', since this builder modifies its collections (e.g., by its adders) and so must never share them with the blueprint instance or the caller.
+         * 
          * @param blueprint
          *     the blueprint instance to get all initial values from
          * @throws IllegalArgumentException
@@ -364,6 +366,8 @@ public class Collections {
         /**
          * <p>Sets the value of {@link catalogue.collections.Collections#optionalStrings optionalStrings}.</p>
          * 
+         * @implNote The given values are copied (e.g., collections and arrays) regardless of the option '-general-defensive-copies', since this builder modifies its collections (e.g., by its adders) and so must never share them with the blueprint instance or the caller.
+         * 
          * @param optionalStrings
          *     new value for {@link catalogue.collections.Collections#optionalStrings optionalStrings} (can be {@code null} because field is optional)
          * @return
@@ -376,6 +380,8 @@ public class Collections {
 
         /**
          * <p>Sets the value of {@link catalogue.collections.Collections#requiredStrings requiredStrings}.</p>
+         * 
+         * @implNote The given values are copied (e.g., collections and arrays) regardless of the option '-general-defensive-copies', since this builder modifies its collections (e.g., by its adders) and so must never share them with the blueprint instance or the caller.
          * 
          * @param requiredStrings
          *     new value for {@link catalogue.collections.Collections#requiredStrings requiredStrings} (cannot be {@code null} because field is required)
@@ -398,6 +404,8 @@ public class Collections {
         /**
          * <p>Sets the value of {@link catalogue.collections.Collections#boundedInts boundedInts}.</p>
          * 
+         * @implNote The given values are copied (e.g., collections and arrays) regardless of the option '-general-defensive-copies', since this builder modifies its collections (e.g., by its adders) and so must never share them with the blueprint instance or the caller.
+         * 
          * @param boundedInts
          *     new value for {@link catalogue.collections.Collections#boundedInts boundedInts} (cannot be {@code null} because field is required)
          * @return
@@ -419,6 +427,8 @@ public class Collections {
         /**
          * <p>Sets the value of {@link catalogue.collections.Collections#items items}.</p>
          * 
+         * @implNote The given values are copied (e.g., collections and arrays) regardless of the option '-general-defensive-copies', since this builder modifies its collections (e.g., by its adders) and so must never share them with the blueprint instance or the caller.
+         * 
          * @param items
          *     new value for {@link catalogue.collections.Collections#items items} (can be {@code null} because field is optional)
          * @return
@@ -431,6 +441,8 @@ public class Collections {
 
         /**
          * <p>Sets the value of {@link catalogue.collections.Collections#textOrNumber textOrNumber}.</p>
+         * 
+         * @implNote The given values are copied (e.g., collections and arrays) regardless of the option '-general-defensive-copies', since this builder modifies its collections (e.g., by its adders) and so must never share them with the blueprint instance or the caller.
          * 
          * @param textOrNumber
          *     new value for {@link catalogue.collections.Collections#textOrNumber textOrNumber} (can be {@code null} because field is optional)
@@ -588,6 +600,8 @@ public class Item {
         /**
          * <p>Creates a new instance of this embedded builder, initialised with the values of the blueprint instance.</p>
          * 
+         * @implNote The given values are copied (e.g., collections and arrays) regardless of the option '-general-defensive-copies', since this builder modifies its collections (e.g., by its adders) and so must never share them with the blueprint instance or the caller.
+         * 
          * @param blueprint
          *     the blueprint instance to get all initial values from
          * @throws IllegalArgumentException
@@ -624,6 +638,8 @@ public class Item {
 
         /**
          * <p>Sets the value of {@link catalogue.collections.Item#label label}.</p>
+         * 
+         * @implNote The given values are copied (e.g., collections and arrays) regardless of the option '-general-defensive-copies', since this builder modifies its collections (e.g., by its adders) and so must never share them with the blueprint instance or the caller.
          * 
          * @param label
          *     new value for {@link catalogue.collections.Item#label label} (cannot be {@code null} because field is required)
@@ -856,6 +872,8 @@ public class SingleCollection {
         /**
          * <p>Creates a new instance of this embedded builder, initialised with the values of the blueprint instance.</p>
          * 
+         * @implNote The given values are copied (e.g., collections and arrays) regardless of the option '-general-defensive-copies', since this builder modifies its collections (e.g., by its adders) and so must never share them with the blueprint instance or the caller.
+         * 
          * @param blueprint
          *     the blueprint instance to get all initial values from
          * @throws IllegalArgumentException
@@ -884,6 +902,8 @@ public class SingleCollection {
 
         /**
          * <p>Sets the value of {@link catalogue.collections.SingleCollection#values values}.</p>
+         * 
+         * @implNote The given values are copied (e.g., collections and arrays) regardless of the option '-general-defensive-copies', since this builder modifies its collections (e.g., by its adders) and so must never share them with the blueprint instance or the caller.
          * 
          * @param values
          *     new value for {@link catalogue.collections.SingleCollection#values values} (can be {@code null} because field is optional)
@@ -1082,6 +1102,8 @@ public class Address {
         /**
          * <p>Creates a new instance of this embedded builder, initialised with the values of the blueprint instance.</p>
          * 
+         * @implNote The given values are copied (e.g., collections and arrays) regardless of the option '-general-defensive-copies', since this builder modifies its collections (e.g., by its adders) and so must never share them with the blueprint instance or the caller.
+         * 
          * @param blueprint
          *     the blueprint instance to get all initial values from
          * @throws IllegalArgumentException
@@ -1124,6 +1146,8 @@ public class Address {
         /**
          * <p>Sets the value of {@link catalogue.elements.Address#street street}.</p>
          * 
+         * @implNote The given values are copied (e.g., collections and arrays) regardless of the option '-general-defensive-copies', since this builder modifies its collections (e.g., by its adders) and so must never share them with the blueprint instance or the caller.
+         * 
          * @param street
          *     new value for {@link catalogue.elements.Address#street street} (cannot be {@code null} because field is required)
          * @return
@@ -1144,6 +1168,8 @@ public class Address {
 
         /**
          * <p>Sets the value of {@link catalogue.elements.Address#city city}.</p>
+         * 
+         * @implNote The given values are copied (e.g., collections and arrays) regardless of the option '-general-defensive-copies', since this builder modifies its collections (e.g., by its adders) and so must never share them with the blueprint instance or the caller.
          * 
          * @param city
          *     new value for {@link catalogue.elements.Address#city city} (cannot be {@code null} because field is required)
@@ -1458,6 +1484,8 @@ public class Customer {
         /**
          * <p>Creates a new instance of this embedded builder, initialised with the values of the blueprint instance.</p>
          * 
+         * @implNote The given values are copied (e.g., collections and arrays) regardless of the option '-general-defensive-copies', since this builder modifies its collections (e.g., by its adders) and so must never share them with the blueprint instance or the caller.
+         * 
          * @param blueprint
          *     the blueprint instance to get all initial values from
          * @throws IllegalArgumentException
@@ -1503,6 +1531,8 @@ public class Customer {
         /**
          * <p>Sets the value of {@link catalogue.elements.Customer#name name}.</p>
          * 
+         * @implNote The given values are copied (e.g., collections and arrays) regardless of the option '-general-defensive-copies', since this builder modifies its collections (e.g., by its adders) and so must never share them with the blueprint instance or the caller.
+         * 
          * @param name
          *     new value for {@link catalogue.elements.Customer#name name} (cannot be {@code null} because field is required)
          * @return
@@ -1523,6 +1553,8 @@ public class Customer {
 
         /**
          * <p>Sets the value of {@link catalogue.elements.Customer#homeAddress homeAddress}.</p>
+         * 
+         * @implNote The given values are copied (e.g., collections and arrays) regardless of the option '-general-defensive-copies', since this builder modifies its collections (e.g., by its adders) and so must never share them with the blueprint instance or the caller.
          * 
          * @param homeAddress
          *     new value for {@link catalogue.elements.Customer#homeAddress homeAddress} (cannot be {@code null} because field is required)
@@ -1545,6 +1577,8 @@ public class Customer {
         /**
          * <p>Sets the value of {@link catalogue.elements.Customer#workAddress workAddress}.</p>
          * 
+         * @implNote The given values are copied (e.g., collections and arrays) regardless of the option '-general-defensive-copies', since this builder modifies its collections (e.g., by its adders) and so must never share them with the blueprint instance or the caller.
+         * 
          * @param workAddress
          *     new value for {@link catalogue.elements.Customer#workAddress workAddress} (can be {@code null} because field is optional)
          * @return
@@ -1558,6 +1592,8 @@ public class Customer {
         /**
          * <p>Sets the value of {@link catalogue.elements.Customer#comment comment}.</p>
          * 
+         * @implNote The given values are copied (e.g., collections and arrays) regardless of the option '-general-defensive-copies', since this builder modifies its collections (e.g., by its adders) and so must never share them with the blueprint instance or the caller.
+         * 
          * @param comment
          *     new value for {@link catalogue.elements.Customer#comment comment} (can be {@code null} because field is optional)
          * @return
@@ -1570,6 +1606,8 @@ public class Customer {
 
         /**
          * <p>Sets the value of {@link catalogue.elements.Customer#nickname nickname}.</p>
+         * 
+         * @implNote The given values are copied (e.g., collections and arrays) regardless of the option '-general-defensive-copies', since this builder modifies its collections (e.g., by its adders) and so must never share them with the blueprint instance or the caller.
          * 
          * @param nickname
          *     new value for {@link catalogue.elements.Customer#nickname nickname} (can be {@code null} because field is optional)
@@ -1777,6 +1815,8 @@ public class EmptyType {
 
         /**
          * <p>Creates a new instance of this embedded builder, initialised with the values of the blueprint instance.</p>
+         * 
+         * @implNote The given values are copied (e.g., collections and arrays) regardless of the option '-general-defensive-copies', since this builder modifies its collections (e.g., by its adders) and so must never share them with the blueprint instance or the caller.
          * 
          * @param blueprint
          *     the blueprint instance to get all initial values from
@@ -2460,6 +2500,8 @@ public class Fields {
         /**
          * <p>Creates a new instance of this embedded builder, initialised with the values of the blueprint instance.</p>
          * 
+         * @implNote The given values are copied (e.g., collections and arrays) regardless of the option '-general-defensive-copies', since this builder modifies its collections (e.g., by its adders) and so must never share them with the blueprint instance or the caller.
+         * 
          * @param blueprint
          *     the blueprint instance to get all initial values from
          * @throws IllegalArgumentException
@@ -2524,6 +2566,8 @@ public class Fields {
         /**
          * <p>Sets the value of {@link catalogue.fields.Fields#requiredString requiredString}.</p>
          * 
+         * @implNote The given values are copied (e.g., collections and arrays) regardless of the option '-general-defensive-copies', since this builder modifies its collections (e.g., by its adders) and so must never share them with the blueprint instance or the caller.
+         * 
          * @param requiredString
          *     new value for {@link catalogue.fields.Fields#requiredString requiredString} (cannot be {@code null} because field is required)
          * @return
@@ -2545,6 +2589,8 @@ public class Fields {
         /**
          * <p>Sets the value of {@link catalogue.fields.Fields#optionalString optionalString}.</p>
          * 
+         * @implNote The given values are copied (e.g., collections and arrays) regardless of the option '-general-defensive-copies', since this builder modifies its collections (e.g., by its adders) and so must never share them with the blueprint instance or the caller.
+         * 
          * @param optionalString
          *     new value for {@link catalogue.fields.Fields#optionalString optionalString} (can be {@code null} because field is optional)
          * @return
@@ -2557,6 +2603,8 @@ public class Fields {
 
         /**
          * <p>Sets the value of {@link catalogue.fields.Fields#defaultedString defaultedString}.</p>
+         * 
+         * @implNote The given values are copied (e.g., collections and arrays) regardless of the option '-general-defensive-copies', since this builder modifies its collections (e.g., by its adders) and so must never share them with the blueprint instance or the caller.
          * 
          * @param defaultedString
          *     new value for {@link catalogue.fields.Fields#defaultedString defaultedString} (can be {@code null} because field is optional)
@@ -2571,6 +2619,8 @@ public class Fields {
         /**
          * <p>Sets the value of {@link catalogue.fields.Fields#requiredInt requiredInt}.</p>
          * 
+         * @implNote The given values are copied (e.g., collections and arrays) regardless of the option '-general-defensive-copies', since this builder modifies its collections (e.g., by its adders) and so must never share them with the blueprint instance or the caller.
+         * 
          * @param requiredInt
          *     new value for {@link catalogue.fields.Fields#requiredInt requiredInt}
          * @return
@@ -2583,6 +2633,8 @@ public class Fields {
 
         /**
          * <p>Sets the value of {@link catalogue.fields.Fields#optionalInt optionalInt}.</p>
+         * 
+         * @implNote The given values are copied (e.g., collections and arrays) regardless of the option '-general-defensive-copies', since this builder modifies its collections (e.g., by its adders) and so must never share them with the blueprint instance or the caller.
          * 
          * @param optionalInt
          *     new value for {@link catalogue.fields.Fields#optionalInt optionalInt} (can be {@code null} because field is optional)
@@ -2597,6 +2649,8 @@ public class Fields {
         /**
          * <p>Sets the value of {@link catalogue.fields.Fields#defaultedInt defaultedInt}.</p>
          * 
+         * @implNote The given values are copied (e.g., collections and arrays) regardless of the option '-general-defensive-copies', since this builder modifies its collections (e.g., by its adders) and so must never share them with the blueprint instance or the caller.
+         * 
          * @param defaultedInt
          *     new value for {@link catalogue.fields.Fields#defaultedInt defaultedInt} (can be {@code null} because field is optional)
          * @return
@@ -2609,6 +2663,8 @@ public class Fields {
 
         /**
          * <p>Sets the value of {@link catalogue.fields.Fields#requiredBoolean requiredBoolean}.</p>
+         * 
+         * @implNote The given values are copied (e.g., collections and arrays) regardless of the option '-general-defensive-copies', since this builder modifies its collections (e.g., by its adders) and so must never share them with the blueprint instance or the caller.
          * 
          * @param requiredBoolean
          *     new value for {@link catalogue.fields.Fields#requiredBoolean requiredBoolean}
@@ -2623,6 +2679,8 @@ public class Fields {
         /**
          * <p>Sets the value of {@link catalogue.fields.Fields#optionalBoolean optionalBoolean}.</p>
          * 
+         * @implNote The given values are copied (e.g., collections and arrays) regardless of the option '-general-defensive-copies', since this builder modifies its collections (e.g., by its adders) and so must never share them with the blueprint instance or the caller.
+         * 
          * @param optionalBoolean
          *     new value for {@link catalogue.fields.Fields#optionalBoolean optionalBoolean} (can be {@code null} because field is optional)
          * @return
@@ -2635,6 +2693,8 @@ public class Fields {
 
         /**
          * <p>Sets the value of {@link catalogue.fields.Fields#requiredDecimal requiredDecimal}.</p>
+         * 
+         * @implNote The given values are copied (e.g., collections and arrays) regardless of the option '-general-defensive-copies', since this builder modifies its collections (e.g., by its adders) and so must never share them with the blueprint instance or the caller.
          * 
          * @param requiredDecimal
          *     new value for {@link catalogue.fields.Fields#requiredDecimal requiredDecimal} (cannot be {@code null} because field is required)
@@ -2657,6 +2717,8 @@ public class Fields {
         /**
          * <p>Sets the value of {@link catalogue.fields.Fields#optionalDate optionalDate}.</p>
          * 
+         * @implNote The given values are copied (e.g., collections and arrays) regardless of the option '-general-defensive-copies', since this builder modifies its collections (e.g., by its adders) and so must never share them with the blueprint instance or the caller.
+         * 
          * @param optionalDate
          *     new value for {@link catalogue.fields.Fields#optionalDate optionalDate} (can be {@code null} because field is optional)
          * @return
@@ -2669,6 +2731,8 @@ public class Fields {
 
         /**
          * <p>Sets the value of {@link catalogue.fields.Fields#nillableString nillableString}.</p>
+         * 
+         * @implNote The given values are copied (e.g., collections and arrays) regardless of the option '-general-defensive-copies', since this builder modifies its collections (e.g., by its adders) and so must never share them with the blueprint instance or the caller.
          * 
          * @param nillableString
          *     new value for {@link catalogue.fields.Fields#nillableString nillableString} (cannot be {@code null} because field is required)
@@ -2691,6 +2755,8 @@ public class Fields {
         /**
          * <p>Sets the value of {@link catalogue.fields.Fields#optionalNillableString optionalNillableString}.</p>
          * 
+         * @implNote The given values are copied (e.g., collections and arrays) regardless of the option '-general-defensive-copies', since this builder modifies its collections (e.g., by its adders) and so must never share them with the blueprint instance or the caller.
+         * 
          * @param optionalNillableString
          *     new value for {@link catalogue.fields.Fields#optionalNillableString optionalNillableString} (can be {@code null} because field is optional)
          * @return
@@ -2703,6 +2769,8 @@ public class Fields {
 
         /**
          * <p>Sets the value of {@link catalogue.fields.Fields#requiredAttribute requiredAttribute}.</p>
+         * 
+         * @implNote The given values are copied (e.g., collections and arrays) regardless of the option '-general-defensive-copies', since this builder modifies its collections (e.g., by its adders) and so must never share them with the blueprint instance or the caller.
          * 
          * @param requiredAttribute
          *     new value for {@link catalogue.fields.Fields#requiredAttribute requiredAttribute} (cannot be {@code null} because field is required)
@@ -2725,6 +2793,8 @@ public class Fields {
         /**
          * <p>Sets the value of {@link catalogue.fields.Fields#optionalAttribute optionalAttribute}.</p>
          * 
+         * @implNote The given values are copied (e.g., collections and arrays) regardless of the option '-general-defensive-copies', since this builder modifies its collections (e.g., by its adders) and so must never share them with the blueprint instance or the caller.
+         * 
          * @param optionalAttribute
          *     new value for {@link catalogue.fields.Fields#optionalAttribute optionalAttribute} (can be {@code null} because field is optional)
          * @return
@@ -2738,6 +2808,8 @@ public class Fields {
         /**
          * <p>Sets the value of {@link catalogue.fields.Fields#defaultedAttribute defaultedAttribute}.</p>
          * 
+         * @implNote The given values are copied (e.g., collections and arrays) regardless of the option '-general-defensive-copies', since this builder modifies its collections (e.g., by its adders) and so must never share them with the blueprint instance or the caller.
+         * 
          * @param defaultedAttribute
          *     new value for {@link catalogue.fields.Fields#defaultedAttribute defaultedAttribute} (can be {@code null} because field is optional)
          * @return
@@ -2750,6 +2822,8 @@ public class Fields {
 
         /**
          * <p>Sets the value of {@link catalogue.fields.Fields#fixedAttribute fixedAttribute}.</p>
+         * 
+         * @implNote The given values are copied (e.g., collections and arrays) regardless of the option '-general-defensive-copies', since this builder modifies its collections (e.g., by its adders) and so must never share them with the blueprint instance or the caller.
          * 
          * @param fixedAttribute
          *     new value for {@link catalogue.fields.Fields#fixedAttribute fixedAttribute} (can be {@code null} because field is optional)
@@ -2976,6 +3050,8 @@ public abstract class AbstractBase {
         /**
          * <p>Creates a new instance of this embedded builder, initialised with the values of the blueprint instance.</p>
          * 
+         * @implNote The given values are copied (e.g., collections and arrays) regardless of the option '-general-defensive-copies', since this builder modifies its collections (e.g., by its adders) and so must never share them with the blueprint instance or the caller.
+         * 
          * @param blueprint
          *     the blueprint instance to get all initial values from
          * @throws IllegalArgumentException
@@ -3006,6 +3082,8 @@ public abstract class AbstractBase {
 
         /**
          * <p>Sets the value of {@link catalogue.inheritance.AbstractBase#id id}.</p>
+         * 
+         * @implNote The given values are copied (e.g., collections and arrays) regardless of the option '-general-defensive-copies', since this builder modifies its collections (e.g., by its adders) and so must never share them with the blueprint instance or the caller.
          * 
          * @param id
          *     new value for {@link catalogue.inheritance.AbstractBase#id id} (cannot be {@code null} because field is required)
@@ -3177,6 +3255,8 @@ public class DerivedFromFieldless
         /**
          * <p>Creates a new instance of this embedded builder, initialised with the values of the blueprint instance.</p>
          * 
+         * @implNote The given values are copied (e.g., collections and arrays) regardless of the option '-general-defensive-copies', since this builder modifies its collections (e.g., by its adders) and so must never share them with the blueprint instance or the caller.
+         * 
          * @param blueprint
          *     the blueprint instance to get all initial values from
          * @throws IllegalArgumentException
@@ -3212,6 +3292,8 @@ public class DerivedFromFieldless
 
         /**
          * <p>Sets the value of {@link catalogue.inheritance.DerivedFromFieldless#value value}.</p>
+         * 
+         * @implNote The given values are copied (e.g., collections and arrays) regardless of the option '-general-defensive-copies', since this builder modifies its collections (e.g., by its adders) and so must never share them with the blueprint instance or the caller.
          * 
          * @param value
          *     new value for {@link catalogue.inheritance.DerivedFromFieldless#value value} (cannot be {@code null} because field is required)
@@ -3320,6 +3402,8 @@ public class FieldlessBase {
 
         /**
          * <p>Creates a new instance of this embedded builder, initialised with the values of the blueprint instance.</p>
+         * 
+         * @implNote The given values are copied (e.g., collections and arrays) regardless of the option '-general-defensive-copies', since this builder modifies its collections (e.g., by its adders) and so must never share them with the blueprint instance or the caller.
          * 
          * @param blueprint
          *     the blueprint instance to get all initial values from
@@ -3458,6 +3542,8 @@ public class FieldlessDerived
 
         /**
          * <p>Creates a new instance of this embedded builder, initialised with the values of the blueprint instance.</p>
+         * 
+         * @implNote The given values are copied (e.g., collections and arrays) regardless of the option '-general-defensive-copies', since this builder modifies its collections (e.g., by its adders) and so must never share them with the blueprint instance or the caller.
          * 
          * @param blueprint
          *     the blueprint instance to get all initial values from
@@ -3685,6 +3771,8 @@ public class Leaf
         /**
          * <p>Creates a new instance of this embedded builder, initialised with the values of the blueprint instance.</p>
          * 
+         * @implNote The given values are copied (e.g., collections and arrays) regardless of the option '-general-defensive-copies', since this builder modifies its collections (e.g., by its adders) and so must never share them with the blueprint instance or the caller.
+         * 
          * @param blueprint
          *     the blueprint instance to get all initial values from
          * @throws IllegalArgumentException
@@ -3718,6 +3806,8 @@ public class Leaf
         /**
          * <p>Sets the value of {@link catalogue.inheritance.Leaf#count count}.</p>
          * 
+         * @implNote The given values are copied (e.g., collections and arrays) regardless of the option '-general-defensive-copies', since this builder modifies its collections (e.g., by its adders) and so must never share them with the blueprint instance or the caller.
+         * 
          * @param count
          *     new value for {@link catalogue.inheritance.Leaf#count count}
          * @return
@@ -3730,6 +3820,8 @@ public class Leaf
 
         /**
          * <p>Sets the value of {@link catalogue.inheritance.Leaf#tags tags}.</p>
+         * 
+         * @implNote The given values are copied (e.g., collections and arrays) regardless of the option '-general-defensive-copies', since this builder modifies its collections (e.g., by its adders) and so must never share them with the blueprint instance or the caller.
          * 
          * @param tags
          *     new value for {@link catalogue.inheritance.Leaf#tags tags} (can be {@code null} because field is optional)
@@ -3910,6 +4002,8 @@ public class Middle
         /**
          * <p>Creates a new instance of this embedded builder, initialised with the values of the blueprint instance.</p>
          * 
+         * @implNote The given values are copied (e.g., collections and arrays) regardless of the option '-general-defensive-copies', since this builder modifies its collections (e.g., by its adders) and so must never share them with the blueprint instance or the caller.
+         * 
          * @param blueprint
          *     the blueprint instance to get all initial values from
          * @throws IllegalArgumentException
@@ -3941,6 +4035,8 @@ public class Middle
 
         /**
          * <p>Sets the value of {@link catalogue.inheritance.Middle#name name}.</p>
+         * 
+         * @implNote The given values are copied (e.g., collections and arrays) regardless of the option '-general-defensive-copies', since this builder modifies its collections (e.g., by its adders) and so must never share them with the blueprint instance or the caller.
          * 
          * @param name
          *     new value for {@link catalogue.inheritance.Middle#name name} (can be {@code null} because field is optional)
@@ -4438,6 +4534,8 @@ public class Outer {
         /**
          * <p>Creates a new instance of this embedded builder, initialised with the values of the blueprint instance.</p>
          * 
+         * @implNote The given values are copied (e.g., collections and arrays) regardless of the option '-general-defensive-copies', since this builder modifies its collections (e.g., by its adders) and so must never share them with the blueprint instance or the caller.
+         * 
          * @param blueprint
          *     the blueprint instance to get all initial values from
          * @throws IllegalArgumentException
@@ -4482,6 +4580,8 @@ public class Outer {
         /**
          * <p>Sets the value of {@link catalogue.nested.Outer#colour colour}.</p>
          * 
+         * @implNote The given values are copied (e.g., collections and arrays) regardless of the option '-general-defensive-copies', since this builder modifies its collections (e.g., by its adders) and so must never share them with the blueprint instance or the caller.
+         * 
          * @param colour
          *     new value for {@link catalogue.nested.Outer#colour colour} (cannot be {@code null} because field is required)
          * @return
@@ -4502,6 +4602,8 @@ public class Outer {
 
         /**
          * <p>Sets the value of {@link catalogue.nested.Outer#inner inner}.</p>
+         * 
+         * @implNote The given values are copied (e.g., collections and arrays) regardless of the option '-general-defensive-copies', since this builder modifies its collections (e.g., by its adders) and so must never share them with the blueprint instance or the caller.
          * 
          * @param inner
          *     new value for {@link catalogue.nested.Outer#inner inner} (cannot be {@code null} because field is required)
@@ -4524,6 +4626,8 @@ public class Outer {
         /**
          * <p>Sets the value of {@link catalogue.nested.Outer#inners inners}.</p>
          * 
+         * @implNote The given values are copied (e.g., collections and arrays) regardless of the option '-general-defensive-copies', since this builder modifies its collections (e.g., by its adders) and so must never share them with the blueprint instance or the caller.
+         * 
          * @param inners
          *     new value for {@link catalogue.nested.Outer#inners inners} (can be {@code null} because field is optional)
          * @return
@@ -4536,6 +4640,8 @@ public class Outer {
 
         /**
          * <p>Sets the value of {@link catalogue.nested.Outer#size size}.</p>
+         * 
+         * @implNote The given values are copied (e.g., collections and arrays) regardless of the option '-general-defensive-copies', since this builder modifies its collections (e.g., by its adders) and so must never share them with the blueprint instance or the caller.
          * 
          * @param size
          *     new value for {@link catalogue.nested.Outer#size size} (can be {@code null} because field is optional)
@@ -4726,6 +4832,8 @@ public class Outer {
             /**
              * <p>Creates a new instance of this embedded builder, initialised with the values of the blueprint instance.</p>
              * 
+             * @implNote The given values are copied (e.g., collections and arrays) regardless of the option '-general-defensive-copies', since this builder modifies its collections (e.g., by its adders) and so must never share them with the blueprint instance or the caller.
+             * 
              * @param blueprint
              *     the blueprint instance to get all initial values from
              * @throws IllegalArgumentException
@@ -4764,6 +4872,8 @@ public class Outer {
             /**
              * <p>Sets the value of {@link catalogue.nested.Outer.Inner#text text}.</p>
              * 
+             * @implNote The given values are copied (e.g., collections and arrays) regardless of the option '-general-defensive-copies', since this builder modifies its collections (e.g., by its adders) and so must never share them with the blueprint instance or the caller.
+             * 
              * @param text
              *     new value for {@link catalogue.nested.Outer.Inner#text text} (cannot be {@code null} because field is required)
              * @return
@@ -4784,6 +4894,8 @@ public class Outer {
 
             /**
              * <p>Sets the value of {@link catalogue.nested.Outer.Inner#innermost innermost}.</p>
+             * 
+             * @implNote The given values are copied (e.g., collections and arrays) regardless of the option '-general-defensive-copies', since this builder modifies its collections (e.g., by its adders) and so must never share them with the blueprint instance or the caller.
              * 
              * @param innermost
              *     new value for {@link catalogue.nested.Outer.Inner#innermost innermost} (can be {@code null} because field is optional)
@@ -4910,6 +5022,8 @@ public class Outer {
                 /**
                  * <p>Creates a new instance of this embedded builder, initialised with the values of the blueprint instance.</p>
                  * 
+                 * @implNote The given values are copied (e.g., collections and arrays) regardless of the option '-general-defensive-copies', since this builder modifies its collections (e.g., by its adders) and so must never share them with the blueprint instance or the caller.
+                 * 
                  * @param blueprint
                  *     the blueprint instance to get all initial values from
                  * @throws IllegalArgumentException
@@ -4938,6 +5052,8 @@ public class Outer {
 
                 /**
                  * <p>Sets the value of {@link catalogue.nested.Outer.Inner.Innermost#flag flag}.</p>
+                 * 
+                 * @implNote The given values are copied (e.g., collections and arrays) regardless of the option '-general-defensive-copies', since this builder modifies its collections (e.g., by its adders) and so must never share them with the blueprint instance or the caller.
                  * 
                  * @param flag
                  *     new value for {@link catalogue.nested.Outer.Inner.Innermost#flag flag}
@@ -5068,6 +5184,8 @@ public class Outer {
             /**
              * <p>Creates a new instance of this embedded builder, initialised with the values of the blueprint instance.</p>
              * 
+             * @implNote The given values are copied (e.g., collections and arrays) regardless of the option '-general-defensive-copies', since this builder modifies its collections (e.g., by its adders) and so must never share them with the blueprint instance or the caller.
+             * 
              * @param blueprint
              *     the blueprint instance to get all initial values from
              * @throws IllegalArgumentException
@@ -5096,6 +5214,8 @@ public class Outer {
 
             /**
              * <p>Sets the value of {@link catalogue.nested.Outer.Inners#number number}.</p>
+             * 
+             * @implNote The given values are copied (e.g., collections and arrays) regardless of the option '-general-defensive-copies', since this builder modifies its collections (e.g., by its adders) and so must never share them with the blueprint instance or the caller.
              * 
              * @param number
              *     new value for {@link catalogue.nested.Outer.Inners#number number}
@@ -5415,6 +5535,8 @@ public class Binaries {
         /**
          * <p>Creates a new instance of this embedded builder, initialised with the values of the blueprint instance.</p>
          * 
+         * @implNote The given values are copied (e.g., collections and arrays) regardless of the option '-general-defensive-copies', since this builder modifies its collections (e.g., by its adders) and so must never share them with the blueprint instance or the caller.
+         * 
          * @param blueprint
          *     the blueprint instance to get all initial values from
          * @throws IllegalArgumentException
@@ -5464,6 +5586,8 @@ public class Binaries {
         /**
          * <p>Sets the value of {@link catalogue.primitives.Binaries#base64 base64}.</p>
          * 
+         * @implNote The given values are copied (e.g., collections and arrays) regardless of the option '-general-defensive-copies', since this builder modifies its collections (e.g., by its adders) and so must never share them with the blueprint instance or the caller.
+         * 
          * @param base64
          *     new value for {@link catalogue.primitives.Binaries#base64 base64} (cannot be {@code null} because field is required)
          * @return
@@ -5485,6 +5609,8 @@ public class Binaries {
         /**
          * <p>Sets the value of {@link catalogue.primitives.Binaries#optionalBase64 optionalBase64}.</p>
          * 
+         * @implNote The given values are copied (e.g., collections and arrays) regardless of the option '-general-defensive-copies', since this builder modifies its collections (e.g., by its adders) and so must never share them with the blueprint instance or the caller.
+         * 
          * @param optionalBase64
          *     new value for {@link catalogue.primitives.Binaries#optionalBase64 optionalBase64} (can be {@code null} because field is optional)
          * @return
@@ -5497,6 +5623,8 @@ public class Binaries {
 
         /**
          * <p>Sets the value of {@link catalogue.primitives.Binaries#hex hex}.</p>
+         * 
+         * @implNote The given values are copied (e.g., collections and arrays) regardless of the option '-general-defensive-copies', since this builder modifies its collections (e.g., by its adders) and so must never share them with the blueprint instance or the caller.
          * 
          * @param hex
          *     new value for {@link catalogue.primitives.Binaries#hex hex} (cannot be {@code null} because field is required)
@@ -5519,6 +5647,8 @@ public class Binaries {
         /**
          * <p>Sets the value of {@link catalogue.primitives.Binaries#base64S base64S}.</p>
          * 
+         * @implNote The given values are copied (e.g., collections and arrays) regardless of the option '-general-defensive-copies', since this builder modifies its collections (e.g., by its adders) and so must never share them with the blueprint instance or the caller.
+         * 
          * @param base64S
          *     new value for {@link catalogue.primitives.Binaries#base64S base64S} (can be {@code null} because field is optional)
          * @return
@@ -5531,6 +5661,8 @@ public class Binaries {
 
         /**
          * <p>Sets the value of {@link catalogue.primitives.Binaries#ints ints}.</p>
+         * 
+         * @implNote The given values are copied (e.g., collections and arrays) regardless of the option '-general-defensive-copies', since this builder modifies its collections (e.g., by its adders) and so must never share them with the blueprint instance or the caller.
          * 
          * @param ints
          *     new value for {@link catalogue.primitives.Binaries#ints ints} (cannot be {@code null} because field is required)
@@ -6104,6 +6236,8 @@ public class Primitives {
         /**
          * <p>Creates a new instance of this embedded builder, initialised with the values of the blueprint instance.</p>
          * 
+         * @implNote The given values are copied (e.g., collections and arrays) regardless of the option '-general-defensive-copies', since this builder modifies its collections (e.g., by its adders) and so must never share them with the blueprint instance or the caller.
+         * 
          * @param blueprint
          *     the blueprint instance to get all initial values from
          * @throws IllegalArgumentException
@@ -6146,6 +6280,8 @@ public class Primitives {
         /**
          * <p>Sets the value of {@link catalogue.primitives.Primitives#aBoolean aBoolean}.</p>
          * 
+         * @implNote The given values are copied (e.g., collections and arrays) regardless of the option '-general-defensive-copies', since this builder modifies its collections (e.g., by its adders) and so must never share them with the blueprint instance or the caller.
+         * 
          * @param aBoolean
          *     new value for {@link catalogue.primitives.Primitives#aBoolean aBoolean}
          * @return
@@ -6158,6 +6294,8 @@ public class Primitives {
 
         /**
          * <p>Sets the value of {@link catalogue.primitives.Primitives#aByte aByte}.</p>
+         * 
+         * @implNote The given values are copied (e.g., collections and arrays) regardless of the option '-general-defensive-copies', since this builder modifies its collections (e.g., by its adders) and so must never share them with the blueprint instance or the caller.
          * 
          * @param aByte
          *     new value for {@link catalogue.primitives.Primitives#aByte aByte}
@@ -6172,6 +6310,8 @@ public class Primitives {
         /**
          * <p>Sets the value of {@link catalogue.primitives.Primitives#aShort aShort}.</p>
          * 
+         * @implNote The given values are copied (e.g., collections and arrays) regardless of the option '-general-defensive-copies', since this builder modifies its collections (e.g., by its adders) and so must never share them with the blueprint instance or the caller.
+         * 
          * @param aShort
          *     new value for {@link catalogue.primitives.Primitives#aShort aShort}
          * @return
@@ -6184,6 +6324,8 @@ public class Primitives {
 
         /**
          * <p>Sets the value of {@link catalogue.primitives.Primitives#anInt anInt}.</p>
+         * 
+         * @implNote The given values are copied (e.g., collections and arrays) regardless of the option '-general-defensive-copies', since this builder modifies its collections (e.g., by its adders) and so must never share them with the blueprint instance or the caller.
          * 
          * @param anInt
          *     new value for {@link catalogue.primitives.Primitives#anInt anInt}
@@ -6198,6 +6340,8 @@ public class Primitives {
         /**
          * <p>Sets the value of {@link catalogue.primitives.Primitives#aLong aLong}.</p>
          * 
+         * @implNote The given values are copied (e.g., collections and arrays) regardless of the option '-general-defensive-copies', since this builder modifies its collections (e.g., by its adders) and so must never share them with the blueprint instance or the caller.
+         * 
          * @param aLong
          *     new value for {@link catalogue.primitives.Primitives#aLong aLong}
          * @return
@@ -6210,6 +6354,8 @@ public class Primitives {
 
         /**
          * <p>Sets the value of {@link catalogue.primitives.Primitives#aFloat aFloat}.</p>
+         * 
+         * @implNote The given values are copied (e.g., collections and arrays) regardless of the option '-general-defensive-copies', since this builder modifies its collections (e.g., by its adders) and so must never share them with the blueprint instance or the caller.
          * 
          * @param aFloat
          *     new value for {@link catalogue.primitives.Primitives#aFloat aFloat}
@@ -6224,6 +6370,8 @@ public class Primitives {
         /**
          * <p>Sets the value of {@link catalogue.primitives.Primitives#aDouble aDouble}.</p>
          * 
+         * @implNote The given values are copied (e.g., collections and arrays) regardless of the option '-general-defensive-copies', since this builder modifies its collections (e.g., by its adders) and so must never share them with the blueprint instance or the caller.
+         * 
          * @param aDouble
          *     new value for {@link catalogue.primitives.Primitives#aDouble aDouble}
          * @return
@@ -6236,6 +6384,8 @@ public class Primitives {
 
         /**
          * <p>Sets the value of {@link catalogue.primitives.Primitives#optionalBoolean optionalBoolean}.</p>
+         * 
+         * @implNote The given values are copied (e.g., collections and arrays) regardless of the option '-general-defensive-copies', since this builder modifies its collections (e.g., by its adders) and so must never share them with the blueprint instance or the caller.
          * 
          * @param optionalBoolean
          *     new value for {@link catalogue.primitives.Primitives#optionalBoolean optionalBoolean} (can be {@code null} because field is optional)
@@ -6250,6 +6400,8 @@ public class Primitives {
         /**
          * <p>Sets the value of {@link catalogue.primitives.Primitives#optionalByte optionalByte}.</p>
          * 
+         * @implNote The given values are copied (e.g., collections and arrays) regardless of the option '-general-defensive-copies', since this builder modifies its collections (e.g., by its adders) and so must never share them with the blueprint instance or the caller.
+         * 
          * @param optionalByte
          *     new value for {@link catalogue.primitives.Primitives#optionalByte optionalByte} (can be {@code null} because field is optional)
          * @return
@@ -6262,6 +6414,8 @@ public class Primitives {
 
         /**
          * <p>Sets the value of {@link catalogue.primitives.Primitives#optionalShort optionalShort}.</p>
+         * 
+         * @implNote The given values are copied (e.g., collections and arrays) regardless of the option '-general-defensive-copies', since this builder modifies its collections (e.g., by its adders) and so must never share them with the blueprint instance or the caller.
          * 
          * @param optionalShort
          *     new value for {@link catalogue.primitives.Primitives#optionalShort optionalShort} (can be {@code null} because field is optional)
@@ -6276,6 +6430,8 @@ public class Primitives {
         /**
          * <p>Sets the value of {@link catalogue.primitives.Primitives#optionalInt optionalInt}.</p>
          * 
+         * @implNote The given values are copied (e.g., collections and arrays) regardless of the option '-general-defensive-copies', since this builder modifies its collections (e.g., by its adders) and so must never share them with the blueprint instance or the caller.
+         * 
          * @param optionalInt
          *     new value for {@link catalogue.primitives.Primitives#optionalInt optionalInt} (can be {@code null} because field is optional)
          * @return
@@ -6288,6 +6444,8 @@ public class Primitives {
 
         /**
          * <p>Sets the value of {@link catalogue.primitives.Primitives#optionalLong optionalLong}.</p>
+         * 
+         * @implNote The given values are copied (e.g., collections and arrays) regardless of the option '-general-defensive-copies', since this builder modifies its collections (e.g., by its adders) and so must never share them with the blueprint instance or the caller.
          * 
          * @param optionalLong
          *     new value for {@link catalogue.primitives.Primitives#optionalLong optionalLong} (can be {@code null} because field is optional)
@@ -6302,6 +6460,8 @@ public class Primitives {
         /**
          * <p>Sets the value of {@link catalogue.primitives.Primitives#optionalFloat optionalFloat}.</p>
          * 
+         * @implNote The given values are copied (e.g., collections and arrays) regardless of the option '-general-defensive-copies', since this builder modifies its collections (e.g., by its adders) and so must never share them with the blueprint instance or the caller.
+         * 
          * @param optionalFloat
          *     new value for {@link catalogue.primitives.Primitives#optionalFloat optionalFloat} (can be {@code null} because field is optional)
          * @return
@@ -6314,6 +6474,8 @@ public class Primitives {
 
         /**
          * <p>Sets the value of {@link catalogue.primitives.Primitives#optionalDouble optionalDouble}.</p>
+         * 
+         * @implNote The given values are copied (e.g., collections and arrays) regardless of the option '-general-defensive-copies', since this builder modifies its collections (e.g., by its adders) and so must never share them with the blueprint instance or the caller.
          * 
          * @param optionalDouble
          *     new value for {@link catalogue.primitives.Primitives#optionalDouble optionalDouble} (can be {@code null} because field is optional)

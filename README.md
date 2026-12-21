@@ -539,9 +539,9 @@ The plugin parameter(s) are:
 * `-construction-hide-default-constructor`: Makes the default constructors `protected` (automatically activates option `-construction-default-constructor`). Default: false
 * `-construction-values-constructor`: Generates all-values constructor (automatically activates option `-construction-default-constructor`). Default: false
 * `-construction-basic-constructor`: Generates basic-values constructor, based on all required fields (automatically activates option `-construction-default-constructor`). Default: false
-* `-construction-copy-constructor`: Generates copy constructor (automatically activates option `-construction-default-constructor`). Default: false
-* `-construction-clone`: Generates `#clone()` method. (Before activating this option, think about your idea twice. For example, read Effective Java, 3rd edition, Item 13: Override clone judiciously.) Note, for some fields the current generic clone method may not return a perfect deep clone but a shallow clone. Default: false
-* `-construction-builder`: Generates builder (automatically activates option `-construction-values-constructor`); For a type with a user-specified implementation class (JAXB class customisation `implClass`), the builder creates an instance of that class by its all-values constructor, which that class must provide. Default: false
+* `-construction-copy-constructor`: Generates copy constructor (automatically activates option `-construction-default-constructor`); It copies the values of the blueprint instance (e.g., collections and arrays) regardless of `-general-defensive-copies`, since a copy is meant to be independent of its blueprint. Default: false
+* `-construction-clone`: Generates `#clone()` method. (Before activating this option, think about your idea twice. For example, read Effective Java, 3rd edition, Item 13: Override clone judiciously.) Note, for some fields the current generic clone method may not return a perfect deep clone but a shallow clone; It copies the values (e.g., collections and arrays) regardless of `-general-defensive-copies`, since a clone is meant to be independent of its original. Default: false
+* `-construction-builder`: Generates builder (automatically activates option `-construction-values-constructor`); For a type with a user-specified implementation class (JAXB class customisation `implClass`), the builder creates an instance of that class by its all-values constructor, which that class must provide; The builder copies the given values (e.g., collections and arrays) regardless of `-general-defensive-copies`, since its adders modify its collections and so must never share them with the caller or a blueprint instance. Default: false
 * `-construction-factory-withers`: Generates `#withXyz(T)` factory methods (automatically activates option `-construction-builder`). Default: false
 * `-construction-additional-withers`: Generates additional Builder `#withXyz(T)` methods for collection fields (has no effect if `-construction-builder` is deactivated); Further, generates additional `#withXyz(T)` factory methods (has no effect if `-construction-factory-withers` is deactivated). Default: false
 * `-construction-hide-default-factories`: Hides default factory methods of object factories (except for types with a user-specified implementation class, JAXB class customisation `implClass`, whose factory method is the only one creating an instance of that class). Default: false
@@ -869,6 +869,7 @@ public class Person {
 #### `-construction-copy-constructor`
 
 Generates a constructor that copies the values of a given instance (and activates `-construction-default-constructor`).
+Collections and arrays are copied regardless of `-general-defensive-copies` (i.e., shallow copies), since a copy is meant to be independent of its blueprint, as a clone is.
 
 Without this parameter (`-informaticum-xjc-construction`):
 
@@ -914,8 +915,8 @@ public class Person {
             this.name = blueprint.name;
         }
         this.email = blueprint.email;
-        this.nicknames = blueprint.nicknames;
-        this.photo = blueprint.photo;
+        this.nicknames = ((blueprint.nicknames == null)?null:new ArrayList<>(blueprint.nicknames));
+        this.photo = ((blueprint.photo == null)?null:((byte[]) blueprint.photo.clone()));
     }
 
     [...]
@@ -925,7 +926,7 @@ public class Person {
 
 #### `-construction-clone`
 
-Implements `Cloneable` and generates `#clone()`. Collections and arrays are copied, their elements are not (i.e., shallow copies).
+Implements `Cloneable` and generates `#clone()`. Collections and arrays are copied, their elements are not (i.e., shallow copies), regardless of `-general-defensive-copies`, since a clone is meant to be independent of its original.
 
 Without this parameter (`-informaticum-xjc-construction`):
 
@@ -965,6 +966,7 @@ public class Person implements Cloneable
 #### `-construction-builder`
 
 Generates a builder, i.e., a nested class `Builder` with a `#withXyz(T)` method for each field, plus `#builder()` and `#toBuilder()` (and activates `-construction-values-constructor`, which the builder uses).
+The builder copies the given values (e.g., collections and arrays) regardless of `-general-defensive-copies`, since its adders modify its collections and so must never share them with the caller or with the blueprint instance of `#toBuilder()`.
 
 Without this parameter (`-informaticum-xjc-construction`):
 
@@ -1730,7 +1732,7 @@ The general parameter(s) are:
 
 * `-general-initialise-collections`: Each time a collection instance is initialised, the generated code shall instantiate an empty collection instance (instead of leaving it `null`); Each time a collection field will be assigned to some given value/parameter, the generated code shall check for `null` values and use an empty collection instance instead; The fields themselves are initialised only by the default constructor of the construction plug-in (`-construction-default-constructor`), which is strongly recommended together with `-properties-adopt-getters`, since otherwise these getters return a new collection instance that is not stored; Together with `-properties-optional-getters`, the collection getters therefore return the collection type (never `null`) instead of `Optional`. Default: false
 * `-general-unmodifiable-collections`: Whenever possible, the generated code shall treat collections as unmodifiable (automatically activates option `-general-defensive-copies`); Together, the stored collection is a defensive copy, and the getters hand out a read-only view of it (not a snapshot), so nobody outside the instance can modify its state. Default: false
-* `-general-defensive-copies`: Whenever possible, the generated code shall create defensive copies; Though due to the Java way of copying/cloning instances, the current generic code may not return perfect deep copies for some fields (e.g., multidimensional arrays); The getters and setters generated by XJC itself are refactored only by the options `-properties-adopt-getters` and `-properties-adopt-setters` of the properties plug-in, which are strongly recommended (also together with the construction plug-in). Default: false
+* `-general-defensive-copies`: Whenever possible, the generated code shall create defensive copies; It affects the values taken over from outside (the values of constructors, setters, and getters); Duplicates, i.e., the copy constructor, `#clone()`, and the builder, always copy; Though due to the Java way of copying/cloning instances, the current generic code may not return perfect deep copies for some fields (e.g., multidimensional arrays); The getters and setters generated by XJC itself are refactored only by the options `-properties-adopt-getters` and `-properties-adopt-setters` of the properties plug-in, which are strongly recommended (also together with the construction plug-in). Default: false
 * `-general-pecs-parameters`: Wherever suitable, generic parameters will be upgraded to their PECS version (automatically activates option `-general-defensive-copies`). Default: false
 
 ### Parameters in Detail
@@ -1831,7 +1833,7 @@ public class Person {
 
 #### `-general-defensive-copies`
 
-The code generated or refactored by the plugins stores and returns defensive copies of mutable values, e.g., of collections and arrays. Code that no plugin generates or refactors remains untouched, e.g., the setters generated by `xjc` itself (here `#setPhoto(byte[])`), unless `-properties-adopt-setters` is activated. (The construction plugin's constructors and builders, e.g., then copy the given values, too.)
+The code generated or refactored by the plugins stores and returns defensive copies of mutable values, e.g., of collections and arrays. This affects the values taken over from outside (by constructors, setters, and getters); duplicates (the copy constructor, `#clone()`, and the builder) always copy, see the according options. Code that no plugin generates or refactors remains untouched, e.g., the setters generated by `xjc` itself (here `#setPhoto(byte[])`), unless `-properties-adopt-setters` is activated. (The construction plugin's constructors, e.g., then copy the given values, too.)
 
 Without this parameter (`-informaticum-xjc-properties -properties-adopt-getters -properties-collection-setters`):
 
