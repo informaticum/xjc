@@ -29,6 +29,7 @@ implements ResourceBundleEntry {
     /* D. Content Comparison of Reference Properties (JAXBElement values) */
     CONTENT_IMPLNOTE,
     CONTENT_BINARY_IMPLNOTE,
+    CONTENT_UNTYPED_IMPLNOTE,
 
     /**
      * The Javadoc of the helper method that compares two values by their content.
@@ -80,6 +81,74 @@ implements ResourceBundleEntry {
      * The comment within the {@code @Generated} annotation of the helper method that returns the string representation of a value by its content.
      */
     CONTENT_TOSTRING_COMMENT,
+
+    /* E. Content Comparison of DOM Elements (wildcards, elements without a type) */
+    CONTENT_DOM_IMPLNOTE,
+
+    /**
+     * The addition to the Javadoc of the helper method that compares two values by their content if there are DOM elements.
+     */
+    CONTENT_EQUALS_DOM_JAVADOC,
+
+    /**
+     * The addition to the Javadoc of the helper method that computes the hash-code of a value by its content if there are DOM elements.
+     */
+    CONTENT_HASHCODE_DOM_JAVADOC,
+
+    /**
+     * The addition to the Javadoc of the helper method that returns the string representation of a value by its content if there are DOM elements.
+     */
+    CONTENT_TOSTRING_DOM_JAVADOC,
+
+    /**
+     * The {@code @param} text of a DOM element.
+     */
+    DOM_ELEMENT_PARAM,
+
+    /**
+     * The Javadoc of the helper method that compares two DOM elements by their content.
+     */
+    DOM_EQUALS_JAVADOC,
+
+    /**
+     * The {@code @return} text of the helper method that compares two DOM elements by their content.
+     */
+    DOM_EQUALS_RETURN,
+
+    /**
+     * The Javadoc of the helper method that returns the attributes of a DOM element.
+     */
+    DOM_ATTRIBUTES_JAVADOC,
+
+    /**
+     * The {@code @return} text of the helper method that returns the attributes of a DOM element.
+     */
+    DOM_ATTRIBUTES_RETURN,
+
+    /**
+     * The Javadoc of the helper method that returns the children of a DOM element.
+     */
+    DOM_CHILDREN_JAVADOC,
+
+    /**
+     * The {@code @return} text of the helper method that returns the children of a DOM element.
+     */
+    DOM_CHILDREN_RETURN,
+
+    /**
+     * The comment within the {@code @Generated} annotation of the helper method that compares two DOM elements by their content.
+     */
+    DOM_EQUALS_COMMENT,
+
+    /**
+     * The comment within the {@code @Generated} annotation of the helper method that returns the attributes of a DOM element.
+     */
+    DOM_ATTRIBUTES_COMMENT,
+
+    /**
+     * The comment within the {@code @Generated} annotation of the helper method that returns the children of a DOM element.
+     */
+    DOM_CHILDREN_COMMENT,
 
     ;
 

@@ -5,13 +5,17 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatExceptionOfType;
 import java.util.Arrays;
 import org.junit.Test;
+import com.sun.tools.xjc.model.CWildcardTypeInfo;
+import com.sun.tools.xjc.model.nav.NavigatorImpl;
 import com.sun.tools.xjc.outline.ClassOutline;
 import com.sun.tools.xjc.outline.FieldOutline;
 import de.informaticum.xjc.testing.XjcRunner;
+import javax.xml.bind.annotation.W3CDomHandler;
+import org.w3c.dom.Element;
 
 /**
- * Tests {@link OutlineAnalysis} on special cases: introspection-compliant getter names, value properties (simple content), a class named "Builder", and Java fields
- * without an according outline field.
+ * Tests {@link OutlineAnalysis} on special cases: introspection-compliant getter names, value properties (simple content), a class named "Builder", Java fields
+ * without an according outline field, and the DOM content of wildcards.
  */
 public class OutlineAnalysisSpecialCasesTest {
 
@@ -66,6 +70,30 @@ public class OutlineAnalysisSpecialCasesTest {
         // without lenience (see Lenience), an unexpected situation breaks with an assertion error
         assertThatExceptionOfType(AssertionError.class).isThrownBy(() -> OutlineAnalysis.generatedGettersOf(clazz));
         assertThatExceptionOfType(AssertionError.class).isThrownBy(() -> OutlineAnalysis.generatedSettersOf(clazz));
+    }
+
+    @Test
+    public void testWildcardsHoldDomElements() {
+        // guard of the assumption: XJC types the DOM content of each wildcard as org.w3c.dom.Element ...
+        assertThat(CWildcardTypeInfo.INSTANCE.getType().fullName()).isEqualTo(Element.class.getName());
+        // ... and processes each wildcard (lax as well as skip) by the W3CDomHandler, which creates such elements
+        final var outline = XjcRunner.forSchema("/xsd/references.xsd").run().outline();
+        final var contact = classOutline(outline, "catalogue.references.Contact");
+        final var order = classOutline(outline, "catalogue.references.Order");
+        assertThat(OutlineAnalysis.holdsDomElements(field(contact, "any"))).isTrue();
+        assertThat(OutlineAnalysis.holdsDomElements(field(order, "any"))).isTrue();
+        // reference properties without wildcard as well as other properties do not hold DOM elements
+        assertThat(OutlineAnalysis.holdsDomElements(field(contact, "payment"))).isFalse();
+        assertThat(OutlineAnalysis.holdsDomElements(field(contact, "homeOrWork"))).isFalse();
+        assertThat(OutlineAnalysis.holdsDomElements(field(order, "id"))).isFalse();
+    }
+
+    @Test
+    public void testOtherDomHandlerIsAnError() {
+        assertThat(OutlineAnalysis.isW3CDomHandler("Some#any", NavigatorImpl.create(W3CDomHandler.class))).isTrue();
+        // without lenience (see Lenience), an unexpected DOM handler breaks with an assertion error
+        assertThatExceptionOfType(AssertionError.class).isThrownBy(() -> OutlineAnalysis.isW3CDomHandler("Some#any", NavigatorImpl.create(Object.class)));
+        assertThatExceptionOfType(AssertionError.class).isThrownBy(() -> OutlineAnalysis.isW3CDomHandler("Some#any", null));
     }
 
 }

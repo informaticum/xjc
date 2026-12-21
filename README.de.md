@@ -422,6 +422,7 @@ Alle Beispiele beruhen auf dem [Beispielschema](#beispielschema). (Javadoc ist w
 Erzeugt `#equals(Object)` auf Basis aller Felder. Da `#equals(Object)` und `#hashCode()` zueinander passen müssen, wird auch `-boilerplate-hashCode` aktiviert.
 
 `JAXBElement` überschreibt weder `#equals(Object)` noch `#hashCode()` noch `#toString()`. Felder, die `JAXBElement`-Werte enthalten können (Reference-Properties, z. B. ein optionales `nillable` Element, eine Element-Referenz, eine Substitutionsgruppe, eine wiederholte Choice aus Elementen desselben Typs, Mixed Content oder eine Wildcard mit `lax`), werden deshalb über eine zusätzliche private Methode `contentEquals(Object, Object)` (bzw. `contentHashCode(Object)`) verglichen: Zwei `JAXBElement`s sind gleich, wenn Elementname, deklarierter Typ, `nil`-Zustand und Wert gleich sind; der Scope zählt nicht, da er im XML-Dokument nicht vorkommt. Listen werden Element für Element ebenso verglichen. Dasselbe gilt für Listen mit Binärdaten (z. B. `List<byte[]>`), da auch Arrays keine dieser Methoden überschreiben: Binärdaten werden Byte für Byte verglichen. Zwei aus demselben Dokument unmarshallte Instanzen sind damit gleich.
+Ebenso werden DOM-Elemente (`org.w3c.dom.Element`), also der Inhalt einer Wildcard (`xs:any`) und eines Elements ohne Typ (`xs:anyType`, `xs:anySimpleType`), über eine zusätzliche private Methode `domEquals(Element, Element)` im Sinne der XML-Namensräume verglichen (nur in Klassen mit einem solchen Element): nach Namensraum-URI und lokalem Namen (nicht nach Präfix), nach ihren Attributen (unabhängig von deren Reihenfolge und von Namensraum-Deklarationen, da JAXB alle gültigen Namensraum-Deklarationen an das Element kopiert) und nach ihren Kindern (Text einschließlich Whitespace).
 
 Ohne diesen Parameter (`-informaticum-xjc-boilerplate`):
 
@@ -502,7 +503,7 @@ public class Person {
 
 Erzeugt `#toString()`, das alle Felder auflistet.
 
-Ein `JAXBElement`-Wert (siehe `-boilerplate-equals`) erscheint über eine zusätzliche private Methode `contentToString(Object)` als lokaler Elementname mit Wert (oder `nil`), z. B. `Nickname: nickname=JD` oder `HomeOrWork: [home=A, work=B]`, ebenso Binärdaten in einer Liste, z. B. `Attachment: [[1, 2], [3]]`.
+Ein `JAXBElement`-Wert (siehe `-boilerplate-equals`) erscheint über eine zusätzliche private Methode `contentToString(Object)` als lokaler Elementname mit Wert (oder `nil`), z. B. `Nickname: nickname=JD` oder `HomeOrWork: [home=A, work=B]`, ebenso Binärdaten in einer Liste, z. B. `Attachment: [[1, 2], [3]]`. Ein DOM-Element einer Wildcard oder eines Elements ohne Typ erscheint als lokaler Name mit Textinhalt, z. B. `Any: gift=red`.
 
 Ohne diesen Parameter (`-informaticum-xjc-boilerplate`):
 

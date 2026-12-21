@@ -1,7 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!--
  ! Catalogue schema: reference properties that hold JAXBElement values, i.e., a substitution group, a repeated choice of
- ! elements of the same type (list of JAXBElement), mixed content, and a lax wildcard (lists of Serializable resp. Object).
+ ! elements of the same type (list of JAXBElement), mixed content, and a lax wildcard (lists of Serializable resp. Object);
+ ! further, a skip wildcard (a single DOM element).
  !-->
 <xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
            xmlns:jaxb="http://java.sun.com/xml/ns/jaxb" jaxb:version="2.1"
@@ -46,5 +47,14 @@
   </xs:complexType>
 
   <xs:element name="contact" type="Contact"/>
+
+  <xs:complexType name="Order">
+    <xs:sequence>
+      <xs:element name="id" type="xs:string"/>
+      <xs:any processContents="skip" namespace="##other" minOccurs="0"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:element name="order" type="Order"/>
 
 </xs:schema>

@@ -312,7 +312,6 @@
           <usedDependencies>
             <!-- Required at test runtime only (by XJC itself), thus invisible for the bytecode analysis. -->
             <usedDependency>jakarta.activation:jakarta.activation-api</usedDependency>
-            <usedDependency>org.glassfish.jaxb:jaxb-runtime</usedDependency>
             <usedDependency>jakarta.annotation:jakarta.annotation-api</usedDependency>
           </usedDependencies>
         </configuration>

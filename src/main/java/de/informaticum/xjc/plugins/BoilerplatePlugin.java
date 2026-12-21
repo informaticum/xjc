@@ -13,6 +13,20 @@ import static com.sun.codemodel.JMod.STATIC;
 import static com.sun.codemodel.JOp.cond;
 import static com.sun.codemodel.JOp.not;
 import static de.informaticum.xjc.plugins.i18n.BoilerplatePluginMessages.CONTENT_BINARY_IMPLNOTE;
+import static de.informaticum.xjc.plugins.i18n.BoilerplatePluginMessages.CONTENT_DOM_IMPLNOTE;
+import static de.informaticum.xjc.plugins.i18n.BoilerplatePluginMessages.CONTENT_EQUALS_DOM_JAVADOC;
+import static de.informaticum.xjc.plugins.i18n.BoilerplatePluginMessages.CONTENT_HASHCODE_DOM_JAVADOC;
+import static de.informaticum.xjc.plugins.i18n.BoilerplatePluginMessages.CONTENT_TOSTRING_DOM_JAVADOC;
+import static de.informaticum.xjc.plugins.i18n.BoilerplatePluginMessages.DOM_ATTRIBUTES_COMMENT;
+import static de.informaticum.xjc.plugins.i18n.BoilerplatePluginMessages.DOM_ATTRIBUTES_JAVADOC;
+import static de.informaticum.xjc.plugins.i18n.BoilerplatePluginMessages.DOM_ATTRIBUTES_RETURN;
+import static de.informaticum.xjc.plugins.i18n.BoilerplatePluginMessages.DOM_CHILDREN_COMMENT;
+import static de.informaticum.xjc.plugins.i18n.BoilerplatePluginMessages.DOM_CHILDREN_JAVADOC;
+import static de.informaticum.xjc.plugins.i18n.BoilerplatePluginMessages.DOM_CHILDREN_RETURN;
+import static de.informaticum.xjc.plugins.i18n.BoilerplatePluginMessages.DOM_ELEMENT_PARAM;
+import static de.informaticum.xjc.plugins.i18n.BoilerplatePluginMessages.DOM_EQUALS_COMMENT;
+import static de.informaticum.xjc.plugins.i18n.BoilerplatePluginMessages.DOM_EQUALS_JAVADOC;
+import static de.informaticum.xjc.plugins.i18n.BoilerplatePluginMessages.DOM_EQUALS_RETURN;
 import static de.informaticum.xjc.plugins.i18n.BoilerplatePluginMessages.CONTENT_EQUALS_COMMENT;
 import static de.informaticum.xjc.plugins.i18n.BoilerplatePluginMessages.CONTENT_EQUALS_JAVADOC;
 import static de.informaticum.xjc.plugins.i18n.BoilerplatePluginMessages.CONTENT_EQUALS_RETURN;
@@ -24,6 +38,7 @@ import static de.informaticum.xjc.plugins.i18n.BoilerplatePluginMessages.CONTENT
 import static de.informaticum.xjc.plugins.i18n.BoilerplatePluginMessages.CONTENT_TOSTRING_COMMENT;
 import static de.informaticum.xjc.plugins.i18n.BoilerplatePluginMessages.CONTENT_TOSTRING_JAVADOC;
 import static de.informaticum.xjc.plugins.i18n.BoilerplatePluginMessages.CONTENT_TOSTRING_RETURN;
+import static de.informaticum.xjc.plugins.i18n.BoilerplatePluginMessages.CONTENT_UNTYPED_IMPLNOTE;
 import static de.informaticum.xjc.plugins.i18n.BoilerplatePluginMessages.CONTENT_VALUE_PARAM;
 import static de.informaticum.xjc.plugins.i18n.BoilerplatePluginMessages.EQUALS_COMMENT;
 import static de.informaticum.xjc.plugins.i18n.BoilerplatePluginMessages.EQUALS_IMPLNOTE;
@@ -43,6 +58,7 @@ import static de.informaticum.xjc.util.OutlineAnalysis.fullNameOf;
 import static de.informaticum.xjc.util.OutlineAnalysis.generatedPropertiesOf;
 import static de.informaticum.xjc.util.OutlineAnalysis.getMethod;
 import static de.informaticum.xjc.util.OutlineAnalysis.holdsBinaryItems;
+import static de.informaticum.xjc.util.OutlineAnalysis.holdsUntypedElements;
 import static de.informaticum.xjc.util.OutlineAnalysis.isReferenceProperty;
 import static java.lang.String.format;
 import static java.util.Arrays.asList;
@@ -51,12 +67,17 @@ import static org.slf4j.LoggerFactory.getLogger;
 import java.util.AbstractMap.SimpleImmutableEntry;
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.Collections;
+import java.util.HashMap;
 import java.util.Iterator;
 import java.util.List;
+import java.util.Map;
 import java.util.Map.Entry;
 import java.util.Objects;
 import java.util.OptionalInt;
 import java.util.StringJoiner;
+import javax.xml.XMLConstants;
+import javax.xml.namespace.QName;
 import com.sun.codemodel.JExpression;
 import com.sun.codemodel.JClass;
 import com.sun.codemodel.JMethod;
@@ -68,6 +89,11 @@ import de.informaticum.xjc.api.XjcOption;
 import de.informaticum.xjc.util.OutlineAnalysis;
 import javax.xml.bind.JAXBElement;
 import org.slf4j.Logger;
+import org.w3c.dom.Element;
+import org.w3c.dom.NamedNodeMap;
+import org.w3c.dom.Node;
+import org.w3c.dom.NodeList;
+import org.w3c.dom.Text;
 
 public final class BoilerplatePlugin
 extends AdoptAnnotationsPlugin {
@@ -86,6 +112,9 @@ extends AdoptAnnotationsPlugin {
     private static final String contentEquals = "contentEquals";
     private static final String contentHashCode = "contentHashCode";
     private static final String contentToString = "contentToString";
+    private static final String domEquals = "domEquals";
+    private static final String domAttributesOf = "domAttributesOf";
+    private static final String domChildrenOf = "domChildrenOf";
 
     private static final String OPTION_NAME = "informaticum-xjc-boilerplate";
     private static final CommandLineArgument GENERATE_EQUALS   = new CommandLineArgument("boilerplate-equals",   GENERATE_EQUALS_DESCRIPTION  .format(EQUALS_SIGNATURE,   "-boilerplate-hashCode"));
@@ -148,8 +177,14 @@ extends AdoptAnnotationsPlugin {
         if (hasBinaryItems(clazz)) {
             javadocSection($equals).append(CONTENT_BINARY_IMPLNOTE.format(contentEquals, ", Object"));
         }
+        if (hasUntypedElements(clazz)) {
+            javadocSection($equals).append(CONTENT_UNTYPED_IMPLNOTE.format(contentEquals, ", Object"));
+        }
         if (hasReferenceProperties(clazz)) {
             javadocSection($equals).append(CONTENT_IMPLNOTE.format(contentEquals, ", Object"));
+            if (hasReferencedDomElements(clazz)) {
+                javadocSection($equals).append(CONTENT_DOM_IMPLNOTE.text());
+            }
         }
         // 4/4: Implement
         $equals.body()._if($other.eq($null))._then()._return(lit(false));
@@ -212,8 +247,14 @@ extends AdoptAnnotationsPlugin {
         if (hasBinaryItems(clazz)) {
             javadocSection($hashCode).append(CONTENT_BINARY_IMPLNOTE.format(contentHashCode, ""));
         }
+        if (hasUntypedElements(clazz)) {
+            javadocSection($hashCode).append(CONTENT_UNTYPED_IMPLNOTE.format(contentHashCode, ""));
+        }
         if (hasReferenceProperties(clazz)) {
             javadocSection($hashCode).append(CONTENT_IMPLNOTE.format(contentHashCode, ""));
+            if (hasReferencedDomElements(clazz)) {
+                javadocSection($hashCode).append(CONTENT_DOM_IMPLNOTE.text());
+            }
         }
         // 4/4: Implement
         final var $int = this.codeModel().INT;
@@ -286,8 +327,14 @@ extends AdoptAnnotationsPlugin {
         if (hasBinaryItems(clazz)) {
             javadocSection($toString).append(CONTENT_BINARY_IMPLNOTE.format(contentToString, ""));
         }
+        if (hasUntypedElements(clazz)) {
+            javadocSection($toString).append(CONTENT_UNTYPED_IMPLNOTE.format(contentToString, ""));
+        }
         if (hasReferenceProperties(clazz)) {
             javadocSection($toString).append(CONTENT_IMPLNOTE.format(contentToString, ""));
+            if (hasReferencedDomElements(clazz)) {
+                javadocSection($toString).append(CONTENT_DOM_IMPLNOTE.text());
+            }
         }
         // 4/4: Implement
         final var $Arrays = this.reference(Arrays.class);
@@ -328,14 +375,22 @@ extends AdoptAnnotationsPlugin {
 
     /**
      * Checks whether the values of the given field do not provide a suitable {@code equals(Object)} method on their own, either directly or as items of a list: A reference
-     * property may contain {@link JAXBElement} values, and a list may contain binary data.
+     * property may contain {@link JAXBElement} values, a list may contain binary data, and an element without a type is held as DOM element.
      */
     private static final boolean isComparedByContent(final FieldOutline field) {
-        return isReferenceProperty(field) || holdsBinaryItems(field);
+        return isReferenceProperty(field) || holdsBinaryItems(field) || holdsUntypedElements(field);
     }
 
     private static final boolean hasBinaryItems(final ClassOutline clazz) {
         return generatedPropertiesOf(clazz).keySet().stream().anyMatch(f -> !isReferenceProperty(f) && holdsBinaryItems(f));
+    }
+
+    private static final boolean hasUntypedElements(final ClassOutline clazz) {
+        return generatedPropertiesOf(clazz).keySet().stream().anyMatch(f -> !isReferenceProperty(f) && holdsUntypedElements(f));
+    }
+
+    private static final boolean hasReferencedDomElements(final ClassOutline clazz) {
+        return generatedPropertiesOf(clazz).keySet().stream().anyMatch(f -> isReferenceProperty(f) && mayHoldDomElements(f));
     }
 
     private static final boolean hasReferenceProperties(final ClassOutline clazz) {
@@ -344,20 +399,34 @@ extends AdoptAnnotationsPlugin {
 
     private final JMethod contentHelperOf(final ClassOutline clazz, final String name, final Class<?> returnType, final int parameters, final String javadoc,
                                           final String returnJavadoc, final String comment) {
+        final var parameterNames = parameters == 2 ? new String[] { "one", "two" } : new String[] { "value" };
+        return this.helperOf(clazz, name, this.codeModel()._ref(returnType), javadoc, returnJavadoc, comment, this.reference(Object.class), CONTENT_VALUE_PARAM.text(),
+                             parameterNames);
+    }
+
+    private final JMethod helperOf(final ClassOutline clazz, final String name, final JType $returnType, final String javadoc, final String returnJavadoc,
+                                   final String comment, final JType $parameterType, final String parameterJavadoc, final String... parameterNames) {
         final var $ImplClass = clazz.getImplClass();
-        final var $Object = this.reference(Object.class);
-        LOG.info(GENERATE_METHOD, fullNameOf(clazz), format(parameters == 2 ? "#%s(Object, Object)" : "#%s(Object)", name));
-        final var $method = $ImplClass.method(PRIVATE | STATIC, returnType, name);
-        final var parameterNames = parameters == 2 ? List.of("one", "two") : List.of("value");
+        final var signature = format("%s(%s)", name, String.join(", ", Collections.nCopies(parameterNames.length, $parameterType.name())));
+        LOG.info(GENERATE_METHOD, fullNameOf(clazz), "#" + signature);
+        final var $method = $ImplClass.method(PRIVATE | STATIC, $returnType, name);
         for (final var parameterName : parameterNames) {
-            $method.param(FINAL, $Object, parameterName);
-            $method.javadoc().addParam(parameterName).append(CONTENT_VALUE_PARAM.text());
+            $method.param(FINAL, $parameterType, parameterName);
+            $method.javadoc().addParam(parameterName).append(parameterJavadoc);
         }
         this.hijackGeneratedAnnotation($ImplClass, $method, BoilerplatePlugin.class, comment);
         $method.javadoc().append(javadoc);
         $method.javadoc().addReturn().append(returnJavadoc);
-        javadocSection($method).append(CONTENT_GENERATED_IMPLNOTE.format(format(parameters == 2 ? "%s(Object, Object)" : "%s(Object)", name)));
+        javadocSection($method).append(CONTENT_GENERATED_IMPLNOTE.format(signature));
         return $method;
+    }
+
+    private static final boolean holdsDomElements(final ClassOutline clazz) {
+        return generatedPropertiesOf(clazz).keySet().stream().anyMatch(BoilerplatePlugin::mayHoldDomElements);
+    }
+
+    private static final boolean mayHoldDomElements(final FieldOutline field) {
+        return OutlineAnalysis.holdsDomElements(field) || holdsUntypedElements(field);
     }
 
     private final JClass anyJAXBElement() {
@@ -373,8 +442,9 @@ extends AdoptAnnotationsPlugin {
         if ($existing != null) {
             return $existing;
         }
-        final var $method = this.contentHelperOf(clazz, contentEquals, boolean.class, 2, CONTENT_EQUALS_JAVADOC.format(contentEquals), CONTENT_EQUALS_RETURN.text(),
-                                                 CONTENT_EQUALS_COMMENT.format(contentEquals));
+        final var dom = holdsDomElements(clazz);
+        final var javadoc = CONTENT_EQUALS_JAVADOC.format(contentEquals) + (dom ? " " + CONTENT_EQUALS_DOM_JAVADOC.format(domEquals) : "");
+        final var $method = this.contentHelperOf(clazz, contentEquals, boolean.class, 2, javadoc, CONTENT_EQUALS_RETURN.text(), CONTENT_EQUALS_COMMENT.format(contentEquals));
         final var $one = $method.params().get(0);
         final var $two = $method.params().get(1);
         final var $body = $method.body();
@@ -388,6 +458,10 @@ extends AdoptAnnotationsPlugin {
                              .cand($a.invoke("getDeclaredType").invoke(equals).arg($b.invoke("getDeclaredType")))
                              .cand($a.invoke("isNil").eq($b.invoke("isNil")))
                              .cand(invoke($method).arg($a.invoke("getValue")).arg($b.invoke("getValue"))));
+        if (dom) {
+            final var $Element = this.reference(Element.class);
+            $body._if($one._instanceof($Element).cand($two._instanceof($Element)))._then()._return(invoke(this.domEqualsOf(clazz)).arg(cast($Element, $one)).arg(cast($Element, $two)));
+        }
         final var $List = this.anyList();
         final var $lists = $body._if($one._instanceof(this.reference(List.class)).cand($two._instanceof(this.reference(List.class))))._then();
         final var $these = $lists.decl(FINAL, $List, "these", cast($List, $one));
@@ -410,8 +484,9 @@ extends AdoptAnnotationsPlugin {
         if ($existing != null) {
             return $existing;
         }
-        final var $method = this.contentHelperOf(clazz, contentHashCode, int.class, 1, CONTENT_HASHCODE_JAVADOC.format(contentEquals), CONTENT_HASHCODE_RETURN.text(),
-                                                 CONTENT_HASHCODE_COMMENT.format(contentHashCode));
+        final var dom = holdsDomElements(clazz);
+        final var javadoc = CONTENT_HASHCODE_JAVADOC.format(contentEquals) + (dom ? " " + CONTENT_HASHCODE_DOM_JAVADOC.text() : "");
+        final var $method = this.contentHelperOf(clazz, contentHashCode, int.class, 1, javadoc, CONTENT_HASHCODE_RETURN.text(), CONTENT_HASHCODE_COMMENT.format(contentHashCode));
         final var $value = $method.params().get(0);
         final var $body = $method.body();
         final var $int = this.codeModel().INT;
@@ -423,6 +498,14 @@ extends AdoptAnnotationsPlugin {
                                                                                                        .arg($e.invoke("getDeclaredType").invoke(hashCode))
                                                                                                        .arg(this.reference(Boolean.class).staticInvoke(hashCode).arg($e.invoke("isNil")))
                                                                                                        .arg(invoke($method).arg($e.invoke("getValue")))));
+        if (dom) {
+            final var $Element = this.reference(Element.class);
+            final var $node = $body._if($value._instanceof($Element))._then();
+            final var $n = $node.decl(FINAL, $Element, "element", cast($Element, $value));
+            $node._return(this.reference(Arrays.class).staticInvoke("hashCode").arg(_new(this.reference(Object.class).array()).arg($n.invoke("getNamespaceURI"))
+                                                                                                                        .arg($n.invoke("getLocalName"))
+                                                                                                                        .arg($n.invoke("getTextContent"))));
+        }
         final var $list = $body._if($value._instanceof(this.reference(List.class)))._then();
         final var $hash = $list.decl($int, "hash", lit(1));
         final var $loop = $list.forEach(this.reference(Object.class), "item", cast(this.anyList(), $value));
@@ -438,14 +521,21 @@ extends AdoptAnnotationsPlugin {
         if ($existing != null) {
             return $existing;
         }
-        final var $method = this.contentHelperOf(clazz, contentToString, String.class, 1, CONTENT_TOSTRING_JAVADOC.text(), CONTENT_TOSTRING_RETURN.text(),
-                                                 CONTENT_TOSTRING_COMMENT.format(contentToString));
+        final var dom = holdsDomElements(clazz);
+        final var javadoc = CONTENT_TOSTRING_JAVADOC.text() + (dom ? " " + CONTENT_TOSTRING_DOM_JAVADOC.text() : "");
+        final var $method = this.contentHelperOf(clazz, contentToString, String.class, 1, javadoc, CONTENT_TOSTRING_RETURN.text(), CONTENT_TOSTRING_COMMENT.format(contentToString));
         final var $value = $method.params().get(0);
         final var $body = $method.body();
         final var $JAXBElement = this.anyJAXBElement();
         final var $element = $body._if($value._instanceof(this.reference(JAXBElement.class)))._then();
         final var $e = $element.decl(FINAL, $JAXBElement, "element", cast($JAXBElement, $value));
         $element._return($e.invoke("getName").invoke("getLocalPart").plus(lit("=")).plus(cond($e.invoke("isNil"), lit("nil"), invoke($method).arg($e.invoke("getValue")))));
+        if (dom) {
+            final var $Element = this.reference(Element.class);
+            final var $node = $body._if($value._instanceof($Element))._then();
+            final var $n = $node.decl(FINAL, $Element, "element", cast($Element, $value));
+            $node._return($n.invoke("getLocalName").plus(lit("=")).plus($n.invoke("getTextContent")));
+        }
         final var $list = $body._if($value._instanceof(this.reference(List.class)))._then();
         final var $StringJoiner = this.reference(StringJoiner.class);
         final var $items = $list.decl(FINAL, $StringJoiner, "items", _new($StringJoiner).arg(", ").arg("[").arg("]"));
@@ -454,6 +544,85 @@ extends AdoptAnnotationsPlugin {
         $list._return($items.invoke(toString));
         $body._if($value._instanceof(this.codeModel().BYTE.array()))._then()._return(this.reference(Arrays.class).staticInvoke(toString).arg(cast(this.codeModel().BYTE.array(), $value)));
         $body._return(this.reference(Objects.class).staticInvoke(toString).arg($value));
+        return $method;
+    }
+
+    private final JMethod domEqualsOf(final ClassOutline clazz) {
+        final var $Element = this.reference(Element.class);
+        final var $existing = clazz.getImplClass().getMethod(domEquals, new JType[] { $Element, $Element });
+        if ($existing != null) {
+            return $existing;
+        }
+        final var $method = this.helperOf(clazz, domEquals, this.codeModel().BOOLEAN, DOM_EQUALS_JAVADOC.format(domAttributesOf, domChildrenOf, contentEquals),
+                                          DOM_EQUALS_RETURN.text(), DOM_EQUALS_COMMENT.format(domEquals), $Element, DOM_ELEMENT_PARAM.text(), "one", "two");
+        final var $one = $method.params().get(0);
+        final var $two = $method.params().get(1);
+        final var $Objects = this.reference(Objects.class);
+        $method.body()._return($Objects.staticInvoke(equals).arg($one.invoke("getNamespaceURI")).arg($two.invoke("getNamespaceURI"))
+                                       .cand($Objects.staticInvoke(equals).arg($one.invoke("getLocalName")).arg($two.invoke("getLocalName")))
+                                       .cand(invoke(this.domAttributesOf(clazz)).arg($one).invoke(equals).arg(invoke(this.domAttributesOf(clazz)).arg($two)))
+                                       .cand(invoke(this.contentEqualsOf(clazz)).arg(invoke(this.domChildrenOf(clazz)).arg($one)).arg(invoke(this.domChildrenOf(clazz)).arg($two))));
+        return $method;
+    }
+
+    private final JMethod domAttributesOf(final ClassOutline clazz) {
+        final var $Element = this.reference(Element.class);
+        final var $existing = clazz.getImplClass().getMethod(domAttributesOf, new JType[] { $Element });
+        if ($existing != null) {
+            return $existing;
+        }
+        final var $QName = this.reference(QName.class);
+        final var $String = this.reference(String.class);
+        final var $Map = this.reference(Map.class).narrow($QName, $String);
+        final var $method = this.helperOf(clazz, domAttributesOf, $Map, DOM_ATTRIBUTES_JAVADOC.text(), DOM_ATTRIBUTES_RETURN.text(), DOM_ATTRIBUTES_COMMENT.format(domAttributesOf),
+                                          $Element, DOM_ELEMENT_PARAM.text(), "element");
+        final var $element = $method.params().get(0);
+        final var $body = $method.body();
+        final var $attributes = $body.decl(FINAL, $Map, "attributes", _new(this.reference(HashMap.class).narrow(new JClass[0])));
+        final var $all = $body.decl(FINAL, this.reference(NamedNodeMap.class), "all", $element.invoke("getAttributes"));
+        final var $loop = $body._for();
+        final var $i = $loop.init(this.codeModel().INT, "i", lit(0));
+        $loop.test($i.lt($all.invoke("getLength")));
+        $loop.update($i.incr());
+        final var $Node = this.reference(Node.class);
+        final var $attribute = $loop.body().decl(FINAL, $Node, "attribute", $all.invoke("item").arg($i));
+        $loop.body()._if(not(this.reference(XMLConstants.class).staticRef("XMLNS_ATTRIBUTE_NS_URI").invoke(equals).arg($attribute.invoke("getNamespaceURI"))))._then()
+             .invoke($attributes, "put").arg(_new($QName).arg($attribute.invoke("getNamespaceURI")).arg($attribute.invoke("getLocalName"))).arg($attribute.invoke("getNodeValue"));
+        $body._return($attributes);
+        return $method;
+    }
+
+    private final JMethod domChildrenOf(final ClassOutline clazz) {
+        final var $Element = this.reference(Element.class);
+        final var $existing = clazz.getImplClass().getMethod(domChildrenOf, new JType[] { $Element });
+        if ($existing != null) {
+            return $existing;
+        }
+        final var $List = this.reference(List.class).narrow(Object.class);
+        final var $method = this.helperOf(clazz, domChildrenOf, $List, DOM_CHILDREN_JAVADOC.text(), DOM_CHILDREN_RETURN.text(), DOM_CHILDREN_COMMENT.format(domChildrenOf),
+                                          $Element, DOM_ELEMENT_PARAM.text(), "element");
+        final var $element = $method.params().get(0);
+        final var $body = $method.body();
+        final var $children = $body.decl(FINAL, $List, "children", _new(this.reference(ArrayList.class).narrow(new JClass[0])));
+        final var $StringBuilder = this.reference(StringBuilder.class);
+        final var $text = $body.decl(FINAL, $StringBuilder, "text", _new($StringBuilder));
+        final var $nodes = $body.decl(FINAL, this.reference(NodeList.class), "nodes", $element.invoke("getChildNodes"));
+        final var $loop = $body._for();
+        final var $i = $loop.init(this.codeModel().INT, "i", lit(0));
+        $loop.test($i.lt($nodes.invoke("getLength")));
+        $loop.update($i.incr());
+        final var $Node = this.reference(Node.class);
+        final var $Text = this.reference(Text.class);
+        final var $node = $loop.body().decl(FINAL, $Node, "node", $nodes.invoke("item").arg($i));
+        final var $isText = $loop.body()._if($node._instanceof($Text));
+        $isText._then().invoke($text, "append").arg(cast($Text, $node).invoke("getData"));
+        final var $other = $isText._else();
+        final var $flush = $other._if($text.invoke("length").gt(lit(0)))._then();
+        $flush.invoke($children, "add").arg($text.invoke(toString));
+        $flush.invoke($text, "setLength").arg(lit(0));
+        $other.invoke($children, "add").arg($node);
+        $body._if($text.invoke("length").gt(lit(0)))._then().invoke($children, "add").arg($text.invoke(toString));
+        $body._return($children);
         return $method;
     }
 

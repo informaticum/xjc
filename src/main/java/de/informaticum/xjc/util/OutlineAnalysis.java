@@ -34,16 +34,21 @@ import com.sun.tools.xjc.generator.bean.field.IsSetField;
 import com.sun.tools.xjc.generator.bean.field.IsSetFieldRenderer;
 import com.sun.tools.xjc.generator.bean.field.UntypedListFieldRenderer;
 import com.sun.tools.xjc.model.CAttributePropertyInfo;
+import com.sun.tools.xjc.model.CBuiltinLeafInfo;
+import com.sun.tools.xjc.model.CElementInfo;
 import com.sun.tools.xjc.model.CElementPropertyInfo;
 import com.sun.tools.xjc.model.CReferencePropertyInfo;
 import com.sun.tools.xjc.model.CValuePropertyInfo;
+import com.sun.tools.xjc.model.nav.NClass;
 import com.sun.tools.xjc.outline.Aspect;
 import com.sun.tools.xjc.outline.ClassOutline;
 import com.sun.tools.xjc.outline.CustomizableOutline;
 import com.sun.tools.xjc.outline.FieldOutline;
 import com.sun.tools.xjc.outline.Outline;
 import com.sun.tools.xjc.outline.PackageOutline;
+import javax.xml.bind.annotation.W3CDomHandler;
 import org.slf4j.Logger;
+import com.sun.xml.bind.v2.model.core.ID;
 
 /**
  * Util class (technically a non-instantiable enum container) to provide some helper functions according to {@code com.sun.tools.xjc.outline.*} types.
@@ -54,6 +59,7 @@ public enum OutlineAnalysis {
     private static final Logger LOG = getLogger(OutlineAnalysis.class);
     private static final String MISSING_JAVA_DEFAULT_VALUE = "Lexical Java representation of the existing XSD default value for [{}#{}] is [{}]!";
     private static final String UNKNOWN_PROPERTY_KIND = "Unexpectedly, the property [{}#{}] is of unknown kind [{}]!";
+    private static final String UNEXPECTED_DOM_HANDLER = "Unexpectedly, the wildcard property [{}] is processed by DOM handler [{}] instead of [{}]!";
 
     /**
      * Returns the fully-qualified name of the given {@linkplain PackageOutline package}.
@@ -399,6 +405,58 @@ public enum OutlineAnalysis {
         final var $bytes = outlineOf(field).getCodeModel().BYTE.array();
         return field.getRawType().boxify().getTypeParameters().stream().anyMatch($bytes::equals)
             || property.ref().stream().anyMatch(type -> $bytes.equals(type.toType(outlineOf(field), Aspect.EXPOSED)));
+    }
+
+    /**
+     * Returns {@code true} iff this field is a wildcard property ({@code xs:any}) whose DOM content consists of {@link org.w3c.dom.Element}s. XJC types the DOM content of each
+     * wildcard as {@link org.w3c.dom.Element} ({@link com.sun.tools.xjc.model.CWildcardTypeInfo}), and JAXB creates it by the property's DOM handler, which XJC always sets to
+     * {@link W3CDomHandler}. Since this is the only case occurring in practice, it is assumed and secured: Any other DOM handler is unexpected (a lenient breakpoint); in lenient
+     * mode, such a field is not considered to hold DOM elements.
+     *
+     * @param field
+     *            the field to analyse
+     * @return {@code true} if this field is a wildcard property holding DOM elements; {@code false} otherwise
+     */
+    public static final boolean holdsDomElements(final FieldOutline field) {
+        if (!(field.getPropertyInfo() instanceof CReferencePropertyInfo)) {
+            return false;
+        }
+        final var property = (CReferencePropertyInfo) field.getPropertyInfo();
+        return property.getWildcard() != null && isW3CDomHandler(fullNameOf(field.parent()) + "#" + property.getName(false), property.getDOMHandler());
+    }
+
+    /**
+     * Returns {@code true} iff this field may hold the content of an element without a type (i.e., {@code xs:anyType}, or {@code xs:anySimpleType}), either as a single value, as
+     * value of a {@link javax.xml.bind.JAXBElement}, or as items of a list. XJC maps such an element onto {@link Object}, and JAXB unmarshals its content as
+     * {@link org.w3c.dom.Element} (unless the document names another type by {@code xsi:type}). A reference ({@code xs:IDREF}) is mapped onto {@link Object}, too, but it holds the
+     * referenced instance; an adapter ({@code javaType}) replaces the DOM element by an instance of its own type. Thus, neither of them is considered here.
+     *
+     * @param field
+     *            the field to analyse
+     * @return {@code true} if this field may hold the content of an element without a type; {@code false} otherwise
+     */
+    public static final boolean holdsUntypedElements(final FieldOutline field) {
+        final var property = field.getPropertyInfo();
+        if (property instanceof CReferencePropertyInfo) {
+            return property.ref().stream().filter(CElementInfo.class::isInstance).map(e -> ((CElementInfo) e).getProperty()).anyMatch(OutlineAnalysis::isUntyped);
+        }
+        return property instanceof CElementPropertyInfo && isUntyped((CElementPropertyInfo) property);
+    }
+
+    private static final boolean isUntyped(final CElementPropertyInfo property) {
+        return property.id() != ID.IDREF && property.getAdapter() == null && property.ref().contains(CBuiltinLeafInfo.ANYTYPE);
+    }
+
+    static final boolean isW3CDomHandler(final String propertyName, final NClass handler) {
+        final var expected = W3CDomHandler.class.getName();
+        if (handler != null && expected.equals(handler.fullName())) {
+            return true;
+        }
+        LOG.error(UNEXPECTED_DOM_HANDLER, propertyName, handler == null ? null : handler.fullName(), expected);
+        if (!LENIENT) {
+            assertThat(handler == null ? null : handler.fullName()).withFailMessage(LENIENT_BREAKPOINT_MESSAGE).isEqualTo(expected);
+        }
+        return false;
     }
 
     /**
