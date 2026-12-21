@@ -1,6 +1,7 @@
 package de.informaticum.xjc.plugins;
 
 import static com.sun.codemodel.JExpr._new;
+import static com.sun.codemodel.JExpr.cast;
 import static com.sun.codemodel.JExpr.lit;
 import static com.sun.codemodel.JOp.cond;
 import static de.informaticum.xjc.plugins.i18n.AssignmentPluginMessages.DEFAULTED_FIELD;
@@ -39,6 +40,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Map.Entry;
 import java.util.Optional;
+import com.sun.codemodel.JClass;
 import com.sun.codemodel.JExpression;
 import com.sun.codemodel.JFieldVar;
 import com.sun.codemodel.JMethod;
@@ -152,6 +154,52 @@ extends AdoptAnnotationsPlugin {
     }
 
     /**
+     * Returns the type of a parameter for the given field: the {@linkplain #parameterTypeOf(JType) parameter type} of the field's exposed type if it is an interface that
+     * differs from the field's type, i.e., with the global binding customisation {@code generateValueClass="false"} (e.g., {@code Customer} for the field
+     * {@code CustomerImpl customer}, as XJC's own setter does, see the design decision D-55); the parameter type of the field's type otherwise (e.g., the user-specified
+     * implementation class of a JAXB class customisation {@code implClass}, which keeps the signature type-safe).
+     *
+     * @param field
+     *            the field outline
+     * @param $field
+     *            the according declared Java field
+     * @return the type of a parameter for the given field
+     * @see #storedExpressionOf(FieldOutline, JFieldVar, JExpression)
+     */
+    public static final JType parameterTypeOf(final FieldOutline field, final JFieldVar $field) {
+        final var $exposed = field.getRawType();
+        final var exposedInterface = !$exposed.equals($field.type()) && $exposed instanceof JClass && ((JClass) $exposed).isInterface();
+        return parameterTypeOf(exposedInterface ? $exposed : $field.type());
+    }
+
+    /**
+     * Returns the types of the parameters for the given fields.
+     *
+     * @param properties
+     *            the fields and the according declared Java fields
+     * @return the {@linkplain #parameterTypeOf(FieldOutline, JFieldVar) parameter types} of the given fields
+     */
+    public static final JType[] parameterTypesOf(final Map<? extends FieldOutline, ? extends JFieldVar> properties) {
+        return properties.entrySet().stream().map(p -> parameterTypeOf(p.getKey(), p.getValue())).toArray(JType[]::new);
+    }
+
+    /**
+     * Returns the expression to store the given expression (of the {@linkplain #parameterTypeOf(FieldOutline, JFieldVar) parameter type}) within the given field, i.e., a cast
+     * onto the field's type if the parameter type differs (e.g., {@code (CustomerImpl) customer}, as XJC's own setter does); the given expression otherwise.
+     *
+     * @param field
+     *            the field outline
+     * @param $field
+     *            the according declared Java field
+     * @param $expression
+     *            the expression of the parameter type
+     * @return the expression to store within the given field
+     */
+    public static final JExpression storedExpressionOf(final FieldOutline field, final JFieldVar $field, final JExpression $expression) {
+        return parameterTypeOf(field, $field).equals(parameterTypeOf($field.type())) ? $expression : cast($field.type(), $expression);
+    }
+
+    /**
      * Returns {@linkplain de.informaticum.xjc.util.OutlineAnalysis#defaultExpressionFor(FieldOutline, boolean, boolean) the default value for the given field if such a value
      * exists}. The collection initialisation behaviour therefore is controlled by {@link #NOTNULL_COLLECTIONS}, except for a collection field that XJC instantiates eagerly
      * (see {@link de.informaticum.xjc.util.OutlineAnalysis#eagerCollectionClassOf(FieldOutline)}): Such field always is initialised like XJC does, i.e., by an empty instance of
@@ -258,7 +306,8 @@ extends AdoptAnnotationsPlugin {
     protected static final void accordingAssignmentAndJavadoc(final Entry<? extends FieldOutline, ? extends JFieldVar> property, final JMethod $setter,
                                                               final JExpression $expression) {
         final var $default = defaultExpressionFor(property.getKey());
-        final var $nonNull = effectiveExpressionForNonNull(property.getKey(), property.getValue().type(), $expression);
+        final var $stored = storedExpressionOf(property.getKey(), property.getValue(), $expression);
+        final var $nonNull = effectiveExpressionForNonNull(property.getKey(), property.getValue().type(), $stored);
         accordingAssignmentAndJavadoc(property, $setter, $expression, $default, $nonNull);
     }
 

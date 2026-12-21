@@ -300,7 +300,7 @@ extends AssignmentPlugin {
 
     private final JMethod generateConstructor(final ClassOutline clazz, final String label, final Predicate<? super FieldOutline> passedAsParameter) {
         // 0/4: Skip as necessary
-        final var $lookup = getConstructor(clazz, parameterTypesOf(filter(superAndGeneratedPropertiesOf(clazz), passedAsParameter).values()));
+        final var $lookup = getConstructor(clazz, parameterTypesOf(filter(superAndGeneratedPropertiesOf(clazz), passedAsParameter)));
         if ($lookup.isPresent()) {
             LOG.info(SKIP_CONSTRUCTOR, label, fullNameOf(clazz), BECAUSE_CONSTRUCTOR_ALREADY_EXISTS);
             return $lookup.get();
@@ -323,11 +323,12 @@ extends AssignmentPlugin {
             final var fieldsViaSuperConstructor = filter(superAndGeneratedPropertiesOf(sc), passedAsParameter);
             if (!fieldsViaSuperConstructor.isEmpty()) {
                 $constructor.body().directStatement("// below fields are assigned via super constructor");
-                final var $superConstructor = getConstructor(sc.getImplClass(), parameterTypesOf(fieldsViaSuperConstructor.values())).get();
+                final var $superConstructor = getConstructor(sc.getImplClass(), parameterTypesOf(fieldsViaSuperConstructor)).get();
                 final var $superInvocation = $constructor.body().invoke("super");
                 relayThrows($superConstructor, $constructor, COPY_JAVADOC); // @throws is not inherited for constructor Javadoc, so it must be relayed
-                for (final var $field : fieldsViaSuperConstructor.values()) {
-                    final var $parameter = $constructor.param(FINAL, parameterTypeOf($field), $field.name());
+                for (final var property : fieldsViaSuperConstructor.entrySet()) {
+                    final var $field = property.getValue();
+                    final var $parameter = $constructor.param(FINAL, parameterTypeOf(property.getKey(), $field), $field.name());
                     $superInvocation.arg($parameter);
                     relayParamDoc($superConstructor, $constructor, $parameter); // @param is not inherited for constructor Javadoc, so it must be relayed
                 }
@@ -339,7 +340,7 @@ extends AssignmentPlugin {
             $constructor.body().directStatement("// below fields are assigned with their according parameter");
             for (final var property : fieldsWithParameter) {
                 final var $field = property.getValue();
-                final var $parameter = $constructor.param(FINAL, parameterTypeOf($field), $field.name());
+                final var $parameter = $constructor.param(FINAL, parameterTypeOf(property.getKey(), $field), $field.name());
                 accordingAssignmentAndJavadoc(property, $constructor, $parameter);
             }
         }
@@ -598,9 +599,10 @@ extends AssignmentPlugin {
             this.hijackGeneratedAnnotation($ImplClass, $wither, ConstructionPlugin.class, BUILDER_WITHER_COMMENT.text());
             javadocSection($wither).append(BUILDER_WITHER_JAVADOC.format(javadocNameOf(field.parent().getImplClass()), javadocNameOf($field)));
             javadocSection($wither.javadoc().addReturn()).append(BUILDER_WITHER_RETURN.text());
-            final var $witherParam = $wither.param(FINAL, parameterTypeOf($field), $field.name());
+            final var $witherParam = $wither.param(FINAL, parameterTypeOf(field, $field), $field.name());
             // assignment without defaults, collections must be modifiable
-            accordingAssignmentAndJavadoc(property, $wither, $witherParam, WITHOUT_DEFAULT_VALUE, cloneExpressionFor(property.getValue().type(), $witherParam, eagerCollectionClassOf(field)).orElse($witherParam));
+            final var $storedWitherParam = storedExpressionOf(field, $field, $witherParam);
+            accordingAssignmentAndJavadoc(property, $wither, $witherParam, WITHOUT_DEFAULT_VALUE, cloneExpressionFor(property.getValue().type(), $storedWitherParam, eagerCollectionClassOf(field)).orElse($storedWitherParam));
             $wither.body()._return($this);
 }
             if (GENERATE_ADDITIONAL_WITHER.isActivated() && field.getPropertyInfo().isCollection() && !isIndexed(field)) {
@@ -641,10 +643,10 @@ extends AssignmentPlugin {
             final var $wither = $Builder.method(modifiers & ~ABSTRACT, $Builder, guessWitherName(field));
             $wither.annotate(Override.class);
             this.hijackGeneratedAnnotation($ImplClass, $wither, ConstructionPlugin.class, BUILDER_WITHER_COMMENT.text());
-            final var $witherParam = $wither.param(FINAL, parameterTypeOf($field), $field.name());
+            final var $witherParam = $wither.param(FINAL, parameterTypeOf(field, $field), $field.name());
             $wither.body().invoke($super, $wither).arg($witherParam);
             $wither.body()._return($this);
-            relayThrows(getMethod($SuperBuilder, guessWitherName(field), parameterTypeOf($field)).get(), $wither);
+            relayThrows(getMethod($SuperBuilder, guessWitherName(field), parameterTypeOf(field, $field)).get(), $wither);
 }
             if (GENERATE_ADDITIONAL_WITHER.isActivated() && field.getPropertyInfo().isCollection() && !isIndexed(field)) {
 {
@@ -683,7 +685,7 @@ extends AssignmentPlugin {
             final var $builderBuild = getMethod($Builder, build).get();
 {
             // A.0/2: Preliminary
-            final var $builderWither = getMethod($Builder, guessWitherName(field), parameterTypeOf($field)).get();
+            final var $builderWither = getMethod($Builder, guessWitherName(field), parameterTypeOf(field, $field)).get();
             final var $builderWitherParam = $builderWither.params().get(0);
             // A.1/2: Create "wither" factory method
             final var $wither = $ImplClass.method(modifiers, $ImplClass, guessWitherName(field));
