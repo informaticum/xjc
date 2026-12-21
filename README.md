@@ -1449,6 +1449,7 @@ public class Person {
 
 The fields become `final` (and `-properties-adopt-getters` is activated). Note, final fields must be assigned exactly once by each constructor; thus, the generated code compiles only if the setters are removed (`-properties-remove-setters`) and if the fields are assigned by constructors (e.g., of the construction plugin).
 If XJC instantiates a collection field at its declaration (global binding customisation `collectionType` other than `java.util.ArrayList`, e.g., `protected List<String> values = new Vector<String>();`), this instantiation is removed as soon as the class has constructors, which then initialise the field (e.g., `this.values = new Vector<>();`).
+Note, JAXB assigns the final fields by reflection when unmarshalling. Newer JDKs restrict this step by step (JEP 500, "Prepare to Make Final Mean Final"). If this becomes a problem, omit this option: with `-properties-private-fields` and `-properties-remove-setters`, the instances remain unmodifiable from outside, only the compiler no longer enforces it within the class.
 
 Without this parameter (`-informaticum-xjc-properties`):
 

@@ -1449,6 +1449,7 @@ public class Person {
 
 Die Felder werden `final` (und `-properties-adopt-getters` wird aktiviert). Hinweis: Finale Felder müssen in jedem Konstruktor genau einmal zugewiesen werden; der generierte Code kompiliert daher nur, wenn die Setter entfernt werden (`-properties-remove-setters`) und Konstruktoren die Felder zuweisen (z. B. die des Construction-Plugins).
 Legt XJC ein Collection-Feld schon bei der Deklaration an (globale Binding-Anpassung `collectionType` mit einer anderen Klasse als `java.util.ArrayList`, z. B. `protected List<String> values = new Vector<String>();`), entfällt diese Initialisierung, sobald die Klasse Konstruktoren hat; diese initialisieren das Feld dann (z. B. `this.values = new Vector<>();`).
+Hinweis: JAXB belegt die finalen Felder beim Unmarshallen per Reflection. Neuere JDKs schränken das schrittweise ein (JEP 500, „Prepare to Make Final Mean Final“). Wird das zum Problem, verzichte auf diese Option: Mit `-properties-private-fields` und `-properties-remove-setters` bleiben die Instanzen von außen unveränderlich, nur erzwingt der Compiler das innerhalb der Klasse nicht mehr.
 
 Ohne diesen Parameter (`-informaticum-xjc-properties`):
 
