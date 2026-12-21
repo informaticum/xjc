@@ -1,7 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!--
- ! Catalogue schema: binary data as the value of a field (byte[]), as an item of a list (a list of byte[], and a repeated choice of binary data and numbers, i.e., a list of both),
- ! and as the value of an element (JAXBElement<byte[]> for an optional nillable element) (see BinaryItemsComparedByContentTest).
+ ! Catalogue schema: binary data, i.e., fields of type byte[] (xs:base64Binary and xs:hexBinary) that are required, optional, or defaulted (attribute defaults, for which
+ ! XJC creates a new array each time), next to binary data of another field type (a list of byte[], and JAXBElement<byte[]> for an optional nillable element), and a derived
+ ! type that inherits the binary fields, and a repeated choice of binary data and numbers, i.e., a list of both (see BinaryViewsTest, BinaryAssignmentsTest, BinaryWithersTest, and
+ ! BinaryItemsComparedByContentTest).
  !-->
 <xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
            xmlns:jaxb="http://java.sun.com/xml/ns/jaxb" jaxb:version="2.1"
@@ -20,9 +22,22 @@
   <xs:complexType name="Binaries">
     <xs:sequence>
       <xs:element name="document" type="xs:base64Binary"/>
+      <xs:element name="optionalDocument" type="xs:base64Binary" minOccurs="0"/>
       <xs:element name="nillableDocument" type="xs:base64Binary" minOccurs="0" nillable="true"/>
       <xs:element name="attachment" type="xs:base64Binary" minOccurs="0" maxOccurs="unbounded"/>
     </xs:sequence>
+    <xs:attribute name="signature" type="xs:base64Binary" default="AQID"/>
+    <xs:attribute name="checksum" type="xs:hexBinary" default="CAFE"/>
+  </xs:complexType>
+
+  <xs:complexType name="ArchivedBinaries">
+    <xs:complexContent>
+      <xs:extension base="Binaries">
+        <xs:sequence>
+          <xs:element name="label" type="xs:string"/>
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
   </xs:complexType>
 
   <xs:complexType name="BinaryChoice">

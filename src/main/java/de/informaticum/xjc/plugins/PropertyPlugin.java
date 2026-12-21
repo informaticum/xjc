@@ -1,10 +1,17 @@
 package de.informaticum.xjc.plugins;
 
+import static com.sun.codemodel.JExpr._new;
 import static com.sun.codemodel.JExpr.cast;
+import static com.sun.codemodel.JExpr.invoke;
 import static com.sun.codemodel.JMod.FINAL;
 import static com.sun.codemodel.JMod.PUBLIC;
 import static com.sun.codemodel.JOp.cond;
 import static de.informaticum.xjc.plugins.BoilerplatePlugin.BECAUSE_METHOD_ALREADY_EXISTS;
+import static de.informaticum.xjc.plugins.i18n.PropertyPluginMessages.BINARY_VIEWS_DESCRIPTION;
+import static de.informaticum.xjc.plugins.i18n.PropertyPluginMessages.BINARY_VIEW_COMMENT;
+import static de.informaticum.xjc.plugins.i18n.PropertyPluginMessages.BINARY_VIEW_IMPLNOTE;
+import static de.informaticum.xjc.plugins.i18n.PropertyPluginMessages.BYTEBUFFER_VIEW_JAVADOC;
+import static de.informaticum.xjc.plugins.i18n.PropertyPluginMessages.BYTEBUFFER_VIEW_RETURN;
 import static de.informaticum.xjc.plugins.i18n.PropertyPluginMessages.COLLECTION_SETTERS_DESCRIPTION;
 import static de.informaticum.xjc.plugins.i18n.PropertyPluginMessages.COLLECTION_SETTER_COMMENT;
 import static de.informaticum.xjc.plugins.i18n.PropertyPluginMessages.COLLECTION_SETTER_IMPLNOTE;
@@ -19,6 +26,8 @@ import static de.informaticum.xjc.plugins.i18n.PropertyPluginMessages.FINAL_SETT
 import static de.informaticum.xjc.plugins.i18n.PropertyPluginMessages.FINAL_SETTER_COMMENT;
 import static de.informaticum.xjc.plugins.i18n.PropertyPluginMessages.FINAL_SETTER_IMPLNOTE;
 import static de.informaticum.xjc.plugins.i18n.PropertyPluginMessages.GETTER_COMMENT;
+import static de.informaticum.xjc.plugins.i18n.PropertyPluginMessages.INPUTSTREAM_VIEW_JAVADOC;
+import static de.informaticum.xjc.plugins.i18n.PropertyPluginMessages.INPUTSTREAM_VIEW_RETURN;
 import static de.informaticum.xjc.plugins.i18n.PropertyPluginMessages.KEPT_GETTERS_ADOPTED;
 import static de.informaticum.xjc.plugins.i18n.PropertyPluginMessages.KEPT_SETTERS_AS_GENERATED;
 import static de.informaticum.xjc.plugins.i18n.PropertyPluginMessages.OPTIONAL_GETTERS_DESCRIPTION;
@@ -37,11 +46,17 @@ import static de.informaticum.xjc.plugins.i18n.PropertyPluginMessages.ORDEFAULT_
 import static de.informaticum.xjc.plugins.i18n.PropertyPluginMessages.PRIVATE_FIELDS_DESCRIPTION;
 import static de.informaticum.xjc.plugins.i18n.PropertyPluginMessages.PRIVATE_FIELD_COMMENT;
 import static de.informaticum.xjc.plugins.i18n.PropertyPluginMessages.PRIVATE_FIELD_IMPLNOTE;
+import static de.informaticum.xjc.plugins.i18n.PropertyPluginMessages.READONLY_BINARY_VIEW_IMPLNOTE;
+import static de.informaticum.xjc.plugins.i18n.PropertyPluginMessages.READONLY_BYTEBUFFER_VIEW_JAVADOC;
+import static de.informaticum.xjc.plugins.i18n.PropertyPluginMessages.READONLY_BYTEBUFFER_VIEW_RETURN;
 import static de.informaticum.xjc.plugins.i18n.PropertyPluginMessages.REFACTORED_GETTER_IMPLNOTE_INTRO;
 import static de.informaticum.xjc.plugins.i18n.PropertyPluginMessages.REFACTORED_GETTER_IMPLNOTE_OUTRO;
 import static de.informaticum.xjc.plugins.i18n.PropertyPluginMessages.REMOVED_SETTERS_COMMENT;
 import static de.informaticum.xjc.plugins.i18n.PropertyPluginMessages.REMOVED_SETTERS_IMPLNOTE;
 import static de.informaticum.xjc.plugins.i18n.PropertyPluginMessages.REMOVE_SETTERS_DESCRIPTION;
+import static de.informaticum.xjc.plugins.i18n.PropertyPluginMessages.VIEW_OF_DEFAULT;
+import static de.informaticum.xjc.plugins.i18n.PropertyPluginMessages.VIEW_OF_NULL;
+import static de.informaticum.xjc.plugins.i18n.PropertyPluginMessages.VIEW_OF_OPTIONAL;
 import static de.informaticum.xjc.plugins.i18n.PropertyPluginMessages.ADOPT_GETTERS_DESCRIPTION;
 import static de.informaticum.xjc.plugins.i18n.PropertyPluginMessages.ADOPT_SETTERS_DESCRIPTION;
 import static de.informaticum.xjc.plugins.i18n.PropertyPluginMessages.ADOPTED_SETTER_COMMENT;
@@ -53,6 +68,7 @@ import static de.informaticum.xjc.util.CodeModelAnalysis.isCollectionMethod;
 import static de.informaticum.xjc.util.CodeModelAnalysis.isCollectionType;
 import static de.informaticum.xjc.util.CodeModelAnalysis.isOptionalMethod;
 import static de.informaticum.xjc.util.CodeModelAnalysis.javadocNameOf;
+import static de.informaticum.xjc.util.CodeModelAnalysis.optionalTypeFor;
 import static de.informaticum.xjc.util.CodeModelAnalysis.render;
 import static de.informaticum.xjc.util.CodeModelAnalysis.sameRendering;
 import static de.informaticum.xjc.util.CodeModelAnalysis.unmodifiableViewFactoryFor;
@@ -80,14 +96,19 @@ import static java.util.stream.Collectors.toList;
 import static java.util.stream.Stream.concat;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.slf4j.LoggerFactory.getLogger;
+import java.io.ByteArrayInputStream;
+import java.io.InputStream;
+import java.nio.ByteBuffer;
 import java.util.AbstractMap.SimpleImmutableEntry;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map.Entry;
 import java.util.Optional;
 import java.util.OptionalInt;
+import java.util.function.Function;
 import java.util.stream.Stream;
 import com.sun.codemodel.JClass;
+import com.sun.codemodel.JExpression;
 import com.sun.codemodel.JMethod;
 import com.sun.tools.xjc.AbortException;
 import com.sun.tools.xjc.BadCommandLineException;
@@ -116,6 +137,9 @@ extends AssignmentPlugin {
     private static final String GENERATE_ORDEFAULT = "Generate getter method [{}#{}({})] for property [{}].";
     private static final String SKIP_ORDEFAULT = "Skip creation of getter method [{}#{}({})] for property [{}] because {}.";
     private static final String BECAUSE_NO_DEFAULT_EXISTS = "there is no according default value";
+    private static final String GENERATE_VIEW = "Generate view method [{}#{}()] for property [{}].";
+    private static final String SKIP_VIEW = "Skip creation of view method [{}#{}()] for property [{}] because {}.";
+
     private static final String GENERATE_SETTER = "Generate setter method [{}#{}({})] for property [{}].";
     private static final String SKIP_SETTER = "Skip creation of setter method [{}#{}({})] for property [{}] because {}.";
     private static final String REMOVE_EAGER_INSTANTIATION = "Remove the eager instantiation of final field [{}#{}], because the constructors assign it.";
@@ -127,6 +151,7 @@ extends AssignmentPlugin {
 
     private static final String OPTION_NAME = "informaticum-xjc-properties";
     private static final CommandLineArgument FINAL_GETTERS      = new CommandLineArgument("properties-final-getters",      FINAL_GETTERS_DESCRIPTION.text());
+    private static final CommandLineArgument BINARY_VIEWS       = new CommandLineArgument("properties-binary-views",       BINARY_VIEWS_DESCRIPTION.format(DEFENSIVE_COPIES));
     private static final CommandLineArgument FINAL_SETTERS      = new CommandLineArgument("properties-final-setters",      FINAL_SETTERS_DESCRIPTION.text());
     private static final CommandLineArgument ADOPT_GETTERS   = new CommandLineArgument("properties-adopt-getters",   ADOPT_GETTERS_DESCRIPTION.text());
     private static final CommandLineArgument OPTIONAL_GETTERS   = new CommandLineArgument("properties-optional-getters",   OPTIONAL_GETTERS_DESCRIPTION.format(ADOPT_GETTERS));
@@ -156,6 +181,7 @@ extends AssignmentPlugin {
     public final List<XjcOption> getPluginArguments() {
         final var args = asList(PRIVATE_FIELDS, FINAL_FIELDS,                                          // field options
                                 ADOPT_GETTERS, OPTIONAL_GETTERS, OPTIONAL_ORDEFAULT, FINAL_GETTERS, // getter options
+                                BINARY_VIEWS,                                                       // view options
                                 COLLECTION_SETTERS, ADOPT_SETTERS, FINAL_SETTERS, REMOVE_SETTERS);  // setter options
         return concat(super.getPluginArguments().stream(), args.stream()).collect(toList());
     }
@@ -200,6 +226,7 @@ extends AssignmentPlugin {
             FINAL_GETTERS.doOnActivation(this::setGettersFinal, clazz); // finalise after refactoring (or Javadoc gets messed up), but before optional getters (modifiers will be copied)
         }
         OPTIONAL_ORDEFAULT.doOnActivation(this::generateOrDefaultGetters, clazz);
+        BINARY_VIEWS.doOnActivation(this::generateBinaryViews, clazz); // after the getters are refactored and finalised (modifiers will be copied)
         if (!extensible) {
             REMOVE_SETTERS.doOnActivation(this::removeSetter, clazz);
         }
@@ -498,6 +525,76 @@ extends AssignmentPlugin {
         // a separate interface (generateValueClass="false") declares the new method, too
         declareAtInterface(accessor.clazz, $getOrBuiltin, $getOrBuiltin.type());
         return Optional.of($getOrBuiltin);
+    }
+
+    /**
+     * Generates the view methods for each {@code byte[]} property. They never copy the value. As the general options decide <em>how</em> a value is handed out, the views follow
+     * the semantics of the getters: Without {@link #DEFENSIVE_COPIES}, they hand out the live value (the {@link ByteBuffer} allows to modify it, as the array returned by the
+     * getter does). With {@link #DEFENSIVE_COPIES}, nobody outside the instance can modify the value: The {@link ByteBuffer} is read-only, and the {@link InputStream} never
+     * hands out the array (see {@link #copyFreeInputStreamOf(ClassOutline)}).
+     */
+    private final void generateBinaryViews(final ClassOutline clazz) {
+        final var readonly = DEFENSIVE_COPIES.isActivated();
+        for (final var getter : generatedGettersOf(clazz).entrySet()) {
+            final var accessor = new PropertyAccessor(getter);
+            if (this.isBinaryType(accessor.$field.type())) {
+                final var bufferJavadoc = readonly ? READONLY_BYTEBUFFER_VIEW_JAVADOC : BYTEBUFFER_VIEW_JAVADOC;
+                final var bufferReturn = readonly ? READONLY_BYTEBUFFER_VIEW_RETURN : BYTEBUFFER_VIEW_RETURN;
+                this.generateBinaryView(accessor, ByteBuffer.class, bufferJavadoc.format(javadocNameOf(accessor.clazz), accessor.$field.name()),
+                                        bufferReturn.format(javadocNameOf(accessor.clazz), accessor.$field.name()), $bytes -> {
+                                            final var $buffer = this.reference(ByteBuffer.class).staticInvoke("wrap").arg($bytes);
+                                            return readonly ? $buffer.invoke("asReadOnlyBuffer") : $buffer;
+                                        });
+                this.generateBinaryView(accessor, InputStream.class, INPUTSTREAM_VIEW_JAVADOC.format(javadocNameOf(accessor.clazz), accessor.$field.name()),
+                                        INPUTSTREAM_VIEW_RETURN.format(javadocNameOf(accessor.clazz), accessor.$field.name()),
+                                        $bytes -> readonly ? invoke(this.copyFreeInputStreamOf(accessor.clazz)).arg($bytes)
+                                                           : _new(this.reference(ByteArrayInputStream.class)).arg($bytes));
+            }
+        }
+    }
+
+    /**
+     * Generates a view method for the given {@code byte[]} property, which hands out the value of the field without copying it. The return type follows the getter: an
+     * {@link Optional} of the view type if the getter returns an {@link Optional}, the view type itself otherwise. If the field is {@code null}, the method views the default
+     * value (if any; XJC creates a new array for each default value, e.g., {@code DatatypeConverter.parseBase64Binary("...")}), or returns the empty {@link Optional} resp.
+     * {@code null}.
+     */
+    private final void generateBinaryView(final PropertyAccessor accessor, final Class<?> viewType, final String javadoc, final String returnJavadoc,
+                                          final Function<JExpression, JExpression> view) {
+        final var methodName = "view" + accessor.field.getPropertyInfo().getName(true) + "As" + viewType.getSimpleName();
+        // 0/4: Skip as necessary
+        final var $lookup = getMethod(accessor.clazz, methodName);
+        if ($lookup.isPresent()) {
+            LOG.warn(SKIP_VIEW, fullNameOf(accessor.clazz), methodName, accessor.$field.name(), BECAUSE_METHOD_ALREADY_EXISTS);
+            return;
+        }
+        // 1/4: Declare
+        LOG.info(GENERATE_VIEW, fullNameOf(accessor.clazz), methodName, accessor.$field.name());
+        final var optional = isOptionalMethod(accessor.$method);
+        final var $default = OutlineAnalysis.defaultExpressionFor(accessor.field, false, false);
+        assertThat(optional && $default.isPresent()).withFailMessage("An optional getter is generated for fields without default value only.").isFalse();
+        final var $ViewType = this.reference(viewType);
+        final var $type = optional ? optionalTypeFor($ViewType) : $ViewType;
+        final var $view = accessor.$ImplClass.method(accessor.$method.mods().getValue(), $type, methodName);
+        // 2/4: Annotate
+        this.hijackGeneratedAnnotation(accessor.$ImplClass, $view, PropertyPlugin.class, BINARY_VIEW_COMMENT.text());
+        // 3/4: Document
+        final var nullCase = optional ? VIEW_OF_OPTIONAL.text() : $default.isPresent() ? VIEW_OF_DEFAULT.text() : VIEW_OF_NULL.text();
+        javadocSection($view).append(javadoc);
+        javadocSection($view).append(DEFENSIVE_COPIES.isActivated() ? READONLY_BINARY_VIEW_IMPLNOTE.text() : BINARY_VIEW_IMPLNOTE.text());
+        javadocSection($view.javadoc().addReturn()).append(returnJavadoc + nullCase);
+        // 4/4: Implement
+        final var $value = $this.ref(accessor.$field);
+        if (optional) {
+            final var $Optional = this.reference(Optional.class);
+            $view.body()._return(cond($value.eq($null), $Optional.staticInvoke("empty"), $Optional.staticInvoke("of").arg(view.apply($value))));
+        } else if ($default.isPresent()) {
+            $view.body()._return(view.apply(cond($value.eq($null), $default.get(), $value)));
+        } else {
+            $view.body()._return(cond($value.eq($null), $null, view.apply($value)));
+        }
+        // a separate interface (generateValueClass="false") declares the new method, too
+        declareAtInterface(accessor.clazz, $view, $view.type());
     }
 
     private final void generateCollectionSetters(final ClassOutline clazz) {

@@ -76,7 +76,7 @@ public final class SnapshotCase {
 
     private static final List<String> PROPERTIES_OPTIONS = List.of("-properties-private-fields", "-properties-final-fields", "-properties-adopt-getters",
                                                                    "-properties-optional-getters", "-properties-optional-ordefault", "-properties-final-getters",
-                                                                   "-properties-collection-setters", "-properties-adopt-setters", "-properties-final-setters",
+                                                                   "-properties-binary-views", "-properties-collection-setters", "-properties-adopt-setters", "-properties-final-setters",
                                                                    "-properties-remove-setters");
 
     private static final List<String> CONSTRUCTION_OPTIONS = List.of("-construction-default-constructor", "-construction-hide-default-constructor",

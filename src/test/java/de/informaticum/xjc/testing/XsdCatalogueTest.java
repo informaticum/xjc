@@ -51,6 +51,24 @@ public class XsdCatalogueTest {
     }
 
     @Test
+    public void testBinaries() {
+        final var result = plainXjc("binaries.xsd");
+        assertThat(result.source("catalogue/binaries/Binaries.java")).contains("protected byte[] document;", "protected byte[] optionalDocument;")
+                                                                      .contains("protected JAXBElement<byte[]> nillableDocument;", "protected List<byte[]> attachment;")
+                                                                      .contains("protected byte[] signature;", "protected byte[] checksum;")
+                                                                      // XJC creates a new array for each default value
+                                                                      .contains("DatatypeConverter.parseBase64Binary(\"AQID\")", "new HexBinaryAdapter().unmarshal(\"CAFE\")");
+        assertThat(result.source("catalogue/binaries/ArchivedBinaries.java")).contains("extends Binaries").contains("protected String label;");
+    }
+
+    @Test
+    public void testValueClassBinaries() {
+        final var result = plainXjc("valueclass-binaries.xsd");
+        assertThat(result.source("catalogue/valueclassbinaries/Payload.java")).contains("public interface Payload").contains("byte[] getContent();");
+        assertThat(result.source("catalogue/valueclassbinaries/impl/PayloadImpl.java")).contains("implements Payload").contains("protected byte[] content;");
+    }
+
+    @Test
     public void testInheritance() {
         final var result = plainXjc("inheritance.xsd");
         assertThat(result.source("catalogue/inheritance/AbstractBase.java")).contains("public abstract class AbstractBase");

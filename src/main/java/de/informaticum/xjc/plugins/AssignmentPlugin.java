@@ -1,9 +1,20 @@
 package de.informaticum.xjc.plugins;
 
 import static com.sun.codemodel.JExpr._new;
+import static com.sun.codemodel.JExpr.newArray;
 import static com.sun.codemodel.JExpr.cast;
 import static com.sun.codemodel.JExpr.lit;
+import static com.sun.codemodel.JMod.FINAL;
+import static com.sun.codemodel.JMod.PRIVATE;
+import static com.sun.codemodel.JMod.PUBLIC;
+import static com.sun.codemodel.JMod.STATIC;
+import static com.sun.codemodel.JMod.SYNCHRONIZED;
 import static com.sun.codemodel.JOp.cond;
+import static de.informaticum.xjc.plugins.i18n.AssignmentPluginMessages.COPY_FREE_STREAM_COMMENT;
+import static de.informaticum.xjc.plugins.i18n.AssignmentPluginMessages.COPY_FREE_STREAM_IMPLNOTE;
+import static de.informaticum.xjc.plugins.i18n.AssignmentPluginMessages.COPY_FREE_STREAM_JAVADOC;
+import static de.informaticum.xjc.plugins.i18n.AssignmentPluginMessages.COPY_FREE_STREAM_PARAM;
+import static de.informaticum.xjc.plugins.i18n.AssignmentPluginMessages.COPY_FREE_STREAM_RETURN;
 import static de.informaticum.xjc.plugins.i18n.AssignmentPluginMessages.DEFAULTED_FIELD;
 import static de.informaticum.xjc.plugins.i18n.AssignmentPluginMessages.DEFENSIVE_COPIES_DESCRIPTION;
 import static de.informaticum.xjc.plugins.i18n.AssignmentPluginMessages.FIELD_INITIALISATION;
@@ -27,6 +38,7 @@ import static de.informaticum.xjc.util.CodeModelAnalysis.sameRendering;
 import static de.informaticum.xjc.util.CodeRetrofit.javadocBreak;
 import static de.informaticum.xjc.util.CodeRetrofit.javadocSection;
 import static de.informaticum.xjc.util.OutlineAnalysis.eagerCollectionClassOf;
+import static de.informaticum.xjc.util.OutlineAnalysis.fullNameOf;
 import static de.informaticum.xjc.util.OutlineAnalysis.isOptional;
 import static de.informaticum.xjc.util.OutlineAnalysis.isRequired;
 import static de.informaticum.xjc.util.OutlineAnalysis.javadocNameOf;
@@ -34,6 +46,11 @@ import static de.informaticum.xjc.util.OutlineAnalysis.outlineOf;
 import static java.util.function.Predicate.not;
 import static java.util.stream.Collectors.toList;
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.slf4j.LoggerFactory.getLogger;
+import java.io.ByteArrayInputStream;
+import java.io.IOException;
+import java.io.InputStream;
+import java.io.OutputStream;
 import java.util.Collection;
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -47,10 +64,12 @@ import com.sun.codemodel.JMethod;
 import com.sun.codemodel.JType;
 import com.sun.codemodel.JVar;
 import com.sun.tools.xjc.Plugin;
+import com.sun.tools.xjc.outline.ClassOutline;
 import com.sun.tools.xjc.outline.FieldOutline;
 import de.informaticum.xjc.api.CommandLineArgument;
 import de.informaticum.xjc.api.XjcOption;
 import de.informaticum.xjc.util.OutlineAnalysis;
+import org.slf4j.Logger;
 
 /**
  * Base class for custom {@linkplain Plugin XJC plug-ins} for the purpose of generating (field) assignments. It supports three XJC options, namely {@link #NOTNULL_COLLECTIONS},
@@ -58,6 +77,20 @@ import de.informaticum.xjc.util.OutlineAnalysis;
  */
 public abstract class AssignmentPlugin
 extends AdoptAnnotationsPlugin {
+
+    private static final Logger LOG = getLogger(AssignmentPlugin.class);
+
+    private static final String GENERATE_HELPER = "Generate helper method [{}#{}].";
+
+    /**
+     * The name of the private static helper method that returns a stream over a {@code byte[]} without copying it (see {@link #copyFreeInputStreamOf(ClassOutline)}).
+     */
+    protected static final String COPY_FREE_INPUT_STREAM_OF = "copyFreeInputStreamOf";
+
+    /**
+     * The size of the chunks the stream of {@link #copyFreeInputStreamOf(ClassOutline)} transfers to another stream.
+     */
+    private static final int TRANSFER_CHUNK_SIZE = 8192;
 
     /**
      * The intention of this XJC option is:
@@ -139,6 +172,64 @@ extends AdoptAnnotationsPlugin {
         // modify the state of the instance. Instead, the stored collections must be owned by the instance alone. Thus, {@link #DEFENSIVE_COPIES} must be activated.
         UNMODIFIABLE_COLLECTIONS.activates(DEFENSIVE_COPIES);
         return true;
+    }
+
+    /**
+     * Checks whether the given type is the type of binary data.
+     *
+     * @param $type
+     *            the type to check
+     * @return {@code true} if the given type is {@code byte[]} (i.e., the type of binary data, e.g., of {@code xs:base64Binary} and {@code xs:hexBinary}); {@code false}
+     *         otherwise
+     */
+    protected final boolean isBinaryType(final JType $type) {
+        return this.codeModel().BYTE.array().equals($type);
+    }
+
+    /**
+     * Returns the private static helper method of the given class that returns a new stream over a given {@code byte[]} without copying it, and generates that method if it
+     * does not exist yet. The stream is a {@link ByteArrayInputStream} whose {@link ByteArrayInputStream#transferTo(OutputStream) transferTo(OutputStream)} transfers the bytes
+     * in chunks of a temporary buffer, so that neither the stream nor any other stream it transfers to can modify the given array.
+     *
+     * @param clazz
+     *            the class to hold the helper method
+     * @return the helper method
+     */
+    protected final JMethod copyFreeInputStreamOf(final ClassOutline clazz) {
+        final var $ImplClass = clazz.getImplClass();
+        final var $bytes = this.codeModel().BYTE.array();
+        final var $existing = $ImplClass.getMethod(COPY_FREE_INPUT_STREAM_OF, new JType[] { $bytes });
+        if ($existing != null) {
+            return $existing;
+        }
+        LOG.info(GENERATE_HELPER, fullNameOf(clazz), COPY_FREE_INPUT_STREAM_OF + "(byte[])");
+        final var $method = $ImplClass.method(PRIVATE | STATIC, InputStream.class, COPY_FREE_INPUT_STREAM_OF);
+        final var $param = $method.param(FINAL, $bytes, "bytes");
+        this.hijackGeneratedAnnotation($ImplClass, $method, this.getClass(), COPY_FREE_STREAM_COMMENT.format(COPY_FREE_INPUT_STREAM_OF));
+        $method.javadoc().append(COPY_FREE_STREAM_JAVADOC.text());
+        $method.javadoc().addParam($param).append(COPY_FREE_STREAM_PARAM.text());
+        $method.javadoc().addReturn().append(COPY_FREE_STREAM_RETURN.text());
+        javadocSection($method).append(COPY_FREE_STREAM_IMPLNOTE.format(COPY_FREE_INPUT_STREAM_OF));
+        // Keep this sealed stream until the baseline is Java 25: Before Java 25, ByteArrayInputStream#transferTo(OutputStream) hands its internal array (i.e., the given bytes)
+        // to the given stream, which then could modify the bytes. (Since Java 25, it copies the bytes into a temporary buffer unless the given stream is trusted.)
+        final var $Stream = this.codeModel().anonymousClass(ByteArrayInputStream.class);
+        final var $transferTo = $Stream.method(PUBLIC | SYNCHRONIZED, this.codeModel().LONG, "transferTo");
+        $transferTo.annotate(Override.class);
+        $transferTo._throws(IOException.class);
+        final var $out = $transferTo.param(FINAL, OutputStream.class, "out");
+        final var $body = $transferTo.body();
+        $body.directStatement("// keep until the baseline is Java 25: ByteArrayInputStream#transferTo of earlier JDKs hands its internal array to the given stream");
+        final var $chunk = $body.decl(FINAL, $bytes, "chunk", newArray(this.codeModel().BYTE, TRANSFER_CHUNK_SIZE));
+        final var $total = $body.decl(this.codeModel().LONG, "total", lit(0L));
+        final var $read = $this.invoke("read").arg($chunk).arg(lit(0)).arg($chunk.ref("length"));
+        final var $n = $body.decl(this.codeModel().INT, "n", $read);
+        final var $loop = $body._while($n.gte(lit(0))).body();
+        $loop.invoke($out, "write").arg($chunk).arg(lit(0)).arg($n);
+        $loop.assignPlus($total, $n);
+        $loop.assign($n, $read);
+        $body._return($total);
+        $method.body()._return(_new($Stream).arg($param));
+        return $method;
     }
 
     public static final JType parameterTypeOf(final JType $type) {

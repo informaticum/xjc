@@ -39,6 +39,11 @@ implements ResourceBundleEntry {
     OPTIONAL_GETTERS_DESCRIPTION,
     OPTIONAL_ORDEFAULT_DESCRIPTION,
     FINAL_GETTERS_DESCRIPTION,
+
+    /**
+     * The description of the XJC option {@code -properties-binary-views}.
+     */
+    BINARY_VIEWS_DESCRIPTION,
     COLLECTION_SETTERS_DESCRIPTION,
 
     /**
@@ -99,6 +104,58 @@ implements ResourceBundleEntry {
     ORBUILTIN_JAVADOC,
     ORBUILTIN_IMPLNOTE,
     ORBUILTIN_COMMENT,
+
+    /**
+     * The Javadoc of a binary view method that returns a {@link java.nio.ByteBuffer}.
+     */
+    BYTEBUFFER_VIEW_JAVADOC,
+
+    /**
+     * The {@code @return} text of a binary view method that returns a {@link java.nio.ByteBuffer}.
+     */
+    BYTEBUFFER_VIEW_RETURN,
+
+    /**
+     * The Javadoc of a binary view method that returns a read-only {@link java.nio.ByteBuffer}.
+     */
+    READONLY_BYTEBUFFER_VIEW_JAVADOC,
+
+    /**
+     * The {@code @return} text of a binary view method that returns a read-only {@link java.nio.ByteBuffer}.
+     */
+    READONLY_BYTEBUFFER_VIEW_RETURN,
+
+    /**
+     * The Javadoc of a binary view method that returns an {@link java.io.InputStream}.
+     */
+    INPUTSTREAM_VIEW_JAVADOC,
+
+    /**
+     * The {@code @return} text of a binary view method that returns an {@link java.io.InputStream}.
+     */
+    INPUTSTREAM_VIEW_RETURN,
+
+    /**
+     * The addition to the {@code @return} text of a binary view method that returns {@code null} for a {@code null} value.
+     */
+    VIEW_OF_NULL,
+
+    /**
+     * The addition to the {@code @return} text of a binary view method that returns an empty {@link java.util.Optional} for a {@code null} value.
+     */
+    VIEW_OF_OPTIONAL,
+
+    /**
+     * The addition to the {@code @return} text of a binary view method that returns a view of the default value for a {@code null} value.
+     */
+    VIEW_OF_DEFAULT,
+    BINARY_VIEW_IMPLNOTE,
+    READONLY_BINARY_VIEW_IMPLNOTE,
+
+    /**
+     * The comment within the {@code @Generated} annotation of a binary view method.
+     */
+    BINARY_VIEW_COMMENT,
     COLLECTION_SETTER_JAVADOC,
     COLLECTION_SETTER_IMPLNOTE,
     COLLECTION_SETTER_COMMENT,

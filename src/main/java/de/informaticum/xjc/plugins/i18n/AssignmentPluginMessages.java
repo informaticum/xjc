@@ -32,6 +32,27 @@ implements ResourceBundleEntry {
     REQUIRED_FIELD,
     ILLEGAL_ARGUMENT,
 
+    /**
+     * The Javadoc of the helper method that returns a copy-free stream.
+     */
+    COPY_FREE_STREAM_JAVADOC,
+
+    /**
+     * The {@code @param} text of the bytes to read.
+     */
+    COPY_FREE_STREAM_PARAM,
+
+    /**
+     * The {@code @return} text of the helper method that returns a copy-free stream.
+     */
+    COPY_FREE_STREAM_RETURN,
+    COPY_FREE_STREAM_IMPLNOTE,
+
+    /**
+     * The comment within the {@code @Generated} annotation of the helper method that returns a copy-free stream.
+     */
+    COPY_FREE_STREAM_COMMENT,
+
     ;
 
     private static final ResourceBundle RB = defaultLocalisedBundleFor(AssignmentPluginMessages.class);

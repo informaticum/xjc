@@ -135,4 +135,30 @@ public final class PreparationPlugins {
 
     }
 
+    /**
+     * Adds the method {@code viewDocumentAsByteBuffer()} to {@code catalogue.binaries.Binaries}, i.e., a method {@code -properties-binary-views} intends to generate.
+     */
+    public static final class BinaryMethods
+    extends Plugin {
+
+        @Override
+        public String getOptionName() {
+            return "test-prepare-binary-methods";
+        }
+
+        @Override
+        public String getUsage() {
+            return "  -test-prepare-binary-methods : (test only)";
+        }
+
+        @Override
+        public boolean run(final Outline outline, final Options options, final ErrorHandler errorHandler) {
+            final var $Binaries = definedClass(outline, "catalogue.binaries.Binaries");
+            final var $view = $Binaries.method(PUBLIC, java.nio.ByteBuffer.class, "viewDocumentAsByteBuffer");
+            $view.body()._return(com.sun.codemodel.JExpr._null());
+            return true;
+        }
+
+    }
+
 }

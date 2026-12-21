@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+ ! Catalogue schema: binary data (a field of type byte[]) within a class that implements its own interface (global binding customisation generateValueClass="false"),
+ ! so that the methods generated for binary data must be declared at the interface, too (see BinaryViewsTest, BinaryAssignmentsTest, and
+ ! BinaryWithersTest).
+ !-->
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+           xmlns:jaxb="http://java.sun.com/xml/ns/jaxb" jaxb:version="2.1"
+           targetNamespace="urn:informaticum:xjc:test:valueclassbinaries"
+           xmlns="urn:informaticum:xjc:test:valueclassbinaries"
+           elementFormDefault="qualified">
+
+  <xs:annotation>
+    <xs:appinfo>
+      <jaxb:globalBindings generateValueClass="false"/>
+      <jaxb:schemaBindings>
+        <jaxb:package name="catalogue.valueclassbinaries"/>
+      </jaxb:schemaBindings>
+    </xs:appinfo>
+  </xs:annotation>
+
+  <xs:complexType name="Payload">
+    <xs:sequence>
+      <xs:element name="content" type="xs:base64Binary"/>
+    </xs:sequence>
+  </xs:complexType>
+
+</xs:schema>
