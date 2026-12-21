@@ -57,7 +57,7 @@ public enum OutlineAnalysis {
     ;
 
     private static final Logger LOG = getLogger(OutlineAnalysis.class);
-    private static final String MISSING_JAVA_DEFAULT_VALUE = "Lexical Java representation of the existing XSD default value for [{}#{}] is [{}]!";
+    private static final String OMITTED_DEFAULT_VALUE = "The XSD default value of [{}#{}] has no Java representation (type [{}]); as XJC does, it is omitted.";
     private static final String UNKNOWN_PROPERTY_KIND = "Unexpectedly, the property [{}#{}] is of unknown kind [{}]!";
     private static final String UNEXPECTED_DOM_HANDLER = "Unexpectedly, the wildcard property [{}] is processed by DOM handler [{}] instead of [{}]!";
 
@@ -488,7 +488,8 @@ public enum OutlineAnalysis {
      * Returns the default value for the given field if such a value exists. In detail, this means (in order):
      * <dl>
      * <dt>for any field with a given lexical value</dt>
-     * <dd>{@linkplain com.sun.tools.xjc.model.CDefaultValue#compute(com.sun.tools.xjc.outline.Outline) the according Java expression} is chosen if it can be computed,</dd>
+     * <dd>{@linkplain com.sun.tools.xjc.model.CDefaultValue#compute(com.sun.tools.xjc.outline.Outline) the according Java expression} is chosen if it can be computed (otherwise,
+     * as XJC does, the XSD default value is omitted with a warning, and the following cases apply),</dd>
      * <dt>for any primitive type</dt>
      * <dd><a href="https://docs.oracle.com/javase/tutorial/java/nutsandbolts/datatypes.html">the according Java default value</a> is chosen,</dd>
      * <dt>for any collection type (but not for {@linkplain #isIndexed(FieldOutline) indexed properties})</dt>
@@ -519,22 +520,10 @@ public enum OutlineAnalysis {
             if ($default != null) {
                 return Optional.of($default);
             } else {
-                /*
-                 * CPropertyInfo#defaultValue vom Typ CDefaultValue werden in CDefaultValue#create(TypeUse,XmlString)
-                 * mit einem TypeUse erstellt. Und diese (für diverse Standard-XSD-Typen in CBuiltinLeafInfo erstellten)
-                 * werden am Ende von SimpleTypeBuilder in einer Map, konkret SimpleTypeBuilder#builtinConversions,
-                 * vorgehalten. Und etliche dieser CBuiltinLeafInfo davon sind konkret ein NoConstantBuiltin. Und leider
-                 * kann das (wie der Name sagt) für eine XSD-Konstante keinen passenden Java-Code erstellen, vgl.
-                 * NoConstantBuiltin#createConstant(Outline, XmlString).
-                 * 
-                 * Für alle Varianten, wo dieses NoConstantBuiltin zum Einsatz kommt, kann es passieren, dass es zwar
-                 * einen deklarierten Default-Value gibt -- aber gleichzeitig keine Java-Repräsentation von diesem
-                 * Default-Value. 
-                 */
-                LOG.error(MISSING_JAVA_DEFAULT_VALUE, fullNameOf(field.parent()), property.getName(false), $default);
-                if (!LENIENT) {
-                    assertThat($default).withFailMessage(LENIENT_BREAKPOINT_MESSAGE).isNotNull();
-                }
+                // XJC cannot represent some XSD default values in Java: CDefaultValue#compute(Outline) yields null for the types without constants (NoConstantBuiltin
+                // within CBuiltinLeafInfo, e.g., XMLGregorianCalendar for xs:dateTime and Duration for xs:duration). XJC itself omits such a default (see SingleField),
+                // so the plug-ins do the same: The field is treated as a field without XSD default value.
+                LOG.warn(OMITTED_DEFAULT_VALUE, fullNameOf(field.parent()), property.getName(false), field.getRawType().fullName());
             }
         }
         final var $raw = field.getRawType();
