@@ -26,6 +26,13 @@ implements ResourceBundleEntry {
 
     /* C. Main Javadoc Contents and Javadoc Supply (@param, @throws, etc.) */
 
+    /* D. Warnings */
+
+    /**
+     * The warning that an interface candidate is unknown and, thus, not added to any class.
+     */
+    UNKNOWN_CANDIDATE,
+
     ;
 
     private static final ResourceBundle RB = defaultLocalisedBundleFor(AutoInterfacesPluginMessages.class);

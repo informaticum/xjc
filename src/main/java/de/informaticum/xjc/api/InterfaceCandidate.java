@@ -52,6 +52,20 @@ public abstract interface InterfaceCandidate {
     public abstract void addInterfaceInto(final JDefinedClass $Target);
 
     /**
+     * Checks whether {@linkplain #name() the referred interface} is known within the scope of the given code model, i.e., whether this interface candidate has any knowledge
+     * about the interface API. An unknown interface candidate is never {@linkplain #isCompliedBy(JDefinedClass) complied} with, so it is never
+     * {@linkplain #addInterfaceInto(JDefinedClass) added} to any class.
+     *
+     * @param $model
+     *            the code model to use for lookup
+     * @return {@code true} iff the referred interface is known within the scope of the given code model
+     * @implSpec This default implementation returns {@code true}.
+     */
+    public default boolean isKnownIn(final JCodeModel $model) {
+        return true;
+    }
+
+    /**
      * Creates an instance of {@link InterfaceCandidate} based on the given generated class. (Note, that class must represent an interface!)
      *
      * @param $Candidate
@@ -123,6 +137,10 @@ public abstract interface InterfaceCandidate {
                 @Override
                 public final boolean isCompliedBy(final JDefinedClass $Class) {
                     return this.resolve($Class.owner()).isCompliedBy($Class);
+                }
+                @Override
+                public final boolean isKnownIn(final JCodeModel $model) {
+                    return this.resolve($model).isKnownIn($model);
                 }
                 @Override
                 public final void addInterfaceInto(final JDefinedClass $Target) {

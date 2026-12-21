@@ -101,12 +101,24 @@ public class AutoInterfacesPluginTest {
         assertCompiles(result);
     }
 
+    /**
+     * Proof of the fix of a known flaw: An unknown interface candidate (e.g., a misspelt name) was skipped silently.
+     */
     @Test
-    public void skipsUnknownCandidate() {
+    public void warnsAboutUnknownCandidate() {
         final var result = runSmoke("no.such.Interface");
         assertThat(result.isSuccessful()).isTrue();
         assertThat(result.errors()).isEmpty();
+        assertThat(result.warnings()).extracting(Throwable::getMessage)
+                                     .containsExactly("The interface candidate 'no.such.Interface' is neither a loadable class nor a class of the code model; "
+                                                      + "it is not added to any class (check its name and whether it is on the classpath of XJC).");
         assertThat(interfacesOf(result, PERSON)).isEmpty();
+    }
+
+    @Test
+    public void doesNotWarnAboutKnownCandidates() {
+        final var result = runSmoke(HasName.class.getName() + "," + HasNameAndAge.class.getName());
+        assertThat(result.warnings()).isEmpty();
     }
 
     @Test

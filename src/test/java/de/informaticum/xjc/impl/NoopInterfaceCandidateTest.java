@@ -21,6 +21,7 @@ public class NoopInterfaceCandidateTest {
         final var $Person = new JCodeModel()._class("test.Person");
         final var candidate = new NoopInterfaceCandidate("no.such.Interface");
         assertThat(candidate.name()).isEqualTo("no.such.Interface");
+        assertThat(candidate.isKnownIn($Person.owner())).isFalse();
         assertThat(candidate.isCompliedBy($Person)).isFalse();
         candidate.addInterfaceInto($Person);
         assertThat($Person._implements()).isExhausted();

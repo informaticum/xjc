@@ -2,6 +2,7 @@ package de.informaticum.xjc.plugins;
 
 import static de.informaticum.xjc.plugins.i18n.AutoInterfacesPluginMessages.NAMED_CANDIDATES_DESCRIPTION;
 import static de.informaticum.xjc.plugins.i18n.AutoInterfacesPluginMessages.OPTION_DESCRIPTION;
+import static de.informaticum.xjc.plugins.i18n.AutoInterfacesPluginMessages.UNKNOWN_CANDIDATE;
 import static java.util.Arrays.asList;
 import static org.slf4j.LoggerFactory.getLogger;
 import java.util.AbstractMap.SimpleImmutableEntry;
@@ -16,6 +17,7 @@ import de.informaticum.xjc.api.InterfaceCandidate;
 import de.informaticum.xjc.api.XjcOption;
 import org.slf4j.Logger;
 import org.xml.sax.SAXException;
+import org.xml.sax.SAXParseException;
 
 /**
  * Specific {@linkplain com.sun.tools.xjc.Plugin XJC plug-in} to add the given interfaces to those generated classes that comply with them.
@@ -50,7 +52,8 @@ extends BasePlugin {
 
     /**
      * Reads the interface candidates once per run. If there is none, the plug-in does nothing (this case is reported by the general warning on a plug-in activated
-     * without any of its own options).
+     * without any of its own options). Each interface candidate that is {@linkplain InterfaceCandidate#isKnownIn(com.sun.codemodel.JCodeModel) unknown} (e.g., a misspelt
+     * name) is reported as a warning, since it is never added to any class.
      *
      * @implNote The former draft also considered interface candidates provided as Java services (see {@link java.util.ServiceLoader}). That approach has been removed,
      *           because it was never finished, and the option {@code -autointerfaces-candidates} covers the need.
@@ -62,6 +65,12 @@ extends BasePlugin {
         if (this.optionNamedCandidates.isActivated()) {
             for (final var fqcn : this.optionNamedCandidates.getParameterValues().get(0).split(",")) {
                 this.candidates.add(InterfaceCandidate.of(fqcn.strip()));
+            }
+        }
+        final var $model = this.outline().getCodeModel();
+        for (final var candidate : this.candidates) {
+            if (!candidate.isKnownIn($model)) {
+                this.errorHandler().warning(new SAXParseException(UNKNOWN_CANDIDATE.format(candidate.name()), null));
             }
         }
         return true;

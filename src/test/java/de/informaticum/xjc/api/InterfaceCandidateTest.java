@@ -34,6 +34,12 @@ public class InterfaceCandidateTest {
     }
 
     @Test
+    public void isKnownIn() {
+        assertThat(InterfaceCandidate.of(HasName.class.getName()).isKnownIn(new JCodeModel())).isTrue();
+        assertThat(InterfaceCandidate.of("no.such.Interface").isKnownIn(new JCodeModel())).isFalse();
+    }
+
+    @Test
     public void ofNameOfRuntimeClass() {
         assertThat(InterfaceCandidate.of(HasName.class.getName())).isInstanceOf(ClassBasedInterfaceCandidate.class);
         assertThatIllegalArgumentException().isThrownBy(() -> InterfaceCandidate.of("java.lang.String"))
@@ -51,6 +57,8 @@ public class InterfaceCandidateTest {
         $Person.method(PUBLIC, String.class, "getName");
         final var candidate = InterfaceCandidate.of("test.HasName");
         assertThat(candidate.name()).isEqualTo("test.HasName");
+        assertThat(candidate.isKnownIn(model)).isTrue();
+        assertThat(candidate.isKnownIn(new JCodeModel())).isFalse();
         assertThat(candidate.isCompliedBy($Person)).isTrue();
         assertThat(candidate.isCompliedBy($Anonymous)).isFalse();
         candidate.addInterfaceInto($Person);

@@ -3,6 +3,7 @@ package de.informaticum.xjc.impl;
 import static java.lang.String.format;
 import static org.slf4j.LoggerFactory.getLogger;
 import javax.lang.model.SourceVersion;
+import com.sun.codemodel.JCodeModel;
 import com.sun.codemodel.JDefinedClass;
 import de.informaticum.xjc.api.InterfaceCandidate;
 import org.slf4j.Logger;
@@ -59,6 +60,15 @@ implements InterfaceCandidate {
     @Override
     public final boolean isCompliedBy(final JDefinedClass $Class) {
         LOG.debug(SKIP_CHECK_COMPLIANCE_OF_WITH, $Class.fullName(), this.name());
+        return false;
+    }
+
+    /**
+     * @implNote Since there is no knowledge about {@code this} interface candidate it is unknown within the scope of any code model.
+     * @return {@code false} always
+     */
+    @Override
+    public final boolean isKnownIn(final JCodeModel $model) {
         return false;
     }
 
