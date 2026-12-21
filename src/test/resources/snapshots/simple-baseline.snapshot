@@ -1,0 +1,546 @@
+# Snapshot of case: simple-baseline
+# Schemas: /xsd/simple.xsd
+# XJC arguments: -extension
+# Successful: true
+=== FILE catalogue/simple/AddressType.java ===
+
+package catalogue.simple;
+
+import javax.xml.bind.annotation.XmlAccessType;
+import javax.xml.bind.annotation.XmlAccessorType;
+import javax.xml.bind.annotation.XmlElement;
+import javax.xml.bind.annotation.XmlType;
+
+
+/**
+ * <p>Java-Klasse für AddressType complex type.
+ * 
+ * <p>Das folgende Schemafragment gibt den erwarteten Content an, der in dieser Klasse enthalten ist.
+ * 
+ * <pre>
+ * &lt;complexType name="AddressType"&gt;
+ *   &lt;complexContent&gt;
+ *     &lt;restriction base="{http://www.w3.org/2001/XMLSchema}anyType"&gt;
+ *       &lt;sequence&gt;
+ *         &lt;element name="city" type="{http://www.w3.org/2001/XMLSchema}string"/&gt;
+ *       &lt;/sequence&gt;
+ *     &lt;/restriction&gt;
+ *   &lt;/complexContent&gt;
+ * &lt;/complexType&gt;
+ * </pre>
+ * 
+ * 
+ */
+@XmlAccessorType(XmlAccessType.FIELD)
+@XmlType(name = "AddressType", propOrder = {
+    "city"
+})
+public class AddressType {
+
+    @XmlElement(required = true)
+    protected String city;
+
+    /**
+     * Ruft den Wert der city-Eigenschaft ab.
+     * 
+     * @return
+     *     possible object is
+     *     {@link String }
+     *     
+     */
+    public String getCity() {
+        return city;
+    }
+
+    /**
+     * Legt den Wert der city-Eigenschaft fest.
+     * 
+     * @param value
+     *     allowed object is
+     *     {@link String }
+     *     
+     */
+    public void setCity(String value) {
+        this.city = value;
+    }
+
+}
+=== FILE catalogue/simple/ArchiveType.java ===
+
+package catalogue.simple;
+
+import java.util.ArrayList;
+import java.util.List;
+import javax.xml.bind.annotation.XmlAccessType;
+import javax.xml.bind.annotation.XmlAccessorType;
+import javax.xml.bind.annotation.XmlElement;
+import javax.xml.bind.annotation.XmlType;
+
+
+/**
+ * <p>Java-Klasse für ArchiveType complex type.
+ * 
+ * <p>Das folgende Schemafragment gibt den erwarteten Content an, der in dieser Klasse enthalten ist.
+ * 
+ * <pre>
+ * &lt;complexType name="ArchiveType"&gt;
+ *   &lt;complexContent&gt;
+ *     &lt;restriction base="{http://www.w3.org/2001/XMLSchema}anyType"&gt;
+ *       &lt;sequence&gt;
+ *         &lt;element name="order" type="{urn:informaticum:xjc:test:simple}OrderType" maxOccurs="unbounded"/&gt;
+ *       &lt;/sequence&gt;
+ *     &lt;/restriction&gt;
+ *   &lt;/complexContent&gt;
+ * &lt;/complexType&gt;
+ * </pre>
+ * 
+ * 
+ */
+@XmlAccessorType(XmlAccessType.FIELD)
+@XmlType(name = "ArchiveType", propOrder = {
+    "orders"
+})
+public class ArchiveType {
+
+    @XmlElement(name = "order", required = true)
+    protected List<Order> orders;
+
+    /**
+     * Gets the value of the orders property.
+     * 
+     * <p>
+     * This accessor method returns a reference to the live list,
+     * not a snapshot. Therefore any modification you make to the
+     * returned list will be present inside the JAXB object.
+     * This is why there is not a <CODE>set</CODE> method for the orders property.
+     * 
+     * <p>
+     * For example, to add a new item, do as follows:
+     * <pre>
+     *    getOrders().add(newItem);
+     * </pre>
+     * 
+     * 
+     * <p>
+     * Objects of the following type(s) are allowed in the list
+     * {@link Order }
+     * 
+     * 
+     */
+    public List<Order> getOrders() {
+        if (orders == null) {
+            orders = new ArrayList<Order>();
+        }
+        return this.orders;
+    }
+
+}
+=== FILE catalogue/simple/Basket.java ===
+
+package catalogue.simple;
+
+import java.util.ArrayList;
+import java.util.List;
+import javax.xml.bind.annotation.XmlAccessType;
+import javax.xml.bind.annotation.XmlAccessorType;
+import javax.xml.bind.annotation.XmlElement;
+import javax.xml.bind.annotation.XmlType;
+
+
+/**
+ * <p>Java-Klasse für Basket complex type.
+ * 
+ * <p>Das folgende Schemafragment gibt den erwarteten Content an, der in dieser Klasse enthalten ist.
+ * 
+ * <pre>
+ * &lt;complexType name="Basket"&gt;
+ *   &lt;complexContent&gt;
+ *     &lt;restriction base="{http://www.w3.org/2001/XMLSchema}anyType"&gt;
+ *       &lt;sequence&gt;
+ *         &lt;element name="item" type="{urn:informaticum:xjc:test:simple}Item" maxOccurs="unbounded"/&gt;
+ *       &lt;/sequence&gt;
+ *     &lt;/restriction&gt;
+ *   &lt;/complexContent&gt;
+ * &lt;/complexType&gt;
+ * </pre>
+ * 
+ * 
+ */
+@XmlAccessorType(XmlAccessType.FIELD)
+@XmlType(name = "Basket", propOrder = {
+    "items"
+})
+public class Basket {
+
+    @XmlElement(name = "item", required = true)
+    protected List<Item> items;
+
+    /**
+     * Gets the value of the items property.
+     * 
+     * <p>
+     * This accessor method returns a reference to the live list,
+     * not a snapshot. Therefore any modification you make to the
+     * returned list will be present inside the JAXB object.
+     * This is why there is not a <CODE>set</CODE> method for the items property.
+     * 
+     * <p>
+     * For example, to add a new item, do as follows:
+     * <pre>
+     *    getItems().add(newItem);
+     * </pre>
+     * 
+     * 
+     * <p>
+     * Objects of the following type(s) are allowed in the list
+     * {@link Item }
+     * 
+     * 
+     */
+    public List<Item> getItems() {
+        if (items == null) {
+            items = new ArrayList<Item>();
+        }
+        return this.items;
+    }
+
+}
+=== FILE catalogue/simple/Item.java ===
+
+package catalogue.simple;
+
+import javax.xml.bind.annotation.XmlAccessType;
+import javax.xml.bind.annotation.XmlAccessorType;
+import javax.xml.bind.annotation.XmlElement;
+import javax.xml.bind.annotation.XmlType;
+
+
+/**
+ * <p>Java-Klasse für Item complex type.
+ * 
+ * <p>Das folgende Schemafragment gibt den erwarteten Content an, der in dieser Klasse enthalten ist.
+ * 
+ * <pre>
+ * &lt;complexType name="Item"&gt;
+ *   &lt;complexContent&gt;
+ *     &lt;restriction base="{http://www.w3.org/2001/XMLSchema}anyType"&gt;
+ *       &lt;sequence&gt;
+ *         &lt;element name="sku" type="{http://www.w3.org/2001/XMLSchema}string"/&gt;
+ *       &lt;/sequence&gt;
+ *     &lt;/restriction&gt;
+ *   &lt;/complexContent&gt;
+ * &lt;/complexType&gt;
+ * </pre>
+ * 
+ * 
+ */
+@XmlAccessorType(XmlAccessType.FIELD)
+@XmlType(name = "Item", propOrder = {
+    "sku"
+})
+public class Item {
+
+    @XmlElement(required = true)
+    protected String sku;
+
+    /**
+     * Ruft den Wert der sku-Eigenschaft ab.
+     * 
+     * @return
+     *     possible object is
+     *     {@link String }
+     *     
+     */
+    public String getSku() {
+        return sku;
+    }
+
+    /**
+     * Legt den Wert der sku-Eigenschaft fest.
+     * 
+     * @param value
+     *     allowed object is
+     *     {@link String }
+     *     
+     */
+    public void setSku(String value) {
+        this.sku = value;
+    }
+
+}
+=== FILE catalogue/simple/ObjectFactory.java ===
+
+package catalogue.simple;
+
+import javax.xml.bind.JAXBElement;
+import javax.xml.bind.annotation.XmlElementDecl;
+import javax.xml.bind.annotation.XmlRegistry;
+import javax.xml.namespace.QName;
+
+
+/**
+ * This object contains factory methods for each 
+ * Java content interface and Java element interface 
+ * generated in the catalogue.simple package. 
+ * <p>An ObjectFactory allows you to programatically 
+ * construct new instances of the Java representation 
+ * for XML content. The Java representation of XML 
+ * content can consist of schema derived interfaces 
+ * and classes representing the binding of schema 
+ * type definitions, element declarations and model 
+ * groups.  Factory methods for each of these are 
+ * provided in this class.
+ * 
+ */
+@XmlRegistry
+public class ObjectFactory {
+
+    private final static QName _InvoiceAddress_QNAME = new QName("urn:informaticum:xjc:test:simple", "invoiceAddress");
+    private final static QName _DeliveryAddress_QNAME = new QName("urn:informaticum:xjc:test:simple", "deliveryAddress");
+
+    /**
+     * Create a new ObjectFactory that can be used to create new instances of schema derived classes for package: catalogue.simple
+     * 
+     */
+    public ObjectFactory() {
+    }
+
+    /**
+     * Create an instance of {@link Order }
+     * 
+     */
+    public Order createOrder() {
+        return new Order();
+    }
+
+    /**
+     * Create an instance of {@link AddressType }
+     * 
+     */
+    public AddressType createAddressType() {
+        return new AddressType();
+    }
+
+    /**
+     * Create an instance of {@link Item }
+     * 
+     */
+    public Item createItem() {
+        return new Item();
+    }
+
+    /**
+     * Create an instance of {@link Basket }
+     * 
+     */
+    public Basket createBasket() {
+        return new Basket();
+    }
+
+    /**
+     * Create an instance of {@link ArchiveType }
+     * 
+     */
+    public ArchiveType createArchiveType() {
+        return new ArchiveType();
+    }
+
+    /**
+     * Create an instance of {@link JAXBElement }{@code <}{@link AddressType }{@code >}
+     * 
+     * @param value
+     *     Java instance representing xml element's value.
+     * @return
+     *     the new instance of {@link JAXBElement }{@code <}{@link AddressType }{@code >}
+     */
+    @XmlElementDecl(namespace = "urn:informaticum:xjc:test:simple", name = "invoiceAddress")
+    public JAXBElement<AddressType> createInvoiceAddress(AddressType value) {
+        return new JAXBElement<AddressType>(_InvoiceAddress_QNAME, AddressType.class, null, value);
+    }
+
+    /**
+     * Create an instance of {@link JAXBElement }{@code <}{@link AddressType }{@code >}
+     * 
+     * @param value
+     *     Java instance representing xml element's value.
+     * @return
+     *     the new instance of {@link JAXBElement }{@code <}{@link AddressType }{@code >}
+     */
+    @XmlElementDecl(namespace = "urn:informaticum:xjc:test:simple", name = "deliveryAddress")
+    public JAXBElement<AddressType> createDeliveryAddress(AddressType value) {
+        return new JAXBElement<AddressType>(_DeliveryAddress_QNAME, AddressType.class, null, value);
+    }
+
+}
+=== FILE catalogue/simple/Order.java ===
+
+package catalogue.simple;
+
+import java.io.Serializable;
+import java.util.ArrayList;
+import java.util.List;
+import javax.xml.bind.annotation.XmlAccessType;
+import javax.xml.bind.annotation.XmlAccessorType;
+import javax.xml.bind.annotation.XmlElement;
+import javax.xml.bind.annotation.XmlElements;
+import javax.xml.bind.annotation.XmlRootElement;
+import javax.xml.bind.annotation.XmlType;
+
+
+/**
+ * <p>Java-Klasse für OrderType complex type.
+ * 
+ * <p>Das folgende Schemafragment gibt den erwarteten Content an, der in dieser Klasse enthalten ist.
+ * 
+ * <pre>
+ * &lt;complexType name="OrderType"&gt;
+ *   &lt;complexContent&gt;
+ *     &lt;restriction base="{http://www.w3.org/2001/XMLSchema}anyType"&gt;
+ *       &lt;sequence&gt;
+ *         &lt;element name="number" type="{http://www.w3.org/2001/XMLSchema}string"/&gt;
+ *         &lt;element name="note" type="{http://www.w3.org/2001/XMLSchema}string" maxOccurs="unbounded" minOccurs="0"/&gt;
+ *         &lt;choice maxOccurs="unbounded"&gt;
+ *           &lt;element name="coupon" type="{http://www.w3.org/2001/XMLSchema}string"/&gt;
+ *           &lt;element name="voucher" type="{http://www.w3.org/2001/XMLSchema}int"/&gt;
+ *         &lt;/choice&gt;
+ *         &lt;element ref="{urn:informaticum:xjc:test:simple}invoiceAddress" minOccurs="0"/&gt;
+ *       &lt;/sequence&gt;
+ *     &lt;/restriction&gt;
+ *   &lt;/complexContent&gt;
+ * &lt;/complexType&gt;
+ * </pre>
+ * 
+ * 
+ */
+@XmlAccessorType(XmlAccessType.FIELD)
+@XmlType(name = "OrderType", propOrder = {
+    "number",
+    "notes",
+    "couponsAndVouchers",
+    "invoiceAddress"
+})
+@XmlRootElement(name = "order")
+public class Order {
+
+    @XmlElement(required = true)
+    protected String number;
+    @XmlElement(name = "note")
+    protected List<String> notes;
+    @XmlElements({
+        @XmlElement(name = "coupon", type = String.class),
+        @XmlElement(name = "voucher", type = Integer.class)
+    })
+    protected List<Serializable> couponsAndVouchers;
+    protected AddressType invoiceAddress;
+
+    /**
+     * Ruft den Wert der number-Eigenschaft ab.
+     * 
+     * @return
+     *     possible object is
+     *     {@link String }
+     *     
+     */
+    public String getNumber() {
+        return number;
+    }
+
+    /**
+     * Legt den Wert der number-Eigenschaft fest.
+     * 
+     * @param value
+     *     allowed object is
+     *     {@link String }
+     *     
+     */
+    public void setNumber(String value) {
+        this.number = value;
+    }
+
+    /**
+     * Gets the value of the notes property.
+     * 
+     * <p>
+     * This accessor method returns a reference to the live list,
+     * not a snapshot. Therefore any modification you make to the
+     * returned list will be present inside the JAXB object.
+     * This is why there is not a <CODE>set</CODE> method for the notes property.
+     * 
+     * <p>
+     * For example, to add a new item, do as follows:
+     * <pre>
+     *    getNotes().add(newItem);
+     * </pre>
+     * 
+     * 
+     * <p>
+     * Objects of the following type(s) are allowed in the list
+     * {@link String }
+     * 
+     * 
+     */
+    public List<String> getNotes() {
+        if (notes == null) {
+            notes = new ArrayList<String>();
+        }
+        return this.notes;
+    }
+
+    /**
+     * Gets the value of the couponsAndVouchers property.
+     * 
+     * <p>
+     * This accessor method returns a reference to the live list,
+     * not a snapshot. Therefore any modification you make to the
+     * returned list will be present inside the JAXB object.
+     * This is why there is not a <CODE>set</CODE> method for the couponsAndVouchers property.
+     * 
+     * <p>
+     * For example, to add a new item, do as follows:
+     * <pre>
+     *    getCouponsAndVouchers().add(newItem);
+     * </pre>
+     * 
+     * 
+     * <p>
+     * Objects of the following type(s) are allowed in the list
+     * {@link Integer }
+     * {@link String }
+     * 
+     * 
+     */
+    public List<Serializable> getCouponsAndVouchers() {
+        if (couponsAndVouchers == null) {
+            couponsAndVouchers = new ArrayList<Serializable>();
+        }
+        return this.couponsAndVouchers;
+    }
+
+    /**
+     * Ruft den Wert der invoiceAddress-Eigenschaft ab.
+     * 
+     * @return
+     *     possible object is
+     *     {@link AddressType }
+     *     
+     */
+    public AddressType getInvoiceAddress() {
+        return invoiceAddress;
+    }
+
+    /**
+     * Legt den Wert der invoiceAddress-Eigenschaft fest.
+     * 
+     * @param value
+     *     allowed object is
+     *     {@link AddressType }
+     *     
+     */
+    public void setInvoiceAddress(AddressType value) {
+        this.invoiceAddress = value;
+    }
+
+}
+=== FILE catalogue/simple/package-info.java ===
+@javax.xml.bind.annotation.XmlSchema(namespace = "urn:informaticum:xjc:test:simple", elementFormDefault = javax.xml.bind.annotation.XmlNsForm.QUALIFIED)
+package catalogue.simple;

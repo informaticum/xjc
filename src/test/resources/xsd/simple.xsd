@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+ ! Catalogue schema: the global binding customisation xjc:simple (simple binding mode, needs the XJC argument -extension), which, among other things,
+ ! pluralises the names of collection properties (e.g., the property of the repeated element "item" is named "items"), names the class of a named type
+ ! after the only global element of that type (e.g., "Order" instead of "OrderType"), and annotates that class with @XmlRootElement. Kept apart from the
+ ! main catalogue, because global binding customisations apply to all schemas of an XJC run (see SnapshotCase#SIMPLE).
+ !-->
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+           xmlns:jaxb="http://java.sun.com/xml/ns/jaxb" jaxb:version="2.1"
+           xmlns:xjc="http://java.sun.com/xml/ns/jaxb/xjc" jaxb:extensionBindingPrefixes="xjc"
+           targetNamespace="urn:informaticum:xjc:test:simple"
+           xmlns="urn:informaticum:xjc:test:simple"
+           elementFormDefault="qualified">
+
+  <xs:annotation>
+    <xs:appinfo>
+      <jaxb:globalBindings>
+        <xjc:simple/>
+      </jaxb:globalBindings>
+      <jaxb:schemaBindings>
+        <jaxb:package name="catalogue.simple"/>
+      </jaxb:schemaBindings>
+    </xs:appinfo>
+  </xs:annotation>
+
+  <xs:complexType name="Item">
+    <xs:sequence>
+      <xs:element name="sku" type="xs:string"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <!-- repeated element: the property is pluralised -->
+  <xs:complexType name="Basket">
+    <xs:sequence>
+      <xs:element name="item" type="Item" maxOccurs="unbounded"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <!-- named type with exactly one global element, also used by a local element: the class is renamed after the global element -->
+  <xs:element name="order" type="OrderType"/>
+  <xs:complexType name="OrderType">
+    <xs:sequence>
+      <xs:element name="number" type="xs:string"/>
+      <xs:element name="note" type="xs:string" minOccurs="0" maxOccurs="unbounded"/>
+      <xs:choice maxOccurs="unbounded">
+        <xs:element name="coupon" type="xs:string"/>
+        <xs:element name="voucher" type="xs:int"/>
+      </xs:choice>
+      <xs:element ref="invoiceAddress" minOccurs="0"/>
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="ArchiveType">
+    <xs:sequence>
+      <xs:element name="order" type="OrderType" maxOccurs="unbounded"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <!-- named type with two global elements: neither renamed nor annotated with @XmlRootElement -->
+  <xs:element name="invoiceAddress" type="AddressType"/>
+  <xs:element name="deliveryAddress" type="AddressType"/>
+  <xs:complexType name="AddressType">
+    <xs:sequence>
+      <xs:element name="city" type="xs:string"/>
+    </xs:sequence>
+  </xs:complexType>
+
+</xs:schema>

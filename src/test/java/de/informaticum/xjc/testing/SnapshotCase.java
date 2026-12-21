@@ -51,6 +51,12 @@ public final class SnapshotCase {
      */
     public static final List<String> SPECIAL_CASES = List.of("/xsd/specialcases.xsd");
 
+    /**
+     * The simple binding mode (global binding customisation {@code <xjc:simple/>}, needs the XJC argument {@code -extension}), i.e., pluralised collection properties and
+     * classes renamed after their only global element.
+     */
+    public static final List<String> SIMPLE = List.of("/xsd/simple.xsd");
+
     private static final List<String> ROOT_PACKAGE = List.of("/xsd/rootpackage.xsd");
 
     private static final String BOILERPLATE = "-informaticum-xjc-boilerplate";
@@ -91,6 +97,7 @@ public final class SnapshotCase {
         entry("elementclasses-all-plugins",             Set.of("final-collection-fields/clone-of-final-fields compiler.err.cant.assign.val.to.var")),
         entry("globalbindings-all-plugins",             Set.of("final-collection-fields/clone-of-final-fields compiler.err.cant.assign.val.to.var")),
         entry("indexed-all-plugins",                    Set.of("final-collection-fields/clone-of-final-fields compiler.err.cant.assign.val.to.var")),
+        entry("simple-all-plugins",                     Set.of("final-collection-fields/clone-of-final-fields compiler.err.cant.assign.val.to.var")),
         entry("properties-final-fields",                Set.of("final-collection-fields compiler.err.var.not.initialized.in.default.constructor", "final-collection-fields compiler.err.cant.assign.val.to.var")),
         entry("globalbindings-properties-final-fields", Set.of("final-collection-fields compiler.err.cant.assign.val.to.var")),
         entry("properties-all-but-remove-setters",      Set.of("final-collection-fields compiler.err.cant.assign.val.to.var")),
@@ -180,6 +187,9 @@ public final class SnapshotCase {
         // special cases of the outline analysis
         cases.add(new SnapshotCase("specialcases-baseline", SPECIAL_CASES));
         cases.add(new SnapshotCase("specialcases-all-plugins", SPECIAL_CASES, allPluginsAllOptions()));
+        // simple binding mode
+        cases.add(new SnapshotCase("simple-baseline", SIMPLE, "-extension"));
+        cases.add(new SnapshotCase("simple-all-plugins", SIMPLE, concat("-extension", allPluginsAllOptions())));
         // root package (namespace-less schema)
         cases.add(new SnapshotCase("rootpackage-baseline", ROOT_PACKAGE, "-p", ""));
         cases.add(new SnapshotCase("rootpackage-all-plugins", ROOT_PACKAGE, concat("-p", List.of(""), allPluginsAllOptions())));
