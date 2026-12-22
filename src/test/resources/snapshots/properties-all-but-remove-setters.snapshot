@@ -41,6 +41,12 @@ import javax.xml.bind.annotation.XmlType;
  * </pre>
  * 
  * 
+ * <p><strong>Implementation Note:</strong> This type has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process:<ul>
+ * <li>Fields: they are {@code private} now; they are {@code final} now</li>
+ * <li>Getters: they have been refactored; they are {@code final} now</li>
+ * <li>Setters: the ones of collection fields have been added</li>
+ * </ul>
+ * 
  */
 @XmlAccessorType(XmlAccessType.FIELD)
 @XmlType(name = "Collections", propOrder = {
@@ -52,42 +58,12 @@ import javax.xml.bind.annotation.XmlType;
 })
 public class Collections {
 
-    /**
-     * @implNote In order to increase code robustness, this field has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the access modifier is {@code private} now.
-     * 
-     * @implNote In order to increase code robustness, this field has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the {@code final} modifier has been added.
-     * 
-     */
     private final List<String> optionalStrings;
-    /**
-     * @implNote In order to increase code robustness, this field has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the access modifier is {@code private} now.
-     * 
-     * @implNote In order to increase code robustness, this field has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the {@code final} modifier has been added.
-     * 
-     */
     @XmlElement(required = true)
     private final List<String> requiredStrings;
-    /**
-     * @implNote In order to increase code robustness, this field has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the access modifier is {@code private} now.
-     * 
-     * @implNote In order to increase code robustness, this field has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the {@code final} modifier has been added.
-     * 
-     */
     @XmlElement(type = Integer.class)
     private final List<Integer> boundedInts;
-    /**
-     * @implNote In order to increase code robustness, this field has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the access modifier is {@code private} now.
-     * 
-     * @implNote In order to increase code robustness, this field has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the {@code final} modifier has been added.
-     * 
-     */
     private final List<Item> items;
-    /**
-     * @implNote In order to increase code robustness, this field has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the access modifier is {@code private} now.
-     * 
-     * @implNote In order to increase code robustness, this field has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the {@code final} modifier has been added.
-     * 
-     */
     @XmlElements({
         @XmlElement(name = "text", type = String.class),
         @XmlElement(name = "number", type = Integer.class)
@@ -109,10 +85,6 @@ public class Collections {
      * <li>if the current value is not {@code null}, an unmodifiable view of that value will be returned</li>
      * <li>in particular, the unmodifiable view cannot be utilised to add/remove items</li>
      * </ul>
-     * 
-     * @implNote The implementation of this method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process.
-     * 
-     * @implNote In order to increase code robustness, this getter method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the {@code final} modifier has been added.
      * 
      * @return
      *     an unmodifiable view of the value of collection field {@link catalogue.collections.Collections#optionalStrings optionalStrings} (or unmodifiable empty {@link List} if the current value is {@code null})
@@ -137,10 +109,6 @@ public class Collections {
      * <li>in particular, the unmodifiable view cannot be utilised to add/remove items</li>
      * </ul>
      * 
-     * @implNote The implementation of this method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process.
-     * 
-     * @implNote In order to increase code robustness, this getter method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the {@code final} modifier has been added.
-     * 
      * @return
      *     an unmodifiable view of the value of collection field {@link catalogue.collections.Collections#requiredStrings requiredStrings} (or unmodifiable empty {@link List} if the current value is {@code null})
      */
@@ -164,10 +132,6 @@ public class Collections {
      * <li>in particular, the unmodifiable view cannot be utilised to add/remove items</li>
      * </ul>
      * 
-     * @implNote The implementation of this method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process.
-     * 
-     * @implNote In order to increase code robustness, this getter method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the {@code final} modifier has been added.
-     * 
      * @return
      *     an unmodifiable view of the value of collection field {@link catalogue.collections.Collections#boundedInts boundedInts} (or unmodifiable empty {@link List} if the current value is {@code null})
      */
@@ -190,10 +154,6 @@ public class Collections {
      * <li>if the current value is not {@code null}, an unmodifiable view of that value will be returned</li>
      * <li>in particular, the unmodifiable view cannot be utilised to add/remove items</li>
      * </ul>
-     * 
-     * @implNote The implementation of this method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process.
-     * 
-     * @implNote In order to increase code robustness, this getter method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the {@code final} modifier has been added.
      * 
      * @return
      *     an unmodifiable view of the value of collection field {@link catalogue.collections.Collections#items items} (or unmodifiable empty {@link List} if the current value is {@code null})
@@ -219,10 +179,6 @@ public class Collections {
      * <li>in particular, the unmodifiable view cannot be utilised to add/remove items</li>
      * </ul>
      * 
-     * @implNote The implementation of this method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process.
-     * 
-     * @implNote In order to increase code robustness, this getter method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the {@code final} modifier has been added.
-     * 
      * @return
      *     an unmodifiable view of the value of collection field {@link catalogue.collections.Collections#textOrNumber textOrNumber} (or unmodifiable empty {@link List} if the current value is {@code null})
      */
@@ -232,8 +188,6 @@ public class Collections {
 
     /**
      * <p>Sets the value of {@link optionalStrings#{1} {1}}.</p>
-     * 
-     * @implNote This method has been generated by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In comparison to the usual behaviour within default JAXB/XJC generated classes (where the collection accessor methods return references to live lists that support modification), this method implements the obvious, preferred, and direct way to update the value of this collection field.
      * 
      * @param optionalStrings
      *     new value for {@link catalogue.collections.Collections#optionalStrings optionalStrings} (can be {@code null} because field is defaulted (using the value {@code new java.util.ArrayList<>()}))
@@ -245,8 +199,6 @@ public class Collections {
     /**
      * <p>Sets the value of {@link requiredStrings#{1} {1}}.</p>
      * 
-     * @implNote This method has been generated by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In comparison to the usual behaviour within default JAXB/XJC generated classes (where the collection accessor methods return references to live lists that support modification), this method implements the obvious, preferred, and direct way to update the value of this collection field.
-     * 
      * @param requiredStrings
      *     new value for {@link catalogue.collections.Collections#requiredStrings requiredStrings} (can be {@code null} because field is defaulted (using the value {@code new java.util.ArrayList<>()}))
      */
@@ -256,8 +208,6 @@ public class Collections {
 
     /**
      * <p>Sets the value of {@link boundedInts#{1} {1}}.</p>
-     * 
-     * @implNote This method has been generated by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In comparison to the usual behaviour within default JAXB/XJC generated classes (where the collection accessor methods return references to live lists that support modification), this method implements the obvious, preferred, and direct way to update the value of this collection field.
      * 
      * @param boundedInts
      *     new value for {@link catalogue.collections.Collections#boundedInts boundedInts} (can be {@code null} because field is defaulted (using the value {@code new java.util.ArrayList<>()}))
@@ -269,8 +219,6 @@ public class Collections {
     /**
      * <p>Sets the value of {@link items#{1} {1}}.</p>
      * 
-     * @implNote This method has been generated by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In comparison to the usual behaviour within default JAXB/XJC generated classes (where the collection accessor methods return references to live lists that support modification), this method implements the obvious, preferred, and direct way to update the value of this collection field.
-     * 
      * @param items
      *     new value for {@link catalogue.collections.Collections#items items} (can be {@code null} because field is defaulted (using the value {@code new java.util.ArrayList<>()}))
      */
@@ -280,8 +228,6 @@ public class Collections {
 
     /**
      * <p>Sets the value of {@link textOrNumber#{1} {1}}.</p>
-     * 
-     * @implNote This method has been generated by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In comparison to the usual behaviour within default JAXB/XJC generated classes (where the collection accessor methods return references to live lists that support modification), this method implements the obvious, preferred, and direct way to update the value of this collection field.
      * 
      * @param textOrNumber
      *     new value for {@link catalogue.collections.Collections#textOrNumber textOrNumber} (can be {@code null} because field is defaulted (using the value {@code new java.util.ArrayList<>()}))
@@ -319,6 +265,12 @@ import javax.xml.bind.annotation.XmlType;
  * </pre>
  * 
  * 
+ * <p><strong>Implementation Note:</strong> This type has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process:<ul>
+ * <li>Fields: they are {@code private} now; they are {@code final} now</li>
+ * <li>Getters: they have been refactored; they are {@code final} now</li>
+ * <li>Setters: they are {@code final} now</li>
+ * </ul>
+ * 
  */
 @XmlAccessorType(XmlAccessType.FIELD)
 @XmlType(name = "Item", propOrder = {
@@ -326,12 +278,6 @@ import javax.xml.bind.annotation.XmlType;
 })
 public class Item {
 
-    /**
-     * @implNote In order to increase code robustness, this field has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the access modifier is {@code private} now.
-     * 
-     * @implNote In order to increase code robustness, this field has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the {@code final} modifier has been added.
-     * 
-     */
     @XmlElement(required = true)
     private final String label;
 
@@ -344,10 +290,6 @@ public class Item {
      * <li>hence, your application code either must handle {@code null} values appropriately or must ensure valid (i.e., non-{@code null}) instances at all times (even if unmarshalled from unknown, untrustworthy XML sources)</li>
      * </ul>
      * 
-     * @implNote The implementation of this method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process.
-     * 
-     * @implNote In order to increase code robustness, this getter method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the {@code final} modifier has been added.
-     * 
      * @return
      *     the value of field {@link catalogue.collections.Item#label label}
      */
@@ -357,8 +299,6 @@ public class Item {
 
     /**
      * Legt den Wert der label-Eigenschaft fest.
-     * 
-     * @implNote In order to increase code robustness, this setter method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the {@code final} modifier has been added.
      * 
      * @param value
      *     allowed object is
@@ -474,6 +414,12 @@ import javax.xml.bind.annotation.XmlType;
  * </pre>
  * 
  * 
+ * <p><strong>Implementation Note:</strong> This type has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process:<ul>
+ * <li>Fields: they are {@code private} now; they are {@code final} now</li>
+ * <li>Getters: they have been refactored; they are {@code final} now</li>
+ * <li>Setters: the ones of collection fields have been added</li>
+ * </ul>
+ * 
  */
 @XmlAccessorType(XmlAccessType.FIELD)
 @XmlType(name = "SingleCollection", propOrder = {
@@ -481,12 +427,6 @@ import javax.xml.bind.annotation.XmlType;
 })
 public class SingleCollection {
 
-    /**
-     * @implNote In order to increase code robustness, this field has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the access modifier is {@code private} now.
-     * 
-     * @implNote In order to increase code robustness, this field has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the {@code final} modifier has been added.
-     * 
-     */
     private final List<String> values;
 
     /**
@@ -505,10 +445,6 @@ public class SingleCollection {
      * <li>in particular, the unmodifiable view cannot be utilised to add/remove items</li>
      * </ul>
      * 
-     * @implNote The implementation of this method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process.
-     * 
-     * @implNote In order to increase code robustness, this getter method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the {@code final} modifier has been added.
-     * 
      * @return
      *     an unmodifiable view of the value of collection field {@link catalogue.collections.SingleCollection#values values} (or unmodifiable empty {@link List} if the current value is {@code null})
      */
@@ -518,8 +454,6 @@ public class SingleCollection {
 
     /**
      * <p>Sets the value of {@link values#{1} {1}}.</p>
-     * 
-     * @implNote This method has been generated by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In comparison to the usual behaviour within default JAXB/XJC generated classes (where the collection accessor methods return references to live lists that support modification), this method implements the obvious, preferred, and direct way to update the value of this collection field.
      * 
      * @param values
      *     new value for {@link catalogue.collections.SingleCollection#values values} (can be {@code null} because field is defaulted (using the value {@code new java.util.ArrayList<>()}))
@@ -561,6 +495,12 @@ import javax.xml.bind.annotation.XmlType;
  * </pre>
  * 
  * 
+ * <p><strong>Implementation Note:</strong> This type has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process:<ul>
+ * <li>Fields: they are {@code private} now; they are {@code final} now</li>
+ * <li>Getters: they have been refactored; they are {@code final} now</li>
+ * <li>Setters: they are {@code final} now</li>
+ * </ul>
+ * 
  */
 @XmlAccessorType(XmlAccessType.FIELD)
 @XmlType(name = "Address", propOrder = {
@@ -569,20 +509,8 @@ import javax.xml.bind.annotation.XmlType;
 })
 public class Address {
 
-    /**
-     * @implNote In order to increase code robustness, this field has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the access modifier is {@code private} now.
-     * 
-     * @implNote In order to increase code robustness, this field has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the {@code final} modifier has been added.
-     * 
-     */
     @XmlElement(required = true)
     private final String street;
-    /**
-     * @implNote In order to increase code robustness, this field has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the access modifier is {@code private} now.
-     * 
-     * @implNote In order to increase code robustness, this field has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the {@code final} modifier has been added.
-     * 
-     */
     @XmlElement(required = true)
     private final String city;
 
@@ -595,10 +523,6 @@ public class Address {
      * <li>hence, your application code either must handle {@code null} values appropriately or must ensure valid (i.e., non-{@code null}) instances at all times (even if unmarshalled from unknown, untrustworthy XML sources)</li>
      * </ul>
      * 
-     * @implNote The implementation of this method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process.
-     * 
-     * @implNote In order to increase code robustness, this getter method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the {@code final} modifier has been added.
-     * 
      * @return
      *     the value of field {@link catalogue.elements.Address#street street}
      */
@@ -608,8 +532,6 @@ public class Address {
 
     /**
      * Legt den Wert der street-Eigenschaft fest.
-     * 
-     * @implNote In order to increase code robustness, this setter method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the {@code final} modifier has been added.
      * 
      * @param value
      *     allowed object is
@@ -629,10 +551,6 @@ public class Address {
      * <li>hence, your application code either must handle {@code null} values appropriately or must ensure valid (i.e., non-{@code null}) instances at all times (even if unmarshalled from unknown, untrustworthy XML sources)</li>
      * </ul>
      * 
-     * @implNote The implementation of this method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process.
-     * 
-     * @implNote In order to increase code robustness, this getter method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the {@code final} modifier has been added.
-     * 
      * @return
      *     the value of field {@link catalogue.elements.Address#city city}
      */
@@ -642,8 +560,6 @@ public class Address {
 
     /**
      * Legt den Wert der city-Eigenschaft fest.
-     * 
-     * @implNote In order to increase code robustness, this setter method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the {@code final} modifier has been added.
      * 
      * @param value
      *     allowed object is
@@ -694,6 +610,12 @@ import javax.xml.bind.annotation.XmlType;
  * </pre>
  * 
  * 
+ * <p><strong>Implementation Note:</strong> This type has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process:<ul>
+ * <li>Fields: they are {@code private} now; they are {@code final} now</li>
+ * <li>Getters: they have been refactored; the ones of optional fields without a default value return an {@link java.util.Optional} now; they are {@code final} now; an {@code ...OrDefault(T)} method has been added for each getter that returns an {@link java.util.Optional}</li>
+ * <li>Setters: they are {@code final} now; the ones of collection fields have been added</li>
+ * </ul>
+ * 
  */
 @XmlAccessorType(XmlAccessType.FIELD)
 @XmlType(name = "", propOrder = {
@@ -706,42 +628,12 @@ import javax.xml.bind.annotation.XmlType;
 @XmlRootElement(name = "customer")
 public class Customer {
 
-    /**
-     * @implNote In order to increase code robustness, this field has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the access modifier is {@code private} now.
-     * 
-     * @implNote In order to increase code robustness, this field has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the {@code final} modifier has been added.
-     * 
-     */
     @XmlElement(required = true)
     private final String name;
-    /**
-     * @implNote In order to increase code robustness, this field has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the access modifier is {@code private} now.
-     * 
-     * @implNote In order to increase code robustness, this field has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the {@code final} modifier has been added.
-     * 
-     */
     @XmlElement(required = true)
     private final Address homeAddress;
-    /**
-     * @implNote In order to increase code robustness, this field has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the access modifier is {@code private} now.
-     * 
-     * @implNote In order to increase code robustness, this field has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the {@code final} modifier has been added.
-     * 
-     */
     private final Address workAddress;
-    /**
-     * @implNote In order to increase code robustness, this field has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the access modifier is {@code private} now.
-     * 
-     * @implNote In order to increase code robustness, this field has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the {@code final} modifier has been added.
-     * 
-     */
     private final List<String> comment;
-    /**
-     * @implNote In order to increase code robustness, this field has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the access modifier is {@code private} now.
-     * 
-     * @implNote In order to increase code robustness, this field has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the {@code final} modifier has been added.
-     * 
-     */
     @XmlElementRef(name = "nickname", namespace = "urn:informaticum:xjc:test:elements", type = JAXBElement.class, required = false)
     private final JAXBElement<String> nickname;
 
@@ -754,10 +646,6 @@ public class Customer {
      * <li>hence, your application code either must handle {@code null} values appropriately or must ensure valid (i.e., non-{@code null}) instances at all times (even if unmarshalled from unknown, untrustworthy XML sources)</li>
      * </ul>
      * 
-     * @implNote The implementation of this method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process.
-     * 
-     * @implNote In order to increase code robustness, this getter method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the {@code final} modifier has been added.
-     * 
      * @return
      *     the value of field {@link catalogue.elements.Customer#name name}
      */
@@ -767,8 +655,6 @@ public class Customer {
 
     /**
      * Legt den Wert der name-Eigenschaft fest.
-     * 
-     * @implNote In order to increase code robustness, this setter method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the {@code final} modifier has been added.
      * 
      * @param value
      *     allowed object is
@@ -788,10 +674,6 @@ public class Customer {
      * <li>hence, your application code either must handle {@code null} values appropriately or must ensure valid (i.e., non-{@code null}) instances at all times (even if unmarshalled from unknown, untrustworthy XML sources)</li>
      * </ul>
      * 
-     * @implNote The implementation of this method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process.
-     * 
-     * @implNote In order to increase code robustness, this getter method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the {@code final} modifier has been added.
-     * 
      * @return
      *     the value of field {@link catalogue.elements.Customer#homeAddress homeAddress}
      */
@@ -801,8 +683,6 @@ public class Customer {
 
     /**
      * Legt den Wert der homeAddress-Eigenschaft fest.
-     * 
-     * @implNote In order to increase code robustness, this setter method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the {@code final} modifier has been added.
      * 
      * @param value
      *     allowed object is
@@ -821,10 +701,6 @@ public class Customer {
      * <li>if the current value is {@code null}, an {@linkplain Optional#empty empty Optional} will be returned instead</li>
      * </ul>
      * 
-     * @implNote The implementation of this method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process.
-     * 
-     * @implNote In order to increase code robustness, this getter method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the {@code final} modifier has been added.
-     * 
      * @return
      *     the value of optional field {@link catalogue.elements.Customer#workAddress workAddress} (or {@linkplain Optional#empty() empty Optional} if the current value is {@code null})
      */
@@ -834,8 +710,6 @@ public class Customer {
 
     /**
      * Legt den Wert der workAddress-Eigenschaft fest.
-     * 
-     * @implNote In order to increase code robustness, this setter method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the {@code final} modifier has been added.
      * 
      * @param value
      *     allowed object is
@@ -862,10 +736,6 @@ public class Customer {
      * <li>in particular, the unmodifiable view cannot be utilised to add/remove items</li>
      * </ul>
      * 
-     * @implNote The implementation of this method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process.
-     * 
-     * @implNote In order to increase code robustness, this getter method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the {@code final} modifier has been added.
-     * 
      * @return
      *     an unmodifiable view of the value of collection field {@link catalogue.elements.Customer#comment comment} (or unmodifiable empty {@link List} if the current value is {@code null})
      */
@@ -881,10 +751,6 @@ public class Customer {
      * <li>if the current value is {@code null}, an {@linkplain Optional#empty empty Optional} will be returned instead</li>
      * </ul>
      * 
-     * @implNote The implementation of this method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process.
-     * 
-     * @implNote In order to increase code robustness, this getter method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the {@code final} modifier has been added.
-     * 
      * @return
      *     the value of optional field {@link catalogue.elements.Customer#nickname nickname} (or {@linkplain Optional#empty() empty Optional} if the current value is {@code null})
      */
@@ -894,8 +760,6 @@ public class Customer {
 
     /**
      * Legt den Wert der nickname-Eigenschaft fest.
-     * 
-     * @implNote In order to increase code robustness, this setter method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the {@code final} modifier has been added.
      * 
      * @param value
      *     allowed object is
@@ -909,8 +773,6 @@ public class Customer {
     /**
      * <p>This method returns the result of the {@linkplain catalogue.elements.Customer#getWorkAddress()() original getter method} if this result is not {@code null}. Otherwise this method returns the given {@code defaultValue} value.</p>
      * 
-     * @implNote This method has been generated by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. It is similar to the original getter method but provides an additional {@code null} fallback behaviour.
-     * 
      * @param defaultValue
      *     the value to be returned if the result of the {@linkplain catalogue.elements.Customer#getWorkAddress()() original getter method} is {@code null}
      * @return
@@ -923,8 +785,6 @@ public class Customer {
     /**
      * <p>This method returns the result of the {@linkplain catalogue.elements.Customer#getNickname()() original getter method} if this result is not {@code null}. Otherwise this method returns the given {@code defaultValue} value.</p>
      * 
-     * @implNote This method has been generated by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. It is similar to the original getter method but provides an additional {@code null} fallback behaviour.
-     * 
      * @param defaultValue
      *     the value to be returned if the result of the {@linkplain catalogue.elements.Customer#getNickname()() original getter method} is {@code null}
      * @return
@@ -936,8 +796,6 @@ public class Customer {
 
     /**
      * <p>Sets the value of {@link comment#{1} {1}}.</p>
-     * 
-     * @implNote This method has been generated by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In comparison to the usual behaviour within default JAXB/XJC generated classes (where the collection accessor methods return references to live lists that support modification), this method implements the obvious, preferred, and direct way to update the value of this collection field.
      * 
      * @param comment
      *     new value for {@link catalogue.elements.Customer#comment comment} (can be {@code null} because field is defaulted (using the value {@code new java.util.ArrayList<>()}))
@@ -1142,6 +1000,12 @@ import javax.xml.datatype.XMLGregorianCalendar;
  * </pre>
  * 
  * 
+ * <p><strong>Implementation Note:</strong> This type has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process:<ul>
+ * <li>Fields: they are {@code private} now; they are {@code final} now</li>
+ * <li>Getters: they have been refactored; the ones of optional fields without a default value return an {@link java.util.Optional} now; they are {@code final} now; an {@code ...OrDefault(T)} method has been added for each getter that returns an {@link java.util.Optional}</li>
+ * <li>Setters: the ones of mutable values (e.g., arrays) store a defensive copy now; they are {@code final} now</li>
+ * </ul>
+ * 
  */
 @XmlAccessorType(XmlAccessType.FIELD)
 @XmlType(name = "Fields", propOrder = {
@@ -1160,127 +1024,31 @@ import javax.xml.datatype.XMLGregorianCalendar;
 })
 public class Fields {
 
-    /**
-     * @implNote In order to increase code robustness, this field has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the access modifier is {@code private} now.
-     * 
-     * @implNote In order to increase code robustness, this field has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the {@code final} modifier has been added.
-     * 
-     */
     @XmlElement(required = true)
     private final String requiredString;
-    /**
-     * @implNote In order to increase code robustness, this field has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the access modifier is {@code private} now.
-     * 
-     * @implNote In order to increase code robustness, this field has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the {@code final} modifier has been added.
-     * 
-     */
     private final String optionalString;
-    /**
-     * @implNote In order to increase code robustness, this field has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the access modifier is {@code private} now.
-     * 
-     * @implNote In order to increase code robustness, this field has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the {@code final} modifier has been added.
-     * 
-     */
     @XmlElement(defaultValue = "Hello World")
     private final String defaultedString;
-    /**
-     * @implNote In order to increase code robustness, this field has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the access modifier is {@code private} now.
-     * 
-     * @implNote In order to increase code robustness, this field has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the {@code final} modifier has been added.
-     * 
-     */
     private final int requiredInt;
-    /**
-     * @implNote In order to increase code robustness, this field has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the access modifier is {@code private} now.
-     * 
-     * @implNote In order to increase code robustness, this field has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the {@code final} modifier has been added.
-     * 
-     */
     private final Integer optionalInt;
-    /**
-     * @implNote In order to increase code robustness, this field has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the access modifier is {@code private} now.
-     * 
-     * @implNote In order to increase code robustness, this field has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the {@code final} modifier has been added.
-     * 
-     */
     @XmlElement(defaultValue = "42")
     private final Integer defaultedInt;
-    /**
-     * @implNote In order to increase code robustness, this field has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the access modifier is {@code private} now.
-     * 
-     * @implNote In order to increase code robustness, this field has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the {@code final} modifier has been added.
-     * 
-     */
     private final boolean requiredBoolean;
-    /**
-     * @implNote In order to increase code robustness, this field has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the access modifier is {@code private} now.
-     * 
-     * @implNote In order to increase code robustness, this field has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the {@code final} modifier has been added.
-     * 
-     */
     private final Boolean optionalBoolean;
-    /**
-     * @implNote In order to increase code robustness, this field has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the access modifier is {@code private} now.
-     * 
-     * @implNote In order to increase code robustness, this field has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the {@code final} modifier has been added.
-     * 
-     */
     @XmlElement(required = true)
     private final BigDecimal requiredDecimal;
-    /**
-     * @implNote In order to increase code robustness, this field has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the access modifier is {@code private} now.
-     * 
-     * @implNote In order to increase code robustness, this field has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the {@code final} modifier has been added.
-     * 
-     */
     @XmlSchemaType(name = "date")
     private final XMLGregorianCalendar optionalDate;
-    /**
-     * @implNote In order to increase code robustness, this field has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the access modifier is {@code private} now.
-     * 
-     * @implNote In order to increase code robustness, this field has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the {@code final} modifier has been added.
-     * 
-     */
     @XmlElement(required = true, nillable = true)
     private final String nillableString;
-    /**
-     * @implNote In order to increase code robustness, this field has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the access modifier is {@code private} now.
-     * 
-     * @implNote In order to increase code robustness, this field has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the {@code final} modifier has been added.
-     * 
-     */
     @XmlElementRef(name = "optionalNillableString", namespace = "urn:informaticum:xjc:test:fields", type = JAXBElement.class, required = false)
     private final JAXBElement<String> optionalNillableString;
-    /**
-     * @implNote In order to increase code robustness, this field has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the access modifier is {@code private} now.
-     * 
-     * @implNote In order to increase code robustness, this field has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the {@code final} modifier has been added.
-     * 
-     */
     @XmlAttribute(name = "requiredAttribute", required = true)
     private final String requiredAttribute;
-    /**
-     * @implNote In order to increase code robustness, this field has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the access modifier is {@code private} now.
-     * 
-     * @implNote In order to increase code robustness, this field has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the {@code final} modifier has been added.
-     * 
-     */
     @XmlAttribute(name = "optionalAttribute")
     private final String optionalAttribute;
-    /**
-     * @implNote In order to increase code robustness, this field has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the access modifier is {@code private} now.
-     * 
-     * @implNote In order to increase code robustness, this field has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the {@code final} modifier has been added.
-     * 
-     */
     @XmlAttribute(name = "defaultedAttribute")
     private final Long defaultedAttribute;
-    /**
-     * @implNote In order to increase code robustness, this field has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the access modifier is {@code private} now.
-     * 
-     * @implNote In order to increase code robustness, this field has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the {@code final} modifier has been added.
-     * 
-     */
     @XmlAttribute(name = "fixedAttribute")
     private final String fixedAttribute;
 
@@ -1293,10 +1061,6 @@ public class Fields {
      * <li>hence, your application code either must handle {@code null} values appropriately or must ensure valid (i.e., non-{@code null}) instances at all times (even if unmarshalled from unknown, untrustworthy XML sources)</li>
      * </ul>
      * 
-     * @implNote The implementation of this method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process.
-     * 
-     * @implNote In order to increase code robustness, this getter method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the {@code final} modifier has been added.
-     * 
      * @return
      *     the value of field {@link catalogue.fields.Fields#requiredString requiredString}
      */
@@ -1306,8 +1070,6 @@ public class Fields {
 
     /**
      * Legt den Wert der requiredString-Eigenschaft fest.
-     * 
-     * @implNote In order to increase code robustness, this setter method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the {@code final} modifier has been added.
      * 
      * @param value
      *     allowed object is
@@ -1326,10 +1088,6 @@ public class Fields {
      * <li>if the current value is {@code null}, an {@linkplain Optional#empty empty Optional} will be returned instead</li>
      * </ul>
      * 
-     * @implNote The implementation of this method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process.
-     * 
-     * @implNote In order to increase code robustness, this getter method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the {@code final} modifier has been added.
-     * 
      * @return
      *     the value of optional field {@link catalogue.fields.Fields#optionalString optionalString} (or {@linkplain Optional#empty() empty Optional} if the current value is {@code null})
      */
@@ -1339,8 +1097,6 @@ public class Fields {
 
     /**
      * Legt den Wert der optionalString-Eigenschaft fest.
-     * 
-     * @implNote In order to increase code robustness, this setter method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the {@code final} modifier has been added.
      * 
      * @param value
      *     allowed object is
@@ -1359,10 +1115,6 @@ public class Fields {
      * <li>if the current value is {@code null}, an {@linkplain Optional#empty empty Optional} will be returned instead</li>
      * </ul>
      * 
-     * @implNote The implementation of this method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process.
-     * 
-     * @implNote In order to increase code robustness, this getter method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the {@code final} modifier has been added.
-     * 
      * @return
      *     the value of optional field {@link catalogue.fields.Fields#defaultedString defaultedString} (or {@linkplain Optional#empty() empty Optional} if the current value is {@code null})
      */
@@ -1372,8 +1124,6 @@ public class Fields {
 
     /**
      * Legt den Wert der defaultedString-Eigenschaft fest.
-     * 
-     * @implNote In order to increase code robustness, this setter method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the {@code final} modifier has been added.
      * 
      * @param value
      *     allowed object is
@@ -1391,10 +1141,6 @@ public class Fields {
      * <li>this field represents a required value</li>
      * </ul>
      * 
-     * @implNote The implementation of this method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process.
-     * 
-     * @implNote In order to increase code robustness, this getter method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the {@code final} modifier has been added.
-     * 
      * @return
      *     the value of field {@link catalogue.fields.Fields#requiredInt requiredInt}
      */
@@ -1404,8 +1150,6 @@ public class Fields {
 
     /**
      * Legt den Wert der requiredInt-Eigenschaft fest.
-     * 
-     * @implNote In order to increase code robustness, this setter method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the {@code final} modifier has been added.
      * 
      */
     public final void setRequiredInt(int value) {
@@ -1420,10 +1164,6 @@ public class Fields {
      * <li>if the current value is {@code null}, an {@linkplain OptionalInt#empty empty OptionalInt} will be returned instead</li>
      * </ul>
      * 
-     * @implNote The implementation of this method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process.
-     * 
-     * @implNote In order to increase code robustness, this getter method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the {@code final} modifier has been added.
-     * 
      * @return
      *     the value of optional field {@link catalogue.fields.Fields#optionalInt optionalInt} (or {@linkplain OptionalInt#empty() empty OptionalInt} if the current value is {@code null})
      */
@@ -1433,8 +1173,6 @@ public class Fields {
 
     /**
      * Legt den Wert der optionalInt-Eigenschaft fest.
-     * 
-     * @implNote In order to increase code robustness, this setter method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the {@code final} modifier has been added.
      * 
      * @param value
      *     allowed object is
@@ -1453,10 +1191,6 @@ public class Fields {
      * <li>if the current value is {@code null}, an {@linkplain OptionalInt#empty empty OptionalInt} will be returned instead</li>
      * </ul>
      * 
-     * @implNote The implementation of this method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process.
-     * 
-     * @implNote In order to increase code robustness, this getter method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the {@code final} modifier has been added.
-     * 
      * @return
      *     the value of optional field {@link catalogue.fields.Fields#defaultedInt defaultedInt} (or {@linkplain OptionalInt#empty() empty OptionalInt} if the current value is {@code null})
      */
@@ -1466,8 +1200,6 @@ public class Fields {
 
     /**
      * Legt den Wert der defaultedInt-Eigenschaft fest.
-     * 
-     * @implNote In order to increase code robustness, this setter method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the {@code final} modifier has been added.
      * 
      * @param value
      *     allowed object is
@@ -1485,10 +1217,6 @@ public class Fields {
      * <li>this field represents a required value</li>
      * </ul>
      * 
-     * @implNote The implementation of this method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process.
-     * 
-     * @implNote In order to increase code robustness, this getter method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the {@code final} modifier has been added.
-     * 
      * @return
      *     the value of field {@link catalogue.fields.Fields#requiredBoolean requiredBoolean}
      */
@@ -1498,8 +1226,6 @@ public class Fields {
 
     /**
      * Legt den Wert der requiredBoolean-Eigenschaft fest.
-     * 
-     * @implNote In order to increase code robustness, this setter method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the {@code final} modifier has been added.
      * 
      */
     public final void setRequiredBoolean(boolean value) {
@@ -1514,10 +1240,6 @@ public class Fields {
      * <li>if the current value is {@code null}, an {@linkplain Optional#empty empty Optional} will be returned instead</li>
      * </ul>
      * 
-     * @implNote The implementation of this method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process.
-     * 
-     * @implNote In order to increase code robustness, this getter method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the {@code final} modifier has been added.
-     * 
      * @return
      *     the value of optional field {@link catalogue.fields.Fields#optionalBoolean optionalBoolean} (or {@linkplain Optional#empty() empty Optional} if the current value is {@code null})
      */
@@ -1527,8 +1249,6 @@ public class Fields {
 
     /**
      * Legt den Wert der optionalBoolean-Eigenschaft fest.
-     * 
-     * @implNote In order to increase code robustness, this setter method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the {@code final} modifier has been added.
      * 
      * @param value
      *     allowed object is
@@ -1548,10 +1268,6 @@ public class Fields {
      * <li>hence, your application code either must handle {@code null} values appropriately or must ensure valid (i.e., non-{@code null}) instances at all times (even if unmarshalled from unknown, untrustworthy XML sources)</li>
      * </ul>
      * 
-     * @implNote The implementation of this method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process.
-     * 
-     * @implNote In order to increase code robustness, this getter method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the {@code final} modifier has been added.
-     * 
      * @return
      *     the value of field {@link catalogue.fields.Fields#requiredDecimal requiredDecimal}
      */
@@ -1561,8 +1277,6 @@ public class Fields {
 
     /**
      * Legt den Wert der requiredDecimal-Eigenschaft fest.
-     * 
-     * @implNote In order to increase code robustness, this setter method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the {@code final} modifier has been added.
      * 
      * @param value
      *     allowed object is
@@ -1581,10 +1295,6 @@ public class Fields {
      * <li>if the current value is {@code null}, an {@linkplain Optional#empty empty Optional} will be returned instead</li>
      * </ul>
      * 
-     * @implNote The implementation of this method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process.
-     * 
-     * @implNote In order to increase code robustness, this getter method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the {@code final} modifier has been added.
-     * 
      * @return
      *     the value of optional field {@link catalogue.fields.Fields#optionalDate optionalDate} (or {@linkplain Optional#empty() empty Optional} if the current value is {@code null})
      */
@@ -1595,9 +1305,7 @@ public class Fields {
     /**
      * Legt den Wert der optionalDate-Eigenschaft fest.
      * 
-     * @implNote In order to increase code robustness, this setter method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, a defensive copy of the given value is stored (if the given value is not {@code null}).
-     * 
-     * @implNote In order to increase code robustness, this setter method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the {@code final} modifier has been added.
+     * <p>A defensive copy of the given value is stored (if the given value is not {@code null}).</p>
      * 
      * @param value
      *     allowed object is
@@ -1617,10 +1325,6 @@ public class Fields {
      * <li>hence, your application code either must handle {@code null} values appropriately or must ensure valid (i.e., non-{@code null}) instances at all times (even if unmarshalled from unknown, untrustworthy XML sources)</li>
      * </ul>
      * 
-     * @implNote The implementation of this method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process.
-     * 
-     * @implNote In order to increase code robustness, this getter method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the {@code final} modifier has been added.
-     * 
      * @return
      *     the value of field {@link catalogue.fields.Fields#nillableString nillableString}
      */
@@ -1630,8 +1334,6 @@ public class Fields {
 
     /**
      * Legt den Wert der nillableString-Eigenschaft fest.
-     * 
-     * @implNote In order to increase code robustness, this setter method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the {@code final} modifier has been added.
      * 
      * @param value
      *     allowed object is
@@ -1650,10 +1352,6 @@ public class Fields {
      * <li>if the current value is {@code null}, an {@linkplain Optional#empty empty Optional} will be returned instead</li>
      * </ul>
      * 
-     * @implNote The implementation of this method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process.
-     * 
-     * @implNote In order to increase code robustness, this getter method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the {@code final} modifier has been added.
-     * 
      * @return
      *     the value of optional field {@link catalogue.fields.Fields#optionalNillableString optionalNillableString} (or {@linkplain Optional#empty() empty Optional} if the current value is {@code null})
      */
@@ -1663,8 +1361,6 @@ public class Fields {
 
     /**
      * Legt den Wert der optionalNillableString-Eigenschaft fest.
-     * 
-     * @implNote In order to increase code robustness, this setter method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the {@code final} modifier has been added.
      * 
      * @param value
      *     allowed object is
@@ -1684,10 +1380,6 @@ public class Fields {
      * <li>hence, your application code either must handle {@code null} values appropriately or must ensure valid (i.e., non-{@code null}) instances at all times (even if unmarshalled from unknown, untrustworthy XML sources)</li>
      * </ul>
      * 
-     * @implNote The implementation of this method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process.
-     * 
-     * @implNote In order to increase code robustness, this getter method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the {@code final} modifier has been added.
-     * 
      * @return
      *     the value of field {@link catalogue.fields.Fields#requiredAttribute requiredAttribute}
      */
@@ -1697,8 +1389,6 @@ public class Fields {
 
     /**
      * Legt den Wert der requiredAttribute-Eigenschaft fest.
-     * 
-     * @implNote In order to increase code robustness, this setter method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the {@code final} modifier has been added.
      * 
      * @param value
      *     allowed object is
@@ -1717,10 +1407,6 @@ public class Fields {
      * <li>if the current value is {@code null}, an {@linkplain Optional#empty empty Optional} will be returned instead</li>
      * </ul>
      * 
-     * @implNote The implementation of this method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process.
-     * 
-     * @implNote In order to increase code robustness, this getter method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the {@code final} modifier has been added.
-     * 
      * @return
      *     the value of optional field {@link catalogue.fields.Fields#optionalAttribute optionalAttribute} (or {@linkplain Optional#empty() empty Optional} if the current value is {@code null})
      */
@@ -1730,8 +1416,6 @@ public class Fields {
 
     /**
      * Legt den Wert der optionalAttribute-Eigenschaft fest.
-     * 
-     * @implNote In order to increase code robustness, this setter method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the {@code final} modifier has been added.
      * 
      * @param value
      *     allowed object is
@@ -1750,10 +1434,6 @@ public class Fields {
      * <li>if the current value is {@code null}, a default value (i.e., {@code 4711L}) will be returned instead</li>
      * </ul>
      * 
-     * @implNote The implementation of this method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process.
-     * 
-     * @implNote In order to increase code robustness, this getter method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the {@code final} modifier has been added.
-     * 
      * @return
      *     the value of field {@link catalogue.fields.Fields#defaultedAttribute defaultedAttribute} (or {@code 4711L} if the current value is {@code null})
      */
@@ -1763,8 +1443,6 @@ public class Fields {
 
     /**
      * Legt den Wert der defaultedAttribute-Eigenschaft fest.
-     * 
-     * @implNote In order to increase code robustness, this setter method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the {@code final} modifier has been added.
      * 
      * @param value
      *     allowed object is
@@ -1783,10 +1461,6 @@ public class Fields {
      * <li>if the current value is {@code null}, a default value (i.e., {@code "constant"}) will be returned instead</li>
      * </ul>
      * 
-     * @implNote The implementation of this method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process.
-     * 
-     * @implNote In order to increase code robustness, this getter method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the {@code final} modifier has been added.
-     * 
      * @return
      *     the value of field {@link catalogue.fields.Fields#fixedAttribute fixedAttribute} (or {@code "constant"} if the current value is {@code null})
      */
@@ -1796,8 +1470,6 @@ public class Fields {
 
     /**
      * Legt den Wert der fixedAttribute-Eigenschaft fest.
-     * 
-     * @implNote In order to increase code robustness, this setter method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the {@code final} modifier has been added.
      * 
      * @param value
      *     allowed object is
@@ -1811,8 +1483,6 @@ public class Fields {
     /**
      * <p>This method returns the result of the {@linkplain catalogue.fields.Fields#getOptionalString()() original getter method} if this result is not {@code null}. Otherwise this method returns the given {@code defaultValue} value.</p>
      * 
-     * @implNote This method has been generated by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. It is similar to the original getter method but provides an additional {@code null} fallback behaviour.
-     * 
      * @param defaultValue
      *     the value to be returned if the result of the {@linkplain catalogue.fields.Fields#getOptionalString()() original getter method} is {@code null}
      * @return
@@ -1824,8 +1494,6 @@ public class Fields {
 
     /**
      * <p>This method returns the result of the {@linkplain catalogue.fields.Fields#getDefaultedString()() original getter method} if this result is not {@code null}. Otherwise this method returns the given {@code defaultValue} value.</p>
-     * 
-     * @implNote This method has been generated by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. It is similar to the original getter method but provides an additional {@code null} fallback behaviour.
      * 
      * @param defaultValue
      *     the value to be returned if the result of the {@linkplain catalogue.fields.Fields#getDefaultedString()() original getter method} is {@code null}
@@ -1839,8 +1507,6 @@ public class Fields {
     /**
      * <p>This method returns the result of the {@linkplain catalogue.fields.Fields#getOptionalInt()() original getter method} if this result is not {@code null}. Otherwise this method returns the given {@code defaultValue} value.</p>
      * 
-     * @implNote This method has been generated by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. It is similar to the original getter method but provides an additional {@code null} fallback behaviour.
-     * 
      * @param defaultValue
      *     the value to be returned if the result of the {@linkplain catalogue.fields.Fields#getOptionalInt()() original getter method} is {@code null}
      * @return
@@ -1852,8 +1518,6 @@ public class Fields {
 
     /**
      * <p>This method returns the result of the {@linkplain catalogue.fields.Fields#getDefaultedInt()() original getter method} if this result is not {@code null}. Otherwise this method returns the given {@code defaultValue} value.</p>
-     * 
-     * @implNote This method has been generated by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. It is similar to the original getter method but provides an additional {@code null} fallback behaviour.
      * 
      * @param defaultValue
      *     the value to be returned if the result of the {@linkplain catalogue.fields.Fields#getDefaultedInt()() original getter method} is {@code null}
@@ -1867,8 +1531,6 @@ public class Fields {
     /**
      * <p>This method returns the result of the {@linkplain catalogue.fields.Fields#isOptionalBoolean()() original getter method} if this result is not {@code null}. Otherwise this method returns the given {@code defaultValue} value.</p>
      * 
-     * @implNote This method has been generated by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. It is similar to the original getter method but provides an additional {@code null} fallback behaviour.
-     * 
      * @param defaultValue
      *     the value to be returned if the result of the {@linkplain catalogue.fields.Fields#isOptionalBoolean()() original getter method} is {@code null}
      * @return
@@ -1880,8 +1542,6 @@ public class Fields {
 
     /**
      * <p>This method returns the result of the {@linkplain catalogue.fields.Fields#getOptionalDate()() original getter method} if this result is not {@code null}. Otherwise this method returns the given {@code defaultValue} value.</p>
-     * 
-     * @implNote This method has been generated by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. It is similar to the original getter method but provides an additional {@code null} fallback behaviour.
      * 
      * @param defaultValue
      *     the value to be returned if the result of the {@linkplain catalogue.fields.Fields#getOptionalDate()() original getter method} is {@code null}
@@ -1895,8 +1555,6 @@ public class Fields {
     /**
      * <p>This method returns the result of the {@linkplain catalogue.fields.Fields#getOptionalNillableString()() original getter method} if this result is not {@code null}. Otherwise this method returns the given {@code defaultValue} value.</p>
      * 
-     * @implNote This method has been generated by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. It is similar to the original getter method but provides an additional {@code null} fallback behaviour.
-     * 
      * @param defaultValue
      *     the value to be returned if the result of the {@linkplain catalogue.fields.Fields#getOptionalNillableString()() original getter method} is {@code null}
      * @return
@@ -1908,8 +1566,6 @@ public class Fields {
 
     /**
      * <p>This method returns the result of the {@linkplain catalogue.fields.Fields#getOptionalAttribute()() original getter method} if this result is not {@code null}. Otherwise this method returns the given {@code defaultValue} value.</p>
-     * 
-     * @implNote This method has been generated by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. It is similar to the original getter method but provides an additional {@code null} fallback behaviour.
      * 
      * @param defaultValue
      *     the value to be returned if the result of the {@linkplain catalogue.fields.Fields#getOptionalAttribute()() original getter method} is {@code null}
@@ -2033,6 +1689,12 @@ import javax.xml.bind.annotation.XmlType;
  * </pre>
  * 
  * 
+ * <p><strong>Implementation Note:</strong> This type has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process:<ul>
+ * <li>Fields: they are {@code private} now; they are {@code final} now</li>
+ * <li>Getters: they have been refactored; they are {@code final} now</li>
+ * <li>Setters: they are {@code final} now</li>
+ * </ul>
+ * 
  */
 @XmlAccessorType(XmlAccessType.FIELD)
 @XmlType(name = "AbstractBase", propOrder = {
@@ -2043,12 +1705,6 @@ import javax.xml.bind.annotation.XmlType;
 })
 public abstract class AbstractBase {
 
-    /**
-     * @implNote In order to increase code robustness, this field has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the access modifier is {@code private} now.
-     * 
-     * @implNote In order to increase code robustness, this field has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the {@code final} modifier has been added.
-     * 
-     */
     @XmlElement(required = true)
     private final String id;
 
@@ -2061,10 +1717,6 @@ public abstract class AbstractBase {
      * <li>hence, your application code either must handle {@code null} values appropriately or must ensure valid (i.e., non-{@code null}) instances at all times (even if unmarshalled from unknown, untrustworthy XML sources)</li>
      * </ul>
      * 
-     * @implNote The implementation of this method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process.
-     * 
-     * @implNote In order to increase code robustness, this getter method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the {@code final} modifier has been added.
-     * 
      * @return
      *     the value of field {@link catalogue.inheritance.AbstractBase#id id}
      */
@@ -2074,8 +1726,6 @@ public abstract class AbstractBase {
 
     /**
      * Legt den Wert der id-Eigenschaft fest.
-     * 
-     * @implNote In order to increase code robustness, this setter method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the {@code final} modifier has been added.
      * 
      * @param value
      *     allowed object is
@@ -2115,6 +1765,12 @@ import javax.xml.bind.annotation.XmlType;
  * </pre>
  * 
  * 
+ * <p><strong>Implementation Note:</strong> This type has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process:<ul>
+ * <li>Fields: they are {@code private} now; they are {@code final} now</li>
+ * <li>Getters: they have been refactored; they are {@code final} now</li>
+ * <li>Setters: they are {@code final} now</li>
+ * </ul>
+ * 
  */
 @XmlAccessorType(XmlAccessType.FIELD)
 @XmlType(name = "DerivedFromFieldless", propOrder = {
@@ -2124,12 +1780,6 @@ public class DerivedFromFieldless
     extends FieldlessBase
 {
 
-    /**
-     * @implNote In order to increase code robustness, this field has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the access modifier is {@code private} now.
-     * 
-     * @implNote In order to increase code robustness, this field has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the {@code final} modifier has been added.
-     * 
-     */
     @XmlElement(required = true)
     private final String value;
 
@@ -2142,10 +1792,6 @@ public class DerivedFromFieldless
      * <li>hence, your application code either must handle {@code null} values appropriately or must ensure valid (i.e., non-{@code null}) instances at all times (even if unmarshalled from unknown, untrustworthy XML sources)</li>
      * </ul>
      * 
-     * @implNote The implementation of this method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process.
-     * 
-     * @implNote In order to increase code robustness, this getter method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the {@code final} modifier has been added.
-     * 
      * @return
      *     the value of field {@link catalogue.inheritance.DerivedFromFieldless#value value}
      */
@@ -2155,8 +1801,6 @@ public class DerivedFromFieldless
 
     /**
      * Legt den Wert der value-Eigenschaft fest.
-     * 
-     * @implNote In order to increase code robustness, this setter method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the {@code final} modifier has been added.
      * 
      * @param value
      *     allowed object is
@@ -2271,6 +1915,12 @@ import javax.xml.bind.annotation.XmlType;
  * </pre>
  * 
  * 
+ * <p><strong>Implementation Note:</strong> This type has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process:<ul>
+ * <li>Fields: they are {@code private} now; they are {@code final} now</li>
+ * <li>Getters: they have been refactored; they are {@code final} now</li>
+ * <li>Setters: they are {@code final} now; the ones of collection fields have been added</li>
+ * </ul>
+ * 
  */
 @XmlAccessorType(XmlAccessType.FIELD)
 @XmlType(name = "Leaf", propOrder = {
@@ -2281,19 +1931,7 @@ public class Leaf
     extends Middle
 {
 
-    /**
-     * @implNote In order to increase code robustness, this field has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the access modifier is {@code private} now.
-     * 
-     * @implNote In order to increase code robustness, this field has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the {@code final} modifier has been added.
-     * 
-     */
     private final int count;
-    /**
-     * @implNote In order to increase code robustness, this field has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the access modifier is {@code private} now.
-     * 
-     * @implNote In order to increase code robustness, this field has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the {@code final} modifier has been added.
-     * 
-     */
     private final List<String> tags;
 
     /**
@@ -2302,10 +1940,6 @@ public class Leaf
      * <p>This method returns the current value of the field {@link catalogue.inheritance.Leaf#count count}; plus notably:</p><ul>
      * <li>this field represents a required value</li>
      * </ul>
-     * 
-     * @implNote The implementation of this method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process.
-     * 
-     * @implNote In order to increase code robustness, this getter method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the {@code final} modifier has been added.
      * 
      * @return
      *     the value of field {@link catalogue.inheritance.Leaf#count count}
@@ -2316,8 +1950,6 @@ public class Leaf
 
     /**
      * Legt den Wert der count-Eigenschaft fest.
-     * 
-     * @implNote In order to increase code robustness, this setter method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the {@code final} modifier has been added.
      * 
      */
     public final void setCount(int value) {
@@ -2340,10 +1972,6 @@ public class Leaf
      * <li>in particular, the unmodifiable view cannot be utilised to add/remove items</li>
      * </ul>
      * 
-     * @implNote The implementation of this method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process.
-     * 
-     * @implNote In order to increase code robustness, this getter method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the {@code final} modifier has been added.
-     * 
      * @return
      *     an unmodifiable view of the value of collection field {@link catalogue.inheritance.Leaf#tags tags} (or unmodifiable empty {@link List} if the current value is {@code null})
      */
@@ -2353,8 +1981,6 @@ public class Leaf
 
     /**
      * <p>Sets the value of {@link tags#{1} {1}}.</p>
-     * 
-     * @implNote This method has been generated by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In comparison to the usual behaviour within default JAXB/XJC generated classes (where the collection accessor methods return references to live lists that support modification), this method implements the obvious, preferred, and direct way to update the value of this collection field.
      * 
      * @param tags
      *     new value for {@link catalogue.inheritance.Leaf#tags tags} (can be {@code null} because field is defaulted (using the value {@code new java.util.ArrayList<>()}))
@@ -2393,6 +2019,12 @@ import javax.xml.bind.annotation.XmlType;
  * </pre>
  * 
  * 
+ * <p><strong>Implementation Note:</strong> This type has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process:<ul>
+ * <li>Fields: they are {@code private} now; they are {@code final} now</li>
+ * <li>Getters: they have been refactored; the ones of optional fields without a default value return an {@link java.util.Optional} now; they are {@code final} now; an {@code ...OrDefault(T)} method has been added for each getter that returns an {@link java.util.Optional}</li>
+ * <li>Setters: they are {@code final} now</li>
+ * </ul>
+ * 
  */
 @XmlAccessorType(XmlAccessType.FIELD)
 @XmlType(name = "Middle", propOrder = {
@@ -2406,12 +2038,6 @@ public class Middle
     extends AbstractBase
 {
 
-    /**
-     * @implNote In order to increase code robustness, this field has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the access modifier is {@code private} now.
-     * 
-     * @implNote In order to increase code robustness, this field has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the {@code final} modifier has been added.
-     * 
-     */
     private final String name;
 
     /**
@@ -2422,10 +2048,6 @@ public class Middle
      * <li>if the current value is {@code null}, an {@linkplain Optional#empty empty Optional} will be returned instead</li>
      * </ul>
      * 
-     * @implNote The implementation of this method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process.
-     * 
-     * @implNote In order to increase code robustness, this getter method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the {@code final} modifier has been added.
-     * 
      * @return
      *     the value of optional field {@link catalogue.inheritance.Middle#name name} (or {@linkplain Optional#empty() empty Optional} if the current value is {@code null})
      */
@@ -2435,8 +2057,6 @@ public class Middle
 
     /**
      * Legt den Wert der name-Eigenschaft fest.
-     * 
-     * @implNote In order to increase code robustness, this setter method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the {@code final} modifier has been added.
      * 
      * @param value
      *     allowed object is
@@ -2449,8 +2069,6 @@ public class Middle
 
     /**
      * <p>This method returns the result of the {@linkplain catalogue.inheritance.Middle#getName()() original getter method} if this result is not {@code null}. Otherwise this method returns the given {@code defaultValue} value.</p>
-     * 
-     * @implNote This method has been generated by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. It is similar to the original getter method but provides an additional {@code null} fallback behaviour.
      * 
      * @param defaultValue
      *     the value to be returned if the result of the {@linkplain catalogue.inheritance.Middle#getName()() original getter method} is {@code null}
@@ -2717,6 +2335,12 @@ import javax.xml.bind.annotation.XmlType;
  * </pre>
  * 
  * 
+ * <p><strong>Implementation Note:</strong> This type has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process:<ul>
+ * <li>Fields: they are {@code private} now; they are {@code final} now</li>
+ * <li>Getters: they have been refactored; the ones of optional fields without a default value return an {@link java.util.Optional} now; they are {@code final} now; an {@code ...OrDefault(T)} method has been added for each getter that returns an {@link java.util.Optional}</li>
+ * <li>Setters: they are {@code final} now; the ones of collection fields have been added</li>
+ * </ul>
+ * 
  */
 @XmlAccessorType(XmlAccessType.FIELD)
 @XmlType(name = "Outer", propOrder = {
@@ -2727,36 +2351,12 @@ import javax.xml.bind.annotation.XmlType;
 })
 public class Outer {
 
-    /**
-     * @implNote In order to increase code robustness, this field has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the access modifier is {@code private} now.
-     * 
-     * @implNote In order to increase code robustness, this field has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the {@code final} modifier has been added.
-     * 
-     */
     @XmlElement(required = true)
     @XmlSchemaType(name = "string")
     private final Colour colour;
-    /**
-     * @implNote In order to increase code robustness, this field has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the access modifier is {@code private} now.
-     * 
-     * @implNote In order to increase code robustness, this field has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the {@code final} modifier has been added.
-     * 
-     */
     @XmlElement(required = true)
     private final Outer.Inner inner;
-    /**
-     * @implNote In order to increase code robustness, this field has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the access modifier is {@code private} now.
-     * 
-     * @implNote In order to increase code robustness, this field has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the {@code final} modifier has been added.
-     * 
-     */
     private final List<Outer.Inners> inners;
-    /**
-     * @implNote In order to increase code robustness, this field has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the access modifier is {@code private} now.
-     * 
-     * @implNote In order to increase code robustness, this field has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the {@code final} modifier has been added.
-     * 
-     */
     private final String size;
 
     /**
@@ -2768,10 +2368,6 @@ public class Outer {
      * <li>hence, your application code either must handle {@code null} values appropriately or must ensure valid (i.e., non-{@code null}) instances at all times (even if unmarshalled from unknown, untrustworthy XML sources)</li>
      * </ul>
      * 
-     * @implNote The implementation of this method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process.
-     * 
-     * @implNote In order to increase code robustness, this getter method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the {@code final} modifier has been added.
-     * 
      * @return
      *     the value of field {@link catalogue.nested.Outer#colour colour}
      */
@@ -2781,8 +2377,6 @@ public class Outer {
 
     /**
      * Legt den Wert der colour-Eigenschaft fest.
-     * 
-     * @implNote In order to increase code robustness, this setter method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the {@code final} modifier has been added.
      * 
      * @param value
      *     allowed object is
@@ -2802,10 +2396,6 @@ public class Outer {
      * <li>hence, your application code either must handle {@code null} values appropriately or must ensure valid (i.e., non-{@code null}) instances at all times (even if unmarshalled from unknown, untrustworthy XML sources)</li>
      * </ul>
      * 
-     * @implNote The implementation of this method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process.
-     * 
-     * @implNote In order to increase code robustness, this getter method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the {@code final} modifier has been added.
-     * 
      * @return
      *     the value of field {@link catalogue.nested.Outer#inner inner}
      */
@@ -2815,8 +2405,6 @@ public class Outer {
 
     /**
      * Legt den Wert der inner-Eigenschaft fest.
-     * 
-     * @implNote In order to increase code robustness, this setter method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the {@code final} modifier has been added.
      * 
      * @param value
      *     allowed object is
@@ -2843,10 +2431,6 @@ public class Outer {
      * <li>in particular, the unmodifiable view cannot be utilised to add/remove items</li>
      * </ul>
      * 
-     * @implNote The implementation of this method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process.
-     * 
-     * @implNote In order to increase code robustness, this getter method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the {@code final} modifier has been added.
-     * 
      * @return
      *     an unmodifiable view of the value of collection field {@link catalogue.nested.Outer#inners inners} (or unmodifiable empty {@link List} if the current value is {@code null})
      */
@@ -2862,10 +2446,6 @@ public class Outer {
      * <li>if the current value is {@code null}, an {@linkplain Optional#empty empty Optional} will be returned instead</li>
      * </ul>
      * 
-     * @implNote The implementation of this method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process.
-     * 
-     * @implNote In order to increase code robustness, this getter method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the {@code final} modifier has been added.
-     * 
      * @return
      *     the value of optional field {@link catalogue.nested.Outer#size size} (or {@linkplain Optional#empty() empty Optional} if the current value is {@code null})
      */
@@ -2875,8 +2455,6 @@ public class Outer {
 
     /**
      * Legt den Wert der size-Eigenschaft fest.
-     * 
-     * @implNote In order to increase code robustness, this setter method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the {@code final} modifier has been added.
      * 
      * @param value
      *     allowed object is
@@ -2890,8 +2468,6 @@ public class Outer {
     /**
      * <p>This method returns the result of the {@linkplain catalogue.nested.Outer#getSize()() original getter method} if this result is not {@code null}. Otherwise this method returns the given {@code defaultValue} value.</p>
      * 
-     * @implNote This method has been generated by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. It is similar to the original getter method but provides an additional {@code null} fallback behaviour.
-     * 
      * @param defaultValue
      *     the value to be returned if the result of the {@linkplain catalogue.nested.Outer#getSize()() original getter method} is {@code null}
      * @return
@@ -2903,8 +2479,6 @@ public class Outer {
 
     /**
      * <p>Sets the value of {@link inners#{1} {1}}.</p>
-     * 
-     * @implNote This method has been generated by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In comparison to the usual behaviour within default JAXB/XJC generated classes (where the collection accessor methods return references to live lists that support modification), this method implements the obvious, preferred, and direct way to update the value of this collection field.
      * 
      * @param inners
      *     new value for {@link catalogue.nested.Outer#inners inners} (can be {@code null} because field is defaulted (using the value {@code new java.util.ArrayList<>()}))
@@ -2943,6 +2517,12 @@ public class Outer {
      * </pre>
      * 
      * 
+     * <p><strong>Implementation Note:</strong> This type has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process:<ul>
+     * <li>Fields: they are {@code private} now; they are {@code final} now</li>
+     * <li>Getters: they have been refactored; the ones of optional fields without a default value return an {@link java.util.Optional} now; they are {@code final} now; an {@code ...OrDefault(T)} method has been added for each getter that returns an {@link java.util.Optional}</li>
+     * <li>Setters: they are {@code final} now</li>
+     * </ul>
+     * 
      */
     @XmlAccessorType(XmlAccessType.FIELD)
     @XmlType(name = "", propOrder = {
@@ -2951,20 +2531,8 @@ public class Outer {
     })
     public static class Inner {
 
-        /**
-         * @implNote In order to increase code robustness, this field has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the access modifier is {@code private} now.
-         * 
-         * @implNote In order to increase code robustness, this field has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the {@code final} modifier has been added.
-         * 
-         */
         @XmlElement(required = true)
         private final String text;
-        /**
-         * @implNote In order to increase code robustness, this field has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the access modifier is {@code private} now.
-         * 
-         * @implNote In order to increase code robustness, this field has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the {@code final} modifier has been added.
-         * 
-         */
         private final Outer.Inner.Innermost innermost;
 
         /**
@@ -2976,10 +2544,6 @@ public class Outer {
          * <li>hence, your application code either must handle {@code null} values appropriately or must ensure valid (i.e., non-{@code null}) instances at all times (even if unmarshalled from unknown, untrustworthy XML sources)</li>
          * </ul>
          * 
-         * @implNote The implementation of this method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process.
-         * 
-         * @implNote In order to increase code robustness, this getter method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the {@code final} modifier has been added.
-         * 
          * @return
          *     the value of field {@link catalogue.nested.Outer.Inner#text text}
          */
@@ -2989,8 +2553,6 @@ public class Outer {
 
         /**
          * Legt den Wert der text-Eigenschaft fest.
-         * 
-         * @implNote In order to increase code robustness, this setter method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the {@code final} modifier has been added.
          * 
          * @param value
          *     allowed object is
@@ -3009,10 +2571,6 @@ public class Outer {
          * <li>if the current value is {@code null}, an {@linkplain Optional#empty empty Optional} will be returned instead</li>
          * </ul>
          * 
-         * @implNote The implementation of this method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process.
-         * 
-         * @implNote In order to increase code robustness, this getter method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the {@code final} modifier has been added.
-         * 
          * @return
          *     the value of optional field {@link catalogue.nested.Outer.Inner#innermost innermost} (or {@linkplain Optional#empty() empty Optional} if the current value is {@code null})
          */
@@ -3022,8 +2580,6 @@ public class Outer {
 
         /**
          * Legt den Wert der innermost-Eigenschaft fest.
-         * 
-         * @implNote In order to increase code robustness, this setter method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the {@code final} modifier has been added.
          * 
          * @param value
          *     allowed object is
@@ -3036,8 +2592,6 @@ public class Outer {
 
         /**
          * <p>This method returns the result of the {@linkplain catalogue.nested.Outer.Inner#getInnermost()() original getter method} if this result is not {@code null}. Otherwise this method returns the given {@code defaultValue} value.</p>
-         * 
-         * @implNote This method has been generated by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. It is similar to the original getter method but provides an additional {@code null} fallback behaviour.
          * 
          * @param defaultValue
          *     the value to be returned if the result of the {@linkplain catalogue.nested.Outer.Inner#getInnermost()() original getter method} is {@code null}
@@ -3067,6 +2621,12 @@ public class Outer {
          * </pre>
          * 
          * 
+         * <p><strong>Implementation Note:</strong> This type has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process:<ul>
+         * <li>Fields: they are {@code private} now; they are {@code final} now</li>
+         * <li>Getters: they have been refactored; they are {@code final} now</li>
+         * <li>Setters: they are {@code final} now</li>
+         * </ul>
+         * 
          */
         @XmlAccessorType(XmlAccessType.FIELD)
         @XmlType(name = "", propOrder = {
@@ -3074,12 +2634,6 @@ public class Outer {
         })
         public static class Innermost {
 
-            /**
-             * @implNote In order to increase code robustness, this field has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the access modifier is {@code private} now.
-             * 
-             * @implNote In order to increase code robustness, this field has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the {@code final} modifier has been added.
-             * 
-             */
             private final boolean flag;
 
             /**
@@ -3088,10 +2642,6 @@ public class Outer {
              * <p>This method returns the current value of the field {@link catalogue.nested.Outer.Inner.Innermost#flag flag}; plus notably:</p><ul>
              * <li>this field represents a required value</li>
              * </ul>
-             * 
-             * @implNote The implementation of this method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process.
-             * 
-             * @implNote In order to increase code robustness, this getter method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the {@code final} modifier has been added.
              * 
              * @return
              *     the value of field {@link catalogue.nested.Outer.Inner.Innermost#flag flag}
@@ -3102,8 +2652,6 @@ public class Outer {
 
             /**
              * Legt den Wert der flag-Eigenschaft fest.
-             * 
-             * @implNote In order to increase code robustness, this setter method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the {@code final} modifier has been added.
              * 
              */
             public final void setFlag(boolean value) {
@@ -3133,6 +2681,12 @@ public class Outer {
      * </pre>
      * 
      * 
+     * <p><strong>Implementation Note:</strong> This type has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process:<ul>
+     * <li>Fields: they are {@code private} now; they are {@code final} now</li>
+     * <li>Getters: they have been refactored; they are {@code final} now</li>
+     * <li>Setters: they are {@code final} now</li>
+     * </ul>
+     * 
      */
     @XmlAccessorType(XmlAccessType.FIELD)
     @XmlType(name = "", propOrder = {
@@ -3140,12 +2694,6 @@ public class Outer {
     })
     public static class Inners {
 
-        /**
-         * @implNote In order to increase code robustness, this field has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the access modifier is {@code private} now.
-         * 
-         * @implNote In order to increase code robustness, this field has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the {@code final} modifier has been added.
-         * 
-         */
         private final int number;
 
         /**
@@ -3154,10 +2702,6 @@ public class Outer {
          * <p>This method returns the current value of the field {@link catalogue.nested.Outer.Inners#number number}; plus notably:</p><ul>
          * <li>this field represents a required value</li>
          * </ul>
-         * 
-         * @implNote The implementation of this method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process.
-         * 
-         * @implNote In order to increase code robustness, this getter method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the {@code final} modifier has been added.
          * 
          * @return
          *     the value of field {@link catalogue.nested.Outer.Inners#number number}
@@ -3168,8 +2712,6 @@ public class Outer {
 
         /**
          * Legt den Wert der number-Eigenschaft fest.
-         * 
-         * @implNote In order to increase code robustness, this setter method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the {@code final} modifier has been added.
          * 
          */
         public final void setNumber(int value) {
@@ -3227,6 +2769,13 @@ import javax.xml.bind.annotation.adapters.XmlJavaTypeAdapter;
  * </pre>
  * 
  * 
+ * <p><strong>Implementation Note:</strong> This type has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process:<ul>
+ * <li>Fields: they are {@code private} now; they are {@code final} now</li>
+ * <li>Getters: they have been refactored; the ones of optional fields without a default value return an {@link java.util.Optional} now; they are {@code final} now; an {@code ...OrDefault(T)} method has been added for each getter that returns an {@link java.util.Optional}</li>
+ * <li>Views: the {@code #viewXyzAsByteBuffer()} and {@code #viewXyzAsInputStream()} methods have been added</li>
+ * <li>Setters: the ones of mutable values (e.g., arrays) store a defensive copy now; they are {@code final} now; the {@code #assignXyzFrom(ByteBuffer)} and {@code #assignXyzFrom(InputStream)} methods have been added; the ones of collection fields have been added</li>
+ * </ul>
+ * 
  */
 @XmlAccessorType(XmlAccessType.FIELD)
 @XmlType(name = "Binaries", propOrder = {
@@ -3238,45 +2787,15 @@ import javax.xml.bind.annotation.adapters.XmlJavaTypeAdapter;
 })
 public class Binaries {
 
-    /**
-     * @implNote In order to increase code robustness, this field has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the access modifier is {@code private} now.
-     * 
-     * @implNote In order to increase code robustness, this field has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the {@code final} modifier has been added.
-     * 
-     */
     @XmlElement(required = true)
     private final byte[] base64;
-    /**
-     * @implNote In order to increase code robustness, this field has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the access modifier is {@code private} now.
-     * 
-     * @implNote In order to increase code robustness, this field has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the {@code final} modifier has been added.
-     * 
-     */
     private final byte[] optionalBase64;
-    /**
-     * @implNote In order to increase code robustness, this field has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the access modifier is {@code private} now.
-     * 
-     * @implNote In order to increase code robustness, this field has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the {@code final} modifier has been added.
-     * 
-     */
     @XmlElement(required = true, type = String.class)
     @XmlJavaTypeAdapter(HexBinaryAdapter.class)
     @XmlSchemaType(name = "hexBinary")
     private final byte[] hex;
-    /**
-     * @implNote In order to increase code robustness, this field has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the access modifier is {@code private} now.
-     * 
-     * @implNote In order to increase code robustness, this field has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the {@code final} modifier has been added.
-     * 
-     */
     @XmlElement(name = "base64s")
     private final List<byte[]> base64S;
-    /**
-     * @implNote In order to increase code robustness, this field has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the access modifier is {@code private} now.
-     * 
-     * @implNote In order to increase code robustness, this field has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the {@code final} modifier has been added.
-     * 
-     */
     @XmlList
     @XmlElement(type = Integer.class)
     private final List<Integer> ints;
@@ -3290,10 +2809,6 @@ public class Binaries {
      * <li>hence, your application code either must handle {@code null} values appropriately or must ensure valid (i.e., non-{@code null}) instances at all times (even if unmarshalled from unknown, untrustworthy XML sources)</li>
      * </ul>
      * 
-     * @implNote The implementation of this method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process.
-     * 
-     * @implNote In order to increase code robustness, this getter method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the {@code final} modifier has been added.
-     * 
      * @return
      *     the value of field {@link catalogue.primitives.Binaries#base64 base64}
      */
@@ -3304,9 +2819,7 @@ public class Binaries {
     /**
      * Legt den Wert der base64-Eigenschaft fest.
      * 
-     * @implNote In order to increase code robustness, this setter method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, a defensive copy of the given value is stored (if the given value is not {@code null}).
-     * 
-     * @implNote In order to increase code robustness, this setter method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the {@code final} modifier has been added.
+     * <p>A defensive copy of the given value is stored (if the given value is not {@code null}).</p>
      * 
      * @param value
      *     allowed object is
@@ -3324,10 +2837,6 @@ public class Binaries {
      * <li>if the current value is {@code null}, an {@linkplain Optional#empty empty Optional} will be returned instead</li>
      * </ul>
      * 
-     * @implNote The implementation of this method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process.
-     * 
-     * @implNote In order to increase code robustness, this getter method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the {@code final} modifier has been added.
-     * 
      * @return
      *     the value of optional field {@link catalogue.primitives.Binaries#optionalBase64 optionalBase64} (or {@linkplain Optional#empty() empty Optional} if the current value is {@code null})
      */
@@ -3338,9 +2847,7 @@ public class Binaries {
     /**
      * Legt den Wert der optionalBase64-Eigenschaft fest.
      * 
-     * @implNote In order to increase code robustness, this setter method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, a defensive copy of the given value is stored (if the given value is not {@code null}).
-     * 
-     * @implNote In order to increase code robustness, this setter method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the {@code final} modifier has been added.
+     * <p>A defensive copy of the given value is stored (if the given value is not {@code null}).</p>
      * 
      * @param value
      *     allowed object is
@@ -3359,10 +2866,6 @@ public class Binaries {
      * <li>hence, your application code either must handle {@code null} values appropriately or must ensure valid (i.e., non-{@code null}) instances at all times (even if unmarshalled from unknown, untrustworthy XML sources)</li>
      * </ul>
      * 
-     * @implNote The implementation of this method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process.
-     * 
-     * @implNote In order to increase code robustness, this getter method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the {@code final} modifier has been added.
-     * 
      * @return
      *     the value of field {@link catalogue.primitives.Binaries#hex hex}
      */
@@ -3373,9 +2876,7 @@ public class Binaries {
     /**
      * Legt den Wert der hex-Eigenschaft fest.
      * 
-     * @implNote In order to increase code robustness, this setter method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, a defensive copy of the given value is stored (if the given value is not {@code null}).
-     * 
-     * @implNote In order to increase code robustness, this setter method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the {@code final} modifier has been added.
+     * <p>A defensive copy of the given value is stored (if the given value is not {@code null}).</p>
      * 
      * @param value
      *     allowed object is
@@ -3401,10 +2902,6 @@ public class Binaries {
      * <li>in particular, the unmodifiable view cannot be utilised to add/remove items</li>
      * </ul>
      * 
-     * @implNote The implementation of this method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process.
-     * 
-     * @implNote In order to increase code robustness, this getter method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the {@code final} modifier has been added.
-     * 
      * @return
      *     an unmodifiable view of the value of collection field {@link catalogue.primitives.Binaries#base64S base64S} (or unmodifiable empty {@link List} if the current value is {@code null})
      */
@@ -3428,10 +2925,6 @@ public class Binaries {
      * <li>in particular, the unmodifiable view cannot be utilised to add/remove items</li>
      * </ul>
      * 
-     * @implNote The implementation of this method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process.
-     * 
-     * @implNote In order to increase code robustness, this getter method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the {@code final} modifier has been added.
-     * 
      * @return
      *     an unmodifiable view of the value of collection field {@link catalogue.primitives.Binaries#ints ints} (or unmodifiable empty {@link List} if the current value is {@code null})
      */
@@ -3441,8 +2934,6 @@ public class Binaries {
 
     /**
      * <p>This method returns the result of the {@linkplain catalogue.primitives.Binaries#getOptionalBase64()() original getter method} if this result is not {@code null}. Otherwise this method returns the given {@code defaultValue} value.</p>
-     * 
-     * @implNote This method has been generated by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. It is similar to the original getter method but provides an additional {@code null} fallback behaviour.
      * 
      * @param defaultValue
      *     the value to be returned if the result of the {@linkplain catalogue.primitives.Binaries#getOptionalBase64()() original getter method} is {@code null}
@@ -3456,7 +2947,7 @@ public class Binaries {
     /**
      * <p>Returns a read-only view of the value of {@link catalogue.primitives.Binaries#base64 base64} without copying it.</p>
      * 
-     * @implNote This method has been generated by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In comparison to the getter method, it neither copies the bytes (even if the getter does so for a defensive copy) nor allows to modify them.
+     * <p>In comparison to the getter method, this method neither copies the bytes (even if the getter does so for a defensive copy) nor allows to modify them.</p>
      * 
      * @return
      *     a new read-only {@link java.nio.ByteBuffer} of the current value of field {@link catalogue.primitives.Binaries#base64 base64}(or {@code null} if the current value is {@code null})
@@ -3468,7 +2959,7 @@ public class Binaries {
     /**
      * <p>Returns a new stream over the value of {@link catalogue.primitives.Binaries#base64 base64} without copying it.</p>
      * 
-     * @implNote This method has been generated by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In comparison to the getter method, it neither copies the bytes (even if the getter does so for a defensive copy) nor allows to modify them.
+     * <p>In comparison to the getter method, this method neither copies the bytes (even if the getter does so for a defensive copy) nor allows to modify them.</p>
      * 
      * @return
      *     a new {@link java.io.InputStream} over the current value of field {@link catalogue.primitives.Binaries#base64 base64}(or {@code null} if the current value is {@code null})
@@ -3514,7 +3005,7 @@ public class Binaries {
     /**
      * <p>Returns a read-only view of the value of {@link catalogue.primitives.Binaries#optionalBase64 optionalBase64} without copying it.</p>
      * 
-     * @implNote This method has been generated by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In comparison to the getter method, it neither copies the bytes (even if the getter does so for a defensive copy) nor allows to modify them.
+     * <p>In comparison to the getter method, this method neither copies the bytes (even if the getter does so for a defensive copy) nor allows to modify them.</p>
      * 
      * @return
      *     a new read-only {@link java.nio.ByteBuffer} of the current value of field {@link catalogue.primitives.Binaries#optionalBase64 optionalBase64}(or the {@linkplain java.util.Optional#empty() empty Optional} if the current value is {@code null})
@@ -3526,7 +3017,7 @@ public class Binaries {
     /**
      * <p>Returns a new stream over the value of {@link catalogue.primitives.Binaries#optionalBase64 optionalBase64} without copying it.</p>
      * 
-     * @implNote This method has been generated by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In comparison to the getter method, it neither copies the bytes (even if the getter does so for a defensive copy) nor allows to modify them.
+     * <p>In comparison to the getter method, this method neither copies the bytes (even if the getter does so for a defensive copy) nor allows to modify them.</p>
      * 
      * @return
      *     a new {@link java.io.InputStream} over the current value of field {@link catalogue.primitives.Binaries#optionalBase64 optionalBase64}(or the {@linkplain java.util.Optional#empty() empty Optional} if the current value is {@code null})
@@ -3538,7 +3029,7 @@ public class Binaries {
     /**
      * <p>Returns a read-only view of the value of {@link catalogue.primitives.Binaries#hex hex} without copying it.</p>
      * 
-     * @implNote This method has been generated by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In comparison to the getter method, it neither copies the bytes (even if the getter does so for a defensive copy) nor allows to modify them.
+     * <p>In comparison to the getter method, this method neither copies the bytes (even if the getter does so for a defensive copy) nor allows to modify them.</p>
      * 
      * @return
      *     a new read-only {@link java.nio.ByteBuffer} of the current value of field {@link catalogue.primitives.Binaries#hex hex}(or {@code null} if the current value is {@code null})
@@ -3550,7 +3041,7 @@ public class Binaries {
     /**
      * <p>Returns a new stream over the value of {@link catalogue.primitives.Binaries#hex hex} without copying it.</p>
      * 
-     * @implNote This method has been generated by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In comparison to the getter method, it neither copies the bytes (even if the getter does so for a defensive copy) nor allows to modify them.
+     * <p>In comparison to the getter method, this method neither copies the bytes (even if the getter does so for a defensive copy) nor allows to modify them.</p>
      * 
      * @return
      *     a new {@link java.io.InputStream} over the current value of field {@link catalogue.primitives.Binaries#hex hex}(or {@code null} if the current value is {@code null})
@@ -3562,8 +3053,6 @@ public class Binaries {
     /**
      * <p>Sets the value of {@link base64S#{1} {1}}.</p>
      * 
-     * @implNote This method has been generated by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In comparison to the usual behaviour within default JAXB/XJC generated classes (where the collection accessor methods return references to live lists that support modification), this method implements the obvious, preferred, and direct way to update the value of this collection field.
-     * 
      * @param base64S
      *     new value for {@link catalogue.primitives.Binaries#base64S base64S} (can be {@code null} because field is defaulted (using the value {@code new java.util.ArrayList<>()}))
      */
@@ -3573,8 +3062,6 @@ public class Binaries {
 
     /**
      * <p>Sets the value of {@link ints#{1} {1}}.</p>
-     * 
-     * @implNote This method has been generated by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In comparison to the usual behaviour within default JAXB/XJC generated classes (where the collection accessor methods return references to live lists that support modification), this method implements the obvious, preferred, and direct way to update the value of this collection field.
      * 
      * @param ints
      *     new value for {@link catalogue.primitives.Binaries#ints ints} (can be {@code null} because field is defaulted (using the value {@code new java.util.ArrayList<>()}))
@@ -3586,7 +3073,7 @@ public class Binaries {
     /**
      * <p>Sets the value of {@link catalogue.primitives.Binaries#base64 base64} to the remaining bytes of the given buffer.</p>
      * 
-     * @implNote This method has been generated by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In comparison to the setter method, the caller does not need an own array of the bytes, and the read bytes are stored without a further copy (even if the setter stores a defensive copy).
+     * <p>In comparison to the setter method, the caller does not need an own array of the bytes, and the read bytes are stored without a further copy (even if the setter stores a defensive copy).</p>
      * 
      * @param base64
      *     the buffer to read the new value from (or {@code null}); as usual for NIO (e.g., {@link java.nio.ByteBuffer#put(java.nio.ByteBuffer)}), its position is advanced to its limit
@@ -3614,7 +3101,7 @@ public class Binaries {
     /**
      * <p>Sets the value of {@link catalogue.primitives.Binaries#base64 base64} to the bytes of the given stream.</p>
      * 
-     * @implNote This method has been generated by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In comparison to the setter method, the caller does not need an own array of the bytes, and the read bytes are stored without a further copy (even if the setter stores a defensive copy).
+     * <p>In comparison to the setter method, the caller does not need an own array of the bytes, and the read bytes are stored without a further copy (even if the setter stores a defensive copy).</p>
      * 
      * @param base64
      *     the stream to read the new value from (or {@code null}); it is read to its end, but not closed
@@ -3630,7 +3117,7 @@ public class Binaries {
     /**
      * <p>Sets the value of {@link catalogue.primitives.Binaries#optionalBase64 optionalBase64} to the remaining bytes of the given buffer.</p>
      * 
-     * @implNote This method has been generated by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In comparison to the setter method, the caller does not need an own array of the bytes, and the read bytes are stored without a further copy (even if the setter stores a defensive copy).
+     * <p>In comparison to the setter method, the caller does not need an own array of the bytes, and the read bytes are stored without a further copy (even if the setter stores a defensive copy).</p>
      * 
      * @param optionalBase64
      *     the buffer to read the new value from (or {@code null}); as usual for NIO (e.g., {@link java.nio.ByteBuffer#put(java.nio.ByteBuffer)}), its position is advanced to its limit
@@ -3642,7 +3129,7 @@ public class Binaries {
     /**
      * <p>Sets the value of {@link catalogue.primitives.Binaries#optionalBase64 optionalBase64} to the bytes of the given stream.</p>
      * 
-     * @implNote This method has been generated by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In comparison to the setter method, the caller does not need an own array of the bytes, and the read bytes are stored without a further copy (even if the setter stores a defensive copy).
+     * <p>In comparison to the setter method, the caller does not need an own array of the bytes, and the read bytes are stored without a further copy (even if the setter stores a defensive copy).</p>
      * 
      * @param optionalBase64
      *     the stream to read the new value from (or {@code null}); it is read to its end, but not closed
@@ -3658,7 +3145,7 @@ public class Binaries {
     /**
      * <p>Sets the value of {@link catalogue.primitives.Binaries#hex hex} to the remaining bytes of the given buffer.</p>
      * 
-     * @implNote This method has been generated by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In comparison to the setter method, the caller does not need an own array of the bytes, and the read bytes are stored without a further copy (even if the setter stores a defensive copy).
+     * <p>In comparison to the setter method, the caller does not need an own array of the bytes, and the read bytes are stored without a further copy (even if the setter stores a defensive copy).</p>
      * 
      * @param hex
      *     the buffer to read the new value from (or {@code null}); as usual for NIO (e.g., {@link java.nio.ByteBuffer#put(java.nio.ByteBuffer)}), its position is advanced to its limit
@@ -3670,7 +3157,7 @@ public class Binaries {
     /**
      * <p>Sets the value of {@link catalogue.primitives.Binaries#hex hex} to the bytes of the given stream.</p>
      * 
-     * @implNote This method has been generated by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In comparison to the setter method, the caller does not need an own array of the bytes, and the read bytes are stored without a further copy (even if the setter stores a defensive copy).
+     * <p>In comparison to the setter method, the caller does not need an own array of the bytes, and the read bytes are stored without a further copy (even if the setter stores a defensive copy).</p>
      * 
      * @param hex
      *     the stream to read the new value from (or {@code null}); it is read to its end, but not closed
@@ -3777,6 +3264,12 @@ import javax.xml.bind.annotation.XmlType;
  * </pre>
  * 
  * 
+ * <p><strong>Implementation Note:</strong> This type has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process:<ul>
+ * <li>Fields: they are {@code private} now; they are {@code final} now</li>
+ * <li>Getters: they have been refactored; the ones of optional fields without a default value return an {@link java.util.Optional} now; they are {@code final} now; an {@code ...OrDefault(T)} method has been added for each getter that returns an {@link java.util.Optional}</li>
+ * <li>Setters: they are {@code final} now</li>
+ * </ul>
+ * 
  */
 @XmlAccessorType(XmlAccessType.FIELD)
 @XmlType(name = "Primitives", propOrder = {
@@ -3797,103 +3290,19 @@ import javax.xml.bind.annotation.XmlType;
 })
 public class Primitives {
 
-    /**
-     * @implNote In order to increase code robustness, this field has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the access modifier is {@code private} now.
-     * 
-     * @implNote In order to increase code robustness, this field has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the {@code final} modifier has been added.
-     * 
-     */
     private final boolean aBoolean;
-    /**
-     * @implNote In order to increase code robustness, this field has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the access modifier is {@code private} now.
-     * 
-     * @implNote In order to increase code robustness, this field has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the {@code final} modifier has been added.
-     * 
-     */
     private final byte aByte;
-    /**
-     * @implNote In order to increase code robustness, this field has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the access modifier is {@code private} now.
-     * 
-     * @implNote In order to increase code robustness, this field has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the {@code final} modifier has been added.
-     * 
-     */
     private final short aShort;
-    /**
-     * @implNote In order to increase code robustness, this field has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the access modifier is {@code private} now.
-     * 
-     * @implNote In order to increase code robustness, this field has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the {@code final} modifier has been added.
-     * 
-     */
     private final int anInt;
-    /**
-     * @implNote In order to increase code robustness, this field has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the access modifier is {@code private} now.
-     * 
-     * @implNote In order to increase code robustness, this field has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the {@code final} modifier has been added.
-     * 
-     */
     private final long aLong;
-    /**
-     * @implNote In order to increase code robustness, this field has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the access modifier is {@code private} now.
-     * 
-     * @implNote In order to increase code robustness, this field has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the {@code final} modifier has been added.
-     * 
-     */
     private final float aFloat;
-    /**
-     * @implNote In order to increase code robustness, this field has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the access modifier is {@code private} now.
-     * 
-     * @implNote In order to increase code robustness, this field has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the {@code final} modifier has been added.
-     * 
-     */
     private final double aDouble;
-    /**
-     * @implNote In order to increase code robustness, this field has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the access modifier is {@code private} now.
-     * 
-     * @implNote In order to increase code robustness, this field has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the {@code final} modifier has been added.
-     * 
-     */
     private final Boolean optionalBoolean;
-    /**
-     * @implNote In order to increase code robustness, this field has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the access modifier is {@code private} now.
-     * 
-     * @implNote In order to increase code robustness, this field has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the {@code final} modifier has been added.
-     * 
-     */
     private final Byte optionalByte;
-    /**
-     * @implNote In order to increase code robustness, this field has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the access modifier is {@code private} now.
-     * 
-     * @implNote In order to increase code robustness, this field has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the {@code final} modifier has been added.
-     * 
-     */
     private final Short optionalShort;
-    /**
-     * @implNote In order to increase code robustness, this field has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the access modifier is {@code private} now.
-     * 
-     * @implNote In order to increase code robustness, this field has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the {@code final} modifier has been added.
-     * 
-     */
     private final Integer optionalInt;
-    /**
-     * @implNote In order to increase code robustness, this field has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the access modifier is {@code private} now.
-     * 
-     * @implNote In order to increase code robustness, this field has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the {@code final} modifier has been added.
-     * 
-     */
     private final Long optionalLong;
-    /**
-     * @implNote In order to increase code robustness, this field has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the access modifier is {@code private} now.
-     * 
-     * @implNote In order to increase code robustness, this field has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the {@code final} modifier has been added.
-     * 
-     */
     private final Float optionalFloat;
-    /**
-     * @implNote In order to increase code robustness, this field has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the access modifier is {@code private} now.
-     * 
-     * @implNote In order to increase code robustness, this field has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the {@code final} modifier has been added.
-     * 
-     */
     private final Double optionalDouble;
 
     /**
@@ -3902,10 +3311,6 @@ public class Primitives {
      * <p>This method returns the current value of the field {@link catalogue.primitives.Primitives#aBoolean aBoolean}; plus notably:</p><ul>
      * <li>this field represents a required value</li>
      * </ul>
-     * 
-     * @implNote The implementation of this method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process.
-     * 
-     * @implNote In order to increase code robustness, this getter method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the {@code final} modifier has been added.
      * 
      * @return
      *     the value of field {@link catalogue.primitives.Primitives#aBoolean aBoolean}
@@ -3916,8 +3321,6 @@ public class Primitives {
 
     /**
      * Legt den Wert der aBoolean-Eigenschaft fest.
-     * 
-     * @implNote In order to increase code robustness, this setter method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the {@code final} modifier has been added.
      * 
      */
     public final void setABoolean(boolean value) {
@@ -3931,10 +3334,6 @@ public class Primitives {
      * <li>this field represents a required value</li>
      * </ul>
      * 
-     * @implNote The implementation of this method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process.
-     * 
-     * @implNote In order to increase code robustness, this getter method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the {@code final} modifier has been added.
-     * 
      * @return
      *     the value of field {@link catalogue.primitives.Primitives#aByte aByte}
      */
@@ -3944,8 +3343,6 @@ public class Primitives {
 
     /**
      * Legt den Wert der aByte-Eigenschaft fest.
-     * 
-     * @implNote In order to increase code robustness, this setter method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the {@code final} modifier has been added.
      * 
      */
     public final void setAByte(byte value) {
@@ -3959,10 +3356,6 @@ public class Primitives {
      * <li>this field represents a required value</li>
      * </ul>
      * 
-     * @implNote The implementation of this method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process.
-     * 
-     * @implNote In order to increase code robustness, this getter method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the {@code final} modifier has been added.
-     * 
      * @return
      *     the value of field {@link catalogue.primitives.Primitives#aShort aShort}
      */
@@ -3972,8 +3365,6 @@ public class Primitives {
 
     /**
      * Legt den Wert der aShort-Eigenschaft fest.
-     * 
-     * @implNote In order to increase code robustness, this setter method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the {@code final} modifier has been added.
      * 
      */
     public final void setAShort(short value) {
@@ -3987,10 +3378,6 @@ public class Primitives {
      * <li>this field represents a required value</li>
      * </ul>
      * 
-     * @implNote The implementation of this method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process.
-     * 
-     * @implNote In order to increase code robustness, this getter method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the {@code final} modifier has been added.
-     * 
      * @return
      *     the value of field {@link catalogue.primitives.Primitives#anInt anInt}
      */
@@ -4000,8 +3387,6 @@ public class Primitives {
 
     /**
      * Legt den Wert der anInt-Eigenschaft fest.
-     * 
-     * @implNote In order to increase code robustness, this setter method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the {@code final} modifier has been added.
      * 
      */
     public final void setAnInt(int value) {
@@ -4015,10 +3400,6 @@ public class Primitives {
      * <li>this field represents a required value</li>
      * </ul>
      * 
-     * @implNote The implementation of this method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process.
-     * 
-     * @implNote In order to increase code robustness, this getter method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the {@code final} modifier has been added.
-     * 
      * @return
      *     the value of field {@link catalogue.primitives.Primitives#aLong aLong}
      */
@@ -4028,8 +3409,6 @@ public class Primitives {
 
     /**
      * Legt den Wert der aLong-Eigenschaft fest.
-     * 
-     * @implNote In order to increase code robustness, this setter method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the {@code final} modifier has been added.
      * 
      */
     public final void setALong(long value) {
@@ -4043,10 +3422,6 @@ public class Primitives {
      * <li>this field represents a required value</li>
      * </ul>
      * 
-     * @implNote The implementation of this method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process.
-     * 
-     * @implNote In order to increase code robustness, this getter method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the {@code final} modifier has been added.
-     * 
      * @return
      *     the value of field {@link catalogue.primitives.Primitives#aFloat aFloat}
      */
@@ -4056,8 +3431,6 @@ public class Primitives {
 
     /**
      * Legt den Wert der aFloat-Eigenschaft fest.
-     * 
-     * @implNote In order to increase code robustness, this setter method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the {@code final} modifier has been added.
      * 
      */
     public final void setAFloat(float value) {
@@ -4071,10 +3444,6 @@ public class Primitives {
      * <li>this field represents a required value</li>
      * </ul>
      * 
-     * @implNote The implementation of this method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process.
-     * 
-     * @implNote In order to increase code robustness, this getter method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the {@code final} modifier has been added.
-     * 
      * @return
      *     the value of field {@link catalogue.primitives.Primitives#aDouble aDouble}
      */
@@ -4084,8 +3453,6 @@ public class Primitives {
 
     /**
      * Legt den Wert der aDouble-Eigenschaft fest.
-     * 
-     * @implNote In order to increase code robustness, this setter method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the {@code final} modifier has been added.
      * 
      */
     public final void setADouble(double value) {
@@ -4100,10 +3467,6 @@ public class Primitives {
      * <li>if the current value is {@code null}, an {@linkplain Optional#empty empty Optional} will be returned instead</li>
      * </ul>
      * 
-     * @implNote The implementation of this method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process.
-     * 
-     * @implNote In order to increase code robustness, this getter method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the {@code final} modifier has been added.
-     * 
      * @return
      *     the value of optional field {@link catalogue.primitives.Primitives#optionalBoolean optionalBoolean} (or {@linkplain Optional#empty() empty Optional} if the current value is {@code null})
      */
@@ -4113,8 +3476,6 @@ public class Primitives {
 
     /**
      * Legt den Wert der optionalBoolean-Eigenschaft fest.
-     * 
-     * @implNote In order to increase code robustness, this setter method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the {@code final} modifier has been added.
      * 
      * @param value
      *     allowed object is
@@ -4133,10 +3494,6 @@ public class Primitives {
      * <li>if the current value is {@code null}, an {@linkplain Optional#empty empty Optional} will be returned instead</li>
      * </ul>
      * 
-     * @implNote The implementation of this method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process.
-     * 
-     * @implNote In order to increase code robustness, this getter method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the {@code final} modifier has been added.
-     * 
      * @return
      *     the value of optional field {@link catalogue.primitives.Primitives#optionalByte optionalByte} (or {@linkplain Optional#empty() empty Optional} if the current value is {@code null})
      */
@@ -4146,8 +3503,6 @@ public class Primitives {
 
     /**
      * Legt den Wert der optionalByte-Eigenschaft fest.
-     * 
-     * @implNote In order to increase code robustness, this setter method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the {@code final} modifier has been added.
      * 
      * @param value
      *     allowed object is
@@ -4166,10 +3521,6 @@ public class Primitives {
      * <li>if the current value is {@code null}, an {@linkplain Optional#empty empty Optional} will be returned instead</li>
      * </ul>
      * 
-     * @implNote The implementation of this method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process.
-     * 
-     * @implNote In order to increase code robustness, this getter method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the {@code final} modifier has been added.
-     * 
      * @return
      *     the value of optional field {@link catalogue.primitives.Primitives#optionalShort optionalShort} (or {@linkplain Optional#empty() empty Optional} if the current value is {@code null})
      */
@@ -4179,8 +3530,6 @@ public class Primitives {
 
     /**
      * Legt den Wert der optionalShort-Eigenschaft fest.
-     * 
-     * @implNote In order to increase code robustness, this setter method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the {@code final} modifier has been added.
      * 
      * @param value
      *     allowed object is
@@ -4199,10 +3548,6 @@ public class Primitives {
      * <li>if the current value is {@code null}, an {@linkplain OptionalInt#empty empty OptionalInt} will be returned instead</li>
      * </ul>
      * 
-     * @implNote The implementation of this method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process.
-     * 
-     * @implNote In order to increase code robustness, this getter method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the {@code final} modifier has been added.
-     * 
      * @return
      *     the value of optional field {@link catalogue.primitives.Primitives#optionalInt optionalInt} (or {@linkplain OptionalInt#empty() empty OptionalInt} if the current value is {@code null})
      */
@@ -4212,8 +3557,6 @@ public class Primitives {
 
     /**
      * Legt den Wert der optionalInt-Eigenschaft fest.
-     * 
-     * @implNote In order to increase code robustness, this setter method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the {@code final} modifier has been added.
      * 
      * @param value
      *     allowed object is
@@ -4232,10 +3575,6 @@ public class Primitives {
      * <li>if the current value is {@code null}, an {@linkplain OptionalLong#empty empty OptionalLong} will be returned instead</li>
      * </ul>
      * 
-     * @implNote The implementation of this method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process.
-     * 
-     * @implNote In order to increase code robustness, this getter method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the {@code final} modifier has been added.
-     * 
      * @return
      *     the value of optional field {@link catalogue.primitives.Primitives#optionalLong optionalLong} (or {@linkplain OptionalLong#empty() empty OptionalLong} if the current value is {@code null})
      */
@@ -4245,8 +3584,6 @@ public class Primitives {
 
     /**
      * Legt den Wert der optionalLong-Eigenschaft fest.
-     * 
-     * @implNote In order to increase code robustness, this setter method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the {@code final} modifier has been added.
      * 
      * @param value
      *     allowed object is
@@ -4265,10 +3602,6 @@ public class Primitives {
      * <li>if the current value is {@code null}, an {@linkplain Optional#empty empty Optional} will be returned instead</li>
      * </ul>
      * 
-     * @implNote The implementation of this method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process.
-     * 
-     * @implNote In order to increase code robustness, this getter method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the {@code final} modifier has been added.
-     * 
      * @return
      *     the value of optional field {@link catalogue.primitives.Primitives#optionalFloat optionalFloat} (or {@linkplain Optional#empty() empty Optional} if the current value is {@code null})
      */
@@ -4278,8 +3611,6 @@ public class Primitives {
 
     /**
      * Legt den Wert der optionalFloat-Eigenschaft fest.
-     * 
-     * @implNote In order to increase code robustness, this setter method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the {@code final} modifier has been added.
      * 
      * @param value
      *     allowed object is
@@ -4298,10 +3629,6 @@ public class Primitives {
      * <li>if the current value is {@code null}, an {@linkplain OptionalDouble#empty empty OptionalDouble} will be returned instead</li>
      * </ul>
      * 
-     * @implNote The implementation of this method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process.
-     * 
-     * @implNote In order to increase code robustness, this getter method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the {@code final} modifier has been added.
-     * 
      * @return
      *     the value of optional field {@link catalogue.primitives.Primitives#optionalDouble optionalDouble} (or {@linkplain OptionalDouble#empty() empty OptionalDouble} if the current value is {@code null})
      */
@@ -4311,8 +3638,6 @@ public class Primitives {
 
     /**
      * Legt den Wert der optionalDouble-Eigenschaft fest.
-     * 
-     * @implNote In order to increase code robustness, this setter method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the {@code final} modifier has been added.
      * 
      * @param value
      *     allowed object is
@@ -4326,8 +3651,6 @@ public class Primitives {
     /**
      * <p>This method returns the result of the {@linkplain catalogue.primitives.Primitives#isOptionalBoolean()() original getter method} if this result is not {@code null}. Otherwise this method returns the given {@code defaultValue} value.</p>
      * 
-     * @implNote This method has been generated by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. It is similar to the original getter method but provides an additional {@code null} fallback behaviour.
-     * 
      * @param defaultValue
      *     the value to be returned if the result of the {@linkplain catalogue.primitives.Primitives#isOptionalBoolean()() original getter method} is {@code null}
      * @return
@@ -4339,8 +3662,6 @@ public class Primitives {
 
     /**
      * <p>This method returns the result of the {@linkplain catalogue.primitives.Primitives#getOptionalByte()() original getter method} if this result is not {@code null}. Otherwise this method returns the given {@code defaultValue} value.</p>
-     * 
-     * @implNote This method has been generated by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. It is similar to the original getter method but provides an additional {@code null} fallback behaviour.
      * 
      * @param defaultValue
      *     the value to be returned if the result of the {@linkplain catalogue.primitives.Primitives#getOptionalByte()() original getter method} is {@code null}
@@ -4354,8 +3675,6 @@ public class Primitives {
     /**
      * <p>This method returns the result of the {@linkplain catalogue.primitives.Primitives#getOptionalShort()() original getter method} if this result is not {@code null}. Otherwise this method returns the given {@code defaultValue} value.</p>
      * 
-     * @implNote This method has been generated by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. It is similar to the original getter method but provides an additional {@code null} fallback behaviour.
-     * 
      * @param defaultValue
      *     the value to be returned if the result of the {@linkplain catalogue.primitives.Primitives#getOptionalShort()() original getter method} is {@code null}
      * @return
@@ -4367,8 +3686,6 @@ public class Primitives {
 
     /**
      * <p>This method returns the result of the {@linkplain catalogue.primitives.Primitives#getOptionalInt()() original getter method} if this result is not {@code null}. Otherwise this method returns the given {@code defaultValue} value.</p>
-     * 
-     * @implNote This method has been generated by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. It is similar to the original getter method but provides an additional {@code null} fallback behaviour.
      * 
      * @param defaultValue
      *     the value to be returned if the result of the {@linkplain catalogue.primitives.Primitives#getOptionalInt()() original getter method} is {@code null}
@@ -4382,8 +3699,6 @@ public class Primitives {
     /**
      * <p>This method returns the result of the {@linkplain catalogue.primitives.Primitives#getOptionalLong()() original getter method} if this result is not {@code null}. Otherwise this method returns the given {@code defaultValue} value.</p>
      * 
-     * @implNote This method has been generated by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. It is similar to the original getter method but provides an additional {@code null} fallback behaviour.
-     * 
      * @param defaultValue
      *     the value to be returned if the result of the {@linkplain catalogue.primitives.Primitives#getOptionalLong()() original getter method} is {@code null}
      * @return
@@ -4396,8 +3711,6 @@ public class Primitives {
     /**
      * <p>This method returns the result of the {@linkplain catalogue.primitives.Primitives#getOptionalFloat()() original getter method} if this result is not {@code null}. Otherwise this method returns the given {@code defaultValue} value.</p>
      * 
-     * @implNote This method has been generated by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. It is similar to the original getter method but provides an additional {@code null} fallback behaviour.
-     * 
      * @param defaultValue
      *     the value to be returned if the result of the {@linkplain catalogue.primitives.Primitives#getOptionalFloat()() original getter method} is {@code null}
      * @return
@@ -4409,8 +3722,6 @@ public class Primitives {
 
     /**
      * <p>This method returns the result of the {@linkplain catalogue.primitives.Primitives#getOptionalDouble()() original getter method} if this result is not {@code null}. Otherwise this method returns the given {@code defaultValue} value.</p>
-     * 
-     * @implNote This method has been generated by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. It is similar to the original getter method but provides an additional {@code null} fallback behaviour.
      * 
      * @param defaultValue
      *     the value to be returned if the result of the {@linkplain catalogue.primitives.Primitives#getOptionalDouble()() original getter method} is {@code null}

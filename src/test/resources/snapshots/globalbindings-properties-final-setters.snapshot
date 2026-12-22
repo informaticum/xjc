@@ -41,6 +41,10 @@ import javax.xml.bind.annotation.XmlType;
  * </pre>
  * 
  * 
+ * <p><strong>Implementation Note:</strong> This type has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process:<ul>
+ * <li>Setters: they are {@code final} now</li>
+ * </ul>
+ * 
  */
 @XmlAccessorType(XmlAccessType.FIELD)
 @XmlType(name = "Collections", propOrder = {
@@ -97,10 +101,6 @@ public class Collections {
         return ((this.optionalStrings!= null)&&(!this.optionalStrings.isEmpty()));
     }
 
-    /**
-     * @implNote In order to increase code robustness, this setter method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the {@code final} modifier has been added.
-     * 
-     */
     public final void unsetOptionalStrings() {
         this.optionalStrings = null;
     }
@@ -138,10 +138,6 @@ public class Collections {
         return ((this.requiredStrings!= null)&&(!this.requiredStrings.isEmpty()));
     }
 
-    /**
-     * @implNote In order to increase code robustness, this setter method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the {@code final} modifier has been added.
-     * 
-     */
     public final void unsetRequiredStrings() {
         this.requiredStrings = null;
     }
@@ -179,10 +175,6 @@ public class Collections {
         return ((this.boundedInts!= null)&&(!this.boundedInts.isEmpty()));
     }
 
-    /**
-     * @implNote In order to increase code robustness, this setter method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the {@code final} modifier has been added.
-     * 
-     */
     public final void unsetBoundedInts() {
         this.boundedInts = null;
     }
@@ -220,10 +212,6 @@ public class Collections {
         return ((this.items!= null)&&(!this.items.isEmpty()));
     }
 
-    /**
-     * @implNote In order to increase code robustness, this setter method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the {@code final} modifier has been added.
-     * 
-     */
     public final void unsetItems() {
         this.items = null;
     }
@@ -262,10 +250,6 @@ public class Collections {
         return ((this.textOrNumber!= null)&&(!this.textOrNumber.isEmpty()));
     }
 
-    /**
-     * @implNote In order to increase code robustness, this setter method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the {@code final} modifier has been added.
-     * 
-     */
     public final void unsetTextOrNumber() {
         this.textOrNumber = null;
     }
@@ -299,6 +283,10 @@ import javax.xml.bind.annotation.XmlType;
  * </pre>
  * 
  * 
+ * <p><strong>Implementation Note:</strong> This type has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process:<ul>
+ * <li>Setters: they are {@code final} now</li>
+ * </ul>
+ * 
  */
 @XmlAccessorType(XmlAccessType.FIELD)
 @XmlType(name = "Item", propOrder = {
@@ -323,8 +311,6 @@ public class Item {
 
     /**
      * Legt den Wert der label-Eigenschaft fest.
-     * 
-     * @implNote In order to increase code robustness, this setter method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the {@code final} modifier has been added.
      * 
      * @param value
      *     allowed object is
@@ -443,6 +429,10 @@ import javax.xml.bind.annotation.XmlType;
  * </pre>
  * 
  * 
+ * <p><strong>Implementation Note:</strong> This type has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process:<ul>
+ * <li>Setters: they are {@code final} now</li>
+ * </ul>
+ * 
  */
 @XmlAccessorType(XmlAccessType.FIELD)
 @XmlType(name = "SingleCollection", propOrder = {
@@ -485,10 +475,6 @@ public class SingleCollection {
         return ((this.values!= null)&&(!this.values.isEmpty()));
     }
 
-    /**
-     * @implNote In order to increase code robustness, this setter method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the {@code final} modifier has been added.
-     * 
-     */
     public final void unsetValues() {
         this.values = null;
     }
@@ -526,6 +512,10 @@ import javax.xml.bind.annotation.XmlType;
  * </pre>
  * 
  * 
+ * <p><strong>Implementation Note:</strong> This type has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process:<ul>
+ * <li>Setters: they are {@code final} now</li>
+ * </ul>
+ * 
  */
 @XmlAccessorType(XmlAccessType.FIELD)
 @XmlType(name = "Address", propOrder = {
@@ -554,8 +544,6 @@ public class Address {
     /**
      * Legt den Wert der street-Eigenschaft fest.
      * 
-     * @implNote In order to increase code robustness, this setter method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the {@code final} modifier has been added.
-     * 
      * @param value
      *     allowed object is
      *     {@link String }
@@ -583,8 +571,6 @@ public class Address {
 
     /**
      * Legt den Wert der city-Eigenschaft fest.
-     * 
-     * @implNote In order to increase code robustness, this setter method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the {@code final} modifier has been added.
      * 
      * @param value
      *     allowed object is
@@ -637,6 +623,10 @@ import javax.xml.bind.annotation.XmlType;
  * </pre>
  * 
  * 
+ * <p><strong>Implementation Note:</strong> This type has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process:<ul>
+ * <li>Setters: they are {@code final} now</li>
+ * </ul>
+ * 
  */
 @XmlAccessorType(XmlAccessType.FIELD)
 @XmlType(name = "", propOrder = {
@@ -673,8 +663,6 @@ public class Customer {
     /**
      * Legt den Wert der name-Eigenschaft fest.
      * 
-     * @implNote In order to increase code robustness, this setter method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the {@code final} modifier has been added.
-     * 
      * @param value
      *     allowed object is
      *     {@link String }
@@ -703,8 +691,6 @@ public class Customer {
     /**
      * Legt den Wert der homeAddress-Eigenschaft fest.
      * 
-     * @implNote In order to increase code robustness, this setter method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the {@code final} modifier has been added.
-     * 
      * @param value
      *     allowed object is
      *     {@link Address }
@@ -732,8 +718,6 @@ public class Customer {
 
     /**
      * Legt den Wert der workAddress-Eigenschaft fest.
-     * 
-     * @implNote In order to increase code robustness, this setter method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the {@code final} modifier has been added.
      * 
      * @param value
      *     allowed object is
@@ -781,10 +765,6 @@ public class Customer {
         return ((this.comment!= null)&&(!this.comment.isEmpty()));
     }
 
-    /**
-     * @implNote In order to increase code robustness, this setter method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the {@code final} modifier has been added.
-     * 
-     */
     public final void unsetComment() {
         this.comment = null;
     }
@@ -803,8 +783,6 @@ public class Customer {
 
     /**
      * Legt den Wert der nickname-Eigenschaft fest.
-     * 
-     * @implNote In order to increase code robustness, this setter method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the {@code final} modifier has been added.
      * 
      * @param value
      *     allowed object is
@@ -1013,6 +991,10 @@ import javax.xml.datatype.XMLGregorianCalendar;
  * </pre>
  * 
  * 
+ * <p><strong>Implementation Note:</strong> This type has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process:<ul>
+ * <li>Setters: they are {@code final} now</li>
+ * </ul>
+ * 
  */
 @XmlAccessorType(XmlAccessType.FIELD)
 @XmlType(name = "Fields", propOrder = {
@@ -1078,8 +1060,6 @@ public class Fields {
     /**
      * Legt den Wert der requiredString-Eigenschaft fest.
      * 
-     * @implNote In order to increase code robustness, this setter method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the {@code final} modifier has been added.
-     * 
      * @param value
      *     allowed object is
      *     {@link String }
@@ -1107,8 +1087,6 @@ public class Fields {
 
     /**
      * Legt den Wert der optionalString-Eigenschaft fest.
-     * 
-     * @implNote In order to increase code robustness, this setter method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the {@code final} modifier has been added.
      * 
      * @param value
      *     allowed object is
@@ -1138,8 +1116,6 @@ public class Fields {
     /**
      * Legt den Wert der defaultedString-Eigenschaft fest.
      * 
-     * @implNote In order to increase code robustness, this setter method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the {@code final} modifier has been added.
-     * 
      * @param value
      *     allowed object is
      *     {@link String }
@@ -1164,8 +1140,6 @@ public class Fields {
     /**
      * Legt den Wert der requiredInt-Eigenschaft fest.
      * 
-     * @implNote In order to increase code robustness, this setter method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the {@code final} modifier has been added.
-     * 
      */
     public final void setRequiredInt(int value) {
         this.requiredInt = value;
@@ -1189,8 +1163,6 @@ public class Fields {
 
     /**
      * Legt den Wert der optionalInt-Eigenschaft fest.
-     * 
-     * @implNote In order to increase code robustness, this setter method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the {@code final} modifier has been added.
      * 
      * @param value
      *     allowed object is
@@ -1220,8 +1192,6 @@ public class Fields {
     /**
      * Legt den Wert der defaultedInt-Eigenschaft fest.
      * 
-     * @implNote In order to increase code robustness, this setter method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the {@code final} modifier has been added.
-     * 
      * @param value
      *     allowed object is
      *     {@link Integer }
@@ -1246,8 +1216,6 @@ public class Fields {
     /**
      * Legt den Wert der requiredBoolean-Eigenschaft fest.
      * 
-     * @implNote In order to increase code robustness, this setter method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the {@code final} modifier has been added.
-     * 
      */
     public final void setRequiredBoolean(boolean value) {
         this.requiredBoolean = value;
@@ -1271,8 +1239,6 @@ public class Fields {
 
     /**
      * Legt den Wert der optionalBoolean-Eigenschaft fest.
-     * 
-     * @implNote In order to increase code robustness, this setter method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the {@code final} modifier has been added.
      * 
      * @param value
      *     allowed object is
@@ -1302,8 +1268,6 @@ public class Fields {
     /**
      * Legt den Wert der requiredDecimal-Eigenschaft fest.
      * 
-     * @implNote In order to increase code robustness, this setter method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the {@code final} modifier has been added.
-     * 
      * @param value
      *     allowed object is
      *     {@link BigDecimal }
@@ -1331,8 +1295,6 @@ public class Fields {
 
     /**
      * Legt den Wert der optionalDate-Eigenschaft fest.
-     * 
-     * @implNote In order to increase code robustness, this setter method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the {@code final} modifier has been added.
      * 
      * @param value
      *     allowed object is
@@ -1362,8 +1324,6 @@ public class Fields {
     /**
      * Legt den Wert der nillableString-Eigenschaft fest.
      * 
-     * @implNote In order to increase code robustness, this setter method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the {@code final} modifier has been added.
-     * 
      * @param value
      *     allowed object is
      *     {@link String }
@@ -1391,8 +1351,6 @@ public class Fields {
 
     /**
      * Legt den Wert der optionalNillableString-Eigenschaft fest.
-     * 
-     * @implNote In order to increase code robustness, this setter method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the {@code final} modifier has been added.
      * 
      * @param value
      *     allowed object is
@@ -1422,8 +1380,6 @@ public class Fields {
     /**
      * Legt den Wert der requiredAttribute-Eigenschaft fest.
      * 
-     * @implNote In order to increase code robustness, this setter method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the {@code final} modifier has been added.
-     * 
      * @param value
      *     allowed object is
      *     {@link String }
@@ -1451,8 +1407,6 @@ public class Fields {
 
     /**
      * Legt den Wert der optionalAttribute-Eigenschaft fest.
-     * 
-     * @implNote In order to increase code robustness, this setter method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the {@code final} modifier has been added.
      * 
      * @param value
      *     allowed object is
@@ -1486,8 +1440,6 @@ public class Fields {
     /**
      * Legt den Wert der defaultedAttribute-Eigenschaft fest.
      * 
-     * @implNote In order to increase code robustness, this setter method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the {@code final} modifier has been added.
-     * 
      * @param value
      *     allowed object is
      *     {@link Long }
@@ -1501,10 +1453,6 @@ public class Fields {
         return (this.defaultedAttribute!= null);
     }
 
-    /**
-     * @implNote In order to increase code robustness, this setter method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the {@code final} modifier has been added.
-     * 
-     */
     public final void unsetDefaultedAttribute() {
         this.defaultedAttribute = null;
     }
@@ -1627,6 +1575,10 @@ import javax.xml.bind.annotation.XmlType;
  * </pre>
  * 
  * 
+ * <p><strong>Implementation Note:</strong> This type has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process:<ul>
+ * <li>Setters: they are {@code final} now</li>
+ * </ul>
+ * 
  */
 @XmlAccessorType(XmlAccessType.FIELD)
 @XmlType(name = "Customised", propOrder = {
@@ -1662,8 +1614,6 @@ public class Customised {
     /**
      * Legt den Wert der name-Eigenschaft fest.
      * 
-     * @implNote In order to increase code robustness, this setter method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the {@code final} modifier has been added.
-     * 
      * @param value
      *     allowed object is
      *     {@link String }
@@ -1691,8 +1641,6 @@ public class Customised {
 
     /**
      * Legt den Wert der optionalCount-Eigenschaft fest.
-     * 
-     * @implNote In order to increase code robustness, this setter method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the {@code final} modifier has been added.
      * 
      * @param value
      *     allowed object is
@@ -1740,10 +1688,6 @@ public class Customised {
         return ((this.values!= null)&&(!this.values.isEmpty()));
     }
 
-    /**
-     * @implNote In order to increase code robustness, this setter method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the {@code final} modifier has been added.
-     * 
-     */
     public final void unsetValues() {
         this.values = null;
     }
@@ -1822,6 +1766,10 @@ import javax.xml.bind.annotation.XmlType;
  * </pre>
  * 
  * 
+ * <p><strong>Implementation Note:</strong> This type has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process:<ul>
+ * <li>Setters: they are {@code final} now</li>
+ * </ul>
+ * 
  */
 @XmlAccessorType(XmlAccessType.FIELD)
 @XmlType(name = "AbstractBase", propOrder = {
@@ -1849,8 +1797,6 @@ public abstract class AbstractBase {
 
     /**
      * Legt den Wert der id-Eigenschaft fest.
-     * 
-     * @implNote In order to increase code robustness, this setter method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the {@code final} modifier has been added.
      * 
      * @param value
      *     allowed object is
@@ -1894,6 +1840,10 @@ import javax.xml.bind.annotation.XmlType;
  * </pre>
  * 
  * 
+ * <p><strong>Implementation Note:</strong> This type has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process:<ul>
+ * <li>Setters: they are {@code final} now</li>
+ * </ul>
+ * 
  */
 @XmlAccessorType(XmlAccessType.FIELD)
 @XmlType(name = "DerivedFromFieldless", propOrder = {
@@ -1920,8 +1870,6 @@ public class DerivedFromFieldless
 
     /**
      * Legt den Wert der value-Eigenschaft fest.
-     * 
-     * @implNote In order to increase code robustness, this setter method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the {@code final} modifier has been added.
      * 
      * @param value
      *     allowed object is
@@ -2039,6 +1987,10 @@ import javax.xml.bind.annotation.XmlType;
  * </pre>
  * 
  * 
+ * <p><strong>Implementation Note:</strong> This type has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process:<ul>
+ * <li>Setters: they are {@code final} now</li>
+ * </ul>
+ * 
  */
 @XmlAccessorType(XmlAccessType.FIELD)
 @XmlType(name = "Leaf", propOrder = {
@@ -2062,8 +2014,6 @@ public class Leaf
 
     /**
      * Legt den Wert der count-Eigenschaft fest.
-     * 
-     * @implNote In order to increase code robustness, this setter method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the {@code final} modifier has been added.
      * 
      */
     public final void setCount(int value) {
@@ -2107,10 +2057,6 @@ public class Leaf
         return ((this.tags!= null)&&(!this.tags.isEmpty()));
     }
 
-    /**
-     * @implNote In order to increase code robustness, this setter method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the {@code final} modifier has been added.
-     * 
-     */
     public final void unsetTags() {
         this.tags = null;
     }
@@ -2144,6 +2090,10 @@ import javax.xml.bind.annotation.XmlType;
  * </pre>
  * 
  * 
+ * <p><strong>Implementation Note:</strong> This type has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process:<ul>
+ * <li>Setters: they are {@code final} now</li>
+ * </ul>
+ * 
  */
 @XmlAccessorType(XmlAccessType.FIELD)
 @XmlType(name = "Middle", propOrder = {
@@ -2173,8 +2123,6 @@ public class Middle
 
     /**
      * Legt den Wert der name-Eigenschaft fest.
-     * 
-     * @implNote In order to increase code robustness, this setter method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the {@code final} modifier has been added.
      * 
      * @param value
      *     allowed object is
@@ -2443,6 +2391,10 @@ import javax.xml.bind.annotation.XmlType;
  * </pre>
  * 
  * 
+ * <p><strong>Implementation Note:</strong> This type has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process:<ul>
+ * <li>Setters: they are {@code final} now</li>
+ * </ul>
+ * 
  */
 @XmlAccessorType(XmlAccessType.FIELD)
 @XmlType(name = "Outer", propOrder = {
@@ -2476,8 +2428,6 @@ public class Outer {
     /**
      * Legt den Wert der colour-Eigenschaft fest.
      * 
-     * @implNote In order to increase code robustness, this setter method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the {@code final} modifier has been added.
-     * 
      * @param value
      *     allowed object is
      *     {@link Colour }
@@ -2505,8 +2455,6 @@ public class Outer {
 
     /**
      * Legt den Wert der inner-Eigenschaft fest.
-     * 
-     * @implNote In order to increase code robustness, this setter method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the {@code final} modifier has been added.
      * 
      * @param value
      *     allowed object is
@@ -2554,10 +2502,6 @@ public class Outer {
         return ((this.inners!= null)&&(!this.inners.isEmpty()));
     }
 
-    /**
-     * @implNote In order to increase code robustness, this setter method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the {@code final} modifier has been added.
-     * 
-     */
     public final void unsetInners() {
         this.inners = null;
     }
@@ -2576,8 +2520,6 @@ public class Outer {
 
     /**
      * Legt den Wert der size-Eigenschaft fest.
-     * 
-     * @implNote In order to increase code robustness, this setter method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the {@code final} modifier has been added.
      * 
      * @param value
      *     allowed object is
@@ -2622,6 +2564,10 @@ public class Outer {
      * </pre>
      * 
      * 
+     * <p><strong>Implementation Note:</strong> This type has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process:<ul>
+     * <li>Setters: they are {@code final} now</li>
+     * </ul>
+     * 
      */
     @XmlAccessorType(XmlAccessType.FIELD)
     @XmlType(name = "", propOrder = {
@@ -2648,8 +2594,6 @@ public class Outer {
 
         /**
          * Legt den Wert der text-Eigenschaft fest.
-         * 
-         * @implNote In order to increase code robustness, this setter method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the {@code final} modifier has been added.
          * 
          * @param value
          *     allowed object is
@@ -2678,8 +2622,6 @@ public class Outer {
 
         /**
          * Legt den Wert der innermost-Eigenschaft fest.
-         * 
-         * @implNote In order to increase code robustness, this setter method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the {@code final} modifier has been added.
          * 
          * @param value
          *     allowed object is
@@ -2713,6 +2655,10 @@ public class Outer {
          * </pre>
          * 
          * 
+         * <p><strong>Implementation Note:</strong> This type has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process:<ul>
+         * <li>Setters: they are {@code final} now</li>
+         * </ul>
+         * 
          */
         @XmlAccessorType(XmlAccessType.FIELD)
         @XmlType(name = "", propOrder = {
@@ -2732,8 +2678,6 @@ public class Outer {
 
             /**
              * Legt den Wert der flag-Eigenschaft fest.
-             * 
-             * @implNote In order to increase code robustness, this setter method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the {@code final} modifier has been added.
              * 
              */
             public final void setFlag(boolean value) {
@@ -2767,6 +2711,10 @@ public class Outer {
      * </pre>
      * 
      * 
+     * <p><strong>Implementation Note:</strong> This type has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process:<ul>
+     * <li>Setters: they are {@code final} now</li>
+     * </ul>
+     * 
      */
     @XmlAccessorType(XmlAccessType.FIELD)
     @XmlType(name = "", propOrder = {
@@ -2786,8 +2734,6 @@ public class Outer {
 
         /**
          * Legt den Wert der number-Eigenschaft fest.
-         * 
-         * @implNote In order to increase code robustness, this setter method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the {@code final} modifier has been added.
          * 
          */
         public final void setNumber(int value) {
@@ -2842,6 +2788,10 @@ import javax.xml.bind.annotation.adapters.XmlJavaTypeAdapter;
  * </pre>
  * 
  * 
+ * <p><strong>Implementation Note:</strong> This type has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process:<ul>
+ * <li>Setters: they are {@code final} now</li>
+ * </ul>
+ * 
  */
 @XmlAccessorType(XmlAccessType.FIELD)
 @XmlType(name = "Binaries", propOrder = {
@@ -2880,8 +2830,6 @@ public class Binaries {
     /**
      * Legt den Wert der base64-Eigenschaft fest.
      * 
-     * @implNote In order to increase code robustness, this setter method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the {@code final} modifier has been added.
-     * 
      * @param value
      *     allowed object is
      *     byte[]
@@ -2907,8 +2855,6 @@ public class Binaries {
 
     /**
      * Legt den Wert der optionalBase64-Eigenschaft fest.
-     * 
-     * @implNote In order to increase code robustness, this setter method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the {@code final} modifier has been added.
      * 
      * @param value
      *     allowed object is
@@ -2936,8 +2882,6 @@ public class Binaries {
 
     /**
      * Legt den Wert der hex-Eigenschaft fest.
-     * 
-     * @implNote In order to increase code robustness, this setter method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the {@code final} modifier has been added.
      * 
      * @param value
      *     allowed object is
@@ -2984,10 +2928,6 @@ public class Binaries {
         return ((this.base64S!= null)&&(!this.base64S.isEmpty()));
     }
 
-    /**
-     * @implNote In order to increase code robustness, this setter method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the {@code final} modifier has been added.
-     * 
-     */
     public final void unsetBase64S() {
         this.base64S = null;
     }
@@ -3025,10 +2965,6 @@ public class Binaries {
         return ((this.ints!= null)&&(!this.ints.isEmpty()));
     }
 
-    /**
-     * @implNote In order to increase code robustness, this setter method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the {@code final} modifier has been added.
-     * 
-     */
     public final void unsetInts() {
         this.ints = null;
     }
@@ -3123,6 +3059,10 @@ import javax.xml.bind.annotation.XmlType;
  * </pre>
  * 
  * 
+ * <p><strong>Implementation Note:</strong> This type has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process:<ul>
+ * <li>Setters: they are {@code final} now</li>
+ * </ul>
+ * 
  */
 @XmlAccessorType(XmlAccessType.FIELD)
 @XmlType(name = "Primitives", propOrder = {
@@ -3169,8 +3109,6 @@ public class Primitives {
     /**
      * Legt den Wert der aBoolean-Eigenschaft fest.
      * 
-     * @implNote In order to increase code robustness, this setter method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the {@code final} modifier has been added.
-     * 
      */
     public final void setABoolean(boolean value) {
         this.aBoolean = value;
@@ -3190,8 +3128,6 @@ public class Primitives {
 
     /**
      * Legt den Wert der aByte-Eigenschaft fest.
-     * 
-     * @implNote In order to increase code robustness, this setter method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the {@code final} modifier has been added.
      * 
      */
     public final void setAByte(byte value) {
@@ -3213,8 +3149,6 @@ public class Primitives {
     /**
      * Legt den Wert der aShort-Eigenschaft fest.
      * 
-     * @implNote In order to increase code robustness, this setter method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the {@code final} modifier has been added.
-     * 
      */
     public final void setAShort(short value) {
         this.aShort = value;
@@ -3234,8 +3168,6 @@ public class Primitives {
 
     /**
      * Legt den Wert der anInt-Eigenschaft fest.
-     * 
-     * @implNote In order to increase code robustness, this setter method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the {@code final} modifier has been added.
      * 
      */
     public final void setAnInt(int value) {
@@ -3257,8 +3189,6 @@ public class Primitives {
     /**
      * Legt den Wert der aLong-Eigenschaft fest.
      * 
-     * @implNote In order to increase code robustness, this setter method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the {@code final} modifier has been added.
-     * 
      */
     public final void setALong(long value) {
         this.aLong = value;
@@ -3279,8 +3209,6 @@ public class Primitives {
     /**
      * Legt den Wert der aFloat-Eigenschaft fest.
      * 
-     * @implNote In order to increase code robustness, this setter method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the {@code final} modifier has been added.
-     * 
      */
     public final void setAFloat(float value) {
         this.aFloat = value;
@@ -3300,8 +3228,6 @@ public class Primitives {
 
     /**
      * Legt den Wert der aDouble-Eigenschaft fest.
-     * 
-     * @implNote In order to increase code robustness, this setter method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the {@code final} modifier has been added.
      * 
      */
     public final void setADouble(double value) {
@@ -3326,8 +3252,6 @@ public class Primitives {
 
     /**
      * Legt den Wert der optionalBoolean-Eigenschaft fest.
-     * 
-     * @implNote In order to increase code robustness, this setter method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the {@code final} modifier has been added.
      * 
      * @param value
      *     allowed object is
@@ -3357,8 +3281,6 @@ public class Primitives {
     /**
      * Legt den Wert der optionalByte-Eigenschaft fest.
      * 
-     * @implNote In order to increase code robustness, this setter method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the {@code final} modifier has been added.
-     * 
      * @param value
      *     allowed object is
      *     {@link Byte }
@@ -3386,8 +3308,6 @@ public class Primitives {
 
     /**
      * Legt den Wert der optionalShort-Eigenschaft fest.
-     * 
-     * @implNote In order to increase code robustness, this setter method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the {@code final} modifier has been added.
      * 
      * @param value
      *     allowed object is
@@ -3417,8 +3337,6 @@ public class Primitives {
     /**
      * Legt den Wert der optionalInt-Eigenschaft fest.
      * 
-     * @implNote In order to increase code robustness, this setter method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the {@code final} modifier has been added.
-     * 
      * @param value
      *     allowed object is
      *     {@link Integer }
@@ -3446,8 +3364,6 @@ public class Primitives {
 
     /**
      * Legt den Wert der optionalLong-Eigenschaft fest.
-     * 
-     * @implNote In order to increase code robustness, this setter method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the {@code final} modifier has been added.
      * 
      * @param value
      *     allowed object is
@@ -3477,8 +3393,6 @@ public class Primitives {
     /**
      * Legt den Wert der optionalFloat-Eigenschaft fest.
      * 
-     * @implNote In order to increase code robustness, this setter method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the {@code final} modifier has been added.
-     * 
      * @param value
      *     allowed object is
      *     {@link Float }
@@ -3506,8 +3420,6 @@ public class Primitives {
 
     /**
      * Legt den Wert der optionalDouble-Eigenschaft fest.
-     * 
-     * @implNote In order to increase code robustness, this setter method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the {@code final} modifier has been added.
      * 
      * @param value
      *     allowed object is

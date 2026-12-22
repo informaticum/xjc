@@ -887,6 +887,10 @@ import javax.xml.datatype.XMLGregorianCalendar;
  * </pre>
  * 
  * 
+ * <p><strong>Implementation Note:</strong> This type has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process:<ul>
+ * <li>Setters: the ones of mutable values (e.g., arrays) store a defensive copy now</li>
+ * </ul>
+ * 
  */
 @XmlAccessorType(XmlAccessType.FIELD)
 @XmlType(name = "Fields", propOrder = {
@@ -1148,7 +1152,7 @@ public class Fields {
     /**
      * Legt den Wert der optionalDate-Eigenschaft fest.
      * 
-     * @implNote In order to increase code robustness, this setter method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, a defensive copy of the given value is stored (if the given value is not {@code null}).
+     * <p>A defensive copy of the given value is stored (if the given value is not {@code null}).</p>
      * 
      * @param value
      *     allowed object is
@@ -2354,6 +2358,10 @@ import javax.xml.bind.annotation.adapters.XmlJavaTypeAdapter;
  * </pre>
  * 
  * 
+ * <p><strong>Implementation Note:</strong> This type has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process:<ul>
+ * <li>Setters: the ones of mutable values (e.g., arrays) store a defensive copy now</li>
+ * </ul>
+ * 
  */
 @XmlAccessorType(XmlAccessType.FIELD)
 @XmlType(name = "Binaries", propOrder = {
@@ -2392,7 +2400,7 @@ public class Binaries {
     /**
      * Legt den Wert der base64-Eigenschaft fest.
      * 
-     * @implNote In order to increase code robustness, this setter method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, a defensive copy of the given value is stored (if the given value is not {@code null}).
+     * <p>A defensive copy of the given value is stored (if the given value is not {@code null}).</p>
      * 
      * @param value
      *     allowed object is
@@ -2416,7 +2424,7 @@ public class Binaries {
     /**
      * Legt den Wert der optionalBase64-Eigenschaft fest.
      * 
-     * @implNote In order to increase code robustness, this setter method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, a defensive copy of the given value is stored (if the given value is not {@code null}).
+     * <p>A defensive copy of the given value is stored (if the given value is not {@code null}).</p>
      * 
      * @param value
      *     allowed object is
@@ -2441,7 +2449,7 @@ public class Binaries {
     /**
      * Legt den Wert der hex-Eigenschaft fest.
      * 
-     * @implNote In order to increase code robustness, this setter method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, a defensive copy of the given value is stored (if the given value is not {@code null}).
+     * <p>A defensive copy of the given value is stored (if the given value is not {@code null}).</p>
      * 
      * @param value
      *     allowed object is

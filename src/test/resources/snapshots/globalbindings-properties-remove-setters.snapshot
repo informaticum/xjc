@@ -41,7 +41,9 @@ import javax.xml.bind.annotation.XmlType;
  * </pre>
  * 
  * 
- * @implNote In order to increase code robustness, this class has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, all setter methods have been removed.
+ * <p><strong>Implementation Note:</strong> This type has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process:<ul>
+ * <li>Setters: they have been removed</li>
+ * </ul>
  * 
  */
 @XmlAccessorType(XmlAccessType.FIELD)
@@ -261,7 +263,9 @@ import javax.xml.bind.annotation.XmlType;
  * </pre>
  * 
  * 
- * @implNote In order to increase code robustness, this class has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, all setter methods have been removed.
+ * <p><strong>Implementation Note:</strong> This type has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process:<ul>
+ * <li>Setters: they have been removed</li>
+ * </ul>
  * 
  */
 @XmlAccessorType(XmlAccessType.FIELD)
@@ -393,7 +397,9 @@ import javax.xml.bind.annotation.XmlType;
  * </pre>
  * 
  * 
- * @implNote In order to increase code robustness, this class has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, all setter methods have been removed.
+ * <p><strong>Implementation Note:</strong> This type has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process:<ul>
+ * <li>Setters: they have been removed</li>
+ * </ul>
  * 
  */
 @XmlAccessorType(XmlAccessType.FIELD)
@@ -470,7 +476,9 @@ import javax.xml.bind.annotation.XmlType;
  * </pre>
  * 
  * 
- * @implNote In order to increase code robustness, this class has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, all setter methods have been removed.
+ * <p><strong>Implementation Note:</strong> This type has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process:<ul>
+ * <li>Setters: they have been removed</li>
+ * </ul>
  * 
  */
 @XmlAccessorType(XmlAccessType.FIELD)
@@ -555,7 +563,9 @@ import javax.xml.bind.annotation.XmlType;
  * </pre>
  * 
  * 
- * @implNote In order to increase code robustness, this class has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, all setter methods have been removed.
+ * <p><strong>Implementation Note:</strong> This type has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process:<ul>
+ * <li>Setters: they have been removed</li>
+ * </ul>
  * 
  */
 @XmlAccessorType(XmlAccessType.FIELD)
@@ -869,7 +879,9 @@ import javax.xml.datatype.XMLGregorianCalendar;
  * </pre>
  * 
  * 
- * @implNote In order to increase code robustness, this class has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, all setter methods have been removed.
+ * <p><strong>Implementation Note:</strong> This type has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process:<ul>
+ * <li>Setters: they have been removed</li>
+ * </ul>
  * 
  */
 @XmlAccessorType(XmlAccessType.FIELD)
@@ -1275,7 +1287,9 @@ import javax.xml.bind.annotation.XmlType;
  * </pre>
  * 
  * 
- * @implNote In order to increase code robustness, this class has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, all setter methods have been removed.
+ * <p><strong>Implementation Note:</strong> This type has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process:<ul>
+ * <li>Setters: they have been removed</li>
+ * </ul>
  * 
  */
 @XmlAccessorType(XmlAccessType.FIELD)
@@ -1436,7 +1450,9 @@ import javax.xml.bind.annotation.XmlType;
  * </pre>
  * 
  * 
- * @implNote In order to increase code robustness, this class has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, all setter methods have been removed.
+ * <p><strong>Implementation Note:</strong> This type has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process:<ul>
+ * <li>Setters: they have been removed</li>
+ * </ul>
  * 
  */
 @XmlAccessorType(XmlAccessType.FIELD)
@@ -1496,7 +1512,9 @@ import javax.xml.bind.annotation.XmlType;
  * </pre>
  * 
  * 
- * @implNote In order to increase code robustness, this class has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, all setter methods have been removed.
+ * <p><strong>Implementation Note:</strong> This type has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process:<ul>
+ * <li>Setters: they have been removed</li>
+ * </ul>
  * 
  */
 @XmlAccessorType(XmlAccessType.FIELD)
@@ -1629,7 +1647,9 @@ import javax.xml.bind.annotation.XmlType;
  * </pre>
  * 
  * 
- * @implNote In order to increase code robustness, this class has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, all setter methods have been removed.
+ * <p><strong>Implementation Note:</strong> This type has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process:<ul>
+ * <li>Setters: they have been removed</li>
+ * </ul>
  * 
  */
 @XmlAccessorType(XmlAccessType.FIELD)
@@ -1718,7 +1738,9 @@ import javax.xml.bind.annotation.XmlType;
  * </pre>
  * 
  * 
- * @implNote In order to increase code robustness, this class has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, all setter methods have been removed.
+ * <p><strong>Implementation Note:</strong> This type has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process:<ul>
+ * <li>Setters: they have been removed</li>
+ * </ul>
  * 
  */
 @XmlAccessorType(XmlAccessType.FIELD)
@@ -2005,7 +2027,9 @@ import javax.xml.bind.annotation.XmlType;
  * </pre>
  * 
  * 
- * @implNote In order to increase code robustness, this class has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, all setter methods have been removed.
+ * <p><strong>Implementation Note:</strong> This type has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process:<ul>
+ * <li>Setters: they have been removed</li>
+ * </ul>
  * 
  */
 @XmlAccessorType(XmlAccessType.FIELD)
@@ -2136,7 +2160,9 @@ public class Outer {
      * </pre>
      * 
      * 
-     * @implNote In order to increase code robustness, this class has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, all setter methods have been removed.
+     * <p><strong>Implementation Note:</strong> This type has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process:<ul>
+     * <li>Setters: they have been removed</li>
+     * </ul>
      * 
      */
     @XmlAccessorType(XmlAccessType.FIELD)
@@ -2201,7 +2227,9 @@ public class Outer {
          * </pre>
          * 
          * 
-         * @implNote In order to increase code robustness, this class has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, all setter methods have been removed.
+         * <p><strong>Implementation Note:</strong> This type has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process:<ul>
+         * <li>Setters: they have been removed</li>
+         * </ul>
          * 
          */
         @XmlAccessorType(XmlAccessType.FIELD)
@@ -2247,7 +2275,9 @@ public class Outer {
      * </pre>
      * 
      * 
-     * @implNote In order to increase code robustness, this class has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, all setter methods have been removed.
+     * <p><strong>Implementation Note:</strong> This type has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process:<ul>
+     * <li>Setters: they have been removed</li>
+     * </ul>
      * 
      */
     @XmlAccessorType(XmlAccessType.FIELD)
@@ -2314,7 +2344,9 @@ import javax.xml.bind.annotation.adapters.XmlJavaTypeAdapter;
  * </pre>
  * 
  * 
- * @implNote In order to increase code robustness, this class has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, all setter methods have been removed.
+ * <p><strong>Implementation Note:</strong> This type has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process:<ul>
+ * <li>Setters: they have been removed</li>
+ * </ul>
  * 
  */
 @XmlAccessorType(XmlAccessType.FIELD)
@@ -2541,7 +2573,9 @@ import javax.xml.bind.annotation.XmlType;
  * </pre>
  * 
  * 
- * @implNote In order to increase code robustness, this class has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, all setter methods have been removed.
+ * <p><strong>Implementation Note:</strong> This type has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process:<ul>
+ * <li>Setters: they have been removed</li>
+ * </ul>
  * 
  */
 @XmlAccessorType(XmlAccessType.FIELD)

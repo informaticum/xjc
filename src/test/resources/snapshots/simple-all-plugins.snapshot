@@ -35,6 +35,12 @@ import javax.xml.bind.annotation.XmlType;
  * 
  * @implNote In order to extend the code abilities, this class has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, this class implements {@link java.lang.Cloneable} now.
  * 
+ * <p><strong>Implementation Note:</strong> This type has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process:<ul>
+ * <li>Fields: they are {@code private} now; they are {@code final} now</li>
+ * <li>Getters: they have been refactored; they are {@code final} now</li>
+ * <li>Setters: they are {@code final} now</li>
+ * </ul>
+ * 
  */
 @XmlAccessorType(XmlAccessType.FIELD)
 @XmlType(name = "AddressType", propOrder = {
@@ -44,12 +50,6 @@ import javax.xml.bind.annotation.XmlType;
 public class AddressType implements Cloneable
 {
 
-    /**
-     * @implNote In order to increase code robustness, this field has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the access modifier is {@code private} now.
-     * 
-     * @implNote In order to increase code robustness, this field has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the {@code final} modifier has been added.
-     * 
-     */
     @XmlElement(required = true)
     @Generated(value = "com.sun.tools.xjc.Driver", comments = (((("JAXB RI v2.3.5")+" In order to increase code robustness, this field has been set 'private' by the de.informaticum.xjc.plugins.PropertyPlugin during the JAXB/XJC code generating process."))+" In order to increase code robustness, this field has been set 'final' by the de.informaticum.xjc.plugins.PropertyPlugin during the JAXB/XJC code generating process."))
     private final String city;
@@ -124,10 +124,6 @@ public class AddressType implements Cloneable
      * <li>hence, your application code either must handle {@code null} values appropriately or must ensure valid (i.e., non-{@code null}) instances at all times (even if unmarshalled from unknown, untrustworthy XML sources)</li>
      * </ul>
      * 
-     * @implNote The implementation of this method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process.
-     * 
-     * @implNote In order to increase code robustness, this getter method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the {@code final} modifier has been added.
-     * 
      * @return
      *     the value of field {@link catalogue.simple.AddressType#city city}
      */
@@ -138,8 +134,6 @@ public class AddressType implements Cloneable
 
     /**
      * Legt den Wert der city-Eigenschaft fest.
-     * 
-     * @implNote In order to increase code robustness, this setter method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the {@code final} modifier has been added.
      * 
      * @param value
      *     allowed object is
@@ -380,6 +374,12 @@ import javax.xml.bind.annotation.XmlType;
  * 
  * @implNote In order to extend the code abilities, this class has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, this class implements {@link java.lang.Cloneable} now.
  * 
+ * <p><strong>Implementation Note:</strong> This type has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process:<ul>
+ * <li>Fields: they are {@code private} now; they are {@code final} now</li>
+ * <li>Getters: they have been refactored; they are {@code final} now</li>
+ * <li>Setters: the ones of collection fields have been added</li>
+ * </ul>
+ * 
  */
 @XmlAccessorType(XmlAccessType.FIELD)
 @XmlType(name = "ArchiveType", propOrder = {
@@ -389,12 +389,6 @@ import javax.xml.bind.annotation.XmlType;
 public class ArchiveType implements Cloneable
 {
 
-    /**
-     * @implNote In order to increase code robustness, this field has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the access modifier is {@code private} now.
-     * 
-     * @implNote In order to increase code robustness, this field has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the {@code final} modifier has been added.
-     * 
-     */
     @XmlElement(name = "order", required = true)
     @Generated(value = "com.sun.tools.xjc.Driver", comments = (((("JAXB RI v2.3.5")+" In order to increase code robustness, this field has been set 'private' by the de.informaticum.xjc.plugins.PropertyPlugin during the JAXB/XJC code generating process."))+" In order to increase code robustness, this field has been set 'final' by the de.informaticum.xjc.plugins.PropertyPlugin during the JAXB/XJC code generating process."))
     private final List<Order> orders;
@@ -467,10 +461,6 @@ public class ArchiveType implements Cloneable
      * <li>if the current value is not {@code null}, an unmodifiable view of that value will be returned</li>
      * <li>in particular, the unmodifiable view cannot be utilised to add/remove items</li>
      * </ul>
-     * 
-     * @implNote The implementation of this method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process.
-     * 
-     * @implNote In order to increase code robustness, this getter method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the {@code final} modifier has been added.
      * 
      * @return
      *     an unmodifiable view of the value of collection field {@link catalogue.simple.ArchiveType#orders orders} (or unmodifiable empty {@link List} if the current value is {@code null})
@@ -617,8 +607,6 @@ public class ArchiveType implements Cloneable
 
     /**
      * <p>Sets the value of {@link orders#{1} {1}}.</p>
-     * 
-     * @implNote This method has been generated by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In comparison to the usual behaviour within default JAXB/XJC generated classes (where the collection accessor methods return references to live lists that support modification), this method implements the obvious, preferred, and direct way to update the value of this collection field.
      * 
      * @param orders
      *     new value for {@link catalogue.simple.ArchiveType#orders orders} (can be {@code null} because field is defaulted (using the value {@code new java.util.ArrayList<>()}))
@@ -781,6 +769,12 @@ import javax.xml.bind.annotation.XmlType;
  * 
  * @implNote In order to extend the code abilities, this class has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, this class implements {@link java.lang.Cloneable} now.
  * 
+ * <p><strong>Implementation Note:</strong> This type has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process:<ul>
+ * <li>Fields: they are {@code private} now; they are {@code final} now</li>
+ * <li>Getters: they have been refactored; they are {@code final} now</li>
+ * <li>Setters: the ones of collection fields have been added</li>
+ * </ul>
+ * 
  */
 @XmlAccessorType(XmlAccessType.FIELD)
 @XmlType(name = "Basket", propOrder = {
@@ -790,12 +784,6 @@ import javax.xml.bind.annotation.XmlType;
 public class Basket implements Cloneable
 {
 
-    /**
-     * @implNote In order to increase code robustness, this field has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the access modifier is {@code private} now.
-     * 
-     * @implNote In order to increase code robustness, this field has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the {@code final} modifier has been added.
-     * 
-     */
     @XmlElement(name = "item", required = true)
     @Generated(value = "com.sun.tools.xjc.Driver", comments = (((("JAXB RI v2.3.5")+" In order to increase code robustness, this field has been set 'private' by the de.informaticum.xjc.plugins.PropertyPlugin during the JAXB/XJC code generating process."))+" In order to increase code robustness, this field has been set 'final' by the de.informaticum.xjc.plugins.PropertyPlugin during the JAXB/XJC code generating process."))
     private final List<Item> items;
@@ -868,10 +856,6 @@ public class Basket implements Cloneable
      * <li>if the current value is not {@code null}, an unmodifiable view of that value will be returned</li>
      * <li>in particular, the unmodifiable view cannot be utilised to add/remove items</li>
      * </ul>
-     * 
-     * @implNote The implementation of this method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process.
-     * 
-     * @implNote In order to increase code robustness, this getter method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the {@code final} modifier has been added.
      * 
      * @return
      *     an unmodifiable view of the value of collection field {@link catalogue.simple.Basket#items items} (or unmodifiable empty {@link List} if the current value is {@code null})
@@ -1018,8 +1002,6 @@ public class Basket implements Cloneable
 
     /**
      * <p>Sets the value of {@link items#{1} {1}}.</p>
-     * 
-     * @implNote This method has been generated by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In comparison to the usual behaviour within default JAXB/XJC generated classes (where the collection accessor methods return references to live lists that support modification), this method implements the obvious, preferred, and direct way to update the value of this collection field.
      * 
      * @param items
      *     new value for {@link catalogue.simple.Basket#items items} (can be {@code null} because field is defaulted (using the value {@code new java.util.ArrayList<>()}))
@@ -1179,6 +1161,12 @@ import javax.xml.bind.annotation.XmlType;
  * 
  * @implNote In order to extend the code abilities, this class has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, this class implements {@link java.lang.Cloneable} now.
  * 
+ * <p><strong>Implementation Note:</strong> This type has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process:<ul>
+ * <li>Fields: they are {@code private} now; they are {@code final} now</li>
+ * <li>Getters: they have been refactored; they are {@code final} now</li>
+ * <li>Setters: they are {@code final} now</li>
+ * </ul>
+ * 
  */
 @XmlAccessorType(XmlAccessType.FIELD)
 @XmlType(name = "Item", propOrder = {
@@ -1188,12 +1176,6 @@ import javax.xml.bind.annotation.XmlType;
 public class Item implements Cloneable
 {
 
-    /**
-     * @implNote In order to increase code robustness, this field has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the access modifier is {@code private} now.
-     * 
-     * @implNote In order to increase code robustness, this field has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the {@code final} modifier has been added.
-     * 
-     */
     @XmlElement(required = true)
     @Generated(value = "com.sun.tools.xjc.Driver", comments = (((("JAXB RI v2.3.5")+" In order to increase code robustness, this field has been set 'private' by the de.informaticum.xjc.plugins.PropertyPlugin during the JAXB/XJC code generating process."))+" In order to increase code robustness, this field has been set 'final' by the de.informaticum.xjc.plugins.PropertyPlugin during the JAXB/XJC code generating process."))
     private final String sku;
@@ -1268,10 +1250,6 @@ public class Item implements Cloneable
      * <li>hence, your application code either must handle {@code null} values appropriately or must ensure valid (i.e., non-{@code null}) instances at all times (even if unmarshalled from unknown, untrustworthy XML sources)</li>
      * </ul>
      * 
-     * @implNote The implementation of this method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process.
-     * 
-     * @implNote In order to increase code robustness, this getter method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the {@code final} modifier has been added.
-     * 
      * @return
      *     the value of field {@link catalogue.simple.Item#sku sku}
      */
@@ -1282,8 +1260,6 @@ public class Item implements Cloneable
 
     /**
      * Legt den Wert der sku-Eigenschaft fest.
-     * 
-     * @implNote In order to increase code robustness, this setter method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the {@code final} modifier has been added.
      * 
      * @param value
      *     allowed object is
@@ -1611,6 +1587,12 @@ import javax.xml.bind.annotation.XmlType;
  * 
  * @implNote In order to extend the code abilities, this class has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, this class implements {@link java.lang.Cloneable} now.
  * 
+ * <p><strong>Implementation Note:</strong> This type has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process:<ul>
+ * <li>Fields: they are {@code private} now; they are {@code final} now</li>
+ * <li>Getters: they have been refactored; the ones of optional fields without a default value return an {@link java.util.Optional} now; they are {@code final} now; an {@code ...OrDefault(T)} method has been added for each getter that returns an {@link java.util.Optional}</li>
+ * <li>Setters: the ones of mutable values (e.g., arrays) store a defensive copy now; they are {@code final} now; the ones of collection fields have been added</li>
+ * </ul>
+ * 
  */
 @XmlAccessorType(XmlAccessType.FIELD)
 @XmlType(name = "OrderType", propOrder = {
@@ -1624,42 +1606,18 @@ import javax.xml.bind.annotation.XmlType;
 public class Order implements Cloneable
 {
 
-    /**
-     * @implNote In order to increase code robustness, this field has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the access modifier is {@code private} now.
-     * 
-     * @implNote In order to increase code robustness, this field has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the {@code final} modifier has been added.
-     * 
-     */
     @XmlElement(required = true)
     @Generated(value = "com.sun.tools.xjc.Driver", comments = (((("JAXB RI v2.3.5")+" In order to increase code robustness, this field has been set 'private' by the de.informaticum.xjc.plugins.PropertyPlugin during the JAXB/XJC code generating process."))+" In order to increase code robustness, this field has been set 'final' by the de.informaticum.xjc.plugins.PropertyPlugin during the JAXB/XJC code generating process."))
     private final String number;
-    /**
-     * @implNote In order to increase code robustness, this field has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the access modifier is {@code private} now.
-     * 
-     * @implNote In order to increase code robustness, this field has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the {@code final} modifier has been added.
-     * 
-     */
     @XmlElement(name = "note")
     @Generated(value = "com.sun.tools.xjc.Driver", comments = (((("JAXB RI v2.3.5")+" In order to increase code robustness, this field has been set 'private' by the de.informaticum.xjc.plugins.PropertyPlugin during the JAXB/XJC code generating process."))+" In order to increase code robustness, this field has been set 'final' by the de.informaticum.xjc.plugins.PropertyPlugin during the JAXB/XJC code generating process."))
     private final List<String> notes;
-    /**
-     * @implNote In order to increase code robustness, this field has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the access modifier is {@code private} now.
-     * 
-     * @implNote In order to increase code robustness, this field has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the {@code final} modifier has been added.
-     * 
-     */
     @XmlElements({
         @XmlElement(name = "coupon", type = String.class),
         @XmlElement(name = "voucher", type = Integer.class)
     })
     @Generated(value = "com.sun.tools.xjc.Driver", comments = (((("JAXB RI v2.3.5")+" In order to increase code robustness, this field has been set 'private' by the de.informaticum.xjc.plugins.PropertyPlugin during the JAXB/XJC code generating process."))+" In order to increase code robustness, this field has been set 'final' by the de.informaticum.xjc.plugins.PropertyPlugin during the JAXB/XJC code generating process."))
     private final List<Serializable> couponsAndVouchers;
-    /**
-     * @implNote In order to increase code robustness, this field has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the access modifier is {@code private} now.
-     * 
-     * @implNote In order to increase code robustness, this field has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the {@code final} modifier has been added.
-     * 
-     */
     @Generated(value = "com.sun.tools.xjc.Driver", comments = (((("JAXB RI v2.3.5")+" In order to increase code robustness, this field has been set 'private' by the de.informaticum.xjc.plugins.PropertyPlugin during the JAXB/XJC code generating process."))+" In order to increase code robustness, this field has been set 'final' by the de.informaticum.xjc.plugins.PropertyPlugin during the JAXB/XJC code generating process."))
     private final AddressType invoiceAddress;
 
@@ -1781,10 +1739,6 @@ public class Order implements Cloneable
      * <li>hence, your application code either must handle {@code null} values appropriately or must ensure valid (i.e., non-{@code null}) instances at all times (even if unmarshalled from unknown, untrustworthy XML sources)</li>
      * </ul>
      * 
-     * @implNote The implementation of this method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process.
-     * 
-     * @implNote In order to increase code robustness, this getter method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the {@code final} modifier has been added.
-     * 
      * @return
      *     the value of field {@link catalogue.simple.Order#number number}
      */
@@ -1795,8 +1749,6 @@ public class Order implements Cloneable
 
     /**
      * Legt den Wert der number-Eigenschaft fest.
-     * 
-     * @implNote In order to increase code robustness, this setter method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the {@code final} modifier has been added.
      * 
      * @param value
      *     allowed object is
@@ -1824,10 +1776,6 @@ public class Order implements Cloneable
      * <li>in particular, the unmodifiable view cannot be utilised to add/remove items</li>
      * </ul>
      * 
-     * @implNote The implementation of this method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process.
-     * 
-     * @implNote In order to increase code robustness, this getter method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the {@code final} modifier has been added.
-     * 
      * @return
      *     an unmodifiable view of the value of collection field {@link catalogue.simple.Order#notes notes} (or unmodifiable empty {@link List} if the current value is {@code null})
      */
@@ -1853,10 +1801,6 @@ public class Order implements Cloneable
      * <li>in particular, the unmodifiable view cannot be utilised to add/remove items</li>
      * </ul>
      * 
-     * @implNote The implementation of this method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process.
-     * 
-     * @implNote In order to increase code robustness, this getter method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the {@code final} modifier has been added.
-     * 
      * @return
      *     an unmodifiable view of the value of collection field {@link catalogue.simple.Order#couponsAndVouchers couponsAndVouchers} (or unmodifiable empty {@link List} if the current value is {@code null})
      */
@@ -1873,10 +1817,6 @@ public class Order implements Cloneable
      * <li>if the current value is {@code null}, an {@linkplain Optional#empty empty Optional} will be returned instead</li>
      * </ul>
      * 
-     * @implNote The implementation of this method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process.
-     * 
-     * @implNote In order to increase code robustness, this getter method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the {@code final} modifier has been added.
-     * 
      * @return
      *     the value of optional field {@link catalogue.simple.Order#invoiceAddress invoiceAddress} (or {@linkplain Optional#empty() empty Optional} if the current value is {@code null})
      */
@@ -1888,9 +1828,7 @@ public class Order implements Cloneable
     /**
      * Legt den Wert der invoiceAddress-Eigenschaft fest.
      * 
-     * @implNote In order to increase code robustness, this setter method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, a defensive copy of the given value is stored (if the given value is not {@code null}).
-     * 
-     * @implNote In order to increase code robustness, this setter method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the {@code final} modifier has been added.
+     * <p>A defensive copy of the given value is stored (if the given value is not {@code null}).</p>
      * 
      * @param value
      *     allowed object is
@@ -2118,8 +2056,6 @@ public class Order implements Cloneable
     /**
      * <p>This method returns the result of the {@linkplain catalogue.simple.Order#getInvoiceAddress()() original getter method} if this result is not {@code null}. Otherwise this method returns the given {@code defaultValue} value.</p>
      * 
-     * @implNote This method has been generated by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. It is similar to the original getter method but provides an additional {@code null} fallback behaviour.
-     * 
      * @param defaultValue
      *     the value to be returned if the result of the {@linkplain catalogue.simple.Order#getInvoiceAddress()() original getter method} is {@code null}
      * @return
@@ -2133,8 +2069,6 @@ public class Order implements Cloneable
     /**
      * <p>Sets the value of {@link notes#{1} {1}}.</p>
      * 
-     * @implNote This method has been generated by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In comparison to the usual behaviour within default JAXB/XJC generated classes (where the collection accessor methods return references to live lists that support modification), this method implements the obvious, preferred, and direct way to update the value of this collection field.
-     * 
      * @param notes
      *     new value for {@link catalogue.simple.Order#notes notes} (can be {@code null} because field is defaulted (using the value {@code new java.util.ArrayList<>()}))
      */
@@ -2145,8 +2079,6 @@ public class Order implements Cloneable
 
     /**
      * <p>Sets the value of {@link couponsAndVouchers#{1} {1}}.</p>
-     * 
-     * @implNote This method has been generated by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In comparison to the usual behaviour within default JAXB/XJC generated classes (where the collection accessor methods return references to live lists that support modification), this method implements the obvious, preferred, and direct way to update the value of this collection field.
      * 
      * @param couponsAndVouchers
      *     new value for {@link catalogue.simple.Order#couponsAndVouchers couponsAndVouchers} (can be {@code null} because field is defaulted (using the value {@code new java.util.ArrayList<>()}))

@@ -38,6 +38,12 @@ import javax.xml.bind.annotation.XmlType;
  * 
  * @implNote In order to extend the code abilities, this class has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, this class implements {@link java.lang.Cloneable} now.
  * 
+ * <p><strong>Implementation Note:</strong> This type has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process:<ul>
+ * <li>Fields: they are {@code private} now; they are {@code final} now</li>
+ * <li>Getters: they have been refactored; they are {@code final} now</li>
+ * <li>Setters: they are {@code final} now</li>
+ * </ul>
+ * 
  */
 @XmlAccessorType(XmlAccessType.FIELD)
 @XmlType(name = "Indexed", propOrder = {
@@ -49,29 +55,11 @@ import javax.xml.bind.annotation.XmlType;
 public class Indexed implements Cloneable
 {
 
-    /**
-     * @implNote In order to increase code robustness, this field has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the access modifier is {@code private} now.
-     * 
-     * @implNote In order to increase code robustness, this field has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the {@code final} modifier has been added.
-     * 
-     */
     @Generated(value = "com.sun.tools.xjc.Driver", comments = (((("JAXB RI v2.3.5")+" In order to increase code robustness, this field has been set 'private' by the de.informaticum.xjc.plugins.PropertyPlugin during the JAXB/XJC code generating process."))+" In order to increase code robustness, this field has been set 'final' by the de.informaticum.xjc.plugins.PropertyPlugin during the JAXB/XJC code generating process."))
     private final String[] names;
-    /**
-     * @implNote In order to increase code robustness, this field has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the access modifier is {@code private} now.
-     * 
-     * @implNote In order to increase code robustness, this field has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the {@code final} modifier has been added.
-     * 
-     */
     @XmlElement(type = Integer.class)
     @Generated(value = "com.sun.tools.xjc.Driver", comments = (((("JAXB RI v2.3.5")+" In order to increase code robustness, this field has been set 'private' by the de.informaticum.xjc.plugins.PropertyPlugin during the JAXB/XJC code generating process."))+" In order to increase code robustness, this field has been set 'final' by the de.informaticum.xjc.plugins.PropertyPlugin during the JAXB/XJC code generating process."))
     private final int[] numbers;
-    /**
-     * @implNote In order to increase code robustness, this field has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the access modifier is {@code private} now.
-     * 
-     * @implNote In order to increase code robustness, this field has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the {@code final} modifier has been added.
-     * 
-     */
     @XmlElement(required = true)
     @Generated(value = "com.sun.tools.xjc.Driver", comments = (((("JAXB RI v2.3.5")+" In order to increase code robustness, this field has been set 'private' by the de.informaticum.xjc.plugins.PropertyPlugin during the JAXB/XJC code generating process."))+" In order to increase code robustness, this field has been set 'final' by the de.informaticum.xjc.plugins.PropertyPlugin during the JAXB/XJC code generating process."))
     private final String label;
@@ -180,8 +168,6 @@ public class Indexed implements Cloneable
     /**
      * 
      * 
-     * @implNote In order to increase code robustness, this getter method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the {@code final} modifier has been added.
-     * 
      * @return
      *     array of
      *     {@link String }
@@ -224,8 +210,6 @@ public class Indexed implements Cloneable
     /**
      * 
      * 
-     * @implNote In order to increase code robustness, this setter method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the {@code final} modifier has been added.
-     * 
      * @param values
      *     allowed objects are
      *     {@link String }
@@ -259,8 +243,6 @@ public class Indexed implements Cloneable
 
     /**
      * 
-     * 
-     * @implNote In order to increase code robustness, this getter method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the {@code final} modifier has been added.
      * 
      * @return
      *     array of
@@ -304,8 +286,6 @@ public class Indexed implements Cloneable
     /**
      * 
      * 
-     * @implNote In order to increase code robustness, this setter method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the {@code final} modifier has been added.
-     * 
      * @param values
      *     allowed objects are
      *     {@link Integer }
@@ -346,10 +326,6 @@ public class Indexed implements Cloneable
      * <li>hence, your application code either must handle {@code null} values appropriately or must ensure valid (i.e., non-{@code null}) instances at all times (even if unmarshalled from unknown, untrustworthy XML sources)</li>
      * </ul>
      * 
-     * @implNote The implementation of this method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process.
-     * 
-     * @implNote In order to increase code robustness, this getter method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the {@code final} modifier has been added.
-     * 
      * @return
      *     the value of field {@link catalogue.indexed.Indexed#label label}
      */
@@ -360,8 +336,6 @@ public class Indexed implements Cloneable
 
     /**
      * Legt den Wert der label-Eigenschaft fest.
-     * 
-     * @implNote In order to increase code robustness, this setter method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the {@code final} modifier has been added.
      * 
      * @param value
      *     allowed object is

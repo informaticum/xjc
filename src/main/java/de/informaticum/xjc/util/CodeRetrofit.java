@@ -44,7 +44,6 @@ public enum CodeRetrofit {
      * @return the cleared Javadoc
      */
     public static final <JCP extends JCommentPart> JCP eraseJavadoc(final JCP $javadoc) {
-        // TODO: even replace with custom JDocComment to support @implNote?
         $javadoc.clear();
         return $javadoc;
     }

@@ -8,29 +8,42 @@ import static com.sun.codemodel.JMod.FINAL;
 import static com.sun.codemodel.JMod.PUBLIC;
 import static com.sun.codemodel.JOp.cond;
 import static de.informaticum.xjc.plugins.BoilerplatePlugin.BECAUSE_METHOD_ALREADY_EXISTS;
+import static de.informaticum.xjc.plugins.ClassNotes.note;
+import static de.informaticum.xjc.plugins.ClassNotes.noteGenerated;
+import static de.informaticum.xjc.plugins.i18n.ClassNotesMessages.CHOICES;
+import static de.informaticum.xjc.plugins.i18n.ClassNotesMessages.FIELDS;
+import static de.informaticum.xjc.plugins.i18n.ClassNotesMessages.GETTERS;
+import static de.informaticum.xjc.plugins.i18n.ClassNotesMessages.SETTERS;
+import static de.informaticum.xjc.plugins.i18n.ClassNotesMessages.VIEWS;
+import static de.informaticum.xjc.plugins.i18n.PropertyPluginMessages.ADOPTED_SETTER_HINT;
+import static de.informaticum.xjc.plugins.i18n.PropertyPluginMessages.ADOPTED_SETTER_NOTE;
 import static de.informaticum.xjc.plugins.i18n.PropertyPluginMessages.BINARY_ASSIGNMENTS_DESCRIPTION;
 import static de.informaticum.xjc.plugins.i18n.PropertyPluginMessages.BINARY_ASSIGNMENT_COMMENT;
-import static de.informaticum.xjc.plugins.i18n.PropertyPluginMessages.BINARY_ASSIGNMENT_IMPLNOTE;
+import static de.informaticum.xjc.plugins.i18n.PropertyPluginMessages.BINARY_ASSIGNMENT_HINT;
+import static de.informaticum.xjc.plugins.i18n.PropertyPluginMessages.BINARY_ASSIGNMENT_NOTE;
 import static de.informaticum.xjc.plugins.i18n.PropertyPluginMessages.BINARY_VIEWS_DESCRIPTION;
+import static de.informaticum.xjc.plugins.i18n.PropertyPluginMessages.BINARY_VIEW_HINT;
+import static de.informaticum.xjc.plugins.i18n.PropertyPluginMessages.BINARY_VIEW_NOTE;
 import static de.informaticum.xjc.plugins.i18n.PropertyPluginMessages.BYTEBUFFER_ASSIGNMENT_JAVADOC;
 import static de.informaticum.xjc.plugins.i18n.PropertyPluginMessages.BYTEBUFFER_ASSIGNMENT_PARAM;
 import static de.informaticum.xjc.plugins.i18n.PropertyPluginMessages.BINARY_VIEW_COMMENT;
-import static de.informaticum.xjc.plugins.i18n.PropertyPluginMessages.BINARY_VIEW_IMPLNOTE;
 import static de.informaticum.xjc.plugins.i18n.PropertyPluginMessages.BYTEBUFFER_VIEW_JAVADOC;
 import static de.informaticum.xjc.plugins.i18n.PropertyPluginMessages.BYTEBUFFER_VIEW_RETURN;
+import static de.informaticum.xjc.plugins.i18n.PropertyPluginMessages.CHOICE_ENUM_HINT;
+import static de.informaticum.xjc.plugins.i18n.PropertyPluginMessages.CHOICE_ENUM_NOTE;
 import static de.informaticum.xjc.plugins.i18n.PropertyPluginMessages.COLLECTION_SETTERS_DESCRIPTION;
 import static de.informaticum.xjc.plugins.i18n.PropertyPluginMessages.COLLECTION_SETTER_COMMENT;
-import static de.informaticum.xjc.plugins.i18n.PropertyPluginMessages.COLLECTION_SETTER_IMPLNOTE;
 import static de.informaticum.xjc.plugins.i18n.PropertyPluginMessages.COLLECTION_SETTER_JAVADOC;
+import static de.informaticum.xjc.plugins.i18n.PropertyPluginMessages.COLLECTION_SETTER_NOTE;
 import static de.informaticum.xjc.plugins.i18n.PropertyPluginMessages.FINAL_FIELDS_DESCRIPTION;
 import static de.informaticum.xjc.plugins.i18n.PropertyPluginMessages.FINAL_FIELD_COMMENT;
-import static de.informaticum.xjc.plugins.i18n.PropertyPluginMessages.FINAL_FIELD_IMPLNOTE;
+import static de.informaticum.xjc.plugins.i18n.PropertyPluginMessages.FINAL_FIELD_NOTE;
 import static de.informaticum.xjc.plugins.i18n.PropertyPluginMessages.FINAL_GETTERS_DESCRIPTION;
 import static de.informaticum.xjc.plugins.i18n.PropertyPluginMessages.FINAL_GETTER_COMMENT;
-import static de.informaticum.xjc.plugins.i18n.PropertyPluginMessages.FINAL_GETTER_IMPLNOTE;
+import static de.informaticum.xjc.plugins.i18n.PropertyPluginMessages.FINAL_GETTER_NOTE;
 import static de.informaticum.xjc.plugins.i18n.PropertyPluginMessages.FINAL_SETTERS_DESCRIPTION;
 import static de.informaticum.xjc.plugins.i18n.PropertyPluginMessages.FINAL_SETTER_COMMENT;
-import static de.informaticum.xjc.plugins.i18n.PropertyPluginMessages.FINAL_SETTER_IMPLNOTE;
+import static de.informaticum.xjc.plugins.i18n.PropertyPluginMessages.FINAL_SETTER_NOTE;
 import static de.informaticum.xjc.plugins.i18n.PropertyPluginMessages.GETTER_COMMENT;
 import static de.informaticum.xjc.plugins.i18n.PropertyPluginMessages.INPUTSTREAM_ASSIGNMENT_JAVADOC;
 import static de.informaticum.xjc.plugins.i18n.PropertyPluginMessages.INPUTSTREAM_ASSIGNMENT_PARAM;
@@ -40,27 +53,28 @@ import static de.informaticum.xjc.plugins.i18n.PropertyPluginMessages.INPUTSTREA
 import static de.informaticum.xjc.plugins.i18n.PropertyPluginMessages.KEPT_GETTERS_ADOPTED;
 import static de.informaticum.xjc.plugins.i18n.PropertyPluginMessages.KEPT_SETTERS_AS_GENERATED;
 import static de.informaticum.xjc.plugins.i18n.PropertyPluginMessages.OPTIONAL_GETTERS_DESCRIPTION;
+import static de.informaticum.xjc.plugins.i18n.PropertyPluginMessages.OPTIONAL_GETTER_NOTE;
 import static de.informaticum.xjc.plugins.i18n.PropertyPluginMessages.OPTIONAL_ORDEFAULT_DESCRIPTION;
 import static de.informaticum.xjc.plugins.i18n.PropertyPluginMessages.OPTIONS_SKIP_EXTENDED_CLASS;
 import static de.informaticum.xjc.plugins.i18n.PropertyPluginMessages.OPTION_DESCRIPTION;
 import static de.informaticum.xjc.plugins.i18n.PropertyPluginMessages.ORBUILTIN_COMMENT;
-import static de.informaticum.xjc.plugins.i18n.PropertyPluginMessages.ORBUILTIN_IMPLNOTE;
 import static de.informaticum.xjc.plugins.i18n.PropertyPluginMessages.ORBUILTIN_JAVADOC;
+import static de.informaticum.xjc.plugins.i18n.PropertyPluginMessages.ORBUILTIN_NOTE;
 import static de.informaticum.xjc.plugins.i18n.PropertyPluginMessages.ORBUILTIN_RETURN;
 import static de.informaticum.xjc.plugins.i18n.PropertyPluginMessages.ORDEFAULT_COMMENT;
-import static de.informaticum.xjc.plugins.i18n.PropertyPluginMessages.ORDEFAULT_IMPLNOTE;
 import static de.informaticum.xjc.plugins.i18n.PropertyPluginMessages.ORDEFAULT_JAVADOC;
+import static de.informaticum.xjc.plugins.i18n.PropertyPluginMessages.ORDEFAULT_NOTE;
 import static de.informaticum.xjc.plugins.i18n.PropertyPluginMessages.ORDEFAULT_PARAM;
 import static de.informaticum.xjc.plugins.i18n.PropertyPluginMessages.ORDEFAULT_RETURN;
 import static de.informaticum.xjc.plugins.i18n.PropertyPluginMessages.PRIVATE_FIELDS_DESCRIPTION;
 import static de.informaticum.xjc.plugins.i18n.PropertyPluginMessages.PRIVATE_FIELD_COMMENT;
-import static de.informaticum.xjc.plugins.i18n.PropertyPluginMessages.PRIVATE_FIELD_IMPLNOTE;
-import static de.informaticum.xjc.plugins.i18n.PropertyPluginMessages.READONLY_BINARY_VIEW_IMPLNOTE;
+import static de.informaticum.xjc.plugins.i18n.PropertyPluginMessages.PRIVATE_FIELD_NOTE;
+import static de.informaticum.xjc.plugins.i18n.PropertyPluginMessages.READONLY_BINARY_VIEW_HINT;
 import static de.informaticum.xjc.plugins.i18n.PropertyPluginMessages.READONLY_BYTEBUFFER_VIEW_JAVADOC;
 import static de.informaticum.xjc.plugins.i18n.PropertyPluginMessages.READONLY_BYTEBUFFER_VIEW_RETURN;
-import static de.informaticum.xjc.plugins.i18n.PropertyPluginMessages.REFACTORED_GETTER_IMPLNOTE;
+import static de.informaticum.xjc.plugins.i18n.PropertyPluginMessages.REFACTORED_GETTER_NOTE;
 import static de.informaticum.xjc.plugins.i18n.PropertyPluginMessages.REMOVED_SETTERS_COMMENT;
-import static de.informaticum.xjc.plugins.i18n.PropertyPluginMessages.REMOVED_SETTERS_IMPLNOTE;
+import static de.informaticum.xjc.plugins.i18n.PropertyPluginMessages.REMOVED_SETTERS_NOTE;
 import static de.informaticum.xjc.plugins.i18n.PropertyPluginMessages.REMOVE_SETTERS_DESCRIPTION;
 import static de.informaticum.xjc.plugins.i18n.PropertyPluginMessages.VIEW_OF_DEFAULT;
 import static de.informaticum.xjc.plugins.i18n.PropertyPluginMessages.VIEW_OF_NULL;
@@ -68,14 +82,12 @@ import static de.informaticum.xjc.plugins.i18n.PropertyPluginMessages.VIEW_OF_OP
 import static de.informaticum.xjc.plugins.i18n.PropertyPluginMessages.ADOPT_GETTERS_DESCRIPTION;
 import static de.informaticum.xjc.plugins.i18n.PropertyPluginMessages.ADOPT_SETTERS_DESCRIPTION;
 import static de.informaticum.xjc.plugins.i18n.PropertyPluginMessages.ADOPTED_SETTER_COMMENT;
-import static de.informaticum.xjc.plugins.i18n.PropertyPluginMessages.ADOPTED_SETTER_IMPLNOTE;
 import static de.informaticum.xjc.plugins.i18n.PropertyPluginMessages.CHOICE_CONSTANT_JAVADOC;
 import static de.informaticum.xjc.plugins.i18n.PropertyPluginMessages.CHOICE_ENUMS_DESCRIPTION;
 import static de.informaticum.xjc.plugins.i18n.PropertyPluginMessages.CHOICE_ENUM_COMMENT;
-import static de.informaticum.xjc.plugins.i18n.PropertyPluginMessages.CHOICE_ENUM_IMPLNOTE;
 import static de.informaticum.xjc.plugins.i18n.PropertyPluginMessages.CHOICE_ENUM_JAVADOC;
 import static de.informaticum.xjc.plugins.i18n.PropertyPluginMessages.WHICH_COMMENT;
-import static de.informaticum.xjc.plugins.i18n.PropertyPluginMessages.WHICH_IMPLNOTE;
+import static de.informaticum.xjc.plugins.i18n.PropertyPluginMessages.WHICH_HINT;
 import static de.informaticum.xjc.plugins.i18n.PropertyPluginMessages.WHICH_JAVADOC;
 import static de.informaticum.xjc.plugins.i18n.PropertyPluginMessages.WHICH_OPTIONAL_RETURN;
 import static de.informaticum.xjc.plugins.i18n.PropertyPluginMessages.WHICH_RETURN;
@@ -265,7 +277,7 @@ extends AssignmentPlugin {
         }
         ADOPT_GETTERS.doOnActivation(this::refactorGetter, clazz);
         if (!extensible) {
-            FINAL_GETTERS.doOnActivation(this::setGettersFinal, clazz); // finalise after refactoring (or Javadoc gets messed up), but before optional getters (modifiers will be copied)
+            FINAL_GETTERS.doOnActivation(this::setGettersFinal, clazz); // finalise after refactoring, but before optional getters (modifiers will be copied)
         }
         OPTIONAL_ORDEFAULT.doOnActivation(this::generateOrDefaultGetters, clazz);
         BINARY_VIEWS.doOnActivation(this::generateBinaryViews, clazz); // after the getters are refactored and finalised (modifiers will be copied)
@@ -276,7 +288,7 @@ extends AssignmentPlugin {
         COLLECTION_SETTERS.doOnActivation(this::generateCollectionSetters, clazz);
         ADOPT_SETTERS.doOnActivation(this::refactorSetters, clazz);
         if (!extensible) {
-            FINAL_SETTERS.doOnActivation(this::setSettersFinal, clazz); // finalise after collection-setter creation and setter refactoring (or Javadoc gets messed up)
+            FINAL_SETTERS.doOnActivation(this::setSettersFinal, clazz); // finalise after collection-setter creation and setter refactoring
         }
         BINARY_ASSIGNMENTS.doOnActivation(this::generateBinaryAssignments, clazz); // after the setters are finalised (modifiers will be copied)
         return true;
@@ -323,7 +335,7 @@ extends AssignmentPlugin {
         for (final var $field : generatedPropertiesOf(clazz).values()) {
             LOG.info(MODIFY_PROPERTY, "accessibility", fullNameOf(clazz), $field.name(), "private");
             this.appendGeneratedAnnotation($ImplClass, $field, PRIVATE_FIELD_COMMENT.format(PropertyPlugin.class.getName()));
-            javadocSection($field).append(PRIVATE_FIELD_IMPLNOTE.text());
+            note($ImplClass, FIELDS, PRIVATE_FIELD_NOTE);
             $field.mods().setPrivate();
         }
     }
@@ -335,7 +347,7 @@ extends AssignmentPlugin {
             final var $field = property.getValue();
             LOG.info(MODIFY_PROPERTY, "mutability", fullNameOf(clazz), $field.name(), "final");
             this.appendGeneratedAnnotation($ImplClass, $field, FINAL_FIELD_COMMENT.format(PropertyPlugin.class.getName()));
-            javadocSection($field).append(FINAL_FIELD_IMPLNOTE.text());
+            note($ImplClass, FIELDS, FINAL_FIELD_NOTE);
             $field.mods().setFinal(true);
             // A final field must be assigned exactly once. Each constructor generated by the construction plug-in assigns each field, and so the eager instantiation of XJC
             // at the field's declaration (e.g., "= new Vector<String>()") must be removed. (Without any constructor, it remains the only assignment.)
@@ -352,7 +364,7 @@ extends AssignmentPlugin {
             final var $getter = getter.getValue();
             LOG.info(MODIFY_METHOD, "mutability", fullNameOf(clazz), $getter, "final");
             this.appendGeneratedAnnotation($ImplClass, $getter, FINAL_GETTER_COMMENT.format(PropertyPlugin.class.getName()));
-            javadocSection($getter).append(FINAL_GETTER_IMPLNOTE.text());
+            note($ImplClass, GETTERS, FINAL_GETTER_NOTE);
             $getter.mods().setFinal(true);
         }
     }
@@ -364,7 +376,7 @@ extends AssignmentPlugin {
             final var $setter = setter.getValue();
             LOG.info(MODIFY_METHOD, "mutability", fullNameOf(clazz), $setter, "final");
             this.appendGeneratedAnnotation($ImplClass, $setter, FINAL_SETTER_COMMENT.format(PropertyPlugin.class.getName()));
-            javadocSection($setter).append(FINAL_SETTER_IMPLNOTE.text());
+            note($ImplClass, SETTERS, FINAL_SETTER_NOTE);
             $setter.mods().setFinal(true);
         }
     }
@@ -397,7 +409,8 @@ extends AssignmentPlugin {
             final var $value = $setter.params().get(0);
             LOG.info(REFACTOR_SETTER, fullNameOf(clazz), setterName, $field.type());
             this.appendGeneratedAnnotation($ImplClass, $setter, ADOPTED_SETTER_COMMENT.format(PropertyPlugin.class.getName()));
-            javadocSection($setter).append(ADOPTED_SETTER_IMPLNOTE.text());
+            javadocSection($setter).append(ADOPTED_SETTER_HINT.text());
+            note($ImplClass, SETTERS, ADOPTED_SETTER_NOTE);
             // the setter's parameter may have the exposed type instead of the field's type (see OutlineAnalysis#accessorTypesOf(FieldOutline, JFieldVar)), so cast it as XJC
             // does (e.g., "(BaseImpl) value") before copying (the exposed type, e.g., an interface, may lack the copying method, e.g., clone())
             final var $stored = $value.type().equals($field.type()) ? $value : cast($field.type(), $value);
@@ -411,7 +424,7 @@ extends AssignmentPlugin {
         final var setters = concat(generatedSettersOf(clazz).values().stream(), generatedUnsettersOf(clazz).values().stream()).collect(toList());
         if (!setters.isEmpty()) {
             this.appendGeneratedAnnotation($ImplClass, $ImplClass, REMOVED_SETTERS_COMMENT.format(PropertyPlugin.class.getName()));
-            javadocSection($ImplClass).append(REMOVED_SETTERS_IMPLNOTE.text());
+            note($ImplClass, SETTERS, REMOVED_SETTERS_NOTE);
             for (final var setter : setters) {
                 final var $setter = setter.getValue();
                 LOG.info(REMOVE_SETTER, fullNameOf(clazz), $setter.name());
@@ -484,8 +497,11 @@ extends AssignmentPlugin {
                     GetterRefactoring.STRAIGHT_PROPERTY.supersedeGetter(bricks);
                 }
             }
-            // 3/3: Update Javadoc
-            javadocSection(bricks.$getter).append(REFACTORED_GETTER_IMPLNOTE.text());
+            // 3/3: Note the change
+            note(bricks.$ImplClass, GETTERS, REFACTORED_GETTER_NOTE);
+            if (isOptionalMethod(bricks.$getter)) {
+                note(bricks.$ImplClass, GETTERS, OPTIONAL_GETTER_NOTE);
+            }
         }
     }
 
@@ -518,7 +534,7 @@ extends AssignmentPlugin {
         this.hijackGeneratedAnnotation(accessor.$ImplClass, $getOrDefault, PropertyPlugin.class, ORDEFAULT_COMMENT.text());
         // 3/4: Document
         javadocSection($getOrDefault).append(ORDEFAULT_JAVADOC.format(javadocNameOf(accessor.clazz), javadocNameOf(accessor.$method), $defaultValue.name()));
-        javadocSection($getOrDefault).append(ORDEFAULT_IMPLNOTE.text());
+        note(accessor.$ImplClass, GETTERS, ORDEFAULT_NOTE);
         javadocSection($getOrDefault.javadoc().addParam($defaultValue)).append(ORDEFAULT_PARAM.format(javadocNameOf(accessor.clazz), javadocNameOf(accessor.$method)));
         javadocSection($getOrDefault.javadoc().addReturn()).append(ORDEFAULT_RETURN.format(javadocNameOf(accessor.clazz), javadocNameOf(accessor.$method), $defaultValue.name()));
         // 4/4: Implement
@@ -558,7 +574,7 @@ extends AssignmentPlugin {
         this.hijackGeneratedAnnotation(accessor.$ImplClass, $getOrBuiltin, PropertyPlugin.class, ORBUILTIN_COMMENT.text());
         // 3/4: Document
         javadocSection($getOrBuiltin).append(ORBUILTIN_JAVADOC.format(javadocNameOf(accessor.clazz), javadocNameOf(accessor.$method), render($builtin)));
-        javadocSection($getOrBuiltin).append(ORBUILTIN_IMPLNOTE.text());
+        note(accessor.$ImplClass, GETTERS, ORBUILTIN_NOTE);
         javadocSection($getOrBuiltin.javadoc().addReturn()).append(ORBUILTIN_RETURN.format(javadocNameOf(accessor.clazz), javadocNameOf(accessor.$method), render($builtin)));
         // 4/4: Implement
         $getOrBuiltin.body()._return($this.invoke($getOrDefault).arg($builtin));
@@ -621,7 +637,8 @@ extends AssignmentPlugin {
         // 3/4: Document
         final var nullCase = optional ? VIEW_OF_OPTIONAL.text() : $default.isPresent() ? VIEW_OF_DEFAULT.text() : VIEW_OF_NULL.text();
         javadocSection($view).append(javadoc);
-        javadocSection($view).append(DEFENSIVE_COPIES.isActivated() ? READONLY_BINARY_VIEW_IMPLNOTE.text() : BINARY_VIEW_IMPLNOTE.text());
+        javadocSection($view).append(DEFENSIVE_COPIES.isActivated() ? READONLY_BINARY_VIEW_HINT.text() : BINARY_VIEW_HINT.text());
+        note(accessor.$ImplClass, VIEWS, BINARY_VIEW_NOTE);
         javadocSection($view.javadoc().addReturn()).append(returnJavadoc + nullCase);
         // 4/4: Implement
         final var $value = $this.ref(accessor.$field);
@@ -685,11 +702,13 @@ extends AssignmentPlugin {
         this.hijackGeneratedAnnotation($ImplClass, $which, PropertyPlugin.class, WHICH_COMMENT.text());
         // 3/4: Document
         javadocSection($Enum).append(CHOICE_ENUM_JAVADOC.format(javadocNameOf($ImplClass)));
-        javadocSection($Enum).append(CHOICE_ENUM_IMPLNOTE.text());
+        javadocSection($Enum).append(CHOICE_ENUM_HINT.text());
+        noteGenerated($Enum);
+        note($ImplClass, CHOICES, CHOICE_ENUM_NOTE, javadocNameOf($Enum), methodName);
         choice.alternatives().forEach((field, $field) -> javadocSection($constants.get(field).javadoc()).append(CHOICE_CONSTANT_JAVADOC.format(javadocNameOf($ImplClass), $field.name())));
         final var rule = (choice.isOptional() ? "At most" : "Exactly") + " one of " + choice.fieldNames() + " must be set, but found ";
         javadocSection($which).append(WHICH_JAVADOC.text());
-        javadocSection($which).append(WHICH_IMPLNOTE.text());
+        javadocSection($which).append(WHICH_HINT.text());
         javadocSection($which.javadoc().addReturn()).append(choice.isOptional() ? WHICH_OPTIONAL_RETURN.text() : WHICH_RETURN.text());
         javadocSection($which.javadoc().addThrows(IllegalStateException.class)).append(WHICH_THROWS.format(choice.isOptional() ? "" : "none or "));
         // 4/4: Implement
@@ -747,7 +766,8 @@ extends AssignmentPlugin {
         this.hijackGeneratedAnnotation(accessor.$ImplClass, $assignment, PropertyPlugin.class, BINARY_ASSIGNMENT_COMMENT.text());
         // 3/4: Document
         javadocSection($assignment).append(javadoc);
-        javadocSection($assignment).append(BINARY_ASSIGNMENT_IMPLNOTE.text());
+        javadocSection($assignment).append(BINARY_ASSIGNMENT_HINT.text());
+        note(accessor.$ImplClass, SETTERS, BINARY_ASSIGNMENT_NOTE);
         javadocSection($assignment.javadoc().addParam($source)).append(paramJavadoc);
         // 4/4: Implement
         $assignment.body().assign($this.ref(accessor.$field), cond($source.eq($null), $null, read.apply($source)));
@@ -784,7 +804,7 @@ extends AssignmentPlugin {
             this.hijackGeneratedAnnotation($ImplClass, $setter, PropertyPlugin.class, COLLECTION_SETTER_COMMENT.text());
             // 3/4: Document
             javadocSection($setter).append(COLLECTION_SETTER_JAVADOC.format(javadocNameOf($field)));
-            javadocSection($setter).append(COLLECTION_SETTER_IMPLNOTE.text());
+            note($ImplClass, SETTERS, COLLECTION_SETTER_NOTE);
             // 4/4: Implement
             accordingAssignmentAndJavadoc(property, $setter, $param);
             // a separate interface (generateValueClass="false") declares the new setter, too

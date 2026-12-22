@@ -141,6 +141,12 @@ import javax.xml.bind.annotation.XmlType;
  * 
  * @implNote In order to extend the code abilities, this class has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, this class implements {@link java.lang.Cloneable} now.
  * 
+ * <p><strong>Implementation Note:</strong> This type has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process:<ul>
+ * <li>Fields: they are {@code private} now; they are {@code final} now</li>
+ * <li>Getters: they have been refactored; they are {@code final} now</li>
+ * <li>Setters: they are {@code final} now</li>
+ * </ul>
+ * 
  */
 @XmlAccessorType(XmlAccessType.FIELD)
 @XmlType(name = "Point", propOrder = {
@@ -151,20 +157,8 @@ import javax.xml.bind.annotation.XmlType;
 public class Point implements Cloneable
 {
 
-    /**
-     * @implNote In order to increase code robustness, this field has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the access modifier is {@code private} now.
-     * 
-     * @implNote In order to increase code robustness, this field has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the {@code final} modifier has been added.
-     * 
-     */
     @Generated(value = "com.sun.tools.xjc.Driver", comments = (((("JAXB RI v2.3.5")+" In order to increase code robustness, this field has been set 'private' by the de.informaticum.xjc.plugins.PropertyPlugin during the JAXB/XJC code generating process."))+" In order to increase code robustness, this field has been set 'final' by the de.informaticum.xjc.plugins.PropertyPlugin during the JAXB/XJC code generating process."))
     private final int x;
-    /**
-     * @implNote In order to increase code robustness, this field has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the access modifier is {@code private} now.
-     * 
-     * @implNote In order to increase code robustness, this field has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the {@code final} modifier has been added.
-     * 
-     */
     @Generated(value = "com.sun.tools.xjc.Driver", comments = (((("JAXB RI v2.3.5")+" In order to increase code robustness, this field has been set 'private' by the de.informaticum.xjc.plugins.PropertyPlugin during the JAXB/XJC code generating process."))+" In order to increase code robustness, this field has been set 'final' by the de.informaticum.xjc.plugins.PropertyPlugin during the JAXB/XJC code generating process."))
     private final int y;
 
@@ -230,10 +224,6 @@ public class Point implements Cloneable
      * <li>this field represents a required value</li>
      * </ul>
      * 
-     * @implNote The implementation of this method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process.
-     * 
-     * @implNote In order to increase code robustness, this getter method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the {@code final} modifier has been added.
-     * 
      * @return
      *     the value of field {@link catalogue.elementclasses.Point#x x}
      */
@@ -244,8 +234,6 @@ public class Point implements Cloneable
 
     /**
      * Legt den Wert der x-Eigenschaft fest.
-     * 
-     * @implNote In order to increase code robustness, this setter method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the {@code final} modifier has been added.
      * 
      */
     @Generated(value = "com.sun.tools.xjc.Driver", comments = (("JAXB RI v2.3.5")+" In order to increase code robustness, this setter method has been set 'final' by the de.informaticum.xjc.plugins.PropertyPlugin during the JAXB/XJC code generating process."))
@@ -260,10 +248,6 @@ public class Point implements Cloneable
      * <li>this field represents a required value</li>
      * </ul>
      * 
-     * @implNote The implementation of this method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process.
-     * 
-     * @implNote In order to increase code robustness, this getter method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the {@code final} modifier has been added.
-     * 
      * @return
      *     the value of field {@link catalogue.elementclasses.Point#y y}
      */
@@ -274,8 +258,6 @@ public class Point implements Cloneable
 
     /**
      * Legt den Wert der y-Eigenschaft fest.
-     * 
-     * @implNote In order to increase code robustness, this setter method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the {@code final} modifier has been added.
      * 
      */
     @Generated(value = "com.sun.tools.xjc.Driver", comments = (("JAXB RI v2.3.5")+" In order to increase code robustness, this setter method has been set 'final' by the de.informaticum.xjc.plugins.PropertyPlugin during the JAXB/XJC code generating process."))
@@ -527,6 +509,12 @@ import javax.xml.bind.annotation.XmlType;
  * 
  * @implNote In order to extend the code abilities, this class has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, this class implements {@link java.lang.Cloneable} now.
  * 
+ * <p><strong>Implementation Note:</strong> This type has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process:<ul>
+ * <li>Fields: they are {@code private} now; they are {@code final} now</li>
+ * <li>Getters: they have been refactored; they are {@code final} now</li>
+ * <li>Setters: they are {@code final} now; the ones of collection fields have been added</li>
+ * </ul>
+ * 
  */
 @XmlAccessorType(XmlAccessType.FIELD)
 @XmlType(name = "", propOrder = {
@@ -538,21 +526,9 @@ import javax.xml.bind.annotation.XmlType;
 public class Shape implements Cloneable
 {
 
-    /**
-     * @implNote In order to increase code robustness, this field has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the access modifier is {@code private} now.
-     * 
-     * @implNote In order to increase code robustness, this field has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the {@code final} modifier has been added.
-     * 
-     */
     @XmlElementRef(name = "origin", namespace = "urn:informaticum:xjc:test:elementclasses", type = Origin.class)
     @Generated(value = "com.sun.tools.xjc.Driver", comments = (((("JAXB RI v2.3.5")+" In order to increase code robustness, this field has been set 'private' by the de.informaticum.xjc.plugins.PropertyPlugin during the JAXB/XJC code generating process."))+" In order to increase code robustness, this field has been set 'final' by the de.informaticum.xjc.plugins.PropertyPlugin during the JAXB/XJC code generating process."))
     private final Origin origin;
-    /**
-     * @implNote In order to increase code robustness, this field has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the access modifier is {@code private} now.
-     * 
-     * @implNote In order to increase code robustness, this field has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the {@code final} modifier has been added.
-     * 
-     */
     @XmlElementRef(name = "label", namespace = "urn:informaticum:xjc:test:elementclasses", type = Label.class, required = false)
     @Generated(value = "com.sun.tools.xjc.Driver", comments = (((("JAXB RI v2.3.5")+" In order to increase code robustness, this field has been set 'private' by the de.informaticum.xjc.plugins.PropertyPlugin during the JAXB/XJC code generating process."))+" In order to increase code robustness, this field has been set 'final' by the de.informaticum.xjc.plugins.PropertyPlugin during the JAXB/XJC code generating process."))
     private final List<Label> label;
@@ -659,10 +635,6 @@ public class Shape implements Cloneable
      * <li>hence, your application code either must handle {@code null} values appropriately or must ensure valid (i.e., non-{@code null}) instances at all times (even if unmarshalled from unknown, untrustworthy XML sources)</li>
      * </ul>
      * 
-     * @implNote The implementation of this method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process.
-     * 
-     * @implNote In order to increase code robustness, this getter method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the {@code final} modifier has been added.
-     * 
      * @return
      *     the value of field {@link catalogue.elementclasses.Shape#origin origin}
      */
@@ -673,8 +645,6 @@ public class Shape implements Cloneable
 
     /**
      * Legt den Wert der origin-Eigenschaft fest.
-     * 
-     * @implNote In order to increase code robustness, this setter method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the {@code final} modifier has been added.
      * 
      * @param value
      *     allowed object is
@@ -701,10 +671,6 @@ public class Shape implements Cloneable
      * <li>if the current value is not {@code null}, an unmodifiable view of that value will be returned</li>
      * <li>in particular, the unmodifiable view cannot be utilised to add/remove items</li>
      * </ul>
-     * 
-     * @implNote The implementation of this method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process.
-     * 
-     * @implNote In order to increase code robustness, this getter method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the {@code final} modifier has been added.
      * 
      * @return
      *     an unmodifiable view of the value of collection field {@link catalogue.elementclasses.Shape#label label} (or unmodifiable empty {@link List} if the current value is {@code null})
@@ -980,8 +946,6 @@ public class Shape implements Cloneable
 
     /**
      * <p>Sets the value of {@link label#{1} {1}}.</p>
-     * 
-     * @implNote This method has been generated by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In comparison to the usual behaviour within default JAXB/XJC generated classes (where the collection accessor methods return references to live lists that support modification), this method implements the obvious, preferred, and direct way to update the value of this collection field.
      * 
      * @param label
      *     new value for {@link catalogue.elementclasses.Shape#label label} (can be {@code null} because field is defaulted (using the value {@code new java.util.ArrayList<>()}))

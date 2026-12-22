@@ -89,6 +89,12 @@ import javax.xml.bind.annotation.XmlType;
  * 
  * @implNote In order to extend the code abilities, this class has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, this class implements {@link java.lang.Cloneable} now.
  * 
+ * <p><strong>Implementation Note:</strong> This type has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process:<ul>
+ * <li>Fields: they are {@code private} now; they are {@code final} now</li>
+ * <li>Getters: they have been refactored; the ones of optional fields without a default value return an {@link java.util.Optional} now; they are {@code final} now; an {@code ...OrDefault(T)} method has been added for each getter that returns an {@link java.util.Optional}</li>
+ * <li>Setters: they are {@code final} now</li>
+ * </ul>
+ * 
  */
 @XmlAccessorType(XmlAccessType.FIELD)
 @XmlType(name = "RootLevel", propOrder = {
@@ -99,21 +105,9 @@ import javax.xml.bind.annotation.XmlType;
 public class RootLevel implements Cloneable
 {
 
-    /**
-     * @implNote In order to increase code robustness, this field has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the access modifier is {@code private} now.
-     * 
-     * @implNote In order to increase code robustness, this field has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the {@code final} modifier has been added.
-     * 
-     */
     @XmlElement(required = true)
     @Generated(value = "com.sun.tools.xjc.Driver", comments = (((("JAXB RI v2.3.5")+" In order to increase code robustness, this field has been set 'private' by the de.informaticum.xjc.plugins.PropertyPlugin during the JAXB/XJC code generating process."))+" In order to increase code robustness, this field has been set 'final' by the de.informaticum.xjc.plugins.PropertyPlugin during the JAXB/XJC code generating process."))
     private final String value;
-    /**
-     * @implNote In order to increase code robustness, this field has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the access modifier is {@code private} now.
-     * 
-     * @implNote In order to increase code robustness, this field has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the {@code final} modifier has been added.
-     * 
-     */
     @Generated(value = "com.sun.tools.xjc.Driver", comments = (((("JAXB RI v2.3.5")+" In order to increase code robustness, this field has been set 'private' by the de.informaticum.xjc.plugins.PropertyPlugin during the JAXB/XJC code generating process."))+" In order to increase code robustness, this field has been set 'final' by the de.informaticum.xjc.plugins.PropertyPlugin during the JAXB/XJC code generating process."))
     private final Integer optionalValue;
 
@@ -219,10 +213,6 @@ public class RootLevel implements Cloneable
      * <li>hence, your application code either must handle {@code null} values appropriately or must ensure valid (i.e., non-{@code null}) instances at all times (even if unmarshalled from unknown, untrustworthy XML sources)</li>
      * </ul>
      * 
-     * @implNote The implementation of this method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process.
-     * 
-     * @implNote In order to increase code robustness, this getter method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the {@code final} modifier has been added.
-     * 
      * @return
      *     the value of field {@link RootLevel#value value}
      */
@@ -233,8 +223,6 @@ public class RootLevel implements Cloneable
 
     /**
      * Legt den Wert der value-Eigenschaft fest.
-     * 
-     * @implNote In order to increase code robustness, this setter method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the {@code final} modifier has been added.
      * 
      * @param value
      *     allowed object is
@@ -254,10 +242,6 @@ public class RootLevel implements Cloneable
      * <li>if the current value is {@code null}, an {@linkplain OptionalInt#empty empty OptionalInt} will be returned instead</li>
      * </ul>
      * 
-     * @implNote The implementation of this method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process.
-     * 
-     * @implNote In order to increase code robustness, this getter method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the {@code final} modifier has been added.
-     * 
      * @return
      *     the value of optional field {@link RootLevel#optionalValue optionalValue} (or {@linkplain OptionalInt#empty() empty OptionalInt} if the current value is {@code null})
      */
@@ -268,8 +252,6 @@ public class RootLevel implements Cloneable
 
     /**
      * Legt den Wert der optionalValue-Eigenschaft fest.
-     * 
-     * @implNote In order to increase code robustness, this setter method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the {@code final} modifier has been added.
      * 
      * @param value
      *     allowed object is
@@ -404,8 +386,6 @@ public class RootLevel implements Cloneable
 
     /**
      * <p>This method returns the result of the {@linkplain RootLevel#getOptionalValue()() original getter method} if this result is not {@code null}. Otherwise this method returns the given {@code defaultValue} value.</p>
-     * 
-     * @implNote This method has been generated by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. It is similar to the original getter method but provides an additional {@code null} fallback behaviour.
      * 
      * @param defaultValue
      *     the value to be returned if the result of the {@linkplain RootLevel#getOptionalValue()() original getter method} is {@code null}

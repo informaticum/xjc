@@ -64,21 +64,45 @@ implements ResourceBundleEntry {
     FINAL_SETTERS_DESCRIPTION,
 
     /* C. Main Javadoc Contents and Javadoc Supply (@param, @throws, etc.) */
-    PRIVATE_FIELD_IMPLNOTE,
+
+    /**
+     * The note per class that the fields are {@code private} now.
+     */
+    PRIVATE_FIELD_NOTE,
     PRIVATE_FIELD_COMMENT,
-    FINAL_FIELD_IMPLNOTE,
+
+    /**
+     * The note per class that the fields are {@code final} now.
+     */
+    FINAL_FIELD_NOTE,
     FINAL_FIELD_COMMENT,
-    FINAL_GETTER_IMPLNOTE,
     FINAL_GETTER_COMMENT,
-    ADOPTED_SETTER_IMPLNOTE,
+
+    /**
+     * The Javadoc hint that a setter method stores a defensive copy of the given value.
+     */
+    ADOPTED_SETTER_HINT,
+
+    /**
+     * The note per class that the setter methods of mutable values store a defensive copy now.
+     */
+    ADOPTED_SETTER_NOTE,
 
     /**
      * The comment within the {@code @Generated} annotation of a setter method that has been refactored to store a defensive copy.
      */
     ADOPTED_SETTER_COMMENT,
-    FINAL_SETTER_IMPLNOTE,
+
+    /**
+     * The note per class that the setter methods are {@code final} now.
+     */
+    FINAL_SETTER_NOTE,
     FINAL_SETTER_COMMENT,
-    REMOVED_SETTERS_IMPLNOTE,
+
+    /**
+     * The note per class that the setter methods have been removed.
+     */
+    REMOVED_SETTERS_NOTE,
     REMOVED_SETTERS_COMMENT,
     STRAIGHT_GETTER_JAVADOC_BEGIN,
     OPTIONAL_GETTER_JAVADOC_BEGIN,
@@ -105,13 +129,35 @@ implements ResourceBundleEntry {
     HINT_DEFENSIVE_COPY_COLLECTION,
     HINT_UNMODIFIABLE_COLLECTION,
     GETTER_JAVADOC_END,
-    REFACTORED_GETTER_IMPLNOTE,
+
+    /**
+     * The note per class that the getter methods have been refactored.
+     */
+    REFACTORED_GETTER_NOTE,
+
+    /**
+     * The note per class that the getter methods of optional fields return an {@link java.util.Optional} now.
+     */
+    OPTIONAL_GETTER_NOTE,
+
+    /**
+     * The note per class that the getter methods are {@code final} now.
+     */
+    FINAL_GETTER_NOTE,
     GETTER_COMMENT,
     ORDEFAULT_JAVADOC,
-    ORDEFAULT_IMPLNOTE,
+
+    /**
+     * The note per class that the {@code getXxxOrDefault(T)} methods have been added.
+     */
+    ORDEFAULT_NOTE,
     ORDEFAULT_COMMENT,
     ORBUILTIN_JAVADOC,
-    ORBUILTIN_IMPLNOTE,
+
+    /**
+     * The note per class that the {@code getXxxOrEmpty()} methods have been added.
+     */
+    ORBUILTIN_NOTE,
     ORBUILTIN_COMMENT,
 
     /**
@@ -158,8 +204,21 @@ implements ResourceBundleEntry {
      * The addition to the {@code @return} text of a binary view method that returns a view of the default value for a {@code null} value.
      */
     VIEW_OF_DEFAULT,
-    BINARY_VIEW_IMPLNOTE,
-    READONLY_BINARY_VIEW_IMPLNOTE,
+
+    /**
+     * The Javadoc hint that a binary view method refers to the live value.
+     */
+    BINARY_VIEW_HINT,
+
+    /**
+     * The Javadoc hint that a binary view method neither copies the bytes nor allows to modify them.
+     */
+    READONLY_BINARY_VIEW_HINT,
+
+    /**
+     * The note per class that the binary view methods have been added.
+     */
+    BINARY_VIEW_NOTE,
 
     /**
      * The comment within the {@code @Generated} annotation of a binary view method.
@@ -170,7 +229,16 @@ implements ResourceBundleEntry {
      * The Javadoc of the enum that names the alternatives of an {@code xs:choice}.
      */
     CHOICE_ENUM_JAVADOC,
-    CHOICE_ENUM_IMPLNOTE,
+
+    /**
+     * The Javadoc hint that the enum only names the alternatives of an {@code xs:choice}.
+     */
+    CHOICE_ENUM_HINT,
+
+    /**
+     * The note per class that the enum and the {@code which()} method have been added.
+     */
+    CHOICE_ENUM_NOTE,
 
     /**
      * The comment within the {@code @Generated} annotation of the enum that names the alternatives of an {@code xs:choice}.
@@ -186,7 +254,11 @@ implements ResourceBundleEntry {
      * The Javadoc of the {@code which()} method.
      */
     WHICH_JAVADOC,
-    WHICH_IMPLNOTE,
+
+    /**
+     * The Javadoc hint that the {@code which()} method does not consider an empty collection as set.
+     */
+    WHICH_HINT,
 
     /**
      * The comment within the {@code @Generated} annotation of the {@code which()} method.
@@ -232,14 +304,27 @@ implements ResourceBundleEntry {
      * The {@code @throws} text of a binary assignment method that reads an {@link java.io.InputStream}.
      */
     INPUTSTREAM_ASSIGNMENT_THROWS,
-    BINARY_ASSIGNMENT_IMPLNOTE,
+
+    /**
+     * The Javadoc hint that a binary assignment method stores the read bytes without a further copy.
+     */
+    BINARY_ASSIGNMENT_HINT,
+
+    /**
+     * The note per class that the binary assignment methods have been added.
+     */
+    BINARY_ASSIGNMENT_NOTE,
 
     /**
      * The comment within the {@code @Generated} annotation of a binary assignment method.
      */
     BINARY_ASSIGNMENT_COMMENT,
     COLLECTION_SETTER_JAVADOC,
-    COLLECTION_SETTER_IMPLNOTE,
+
+    /**
+     * The note per class that the setter methods of collection fields have been added.
+     */
+    COLLECTION_SETTER_NOTE,
     COLLECTION_SETTER_COMMENT,
     STRAIGHT_VALUE_RETURN,
     STRAIGHT_DEFAULTED_VALUE_RETURN,

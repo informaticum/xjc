@@ -41,6 +41,10 @@ import javax.xml.bind.annotation.XmlType;
  * </pre>
  * 
  * 
+ * <p><strong>Implementation Note:</strong> This type has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process:<ul>
+ * <li>Getters: they are {@code final} now</li>
+ * </ul>
+ * 
  */
 @XmlAccessorType(XmlAccessType.FIELD)
 @XmlType(name = "Collections", propOrder = {
@@ -85,8 +89,6 @@ public class Collections {
      * {@link String }
      * 
      * 
-     * @implNote In order to increase code robustness, this getter method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the {@code final} modifier has been added.
-     * 
      */
     public final List<String> getOptionalStrings() {
         if (optionalStrings == null) {
@@ -123,8 +125,6 @@ public class Collections {
      * Objects of the following type(s) are allowed in the list
      * {@link String }
      * 
-     * 
-     * @implNote In order to increase code robustness, this getter method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the {@code final} modifier has been added.
      * 
      */
     public final List<String> getRequiredStrings() {
@@ -163,8 +163,6 @@ public class Collections {
      * {@link Integer }
      * 
      * 
-     * @implNote In order to increase code robustness, this getter method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the {@code final} modifier has been added.
-     * 
      */
     public final List<Integer> getBoundedInts() {
         if (boundedInts == null) {
@@ -201,8 +199,6 @@ public class Collections {
      * Objects of the following type(s) are allowed in the list
      * {@link Item }
      * 
-     * 
-     * @implNote In order to increase code robustness, this getter method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the {@code final} modifier has been added.
      * 
      */
     public final List<Item> getItems() {
@@ -241,8 +237,6 @@ public class Collections {
      * {@link Integer }
      * {@link String }
      * 
-     * 
-     * @implNote In order to increase code robustness, this getter method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the {@code final} modifier has been added.
      * 
      */
     public final List<Serializable> getTextOrNumber() {
@@ -289,6 +283,10 @@ import javax.xml.bind.annotation.XmlType;
  * </pre>
  * 
  * 
+ * <p><strong>Implementation Note:</strong> This type has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process:<ul>
+ * <li>Getters: they are {@code final} now</li>
+ * </ul>
+ * 
  */
 @XmlAccessorType(XmlAccessType.FIELD)
 @XmlType(name = "Item", propOrder = {
@@ -301,8 +299,6 @@ public class Item {
 
     /**
      * Ruft den Wert der label-Eigenschaft ab.
-     * 
-     * @implNote In order to increase code robustness, this getter method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the {@code final} modifier has been added.
      * 
      * @return
      *     possible object is
@@ -433,6 +429,10 @@ import javax.xml.bind.annotation.XmlType;
  * </pre>
  * 
  * 
+ * <p><strong>Implementation Note:</strong> This type has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process:<ul>
+ * <li>Getters: they are {@code final} now</li>
+ * </ul>
+ * 
  */
 @XmlAccessorType(XmlAccessType.FIELD)
 @XmlType(name = "SingleCollection", propOrder = {
@@ -462,8 +462,6 @@ public class SingleCollection {
      * Objects of the following type(s) are allowed in the list
      * {@link String }
      * 
-     * 
-     * @implNote In order to increase code robustness, this getter method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the {@code final} modifier has been added.
      * 
      */
     public final List<String> getValues() {
@@ -514,6 +512,10 @@ import javax.xml.bind.annotation.XmlType;
  * </pre>
  * 
  * 
+ * <p><strong>Implementation Note:</strong> This type has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process:<ul>
+ * <li>Getters: they are {@code final} now</li>
+ * </ul>
+ * 
  */
 @XmlAccessorType(XmlAccessType.FIELD)
 @XmlType(name = "Address", propOrder = {
@@ -529,8 +531,6 @@ public class Address {
 
     /**
      * Ruft den Wert der street-Eigenschaft ab.
-     * 
-     * @implNote In order to increase code robustness, this getter method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the {@code final} modifier has been added.
      * 
      * @return
      *     possible object is
@@ -559,8 +559,6 @@ public class Address {
 
     /**
      * Ruft den Wert der city-Eigenschaft ab.
-     * 
-     * @implNote In order to increase code robustness, this getter method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the {@code final} modifier has been added.
      * 
      * @return
      *     possible object is
@@ -625,6 +623,10 @@ import javax.xml.bind.annotation.XmlType;
  * </pre>
  * 
  * 
+ * <p><strong>Implementation Note:</strong> This type has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process:<ul>
+ * <li>Getters: they are {@code final} now</li>
+ * </ul>
+ * 
  */
 @XmlAccessorType(XmlAccessType.FIELD)
 @XmlType(name = "", propOrder = {
@@ -648,8 +650,6 @@ public class Customer {
 
     /**
      * Ruft den Wert der name-Eigenschaft ab.
-     * 
-     * @implNote In order to increase code robustness, this getter method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the {@code final} modifier has been added.
      * 
      * @return
      *     possible object is
@@ -679,8 +679,6 @@ public class Customer {
     /**
      * Ruft den Wert der homeAddress-Eigenschaft ab.
      * 
-     * @implNote In order to increase code robustness, this getter method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the {@code final} modifier has been added.
-     * 
      * @return
      *     possible object is
      *     {@link Address }
@@ -708,8 +706,6 @@ public class Customer {
 
     /**
      * Ruft den Wert der workAddress-Eigenschaft ab.
-     * 
-     * @implNote In order to increase code robustness, this getter method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the {@code final} modifier has been added.
      * 
      * @return
      *     possible object is
@@ -757,8 +753,6 @@ public class Customer {
      * {@link String }
      * 
      * 
-     * @implNote In order to increase code robustness, this getter method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the {@code final} modifier has been added.
-     * 
      */
     public final List<String> getComment() {
         if (comment == null) {
@@ -777,8 +771,6 @@ public class Customer {
 
     /**
      * Ruft den Wert der nickname-Eigenschaft ab.
-     * 
-     * @implNote In order to increase code robustness, this getter method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the {@code final} modifier has been added.
      * 
      * @return
      *     possible object is
@@ -999,6 +991,10 @@ import javax.xml.datatype.XMLGregorianCalendar;
  * </pre>
  * 
  * 
+ * <p><strong>Implementation Note:</strong> This type has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process:<ul>
+ * <li>Getters: they are {@code final} now</li>
+ * </ul>
+ * 
  */
 @XmlAccessorType(XmlAccessType.FIELD)
 @XmlType(name = "Fields", propOrder = {
@@ -1052,8 +1048,6 @@ public class Fields {
     /**
      * Ruft den Wert der requiredString-Eigenschaft ab.
      * 
-     * @implNote In order to increase code robustness, this getter method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the {@code final} modifier has been added.
-     * 
      * @return
      *     possible object is
      *     {@link String }
@@ -1081,8 +1075,6 @@ public class Fields {
 
     /**
      * Ruft den Wert der optionalString-Eigenschaft ab.
-     * 
-     * @implNote In order to increase code robustness, this getter method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the {@code final} modifier has been added.
      * 
      * @return
      *     possible object is
@@ -1112,8 +1104,6 @@ public class Fields {
     /**
      * Ruft den Wert der defaultedString-Eigenschaft ab.
      * 
-     * @implNote In order to increase code robustness, this getter method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the {@code final} modifier has been added.
-     * 
      * @return
      *     possible object is
      *     {@link String }
@@ -1142,8 +1132,6 @@ public class Fields {
     /**
      * Ruft den Wert der requiredInt-Eigenschaft ab.
      * 
-     * @implNote In order to increase code robustness, this getter method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the {@code final} modifier has been added.
-     * 
      */
     public final int getRequiredInt() {
         return requiredInt;
@@ -1163,8 +1151,6 @@ public class Fields {
 
     /**
      * Ruft den Wert der optionalInt-Eigenschaft ab.
-     * 
-     * @implNote In order to increase code robustness, this getter method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the {@code final} modifier has been added.
      * 
      * @return
      *     possible object is
@@ -1194,8 +1180,6 @@ public class Fields {
     /**
      * Ruft den Wert der defaultedInt-Eigenschaft ab.
      * 
-     * @implNote In order to increase code robustness, this getter method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the {@code final} modifier has been added.
-     * 
      * @return
      *     possible object is
      *     {@link Integer }
@@ -1224,8 +1208,6 @@ public class Fields {
     /**
      * Ruft den Wert der requiredBoolean-Eigenschaft ab.
      * 
-     * @implNote In order to increase code robustness, this getter method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the {@code final} modifier has been added.
-     * 
      */
     public final boolean isRequiredBoolean() {
         return requiredBoolean;
@@ -1245,8 +1227,6 @@ public class Fields {
 
     /**
      * Ruft den Wert der optionalBoolean-Eigenschaft ab.
-     * 
-     * @implNote In order to increase code robustness, this getter method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the {@code final} modifier has been added.
      * 
      * @return
      *     possible object is
@@ -1276,8 +1256,6 @@ public class Fields {
     /**
      * Ruft den Wert der requiredDecimal-Eigenschaft ab.
      * 
-     * @implNote In order to increase code robustness, this getter method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the {@code final} modifier has been added.
-     * 
      * @return
      *     possible object is
      *     {@link BigDecimal }
@@ -1305,8 +1283,6 @@ public class Fields {
 
     /**
      * Ruft den Wert der optionalDate-Eigenschaft ab.
-     * 
-     * @implNote In order to increase code robustness, this getter method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the {@code final} modifier has been added.
      * 
      * @return
      *     possible object is
@@ -1336,8 +1312,6 @@ public class Fields {
     /**
      * Ruft den Wert der nillableString-Eigenschaft ab.
      * 
-     * @implNote In order to increase code robustness, this getter method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the {@code final} modifier has been added.
-     * 
      * @return
      *     possible object is
      *     {@link String }
@@ -1365,8 +1339,6 @@ public class Fields {
 
     /**
      * Ruft den Wert der optionalNillableString-Eigenschaft ab.
-     * 
-     * @implNote In order to increase code robustness, this getter method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the {@code final} modifier has been added.
      * 
      * @return
      *     possible object is
@@ -1396,8 +1368,6 @@ public class Fields {
     /**
      * Ruft den Wert der requiredAttribute-Eigenschaft ab.
      * 
-     * @implNote In order to increase code robustness, this getter method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the {@code final} modifier has been added.
-     * 
      * @return
      *     possible object is
      *     {@link String }
@@ -1426,8 +1396,6 @@ public class Fields {
     /**
      * Ruft den Wert der optionalAttribute-Eigenschaft ab.
      * 
-     * @implNote In order to increase code robustness, this getter method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the {@code final} modifier has been added.
-     * 
      * @return
      *     possible object is
      *     {@link String }
@@ -1455,8 +1423,6 @@ public class Fields {
 
     /**
      * Ruft den Wert der defaultedAttribute-Eigenschaft ab.
-     * 
-     * @implNote In order to increase code robustness, this getter method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the {@code final} modifier has been added.
      * 
      * @return
      *     possible object is
@@ -1609,6 +1575,10 @@ import javax.xml.bind.annotation.XmlType;
  * </pre>
  * 
  * 
+ * <p><strong>Implementation Note:</strong> This type has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process:<ul>
+ * <li>Getters: they are {@code final} now</li>
+ * </ul>
+ * 
  */
 @XmlAccessorType(XmlAccessType.FIELD)
 @XmlType(name = "Customised", propOrder = {
@@ -1631,8 +1601,6 @@ public class Customised {
 
     /**
      * Ruft den Wert der name-Eigenschaft ab.
-     * 
-     * @implNote In order to increase code robustness, this getter method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the {@code final} modifier has been added.
      * 
      * @return
      *     possible object is
@@ -1661,8 +1629,6 @@ public class Customised {
 
     /**
      * Ruft den Wert der optionalCount-Eigenschaft ab.
-     * 
-     * @implNote In order to increase code robustness, this getter method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the {@code final} modifier has been added.
      * 
      * @return
      *     possible object is
@@ -1709,8 +1675,6 @@ public class Customised {
      * Objects of the following type(s) are allowed in the list
      * {@link String }
      * 
-     * 
-     * @implNote In order to increase code robustness, this getter method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the {@code final} modifier has been added.
      * 
      */
     public final List<String> getValues() {
@@ -1802,6 +1766,10 @@ import javax.xml.bind.annotation.XmlType;
  * </pre>
  * 
  * 
+ * <p><strong>Implementation Note:</strong> This type has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process:<ul>
+ * <li>Getters: they are {@code final} now</li>
+ * </ul>
+ * 
  */
 @XmlAccessorType(XmlAccessType.FIELD)
 @XmlType(name = "AbstractBase", propOrder = {
@@ -1817,8 +1785,6 @@ public abstract class AbstractBase {
 
     /**
      * Ruft den Wert der id-Eigenschaft ab.
-     * 
-     * @implNote In order to increase code robustness, this getter method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the {@code final} modifier has been added.
      * 
      * @return
      *     possible object is
@@ -1874,6 +1840,10 @@ import javax.xml.bind.annotation.XmlType;
  * </pre>
  * 
  * 
+ * <p><strong>Implementation Note:</strong> This type has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process:<ul>
+ * <li>Getters: they are {@code final} now</li>
+ * </ul>
+ * 
  */
 @XmlAccessorType(XmlAccessType.FIELD)
 @XmlType(name = "DerivedFromFieldless", propOrder = {
@@ -1888,8 +1858,6 @@ public class DerivedFromFieldless
 
     /**
      * Ruft den Wert der value-Eigenschaft ab.
-     * 
-     * @implNote In order to increase code robustness, this getter method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the {@code final} modifier has been added.
      * 
      * @return
      *     possible object is
@@ -2019,6 +1987,10 @@ import javax.xml.bind.annotation.XmlType;
  * </pre>
  * 
  * 
+ * <p><strong>Implementation Note:</strong> This type has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process:<ul>
+ * <li>Getters: they are {@code final} now</li>
+ * </ul>
+ * 
  */
 @XmlAccessorType(XmlAccessType.FIELD)
 @XmlType(name = "Leaf", propOrder = {
@@ -2034,8 +2006,6 @@ public class Leaf
 
     /**
      * Ruft den Wert der count-Eigenschaft ab.
-     * 
-     * @implNote In order to increase code robustness, this getter method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the {@code final} modifier has been added.
      * 
      */
     public final int getCount() {
@@ -2074,8 +2044,6 @@ public class Leaf
      * Objects of the following type(s) are allowed in the list
      * {@link String }
      * 
-     * 
-     * @implNote In order to increase code robustness, this getter method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the {@code final} modifier has been added.
      * 
      */
     public final List<String> getTags() {
@@ -2122,6 +2090,10 @@ import javax.xml.bind.annotation.XmlType;
  * </pre>
  * 
  * 
+ * <p><strong>Implementation Note:</strong> This type has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process:<ul>
+ * <li>Getters: they are {@code final} now</li>
+ * </ul>
+ * 
  */
 @XmlAccessorType(XmlAccessType.FIELD)
 @XmlType(name = "Middle", propOrder = {
@@ -2139,8 +2111,6 @@ public class Middle
 
     /**
      * Ruft den Wert der name-Eigenschaft ab.
-     * 
-     * @implNote In order to increase code robustness, this getter method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the {@code final} modifier has been added.
      * 
      * @return
      *     possible object is
@@ -2421,6 +2391,10 @@ import javax.xml.bind.annotation.XmlType;
  * </pre>
  * 
  * 
+ * <p><strong>Implementation Note:</strong> This type has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process:<ul>
+ * <li>Getters: they are {@code final} now</li>
+ * </ul>
+ * 
  */
 @XmlAccessorType(XmlAccessType.FIELD)
 @XmlType(name = "Outer", propOrder = {
@@ -2441,8 +2415,6 @@ public class Outer {
 
     /**
      * Ruft den Wert der colour-Eigenschaft ab.
-     * 
-     * @implNote In order to increase code robustness, this getter method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the {@code final} modifier has been added.
      * 
      * @return
      *     possible object is
@@ -2471,8 +2443,6 @@ public class Outer {
 
     /**
      * Ruft den Wert der inner-Eigenschaft ab.
-     * 
-     * @implNote In order to increase code robustness, this getter method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the {@code final} modifier has been added.
      * 
      * @return
      *     possible object is
@@ -2520,8 +2490,6 @@ public class Outer {
      * {@link Outer.Inners }
      * 
      * 
-     * @implNote In order to increase code robustness, this getter method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the {@code final} modifier has been added.
-     * 
      */
     public final List<Outer.Inners> getInners() {
         if (inners == null) {
@@ -2540,8 +2508,6 @@ public class Outer {
 
     /**
      * Ruft den Wert der size-Eigenschaft ab.
-     * 
-     * @implNote In order to increase code robustness, this getter method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the {@code final} modifier has been added.
      * 
      * @return
      *     possible object is
@@ -2598,6 +2564,10 @@ public class Outer {
      * </pre>
      * 
      * 
+     * <p><strong>Implementation Note:</strong> This type has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process:<ul>
+     * <li>Getters: they are {@code final} now</li>
+     * </ul>
+     * 
      */
     @XmlAccessorType(XmlAccessType.FIELD)
     @XmlType(name = "", propOrder = {
@@ -2612,8 +2582,6 @@ public class Outer {
 
         /**
          * Ruft den Wert der text-Eigenschaft ab.
-         * 
-         * @implNote In order to increase code robustness, this getter method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the {@code final} modifier has been added.
          * 
          * @return
          *     possible object is
@@ -2642,8 +2610,6 @@ public class Outer {
 
         /**
          * Ruft den Wert der innermost-Eigenschaft ab.
-         * 
-         * @implNote In order to increase code robustness, this getter method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the {@code final} modifier has been added.
          * 
          * @return
          *     possible object is
@@ -2689,6 +2655,10 @@ public class Outer {
          * </pre>
          * 
          * 
+         * <p><strong>Implementation Note:</strong> This type has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process:<ul>
+         * <li>Getters: they are {@code final} now</li>
+         * </ul>
+         * 
          */
         @XmlAccessorType(XmlAccessType.FIELD)
         @XmlType(name = "", propOrder = {
@@ -2700,8 +2670,6 @@ public class Outer {
 
             /**
              * Ruft den Wert der flag-Eigenschaft ab.
-             * 
-             * @implNote In order to increase code robustness, this getter method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the {@code final} modifier has been added.
              * 
              */
             public final boolean isFlag() {
@@ -2743,6 +2711,10 @@ public class Outer {
      * </pre>
      * 
      * 
+     * <p><strong>Implementation Note:</strong> This type has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process:<ul>
+     * <li>Getters: they are {@code final} now</li>
+     * </ul>
+     * 
      */
     @XmlAccessorType(XmlAccessType.FIELD)
     @XmlType(name = "", propOrder = {
@@ -2754,8 +2726,6 @@ public class Outer {
 
         /**
          * Ruft den Wert der number-Eigenschaft ab.
-         * 
-         * @implNote In order to increase code robustness, this getter method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the {@code final} modifier has been added.
          * 
          */
         public final int getNumber() {
@@ -2818,6 +2788,10 @@ import javax.xml.bind.annotation.adapters.XmlJavaTypeAdapter;
  * </pre>
  * 
  * 
+ * <p><strong>Implementation Note:</strong> This type has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process:<ul>
+ * <li>Getters: they are {@code final} now</li>
+ * </ul>
+ * 
  */
 @XmlAccessorType(XmlAccessType.FIELD)
 @XmlType(name = "Binaries", propOrder = {
@@ -2845,8 +2819,6 @@ public class Binaries {
     /**
      * Ruft den Wert der base64-Eigenschaft ab.
      * 
-     * @implNote In order to increase code robustness, this getter method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the {@code final} modifier has been added.
-     * 
      * @return
      *     possible object is
      *     byte[]
@@ -2873,8 +2845,6 @@ public class Binaries {
     /**
      * Ruft den Wert der optionalBase64-Eigenschaft ab.
      * 
-     * @implNote In order to increase code robustness, this getter method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the {@code final} modifier has been added.
-     * 
      * @return
      *     possible object is
      *     byte[]
@@ -2900,8 +2870,6 @@ public class Binaries {
 
     /**
      * Ruft den Wert der hex-Eigenschaft ab.
-     * 
-     * @implNote In order to increase code robustness, this getter method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the {@code final} modifier has been added.
      * 
      * @return
      *     possible object is
@@ -2948,8 +2916,6 @@ public class Binaries {
      * Objects of the following type(s) are allowed in the list
      * byte[]
      * 
-     * @implNote In order to increase code robustness, this getter method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the {@code final} modifier has been added.
-     * 
      */
     public final List<byte[]> getBase64S() {
         if (base64S == null) {
@@ -2986,8 +2952,6 @@ public class Binaries {
      * Objects of the following type(s) are allowed in the list
      * {@link Integer }
      * 
-     * 
-     * @implNote In order to increase code robustness, this getter method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the {@code final} modifier has been added.
      * 
      */
     public final List<Integer> getInts() {
@@ -3095,6 +3059,10 @@ import javax.xml.bind.annotation.XmlType;
  * </pre>
  * 
  * 
+ * <p><strong>Implementation Note:</strong> This type has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process:<ul>
+ * <li>Getters: they are {@code final} now</li>
+ * </ul>
+ * 
  */
 @XmlAccessorType(XmlAccessType.FIELD)
 @XmlType(name = "Primitives", propOrder = {
@@ -3133,8 +3101,6 @@ public class Primitives {
     /**
      * Ruft den Wert der aBoolean-Eigenschaft ab.
      * 
-     * @implNote In order to increase code robustness, this getter method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the {@code final} modifier has been added.
-     * 
      */
     public final boolean isABoolean() {
         return aBoolean;
@@ -3154,8 +3120,6 @@ public class Primitives {
 
     /**
      * Ruft den Wert der aByte-Eigenschaft ab.
-     * 
-     * @implNote In order to increase code robustness, this getter method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the {@code final} modifier has been added.
      * 
      */
     public final byte getAByte() {
@@ -3177,8 +3141,6 @@ public class Primitives {
     /**
      * Ruft den Wert der aShort-Eigenschaft ab.
      * 
-     * @implNote In order to increase code robustness, this getter method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the {@code final} modifier has been added.
-     * 
      */
     public final short getAShort() {
         return aShort;
@@ -3198,8 +3160,6 @@ public class Primitives {
 
     /**
      * Ruft den Wert der anInt-Eigenschaft ab.
-     * 
-     * @implNote In order to increase code robustness, this getter method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the {@code final} modifier has been added.
      * 
      */
     public final int getAnInt() {
@@ -3221,8 +3181,6 @@ public class Primitives {
     /**
      * Ruft den Wert der aLong-Eigenschaft ab.
      * 
-     * @implNote In order to increase code robustness, this getter method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the {@code final} modifier has been added.
-     * 
      */
     public final long getALong() {
         return aLong;
@@ -3242,8 +3200,6 @@ public class Primitives {
 
     /**
      * Ruft den Wert der aFloat-Eigenschaft ab.
-     * 
-     * @implNote In order to increase code robustness, this getter method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the {@code final} modifier has been added.
      * 
      */
     public final float getAFloat() {
@@ -3265,8 +3221,6 @@ public class Primitives {
     /**
      * Ruft den Wert der aDouble-Eigenschaft ab.
      * 
-     * @implNote In order to increase code robustness, this getter method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the {@code final} modifier has been added.
-     * 
      */
     public final double getADouble() {
         return aDouble;
@@ -3286,8 +3240,6 @@ public class Primitives {
 
     /**
      * Ruft den Wert der optionalBoolean-Eigenschaft ab.
-     * 
-     * @implNote In order to increase code robustness, this getter method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the {@code final} modifier has been added.
      * 
      * @return
      *     possible object is
@@ -3317,8 +3269,6 @@ public class Primitives {
     /**
      * Ruft den Wert der optionalByte-Eigenschaft ab.
      * 
-     * @implNote In order to increase code robustness, this getter method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the {@code final} modifier has been added.
-     * 
      * @return
      *     possible object is
      *     {@link Byte }
@@ -3346,8 +3296,6 @@ public class Primitives {
 
     /**
      * Ruft den Wert der optionalShort-Eigenschaft ab.
-     * 
-     * @implNote In order to increase code robustness, this getter method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the {@code final} modifier has been added.
      * 
      * @return
      *     possible object is
@@ -3377,8 +3325,6 @@ public class Primitives {
     /**
      * Ruft den Wert der optionalInt-Eigenschaft ab.
      * 
-     * @implNote In order to increase code robustness, this getter method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the {@code final} modifier has been added.
-     * 
      * @return
      *     possible object is
      *     {@link Integer }
@@ -3406,8 +3352,6 @@ public class Primitives {
 
     /**
      * Ruft den Wert der optionalLong-Eigenschaft ab.
-     * 
-     * @implNote In order to increase code robustness, this getter method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the {@code final} modifier has been added.
      * 
      * @return
      *     possible object is
@@ -3437,8 +3381,6 @@ public class Primitives {
     /**
      * Ruft den Wert der optionalFloat-Eigenschaft ab.
      * 
-     * @implNote In order to increase code robustness, this getter method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the {@code final} modifier has been added.
-     * 
      * @return
      *     possible object is
      *     {@link Float }
@@ -3466,8 +3408,6 @@ public class Primitives {
 
     /**
      * Ruft den Wert der optionalDouble-Eigenschaft ab.
-     * 
-     * @implNote In order to increase code robustness, this getter method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the {@code final} modifier has been added.
      * 
      * @return
      *     possible object is

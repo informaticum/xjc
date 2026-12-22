@@ -41,6 +41,10 @@ import javax.xml.bind.annotation.XmlType;
  * </pre>
  * 
  * 
+ * <p><strong>Implementation Note:</strong> This type has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process:<ul>
+ * <li>Getters: they have been refactored; the ones of optional fields without a default value return an {@link java.util.Optional} now</li>
+ * </ul>
+ * 
  */
 @XmlAccessorType(XmlAccessType.FIELD)
 @XmlType(name = "Collections", propOrder = {
@@ -80,8 +84,6 @@ public class Collections {
      * <li>hence, any modification to the live reference will affect {@code this} instance and may cause unexpected/nondeterministic behaviour</li>
      * </ul>
      * 
-     * @implNote The implementation of this method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process.
-     * 
      * @return
      *     the value of optional collection field {@link catalogue.collections.Collections#optionalStrings optionalStrings} (or {@linkplain Optional#empty() empty Optional} if the current value is {@code null})
      */
@@ -104,8 +106,6 @@ public class Collections {
      * <li>if the current value is not {@code null}, a live reference of that value will be returned</li>
      * <li>hence, any modification to the live reference will affect {@code this} instance and may cause unexpected/nondeterministic behaviour</li>
      * </ul>
-     * 
-     * @implNote The implementation of this method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process.
      * 
      * @return
      *     the value of collection field {@link catalogue.collections.Collections#requiredStrings requiredStrings}
@@ -130,8 +130,6 @@ public class Collections {
      * <li>hence, any modification to the live reference will affect {@code this} instance and may cause unexpected/nondeterministic behaviour</li>
      * </ul>
      * 
-     * @implNote The implementation of this method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process.
-     * 
      * @return
      *     the value of collection field {@link catalogue.collections.Collections#boundedInts boundedInts}
      */
@@ -154,8 +152,6 @@ public class Collections {
      * <li>if the current value is not {@code null}, a non-empty {@link Optional} (holding a live reference of that value) will be returned</li>
      * <li>hence, any modification to the live reference will affect {@code this} instance and may cause unexpected/nondeterministic behaviour</li>
      * </ul>
-     * 
-     * @implNote The implementation of this method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process.
      * 
      * @return
      *     the value of optional collection field {@link catalogue.collections.Collections#items items} (or {@linkplain Optional#empty() empty Optional} if the current value is {@code null})
@@ -180,8 +176,6 @@ public class Collections {
      * <li>if the current value is not {@code null}, a non-empty {@link Optional} (holding a live reference of that value) will be returned</li>
      * <li>hence, any modification to the live reference will affect {@code this} instance and may cause unexpected/nondeterministic behaviour</li>
      * </ul>
-     * 
-     * @implNote The implementation of this method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process.
      * 
      * @return
      *     the value of optional collection field {@link catalogue.collections.Collections#textOrNumber textOrNumber} (or {@linkplain Optional#empty() empty Optional} if the current value is {@code null})
@@ -219,6 +213,10 @@ import javax.xml.bind.annotation.XmlType;
  * </pre>
  * 
  * 
+ * <p><strong>Implementation Note:</strong> This type has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process:<ul>
+ * <li>Getters: they have been refactored</li>
+ * </ul>
+ * 
  */
 @XmlAccessorType(XmlAccessType.FIELD)
 @XmlType(name = "Item", propOrder = {
@@ -237,8 +235,6 @@ public class Item {
      * <li>this method neither checks for {@code null} value nor returns an alternative value</li>
      * <li>hence, your application code either must handle {@code null} values appropriately or must ensure valid (i.e., non-{@code null}) instances at all times (even if unmarshalled from unknown, untrustworthy XML sources)</li>
      * </ul>
-     * 
-     * @implNote The implementation of this method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process.
      * 
      * @return
      *     the value of field {@link catalogue.collections.Item#label label}
@@ -363,6 +359,10 @@ import javax.xml.bind.annotation.XmlType;
  * </pre>
  * 
  * 
+ * <p><strong>Implementation Note:</strong> This type has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process:<ul>
+ * <li>Getters: they have been refactored; the ones of optional fields without a default value return an {@link java.util.Optional} now</li>
+ * </ul>
+ * 
  */
 @XmlAccessorType(XmlAccessType.FIELD)
 @XmlType(name = "SingleCollection", propOrder = {
@@ -387,8 +387,6 @@ public class SingleCollection {
      * <li>if the current value is not {@code null}, a non-empty {@link Optional} (holding a live reference of that value) will be returned</li>
      * <li>hence, any modification to the live reference will affect {@code this} instance and may cause unexpected/nondeterministic behaviour</li>
      * </ul>
-     * 
-     * @implNote The implementation of this method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process.
      * 
      * @return
      *     the value of optional collection field {@link catalogue.collections.SingleCollection#values values} (or {@linkplain Optional#empty() empty Optional} if the current value is {@code null})
@@ -430,6 +428,10 @@ import javax.xml.bind.annotation.XmlType;
  * </pre>
  * 
  * 
+ * <p><strong>Implementation Note:</strong> This type has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process:<ul>
+ * <li>Getters: they have been refactored</li>
+ * </ul>
+ * 
  */
 @XmlAccessorType(XmlAccessType.FIELD)
 @XmlType(name = "Address", propOrder = {
@@ -451,8 +453,6 @@ public class Address {
      * <li>this method neither checks for {@code null} value nor returns an alternative value</li>
      * <li>hence, your application code either must handle {@code null} values appropriately or must ensure valid (i.e., non-{@code null}) instances at all times (even if unmarshalled from unknown, untrustworthy XML sources)</li>
      * </ul>
-     * 
-     * @implNote The implementation of this method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process.
      * 
      * @return
      *     the value of field {@link catalogue.elements.Address#street street}
@@ -481,8 +481,6 @@ public class Address {
      * <li>this method neither checks for {@code null} value nor returns an alternative value</li>
      * <li>hence, your application code either must handle {@code null} values appropriately or must ensure valid (i.e., non-{@code null}) instances at all times (even if unmarshalled from unknown, untrustworthy XML sources)</li>
      * </ul>
-     * 
-     * @implNote The implementation of this method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process.
      * 
      * @return
      *     the value of field {@link catalogue.elements.Address#city city}
@@ -541,6 +539,10 @@ import javax.xml.bind.annotation.XmlType;
  * </pre>
  * 
  * 
+ * <p><strong>Implementation Note:</strong> This type has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process:<ul>
+ * <li>Getters: they have been refactored; the ones of optional fields without a default value return an {@link java.util.Optional} now</li>
+ * </ul>
+ * 
  */
 @XmlAccessorType(XmlAccessType.FIELD)
 @XmlType(name = "", propOrder = {
@@ -571,8 +573,6 @@ public class Customer {
      * <li>hence, your application code either must handle {@code null} values appropriately or must ensure valid (i.e., non-{@code null}) instances at all times (even if unmarshalled from unknown, untrustworthy XML sources)</li>
      * </ul>
      * 
-     * @implNote The implementation of this method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process.
-     * 
      * @return
      *     the value of field {@link catalogue.elements.Customer#name name}
      */
@@ -601,8 +601,6 @@ public class Customer {
      * <li>hence, your application code either must handle {@code null} values appropriately or must ensure valid (i.e., non-{@code null}) instances at all times (even if unmarshalled from unknown, untrustworthy XML sources)</li>
      * </ul>
      * 
-     * @implNote The implementation of this method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process.
-     * 
      * @return
      *     the value of field {@link catalogue.elements.Customer#homeAddress homeAddress}
      */
@@ -629,8 +627,6 @@ public class Customer {
      * <li>this field represents an optional value</li>
      * <li>if the current value is {@code null}, an {@linkplain Optional#empty empty Optional} will be returned instead</li>
      * </ul>
-     * 
-     * @implNote The implementation of this method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process.
      * 
      * @return
      *     the value of optional field {@link catalogue.elements.Customer#workAddress workAddress} (or {@linkplain Optional#empty() empty Optional} if the current value is {@code null})
@@ -667,8 +663,6 @@ public class Customer {
      * <li>hence, any modification to the live reference will affect {@code this} instance and may cause unexpected/nondeterministic behaviour</li>
      * </ul>
      * 
-     * @implNote The implementation of this method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process.
-     * 
      * @return
      *     the value of optional collection field {@link catalogue.elements.Customer#comment comment} (or {@linkplain Optional#empty() empty Optional} if the current value is {@code null})
      */
@@ -683,8 +677,6 @@ public class Customer {
      * <li>this field represents an optional value</li>
      * <li>if the current value is {@code null}, an {@linkplain Optional#empty empty Optional} will be returned instead</li>
      * </ul>
-     * 
-     * @implNote The implementation of this method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process.
      * 
      * @return
      *     the value of optional field {@link catalogue.elements.Customer#nickname nickname} (or {@linkplain Optional#empty() empty Optional} if the current value is {@code null})
@@ -901,6 +893,10 @@ import javax.xml.datatype.XMLGregorianCalendar;
  * </pre>
  * 
  * 
+ * <p><strong>Implementation Note:</strong> This type has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process:<ul>
+ * <li>Getters: they have been refactored; the ones of optional fields without a default value return an {@link java.util.Optional} now</li>
+ * </ul>
+ * 
  */
 @XmlAccessorType(XmlAccessType.FIELD)
 @XmlType(name = "Fields", propOrder = {
@@ -956,8 +952,6 @@ public class Fields {
      * <li>hence, your application code either must handle {@code null} values appropriately or must ensure valid (i.e., non-{@code null}) instances at all times (even if unmarshalled from unknown, untrustworthy XML sources)</li>
      * </ul>
      * 
-     * @implNote The implementation of this method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process.
-     * 
      * @return
      *     the value of field {@link catalogue.fields.Fields#requiredString requiredString}
      */
@@ -984,8 +978,6 @@ public class Fields {
      * <li>this field represents an optional value</li>
      * <li>if the current value is {@code null}, an {@linkplain Optional#empty empty Optional} will be returned instead</li>
      * </ul>
-     * 
-     * @implNote The implementation of this method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process.
      * 
      * @return
      *     the value of optional field {@link catalogue.fields.Fields#optionalString optionalString} (or {@linkplain Optional#empty() empty Optional} if the current value is {@code null})
@@ -1014,8 +1006,6 @@ public class Fields {
      * <li>if the current value is {@code null}, an {@linkplain Optional#empty empty Optional} will be returned instead</li>
      * </ul>
      * 
-     * @implNote The implementation of this method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process.
-     * 
      * @return
      *     the value of optional field {@link catalogue.fields.Fields#defaultedString defaultedString} (or {@linkplain Optional#empty() empty Optional} if the current value is {@code null})
      */
@@ -1042,8 +1032,6 @@ public class Fields {
      * <li>this field represents a required value</li>
      * </ul>
      * 
-     * @implNote The implementation of this method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process.
-     * 
      * @return
      *     the value of field {@link catalogue.fields.Fields#requiredInt requiredInt}
      */
@@ -1066,8 +1054,6 @@ public class Fields {
      * <li>this field represents an optional value</li>
      * <li>if the current value is {@code null}, an {@linkplain OptionalInt#empty empty OptionalInt} will be returned instead</li>
      * </ul>
-     * 
-     * @implNote The implementation of this method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process.
      * 
      * @return
      *     the value of optional field {@link catalogue.fields.Fields#optionalInt optionalInt} (or {@linkplain OptionalInt#empty() empty OptionalInt} if the current value is {@code null})
@@ -1096,8 +1082,6 @@ public class Fields {
      * <li>if the current value is {@code null}, an {@linkplain OptionalInt#empty empty OptionalInt} will be returned instead</li>
      * </ul>
      * 
-     * @implNote The implementation of this method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process.
-     * 
      * @return
      *     the value of optional field {@link catalogue.fields.Fields#defaultedInt defaultedInt} (or {@linkplain OptionalInt#empty() empty OptionalInt} if the current value is {@code null})
      */
@@ -1124,8 +1108,6 @@ public class Fields {
      * <li>this field represents a required value</li>
      * </ul>
      * 
-     * @implNote The implementation of this method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process.
-     * 
      * @return
      *     the value of field {@link catalogue.fields.Fields#requiredBoolean requiredBoolean}
      */
@@ -1148,8 +1130,6 @@ public class Fields {
      * <li>this field represents an optional value</li>
      * <li>if the current value is {@code null}, an {@linkplain Optional#empty empty Optional} will be returned instead</li>
      * </ul>
-     * 
-     * @implNote The implementation of this method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process.
      * 
      * @return
      *     the value of optional field {@link catalogue.fields.Fields#optionalBoolean optionalBoolean} (or {@linkplain Optional#empty() empty Optional} if the current value is {@code null})
@@ -1179,8 +1159,6 @@ public class Fields {
      * <li>hence, your application code either must handle {@code null} values appropriately or must ensure valid (i.e., non-{@code null}) instances at all times (even if unmarshalled from unknown, untrustworthy XML sources)</li>
      * </ul>
      * 
-     * @implNote The implementation of this method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process.
-     * 
      * @return
      *     the value of field {@link catalogue.fields.Fields#requiredDecimal requiredDecimal}
      */
@@ -1207,8 +1185,6 @@ public class Fields {
      * <li>this field represents an optional value</li>
      * <li>if the current value is {@code null}, an {@linkplain Optional#empty empty Optional} will be returned instead</li>
      * </ul>
-     * 
-     * @implNote The implementation of this method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process.
      * 
      * @return
      *     the value of optional field {@link catalogue.fields.Fields#optionalDate optionalDate} (or {@linkplain Optional#empty() empty Optional} if the current value is {@code null})
@@ -1238,8 +1214,6 @@ public class Fields {
      * <li>hence, your application code either must handle {@code null} values appropriately or must ensure valid (i.e., non-{@code null}) instances at all times (even if unmarshalled from unknown, untrustworthy XML sources)</li>
      * </ul>
      * 
-     * @implNote The implementation of this method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process.
-     * 
      * @return
      *     the value of field {@link catalogue.fields.Fields#nillableString nillableString}
      */
@@ -1266,8 +1240,6 @@ public class Fields {
      * <li>this field represents an optional value</li>
      * <li>if the current value is {@code null}, an {@linkplain Optional#empty empty Optional} will be returned instead</li>
      * </ul>
-     * 
-     * @implNote The implementation of this method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process.
      * 
      * @return
      *     the value of optional field {@link catalogue.fields.Fields#optionalNillableString optionalNillableString} (or {@linkplain Optional#empty() empty Optional} if the current value is {@code null})
@@ -1297,8 +1269,6 @@ public class Fields {
      * <li>hence, your application code either must handle {@code null} values appropriately or must ensure valid (i.e., non-{@code null}) instances at all times (even if unmarshalled from unknown, untrustworthy XML sources)</li>
      * </ul>
      * 
-     * @implNote The implementation of this method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process.
-     * 
      * @return
      *     the value of field {@link catalogue.fields.Fields#requiredAttribute requiredAttribute}
      */
@@ -1325,8 +1295,6 @@ public class Fields {
      * <li>this field represents an optional value</li>
      * <li>if the current value is {@code null}, an {@linkplain Optional#empty empty Optional} will be returned instead</li>
      * </ul>
-     * 
-     * @implNote The implementation of this method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process.
      * 
      * @return
      *     the value of optional field {@link catalogue.fields.Fields#optionalAttribute optionalAttribute} (or {@linkplain Optional#empty() empty Optional} if the current value is {@code null})
@@ -1355,8 +1323,6 @@ public class Fields {
      * <li>if the current value is {@code null}, a default value (i.e., {@code 4711L}) will be returned instead</li>
      * </ul>
      * 
-     * @implNote The implementation of this method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process.
-     * 
      * @return
      *     the value of field {@link catalogue.fields.Fields#defaultedAttribute defaultedAttribute} (or {@code 4711L} if the current value is {@code null})
      */
@@ -1383,8 +1349,6 @@ public class Fields {
      * <li>this field represents an optional value</li>
      * <li>if the current value is {@code null}, a default value (i.e., {@code "constant"}) will be returned instead</li>
      * </ul>
-     * 
-     * @implNote The implementation of this method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process.
      * 
      * @return
      *     the value of field {@link catalogue.fields.Fields#fixedAttribute fixedAttribute} (or {@code "constant"} if the current value is {@code null})
@@ -1518,6 +1482,10 @@ import javax.xml.bind.annotation.XmlType;
  * </pre>
  * 
  * 
+ * <p><strong>Implementation Note:</strong> This type has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process:<ul>
+ * <li>Getters: they have been refactored</li>
+ * </ul>
+ * 
  */
 @XmlAccessorType(XmlAccessType.FIELD)
 @XmlType(name = "AbstractBase", propOrder = {
@@ -1539,8 +1507,6 @@ public abstract class AbstractBase {
      * <li>this method neither checks for {@code null} value nor returns an alternative value</li>
      * <li>hence, your application code either must handle {@code null} values appropriately or must ensure valid (i.e., non-{@code null}) instances at all times (even if unmarshalled from unknown, untrustworthy XML sources)</li>
      * </ul>
-     * 
-     * @implNote The implementation of this method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process.
      * 
      * @return
      *     the value of field {@link catalogue.inheritance.AbstractBase#id id}
@@ -1590,6 +1556,10 @@ import javax.xml.bind.annotation.XmlType;
  * </pre>
  * 
  * 
+ * <p><strong>Implementation Note:</strong> This type has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process:<ul>
+ * <li>Getters: they have been refactored</li>
+ * </ul>
+ * 
  */
 @XmlAccessorType(XmlAccessType.FIELD)
 @XmlType(name = "DerivedFromFieldless", propOrder = {
@@ -1610,8 +1580,6 @@ public class DerivedFromFieldless
      * <li>this method neither checks for {@code null} value nor returns an alternative value</li>
      * <li>hence, your application code either must handle {@code null} values appropriately or must ensure valid (i.e., non-{@code null}) instances at all times (even if unmarshalled from unknown, untrustworthy XML sources)</li>
      * </ul>
-     * 
-     * @implNote The implementation of this method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process.
      * 
      * @return
      *     the value of field {@link catalogue.inheritance.DerivedFromFieldless#value value}
@@ -1735,6 +1703,10 @@ import javax.xml.bind.annotation.XmlType;
  * </pre>
  * 
  * 
+ * <p><strong>Implementation Note:</strong> This type has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process:<ul>
+ * <li>Getters: they have been refactored; the ones of optional fields without a default value return an {@link java.util.Optional} now</li>
+ * </ul>
+ * 
  */
 @XmlAccessorType(XmlAccessType.FIELD)
 @XmlType(name = "Leaf", propOrder = {
@@ -1754,8 +1726,6 @@ public class Leaf
      * <p>This method returns the current value of the field {@link catalogue.inheritance.Leaf#count count}; plus notably:</p><ul>
      * <li>this field represents a required value</li>
      * </ul>
-     * 
-     * @implNote The implementation of this method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process.
      * 
      * @return
      *     the value of field {@link catalogue.inheritance.Leaf#count count}
@@ -1787,8 +1757,6 @@ public class Leaf
      * <li>if the current value is not {@code null}, a non-empty {@link Optional} (holding a live reference of that value) will be returned</li>
      * <li>hence, any modification to the live reference will affect {@code this} instance and may cause unexpected/nondeterministic behaviour</li>
      * </ul>
-     * 
-     * @implNote The implementation of this method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process.
      * 
      * @return
      *     the value of optional collection field {@link catalogue.inheritance.Leaf#tags tags} (or {@linkplain Optional#empty() empty Optional} if the current value is {@code null})
@@ -1827,6 +1795,10 @@ import javax.xml.bind.annotation.XmlType;
  * </pre>
  * 
  * 
+ * <p><strong>Implementation Note:</strong> This type has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process:<ul>
+ * <li>Getters: they have been refactored; the ones of optional fields without a default value return an {@link java.util.Optional} now</li>
+ * </ul>
+ * 
  */
 @XmlAccessorType(XmlAccessType.FIELD)
 @XmlType(name = "Middle", propOrder = {
@@ -1849,8 +1821,6 @@ public class Middle
      * <li>this field represents an optional value</li>
      * <li>if the current value is {@code null}, an {@linkplain Optional#empty empty Optional} will be returned instead</li>
      * </ul>
-     * 
-     * @implNote The implementation of this method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process.
      * 
      * @return
      *     the value of optional field {@link catalogue.inheritance.Middle#name name} (or {@linkplain Optional#empty() empty Optional} if the current value is {@code null})
@@ -2125,6 +2095,10 @@ import javax.xml.bind.annotation.XmlType;
  * </pre>
  * 
  * 
+ * <p><strong>Implementation Note:</strong> This type has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process:<ul>
+ * <li>Getters: they have been refactored; the ones of optional fields without a default value return an {@link java.util.Optional} now</li>
+ * </ul>
+ * 
  */
 @XmlAccessorType(XmlAccessType.FIELD)
 @XmlType(name = "Outer", propOrder = {
@@ -2151,8 +2125,6 @@ public class Outer {
      * <li>this method neither checks for {@code null} value nor returns an alternative value</li>
      * <li>hence, your application code either must handle {@code null} values appropriately or must ensure valid (i.e., non-{@code null}) instances at all times (even if unmarshalled from unknown, untrustworthy XML sources)</li>
      * </ul>
-     * 
-     * @implNote The implementation of this method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process.
      * 
      * @return
      *     the value of field {@link catalogue.nested.Outer#colour colour}
@@ -2181,8 +2153,6 @@ public class Outer {
      * <li>this method neither checks for {@code null} value nor returns an alternative value</li>
      * <li>hence, your application code either must handle {@code null} values appropriately or must ensure valid (i.e., non-{@code null}) instances at all times (even if unmarshalled from unknown, untrustworthy XML sources)</li>
      * </ul>
-     * 
-     * @implNote The implementation of this method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process.
      * 
      * @return
      *     the value of field {@link catalogue.nested.Outer#inner inner}
@@ -2219,8 +2189,6 @@ public class Outer {
      * <li>hence, any modification to the live reference will affect {@code this} instance and may cause unexpected/nondeterministic behaviour</li>
      * </ul>
      * 
-     * @implNote The implementation of this method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process.
-     * 
      * @return
      *     the value of optional collection field {@link catalogue.nested.Outer#inners inners} (or {@linkplain Optional#empty() empty Optional} if the current value is {@code null})
      */
@@ -2235,8 +2203,6 @@ public class Outer {
      * <li>this field represents an optional value</li>
      * <li>if the current value is {@code null}, an {@linkplain Optional#empty empty Optional} will be returned instead</li>
      * </ul>
-     * 
-     * @implNote The implementation of this method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process.
      * 
      * @return
      *     the value of optional field {@link catalogue.nested.Outer#size size} (or {@linkplain Optional#empty() empty Optional} if the current value is {@code null})
@@ -2287,6 +2253,10 @@ public class Outer {
      * </pre>
      * 
      * 
+     * <p><strong>Implementation Note:</strong> This type has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process:<ul>
+     * <li>Getters: they have been refactored; the ones of optional fields without a default value return an {@link java.util.Optional} now</li>
+     * </ul>
+     * 
      */
     @XmlAccessorType(XmlAccessType.FIELD)
     @XmlType(name = "", propOrder = {
@@ -2307,8 +2277,6 @@ public class Outer {
          * <li>this method neither checks for {@code null} value nor returns an alternative value</li>
          * <li>hence, your application code either must handle {@code null} values appropriately or must ensure valid (i.e., non-{@code null}) instances at all times (even if unmarshalled from unknown, untrustworthy XML sources)</li>
          * </ul>
-         * 
-         * @implNote The implementation of this method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process.
          * 
          * @return
          *     the value of field {@link catalogue.nested.Outer.Inner#text text}
@@ -2336,8 +2304,6 @@ public class Outer {
          * <li>this field represents an optional value</li>
          * <li>if the current value is {@code null}, an {@linkplain Optional#empty empty Optional} will be returned instead</li>
          * </ul>
-         * 
-         * @implNote The implementation of this method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process.
          * 
          * @return
          *     the value of optional field {@link catalogue.nested.Outer.Inner#innermost innermost} (or {@linkplain Optional#empty() empty Optional} if the current value is {@code null})
@@ -2377,6 +2343,10 @@ public class Outer {
          * </pre>
          * 
          * 
+         * <p><strong>Implementation Note:</strong> This type has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process:<ul>
+         * <li>Getters: they have been refactored</li>
+         * </ul>
+         * 
          */
         @XmlAccessorType(XmlAccessType.FIELD)
         @XmlType(name = "", propOrder = {
@@ -2392,8 +2362,6 @@ public class Outer {
              * <p>This method returns the current value of the field {@link catalogue.nested.Outer.Inner.Innermost#flag flag}; plus notably:</p><ul>
              * <li>this field represents a required value</li>
              * </ul>
-             * 
-             * @implNote The implementation of this method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process.
              * 
              * @return
              *     the value of field {@link catalogue.nested.Outer.Inner.Innermost#flag flag}
@@ -2433,6 +2401,10 @@ public class Outer {
      * </pre>
      * 
      * 
+     * <p><strong>Implementation Note:</strong> This type has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process:<ul>
+     * <li>Getters: they have been refactored</li>
+     * </ul>
+     * 
      */
     @XmlAccessorType(XmlAccessType.FIELD)
     @XmlType(name = "", propOrder = {
@@ -2448,8 +2420,6 @@ public class Outer {
          * <p>This method returns the current value of the field {@link catalogue.nested.Outer.Inners#number number}; plus notably:</p><ul>
          * <li>this field represents a required value</li>
          * </ul>
-         * 
-         * @implNote The implementation of this method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process.
          * 
          * @return
          *     the value of field {@link catalogue.nested.Outer.Inners#number number}
@@ -2510,6 +2480,10 @@ import javax.xml.bind.annotation.adapters.XmlJavaTypeAdapter;
  * </pre>
  * 
  * 
+ * <p><strong>Implementation Note:</strong> This type has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process:<ul>
+ * <li>Getters: they have been refactored; the ones of optional fields without a default value return an {@link java.util.Optional} now</li>
+ * </ul>
+ * 
  */
 @XmlAccessorType(XmlAccessType.FIELD)
 @XmlType(name = "Binaries", propOrder = {
@@ -2543,8 +2517,6 @@ public class Binaries {
      * <li>hence, your application code either must handle {@code null} values appropriately or must ensure valid (i.e., non-{@code null}) instances at all times (even if unmarshalled from unknown, untrustworthy XML sources)</li>
      * </ul>
      * 
-     * @implNote The implementation of this method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process.
-     * 
      * @return
      *     the value of field {@link catalogue.primitives.Binaries#base64 base64}
      */
@@ -2570,8 +2542,6 @@ public class Binaries {
      * <li>this field represents an optional value</li>
      * <li>if the current value is {@code null}, an {@linkplain Optional#empty empty Optional} will be returned instead</li>
      * </ul>
-     * 
-     * @implNote The implementation of this method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process.
      * 
      * @return
      *     the value of optional field {@link catalogue.primitives.Binaries#optionalBase64 optionalBase64} (or {@linkplain Optional#empty() empty Optional} if the current value is {@code null})
@@ -2599,8 +2569,6 @@ public class Binaries {
      * <li>this method neither checks for {@code null} value nor returns an alternative value</li>
      * <li>hence, your application code either must handle {@code null} values appropriately or must ensure valid (i.e., non-{@code null}) instances at all times (even if unmarshalled from unknown, untrustworthy XML sources)</li>
      * </ul>
-     * 
-     * @implNote The implementation of this method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process.
      * 
      * @return
      *     the value of field {@link catalogue.primitives.Binaries#hex hex}
@@ -2636,8 +2604,6 @@ public class Binaries {
      * <li>hence, any modification to the live reference will affect {@code this} instance and may cause unexpected/nondeterministic behaviour</li>
      * </ul>
      * 
-     * @implNote The implementation of this method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process.
-     * 
      * @return
      *     the value of optional collection field {@link catalogue.primitives.Binaries#base64S base64S} (or {@linkplain Optional#empty() empty Optional} if the current value is {@code null})
      */
@@ -2660,8 +2626,6 @@ public class Binaries {
      * <li>if the current value is not {@code null}, a live reference of that value will be returned</li>
      * <li>hence, any modification to the live reference will affect {@code this} instance and may cause unexpected/nondeterministic behaviour</li>
      * </ul>
-     * 
-     * @implNote The implementation of this method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process.
      * 
      * @return
      *     the value of collection field {@link catalogue.primitives.Binaries#ints ints}
@@ -2764,6 +2728,10 @@ import javax.xml.bind.annotation.XmlType;
  * </pre>
  * 
  * 
+ * <p><strong>Implementation Note:</strong> This type has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process:<ul>
+ * <li>Getters: they have been refactored; the ones of optional fields without a default value return an {@link java.util.Optional} now</li>
+ * </ul>
+ * 
  */
 @XmlAccessorType(XmlAccessType.FIELD)
 @XmlType(name = "Primitives", propOrder = {
@@ -2806,8 +2774,6 @@ public class Primitives {
      * <li>this field represents a required value</li>
      * </ul>
      * 
-     * @implNote The implementation of this method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process.
-     * 
      * @return
      *     the value of field {@link catalogue.primitives.Primitives#aBoolean aBoolean}
      */
@@ -2829,8 +2795,6 @@ public class Primitives {
      * <p>This method returns the current value of the field {@link catalogue.primitives.Primitives#aByte aByte}; plus notably:</p><ul>
      * <li>this field represents a required value</li>
      * </ul>
-     * 
-     * @implNote The implementation of this method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process.
      * 
      * @return
      *     the value of field {@link catalogue.primitives.Primitives#aByte aByte}
@@ -2854,8 +2818,6 @@ public class Primitives {
      * <li>this field represents a required value</li>
      * </ul>
      * 
-     * @implNote The implementation of this method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process.
-     * 
      * @return
      *     the value of field {@link catalogue.primitives.Primitives#aShort aShort}
      */
@@ -2877,8 +2839,6 @@ public class Primitives {
      * <p>This method returns the current value of the field {@link catalogue.primitives.Primitives#anInt anInt}; plus notably:</p><ul>
      * <li>this field represents a required value</li>
      * </ul>
-     * 
-     * @implNote The implementation of this method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process.
      * 
      * @return
      *     the value of field {@link catalogue.primitives.Primitives#anInt anInt}
@@ -2902,8 +2862,6 @@ public class Primitives {
      * <li>this field represents a required value</li>
      * </ul>
      * 
-     * @implNote The implementation of this method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process.
-     * 
      * @return
      *     the value of field {@link catalogue.primitives.Primitives#aLong aLong}
      */
@@ -2925,8 +2883,6 @@ public class Primitives {
      * <p>This method returns the current value of the field {@link catalogue.primitives.Primitives#aFloat aFloat}; plus notably:</p><ul>
      * <li>this field represents a required value</li>
      * </ul>
-     * 
-     * @implNote The implementation of this method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process.
      * 
      * @return
      *     the value of field {@link catalogue.primitives.Primitives#aFloat aFloat}
@@ -2950,8 +2906,6 @@ public class Primitives {
      * <li>this field represents a required value</li>
      * </ul>
      * 
-     * @implNote The implementation of this method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process.
-     * 
      * @return
      *     the value of field {@link catalogue.primitives.Primitives#aDouble aDouble}
      */
@@ -2974,8 +2928,6 @@ public class Primitives {
      * <li>this field represents an optional value</li>
      * <li>if the current value is {@code null}, an {@linkplain Optional#empty empty Optional} will be returned instead</li>
      * </ul>
-     * 
-     * @implNote The implementation of this method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process.
      * 
      * @return
      *     the value of optional field {@link catalogue.primitives.Primitives#optionalBoolean optionalBoolean} (or {@linkplain Optional#empty() empty Optional} if the current value is {@code null})
@@ -3004,8 +2956,6 @@ public class Primitives {
      * <li>if the current value is {@code null}, an {@linkplain Optional#empty empty Optional} will be returned instead</li>
      * </ul>
      * 
-     * @implNote The implementation of this method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process.
-     * 
      * @return
      *     the value of optional field {@link catalogue.primitives.Primitives#optionalByte optionalByte} (or {@linkplain Optional#empty() empty Optional} if the current value is {@code null})
      */
@@ -3032,8 +2982,6 @@ public class Primitives {
      * <li>this field represents an optional value</li>
      * <li>if the current value is {@code null}, an {@linkplain Optional#empty empty Optional} will be returned instead</li>
      * </ul>
-     * 
-     * @implNote The implementation of this method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process.
      * 
      * @return
      *     the value of optional field {@link catalogue.primitives.Primitives#optionalShort optionalShort} (or {@linkplain Optional#empty() empty Optional} if the current value is {@code null})
@@ -3062,8 +3010,6 @@ public class Primitives {
      * <li>if the current value is {@code null}, an {@linkplain OptionalInt#empty empty OptionalInt} will be returned instead</li>
      * </ul>
      * 
-     * @implNote The implementation of this method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process.
-     * 
      * @return
      *     the value of optional field {@link catalogue.primitives.Primitives#optionalInt optionalInt} (or {@linkplain OptionalInt#empty() empty OptionalInt} if the current value is {@code null})
      */
@@ -3090,8 +3036,6 @@ public class Primitives {
      * <li>this field represents an optional value</li>
      * <li>if the current value is {@code null}, an {@linkplain OptionalLong#empty empty OptionalLong} will be returned instead</li>
      * </ul>
-     * 
-     * @implNote The implementation of this method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process.
      * 
      * @return
      *     the value of optional field {@link catalogue.primitives.Primitives#optionalLong optionalLong} (or {@linkplain OptionalLong#empty() empty OptionalLong} if the current value is {@code null})
@@ -3120,8 +3064,6 @@ public class Primitives {
      * <li>if the current value is {@code null}, an {@linkplain Optional#empty empty Optional} will be returned instead</li>
      * </ul>
      * 
-     * @implNote The implementation of this method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process.
-     * 
      * @return
      *     the value of optional field {@link catalogue.primitives.Primitives#optionalFloat optionalFloat} (or {@linkplain Optional#empty() empty Optional} if the current value is {@code null})
      */
@@ -3148,8 +3090,6 @@ public class Primitives {
      * <li>this field represents an optional value</li>
      * <li>if the current value is {@code null}, an {@linkplain OptionalDouble#empty empty OptionalDouble} will be returned instead</li>
      * </ul>
-     * 
-     * @implNote The implementation of this method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process.
      * 
      * @return
      *     the value of optional field {@link catalogue.primitives.Primitives#optionalDouble optionalDouble} (or {@linkplain OptionalDouble#empty() empty OptionalDouble} if the current value is {@code null})
