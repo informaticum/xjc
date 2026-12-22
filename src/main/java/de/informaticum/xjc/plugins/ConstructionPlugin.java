@@ -6,6 +6,7 @@ import static com.sun.codemodel.JExpr.invoke;
 import static com.sun.codemodel.JExpr.lit;
 import static com.sun.codemodel.JMod.ABSTRACT;
 import static com.sun.codemodel.JMod.FINAL;
+import static com.sun.codemodel.JMod.PRIVATE;
 import static com.sun.codemodel.JMod.PROTECTED;
 import static com.sun.codemodel.JMod.PUBLIC;
 import static com.sun.codemodel.JMod.STATIC;
@@ -65,6 +66,10 @@ import static de.informaticum.xjc.plugins.i18n.ConstructionPluginMessages.BUILDE
 import static de.informaticum.xjc.plugins.i18n.ConstructionPluginMessages.BUILDER_WITHER_COMMENT;
 import static de.informaticum.xjc.plugins.i18n.ConstructionPluginMessages.BUILDER_WITHER_JAVADOC;
 import static de.informaticum.xjc.plugins.i18n.ConstructionPluginMessages.BUILDER_WITHER_RETURN;
+import static de.informaticum.xjc.plugins.i18n.ConstructionPluginMessages.CHOICE_CHECKS_DESCRIPTION;
+import static de.informaticum.xjc.plugins.i18n.ConstructionPluginMessages.CHOICE_CHECK_COMMENT;
+import static de.informaticum.xjc.plugins.i18n.ConstructionPluginMessages.CHOICE_CHECK_JAVADOC;
+import static de.informaticum.xjc.plugins.i18n.ConstructionPluginMessages.CHOICE_CHECK_THROWS;
 import static de.informaticum.xjc.plugins.i18n.ConstructionPluginMessages.CLONE_COMMENT;
 import static de.informaticum.xjc.plugins.i18n.ConstructionPluginMessages.CLONE_DESCRIPTION;
 import static de.informaticum.xjc.plugins.i18n.ConstructionPluginMessages.CLONE_IMPLNOTE;
@@ -100,15 +105,21 @@ import static de.informaticum.xjc.plugins.i18n.ConstructionPluginMessages.TOBUIL
 import static de.informaticum.xjc.plugins.i18n.ConstructionPluginMessages.TOBUILDER_METHOD_RETURN;
 import static de.informaticum.xjc.plugins.i18n.ConstructionPluginMessages.VALUES_CONSTRUCTOR_DESCRIPTION;
 import static de.informaticum.xjc.plugins.i18n.ConstructionPluginMessages.WITHER_ABSTRACT_IMPLNOTE;
+import static de.informaticum.xjc.plugins.i18n.ConstructionPluginMessages.WITHER_CHOICE_IMPLNOTE;
 import static de.informaticum.xjc.plugins.i18n.ConstructionPluginMessages.WITHER_COMMENT;
 import static de.informaticum.xjc.plugins.i18n.ConstructionPluginMessages.WITHER_IMPLNOTE;
 import static de.informaticum.xjc.plugins.i18n.ConstructionPluginMessages.WITHER_JAVADOC;
 import static de.informaticum.xjc.plugins.i18n.ConstructionPluginMessages.WITHER_RETURN;
+import static de.informaticum.xjc.util.ChoiceAnalysis.CHOICE;
+import static de.informaticum.xjc.util.ChoiceAnalysis.choiceOf;
+import static de.informaticum.xjc.util.ChoiceAnalysis.choicesOf;
+import static de.informaticum.xjc.util.ChoiceAnalysis.obstaclesOf;
 import static de.informaticum.xjc.util.CodeModelAnalysis.$null;
 import static de.informaticum.xjc.util.CodeModelAnalysis.allThrows;
 import static de.informaticum.xjc.util.CodeModelAnalysis.$super;
 import static de.informaticum.xjc.util.CodeModelAnalysis.$this;
 import static de.informaticum.xjc.util.CodeModelAnalysis.cloneExpressionFor;
+import static de.informaticum.xjc.util.CodeModelAnalysis.doesThrow;
 import static de.informaticum.xjc.util.CodeModelAnalysis.enclosingClass;
 import static de.informaticum.xjc.util.CodeModelAnalysis.getConstructor;
 import static de.informaticum.xjc.util.CodeModelAnalysis.getMethod;
@@ -145,6 +156,7 @@ import static de.informaticum.xjc.util.OutlineAnalysis.superAndGeneratedProperti
 import static java.lang.String.format;
 import static java.util.Arrays.asList;
 import static java.util.function.Predicate.not;
+import static java.util.stream.Collectors.joining;
 import static java.util.stream.Collectors.toList;
 import static java.util.stream.Stream.concat;
 import static org.assertj.core.api.Assertions.assertThat;
@@ -153,6 +165,7 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.nio.ByteBuffer;
 import java.util.AbstractMap.SimpleImmutableEntry;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Map.Entry;
 import java.util.Optional;
@@ -167,10 +180,12 @@ import com.sun.codemodel.JExpression;
 import com.sun.codemodel.JFieldVar;
 import com.sun.codemodel.JInvocation;
 import com.sun.codemodel.JMethod;
+import com.sun.codemodel.JType;
 import com.sun.tools.xjc.outline.ClassOutline;
 import com.sun.tools.xjc.outline.FieldOutline;
 import de.informaticum.xjc.api.CommandLineArgument;
 import de.informaticum.xjc.api.XjcOption;
+import de.informaticum.xjc.util.Choice;
 import de.informaticum.xjc.util.OutlineAnalysis;
 import org.slf4j.Logger;
 
@@ -195,6 +210,8 @@ extends AssignmentPlugin {
     private static final String REMOVE_FACTORY = "Remove factory method [{}#{}(...)].";
     private static final String SKIP_FACTORY = "Skip factory method [{}#{}(...)], because it is the only one creating an instance of the user-specified implementation class [{}].";
     private static final String USE_IMPLEMENTATION_CLASS = "Builder of [{}] creates an instance of the user-specified implementation class [{}].";
+    private static final String GENERATE_CHOICE_CHECK = "Generate check of the choice {} for [{}].";
+    private static final String SKIP_CHOICE_CHECK = "Skip check of a choice for [{}] because {}.";
     private static final String defoult = "default";
     private static final String required_values = "required-values";
     private static final String all_values = "all-values";
@@ -221,6 +238,7 @@ extends AssignmentPlugin {
     private static final CommandLineArgument GENERATE_FACTORY_WITHER       = new CommandLineArgument("construction-factory-withers",          FACTORY_WITHER_DESCRIPTION.format(GENERATE_BUILDER));
     private static final CommandLineArgument GENERATE_ADDITIONAL_WITHER    = new CommandLineArgument("construction-additional-withers",       ADDITIONAL_WITHER_DESCRIPTION.format(GENERATE_BUILDER, GENERATE_FACTORY_WITHER));
     private static final CommandLineArgument GENERATE_BINARY_WITHER        = new CommandLineArgument("construction-binary-withers",           BINARY_WITHER_DESCRIPTION.format(GENERATE_BUILDER, GENERATE_FACTORY_WITHER));
+    private static final CommandLineArgument GENERATE_CHOICE_CHECKS        = new CommandLineArgument("construction-choice-checks",            CHOICE_CHECKS_DESCRIPTION.format(GENERATE_VALUES_CONSTRUCTOR, GENERATE_FACTORY_WITHER));
     private static final CommandLineArgument HIDE_DEFAULT_FACTORIES        = new CommandLineArgument("construction-hide-default-factories",   HIDDEN_FACTORIES_DESCRIPTION.text());
     private static final CommandLineArgument REMOVE_DEFAULT_FACTORIES      = new CommandLineArgument("construction-remove-default-factories", REMOVE_FACTORIES_DESCRIPTION.format(HIDE_DEFAULT_FACTORIES));
 
@@ -257,6 +275,7 @@ extends AssignmentPlugin {
                                 GENERATE_CLONE,                                                        // clone options
                                 GENERATE_BUILDER, GENERATE_FACTORY_WITHER, GENERATE_ADDITIONAL_WITHER, // builder/factory method options
                                 GENERATE_BINARY_WITHER,                                                // binary builder/factory method options
+                                GENERATE_CHOICE_CHECKS,                                                // choice options
                                 HIDE_DEFAULT_FACTORIES, REMOVE_DEFAULT_FACTORIES);                     // ObjectFactory options
         return concat(super.getPluginArguments().stream(), args.stream()).collect(toList());
     }
@@ -269,6 +288,8 @@ extends AssignmentPlugin {
         // Additional and binary wither-methods are methods of the embedded Builder (and, only if factory wither-methods are generated, also factory methods).
         GENERATE_ADDITIONAL_WITHER.activates(GENERATE_BUILDER);
         GENERATE_BINARY_WITHER.activates(GENERATE_BUILDER);
+        // The checks of the choices are part of the constructors taking the values of the alternatives.
+        GENERATE_CHOICE_CHECKS.activates(GENERATE_VALUES_CONSTRUCTOR);
         // Builders refer to the according all-value constructor, so {@link #GENERATE_VALUES_CONSTRUCTOR} must be
         // activated.
         GENERATE_BUILDER.activates(GENERATE_VALUES_CONSTRUCTOR);
@@ -298,6 +319,7 @@ extends AssignmentPlugin {
 
     @Override
     protected final boolean runClass(final ClassOutline clazz) {
+        GENERATE_CHOICE_CHECKS.doOnActivation(this::generateChoiceChecks, clazz); // before the constructors, since they call the checks
         final var $defCtor = GENERATE_DEFAULT_CONSTRUCTOR.doOnActivation((Function<ClassOutline,JMethod>) c -> this.generateConstructor(c, defoult, DEFAULT_CONSTRUCTOR_PARAMETER_FILTER), clazz);
         final var $reqCtor = GENERATE_BASIC_CONSTRUCTOR.doOnActivation((Function<ClassOutline,JMethod>) c -> this.generateConstructor(c, required_values, MINIMUM_CONSTRUCTOR_PARAMETER_FILTER), clazz);
         final var $valCtor = GENERATE_VALUES_CONSTRUCTOR.doOnActivation((Function<ClassOutline,JMethod>) c -> this.generateConstructor(c, all_values, VALUES_CONSTRUCTOR_PARAMETER_FILTER), clazz);
@@ -376,7 +398,58 @@ extends AssignmentPlugin {
             $constructor.body().directStatement("// below fields are assigned with their according initial value");
             accordingInitialisationAndJavadoc(fieldsWithInitialisation, $constructor);
         }
+        // (D) Finally, check the choices, but only if the values of the alternatives are given (they are optional fields, i.e., otherwise, none of them is set intentionally):
+        if (label.equals(all_values)) {
+            this.callChoiceChecks(clazz, $constructor);
+        }
         return $constructor;
+    }
+
+    /**
+     * The prefix of the private methods that check the choices (followed by the name of the choice).
+     */
+    private static final String CHECK = "check";
+
+    /**
+     * Generates a private method for each {@code xs:choice} (see {@link de.informaticum.xjc.util.ChoiceAnalysis}) that throws an {@link IllegalArgumentException} if the number of
+     * chosen alternatives contradicts the schema. (A method of its own keeps the names of the constructors' parameters free of conflicts.)
+     */
+    private final void generateChoiceChecks(final ClassOutline clazz) {
+        obstaclesOf(clazz).forEach(obstacle -> LOG.warn(SKIP_CHOICE_CHECK, fullNameOf(clazz), obstacle));
+        final var $ImplClass = clazz.getImplClass();
+        for (final var choice : choicesOf(clazz)) {
+            LOG.info(GENERATE_CHOICE_CHECK, choice.fieldNames(), fullNameOf(clazz));
+            final var $check = $ImplClass.method(PRIVATE | FINAL, this.codeModel().VOID, checkNameOf(choice));
+            this.hijackGeneratedAnnotation($ImplClass, $check, ConstructionPlugin.class, CHOICE_CHECK_COMMENT.text());
+            $check._throws(IllegalArgumentException.class);
+            javadocSection($check).append(CHOICE_CHECK_JAVADOC.format(choice.isOptional() ? "at most" : "exactly", choice.fieldNames()));
+            javadocSection($check.javadoc().addThrows(IllegalArgumentException.class)).append(CHOICE_CHECK_THROWS.format(choice.isOptional() ? "" : "none or ", choice.fieldNames()));
+            final var $String = this.reference(String.class);
+            final var $chosen = $check.body().decl(FINAL, this.reference(List.class).narrow($String), "chosen", _new(this.reference(ArrayList.class).narrow(new JClass[0])));
+            choice.alternatives().forEach((field, $field) -> $check.body()._if(Choice.isChosen(field, $this.ref($field)))._then().add($chosen.invoke("add").arg(lit($field.name()))));
+            final var $size = $chosen.invoke("size");
+            final var rule = (choice.isOptional() ? "At most" : "Exactly") + " one of " + choice.fieldNames() + " must be set, but found ";
+            $check.body()._if(choice.isOptional() ? $size.gt(lit(1)) : $size.ne(lit(1)))._then()
+                         ._throw(_new(this.reference(IllegalArgumentException.class)).arg(lit(rule).plus($chosen.invoke("size")).plus(lit(": ")).plus($chosen)));
+        }
+    }
+
+    private static final String checkNameOf(final Choice choice) {
+        return CHECK + choice.name().orElse("") + CHOICE;
+    }
+
+    /**
+     * Calls the checks of all choices declared by the given class. (The constructor of the super-class checks its own choices.)
+     */
+    private final void callChoiceChecks(final ClassOutline clazz, final JMethod $constructor) {
+        if (!GENERATE_CHOICE_CHECKS.isActivated()) {
+            return;
+        }
+        for (final var choice : choicesOf(clazz)) {
+            final var $check = getMethod(clazz, checkNameOf(choice), new JType[0]).get();
+            $constructor.body().add($this.invoke($check));
+            relayThrows($check, $constructor, CHOICE_CHECK_THROWS.format(choice.isOptional() ? "" : "none or ", choice.fieldNames()));
+        }
     }
 
     private final void generateCopyConstructor(final ClassOutline clazz) {
@@ -421,6 +494,8 @@ extends AssignmentPlugin {
                 accordingAssignment(property, $constructor, $blueprint.ref($field), WITHOUT_DEFAULT_VALUE, $nonNull);
             }
         }
+        // (C) Finally, check the choices (an invalid blueprint instance is rejected, as it is for a missing required value):
+        this.callChoiceChecks(clazz, $constructor);
     }
 
     private final void hideDefaultConstructor(final ClassOutline clazz, final JMethod $defCtor,
@@ -783,17 +858,61 @@ extends AssignmentPlugin {
         if ($wither.mods().isAbstract()) {
             javadocSection($wither).append(WITHER_ABSTRACT_IMPLNOTE.text());
         } else {
-            final var code = String.format("this.%s().%s(%s).%s()", $implClassToBuilder.name(), $builderWither.name(), $witherParam.name(), $builderBuild.name());
+            final var others = this.otherAlternativesOf(clazz, field);
+            final var code = String.format("this.%s()%s.%s(%s).%s()", $implClassToBuilder.name(), resetCode(others), $builderWither.name(), $witherParam.name(), $builderBuild.name());
             javadocSection($wither).append(WITHER_IMPLNOTE.format(javadocNameOf($Builder), code));
-            $wither.body()._return($this.invoke($implClassToBuilder).invoke($builderWither).arg($witherParam).invoke($builderBuild));
+            this.documentReplacedAlternatives($wither, others);
+            if (!others.isEmpty()) {
+                $wither.body()._if($witherParam.eq($null))._then()._return($this.invoke($implClassToBuilder).invoke($builderWither).arg($witherParam).invoke($builderBuild));
+            }
+            $wither.body()._return(reset($this.invoke($implClassToBuilder), others).invoke($builderWither).arg($witherParam).invoke($builderBuild));
             if (inherited) {
                 relayThrows($builderWither, $wither);
             } else {
                 relayThrows($builderWither, $wither, COPY_JAVADOC);
             }
+            this.declareChoiceCheck($builderBuild, $wither, others, inherited);
         }
         // a separate interface (generateValueClass="false") declares the new method, too (returning the interface, and declaring the checked exception)
         declareAtInterface(clazz, $wither, clazz.ref).ifPresent($declaration -> allThrows($wither).forEach($declaration::_throws));
+    }
+
+    /**
+     * Returns the fields a "wither" factory method must reset in order to replace the chosen alternative of an {@code xs:choice}: Such a method immediately builds a new instance,
+     * and so there is no other way to change the alternative if the choice is checked. (In comparison, the embedded builder does not replace anything, since several
+     * alternatives within one call chain most likely are a mistake.)
+     *
+     * @return all other alternatives; an empty list if the given field is no alternative or if the choices are not checked
+     */
+    private final List<Entry<FieldOutline, JFieldVar>> otherAlternativesOf(final ClassOutline clazz, final FieldOutline field) {
+        return GENERATE_CHOICE_CHECKS.isActivated() ? choiceOf(clazz, field).map(c -> c.othersThan(field)).orElse(List.of()) : List.of();
+    }
+
+    private static final JExpression reset(final JExpression $builder, final List<Entry<FieldOutline, JFieldVar>> alternatives) {
+        var $reset = $builder;
+        for (final var alternative : alternatives) {
+            $reset = $reset.invoke(guessWitherName(alternative.getKey())).arg($null);
+        }
+        return $reset;
+    }
+
+    private static final String resetCode(final List<Entry<FieldOutline, JFieldVar>> alternatives) {
+        return alternatives.stream().map(a -> "." + guessWitherName(a.getKey()) + "(null)").collect(joining());
+    }
+
+    private final void documentReplacedAlternatives(final JMethod $wither, final List<Entry<FieldOutline, JFieldVar>> alternatives) {
+        if (!alternatives.isEmpty()) {
+            javadocSection($wither).append(WITHER_CHOICE_IMPLNOTE.format(alternatives.stream().map(a -> a.getValue().name()).collect(joining(", ", "[", "]"))));
+        }
+    }
+
+    /**
+     * Declares the exception of the choice check (thrown by {@code build()}) unless there is no such check or the method already declares it.
+     */
+    private final void declareChoiceCheck(final JMethod $builderBuild, final JMethod $wither, final List<Entry<FieldOutline, JFieldVar>> alternatives, final boolean inherited) {
+        if (!alternatives.isEmpty() && !doesThrow($wither, this.reference(IllegalArgumentException.class))) {
+            relayThrows($builderBuild, $wither, inherited ? null : BUILDER_BUILD_RELAY_THROWS.text());
+        }
     }
 
     private final void generateWithers(final ClassOutline clazz, final JDefinedClass $Builder) {
@@ -827,9 +946,16 @@ extends AssignmentPlugin {
             if ($wither.mods().isAbstract()) {
                 javadocSection($wither).append(WITHER_ABSTRACT_IMPLNOTE.text());
             } else {
-                final var code = String.format("this.%s().%s(%s).%s()", $implClassToBuilder.name(), $builderWither.name(), $witherParam.name(), $builderBuild.name());
+                final var others = this.otherAlternativesOf(clazz, field);
+                final var code = String.format("this.%s()%s.%s(%s).%s()", $implClassToBuilder.name(), resetCode(others), $builderWither.name(), $witherParam.name(), $builderBuild.name());
                 javadocSection($wither).append(WITHER_IMPLNOTE.format(javadocNameOf($Builder), code));
-                $wither.body()._return($this.invoke($implClassToBuilder).invoke($builderWither).arg($witherParam).invoke($builderBuild));
+                this.documentReplacedAlternatives($wither, others);
+                if (!others.isEmpty()) {
+                    // no other alternative is replaced if the given value does not choose this one
+                    $wither.body()._if(Choice.isNotChosen(field, $witherParam))._then()
+                                  ._return($this.invoke($implClassToBuilder).invoke($builderWither).arg($witherParam).invoke($builderBuild));
+                }
+                $wither.body()._return(reset($this.invoke($implClassToBuilder), others).invoke($builderWither).arg($witherParam).invoke($builderBuild));
                 if (inheritedProperties.containsKey(field)) {
                     relayThrows($builderWither, $wither);
                     // TODO: Relay @throws of $builderBuild? Currently no need, exception of $builderWither is sufficient enough.
@@ -837,6 +963,7 @@ extends AssignmentPlugin {
                     relayThrows($builderWither, $wither, COPY_JAVADOC);
                     // TODO: Relay @throws of $builderBuild? Currently no need, exception of $builderWither is sufficient enough.
                 }
+                this.declareChoiceCheck($builderBuild, $wither, others, inheritedProperties.containsKey(field));
             }
 }
             if (GENERATE_BINARY_WITHER.isActivated() && this.isBinaryType($field.type())) {
@@ -867,9 +994,12 @@ extends AssignmentPlugin {
                 if ($adder.mods().isAbstract()) {
                     javadocSection($adder).append(ADDER_ABSTRACT_IMPLNOTE.text());
                 } else {
-                    final var code = String.format("this.%s().%s(%s).%s()", $implClassToBuilder.name(), $builderAdder.name(), $adderParam.name(), $builderBuild.name());
+                    final var others = this.otherAlternativesOf(clazz, field);
+                    final var code = String.format("this.%s()%s.%s(%s).%s()", $implClassToBuilder.name(), resetCode(others), $builderAdder.name(), $adderParam.name(), $builderBuild.name());
                     javadocSection($adder).append(ADDER_IMPLNOTE.format(javadocNameOf($Builder), code));
-                    $adder.body()._return($this.invoke($implClassToBuilder).invoke($builderAdder).arg($adderParam).invoke($builderBuild));
+                    this.documentReplacedAlternatives($adder, others);
+                    $adder.body()._return(reset($this.invoke($implClassToBuilder), others).invoke($builderAdder).arg($adderParam).invoke($builderBuild));
+                    this.declareChoiceCheck($builderBuild, $adder, others, inheritedProperties.containsKey(field));
                     // TODO: Relay @throws? Currently $builderAdder does not throw exception.
                 }
 }

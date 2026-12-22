@@ -113,4 +113,21 @@ public final class Choice {
         return OutlineAnalysis.isIndexed(field) ? $present.cand($value.ref("length").gt(JExpr.lit(0))) : $present.cand(not($value.invoke("isEmpty")));
     }
 
+    /**
+     * Returns the opposite of {@link #isChosen(FieldOutline, JExpression)}.
+     *
+     * @param field
+     *            the field of the alternative
+     * @param $value
+     *            the value to check (of the field's type)
+     * @return the boolean expression
+     */
+    public static final JExpression isNotChosen(final FieldOutline field, final JExpression $value) {
+        final var $absent = $value.eq($null);
+        if (!field.getPropertyInfo().isCollection()) {
+            return $absent;
+        }
+        return $absent.cor(OutlineAnalysis.isIndexed(field) ? $value.ref("length").eq(JExpr.lit(0)) : $value.invoke("isEmpty"));
+    }
+
 }

@@ -28,6 +28,11 @@ implements ResourceBundleEntry {
      * The description of the XJC option {@code -construction-binary-withers}.
      */
     BINARY_WITHER_DESCRIPTION,
+
+    /**
+     * The description of the XJC option {@code -construction-choice-checks}.
+     */
+    CHOICE_CHECKS_DESCRIPTION,
     HIDDEN_FACTORIES_DESCRIPTION,
     REMOVE_FACTORIES_DESCRIPTION,
 
@@ -113,6 +118,7 @@ implements ResourceBundleEntry {
     WITHER_IMPLNOTE,
     WITHER_COMMENT,
     WITHER_ABSTRACT_IMPLNOTE,
+    WITHER_CHOICE_IMPLNOTE,
     ADDER_JAVADOC,
     ADDER_ARGUMENT,
     ADDER_RETURN,
@@ -126,6 +132,21 @@ implements ResourceBundleEntry {
     REMOVER_COMMENT,
     REMOVER_ABSTRACT_IMPLNOTE,
     PRIVATE_FACTORY_IMPLNOTE,
+
+    /**
+     * The Javadoc of the method that checks the alternatives of an {@code xs:choice}.
+     */
+    CHOICE_CHECK_JAVADOC,
+
+    /**
+     * The {@code @throws} text of the method that checks the alternatives of an {@code xs:choice}.
+     */
+    CHOICE_CHECK_THROWS,
+
+    /**
+     * The comment within the {@code @Generated} annotation of the method that checks the alternatives of an {@code xs:choice}.
+     */
+    CHOICE_CHECK_COMMENT,
 
     ;
 
