@@ -803,7 +803,7 @@ extends AssignmentPlugin {
             // 2/4: Annotate
             this.hijackGeneratedAnnotation($ImplClass, $setter, PropertyPlugin.class, COLLECTION_SETTER_COMMENT.text());
             // 3/4: Document
-            javadocSection($setter).append(COLLECTION_SETTER_JAVADOC.format(javadocNameOf($field)));
+            javadocSection($setter).append(COLLECTION_SETTER_JAVADOC.format(javadocNameOf($ImplClass), javadocNameOf($field)));
             note($ImplClass, SETTERS, COLLECTION_SETTER_NOTE);
             // 4/4: Implement
             accordingAssignmentAndJavadoc(property, $setter, $param);

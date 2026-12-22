@@ -222,7 +222,7 @@ public abstract class AbstractContainer implements Cloneable
     public abstract AbstractContainer withoutSpecificEntries(final String entries);
 
     /**
-     * <p>Sets the value of {@link entries#{1} {1}}.</p>
+     * <p>Sets the value of {@link catalogue.inheritedcollections.AbstractContainer#entries entries}.</p>
      * 
      * @param entries
      *     new value for {@link catalogue.inheritedcollections.AbstractContainer#entries entries} (can be {@code null} because field is defaulted (using the value {@code new java.util.ArrayList<>()}))
@@ -591,7 +591,7 @@ public class Container
     }
 
     /**
-     * <p>Sets the value of {@link numbers#{1} {1}}.</p>
+     * <p>Sets the value of {@link catalogue.inheritedcollections.Container#numbers numbers}.</p>
      * 
      * @param numbers
      *     new value for {@link catalogue.inheritedcollections.Container#numbers numbers} (can be {@code null} because field is defaulted (using the value {@code new java.util.ArrayList<>()}))

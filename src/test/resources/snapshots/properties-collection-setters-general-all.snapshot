@@ -215,7 +215,7 @@ public class Collections {
     }
 
     /**
-     * <p>Sets the value of {@link optionalStrings#{1} {1}}.</p>
+     * <p>Sets the value of {@link catalogue.collections.Collections#optionalStrings optionalStrings}.</p>
      * 
      * @param optionalStrings
      *     new value for {@link catalogue.collections.Collections#optionalStrings optionalStrings} (can be {@code null} because field is defaulted (using the value {@code new java.util.ArrayList<>()}))
@@ -225,7 +225,7 @@ public class Collections {
     }
 
     /**
-     * <p>Sets the value of {@link requiredStrings#{1} {1}}.</p>
+     * <p>Sets the value of {@link catalogue.collections.Collections#requiredStrings requiredStrings}.</p>
      * 
      * @param requiredStrings
      *     new value for {@link catalogue.collections.Collections#requiredStrings requiredStrings} (can be {@code null} because field is defaulted (using the value {@code new java.util.ArrayList<>()}))
@@ -235,7 +235,7 @@ public class Collections {
     }
 
     /**
-     * <p>Sets the value of {@link boundedInts#{1} {1}}.</p>
+     * <p>Sets the value of {@link catalogue.collections.Collections#boundedInts boundedInts}.</p>
      * 
      * @param boundedInts
      *     new value for {@link catalogue.collections.Collections#boundedInts boundedInts} (can be {@code null} because field is defaulted (using the value {@code new java.util.ArrayList<>()}))
@@ -245,7 +245,7 @@ public class Collections {
     }
 
     /**
-     * <p>Sets the value of {@link items#{1} {1}}.</p>
+     * <p>Sets the value of {@link catalogue.collections.Collections#items items}.</p>
      * 
      * @param items
      *     new value for {@link catalogue.collections.Collections#items items} (can be {@code null} because field is defaulted (using the value {@code new java.util.ArrayList<>()}))
@@ -255,7 +255,7 @@ public class Collections {
     }
 
     /**
-     * <p>Sets the value of {@link textOrNumber#{1} {1}}.</p>
+     * <p>Sets the value of {@link catalogue.collections.Collections#textOrNumber textOrNumber}.</p>
      * 
      * @param textOrNumber
      *     new value for {@link catalogue.collections.Collections#textOrNumber textOrNumber} (can be {@code null} because field is defaulted (using the value {@code new java.util.ArrayList<>()}))
@@ -474,7 +474,7 @@ public class SingleCollection {
     }
 
     /**
-     * <p>Sets the value of {@link values#{1} {1}}.</p>
+     * <p>Sets the value of {@link catalogue.collections.SingleCollection#values values}.</p>
      * 
      * @param values
      *     new value for {@link catalogue.collections.SingleCollection#values values} (can be {@code null} because field is defaulted (using the value {@code new java.util.ArrayList<>()}))
@@ -766,7 +766,7 @@ public class Customer {
     }
 
     /**
-     * <p>Sets the value of {@link comment#{1} {1}}.</p>
+     * <p>Sets the value of {@link catalogue.elements.Customer#comment comment}.</p>
      * 
      * @param comment
      *     new value for {@link catalogue.elements.Customer#comment comment} (can be {@code null} because field is defaulted (using the value {@code new java.util.ArrayList<>()}))
@@ -1772,7 +1772,7 @@ public class Leaf
     }
 
     /**
-     * <p>Sets the value of {@link tags#{1} {1}}.</p>
+     * <p>Sets the value of {@link catalogue.inheritance.Leaf#tags tags}.</p>
      * 
      * @param tags
      *     new value for {@link catalogue.inheritance.Leaf#tags tags} (can be {@code null} because field is defaulted (using the value {@code new java.util.ArrayList<>()}))
@@ -2227,7 +2227,7 @@ public class Outer {
     }
 
     /**
-     * <p>Sets the value of {@link inners#{1} {1}}.</p>
+     * <p>Sets the value of {@link catalogue.nested.Outer#inners inners}.</p>
      * 
      * @param inners
      *     new value for {@link catalogue.nested.Outer#inners inners} (can be {@code null} because field is defaulted (using the value {@code new java.util.ArrayList<>()}))
@@ -2616,7 +2616,7 @@ public class Binaries {
     }
 
     /**
-     * <p>Sets the value of {@link base64S#{1} {1}}.</p>
+     * <p>Sets the value of {@link catalogue.primitives.Binaries#base64S base64S}.</p>
      * 
      * @param base64S
      *     new value for {@link catalogue.primitives.Binaries#base64S base64S} (can be {@code null} because field is defaulted (using the value {@code new java.util.ArrayList<>()}))
@@ -2626,7 +2626,7 @@ public class Binaries {
     }
 
     /**
-     * <p>Sets the value of {@link ints#{1} {1}}.</p>
+     * <p>Sets the value of {@link catalogue.primitives.Binaries#ints ints}.</p>
      * 
      * @param ints
      *     new value for {@link catalogue.primitives.Binaries#ints ints} (can be {@code null} because field is defaulted (using the value {@code new java.util.ArrayList<>()}))

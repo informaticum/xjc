@@ -893,7 +893,7 @@ public class Shape implements Cloneable
     }
 
     /**
-     * <p>Sets the value of {@link label#{1} {1}}.</p>
+     * <p>Sets the value of {@link catalogue.elementclasses.Shape#label label}.</p>
      * 
      * @param label
      *     new value for {@link catalogue.elementclasses.Shape#label label} (can be {@code null} because field is defaulted (using the value {@code new java.util.ArrayList<>()}))
