@@ -1,7 +1,6 @@
 package de.informaticum.xjc.plugins;
 
 import static org.assertj.core.api.Assertions.assertThat;
-import static org.assertj.core.api.Assertions.assertThatExceptionOfType;
 import java.io.StringReader;
 import org.junit.Test;
 import de.informaticum.xjc.testing.XjcRunner;
@@ -9,9 +8,10 @@ import de.informaticum.xjc.testing.XjcRunner.XjcResult;
 import javax.xml.bind.JAXBContext;
 
 /**
- * Proof of a known flaw: With the global binding customisation {@code generateValueClass="false"}, XJC generates two object factories, one next to the interfaces (the API) and one
- * next to the implementation classes (used by JAXB). {@code -construction-hide-default-factories} and {@code -construction-remove-default-factories} only refactor the latter, so
- * the factory methods of the API remain public. Together with {@code -construction-hide-default-constructor}, the generated code does not even compile.
+ * Proof of the fix of a known flaw: With the global binding customisation {@code generateValueClass="false"}, XJC generates two object factories, one next to the interfaces (the
+ * API) and one next to the implementation classes (used by JAXB). {@code -construction-hide-default-factories} and {@code -construction-remove-default-factories} only refactored
+ * the latter, so the factory methods of the API remained public; together with {@code -construction-hide-default-constructor}, the generated code did not even compile. Now, both
+ * options remove the factory methods of the API, too.
  */
 public class DefaultFactoriesOfInterfacesTest {
 
@@ -31,7 +31,7 @@ public class DefaultFactoriesOfInterfacesTest {
     public void testHiddenFactories()
     throws Exception {
         final var result = run("-construction-hide-default-factories");
-        assertThat(result.source(API_FACTORY)).contains("public Order createOrder()").contains("public Order.Item createOrderItem()").contains("public CardPayment createCardPayment()");
+        assertThat(result.source(API_FACTORY)).doesNotContain(" createOrder()").doesNotContain(" createOrderItem()").doesNotContain(" createCardPayment()");
         assertThat(result.source(IMPL_FACTORY)).contains("private OrderImpl createOrder()").contains("private OrderImpl.ItemImpl createOrderItem()");
         assertUnmarshalling(result);
     }
@@ -40,16 +40,23 @@ public class DefaultFactoriesOfInterfacesTest {
     public void testRemovedFactories()
     throws Exception {
         final var result = run("-construction-remove-default-factories");
-        assertThat(result.source(API_FACTORY)).contains("public Order createOrder()").contains("public Order.Item createOrderItem()").contains("public CardPayment createCardPayment()");
+        assertThat(result.source(API_FACTORY)).doesNotContain(" createOrder()").doesNotContain(" createOrderItem()").doesNotContain(" createCardPayment()");
         assertThat(result.source(IMPL_FACTORY)).doesNotContain(" createOrder()").doesNotContain(" createOrderItem()").doesNotContain(" createCardPayment()");
         result.compile().close();
     }
 
     @Test
-    public void testHiddenConstructors() {
-        // the public factory methods of the API delegate to those next to the implementation classes, which are hidden or removed
-        assertThatExceptionOfType(AssertionError.class).isThrownBy(run("-construction-hide-default-constructor", "-construction-hide-default-factories")::compile);
-        assertThatExceptionOfType(AssertionError.class).isThrownBy(run("-construction-hide-default-constructor", "-construction-remove-default-factories")::compile);
+    public void testHiddenConstructors()
+    throws Exception {
+        final var hidden = run("-construction-hide-default-constructor", "-construction-hide-default-factories");
+        assertThat(hidden.source(API_FACTORY)).doesNotContain(" createOrder()").doesNotContain(" createOrderItem()").doesNotContain(" createCardPayment()");
+        assertThat(hidden.source(IMPL_FACTORY)).contains("private OrderImpl createOrder()").contains("private OrderImpl.ItemImpl createOrderItem()");
+        assertThat(hidden.source("catalogue/valueclassfactories/impl/OrderImpl.java")).contains("protected OrderImpl()");
+        assertUnmarshalling(hidden);
+        final var removed = run("-construction-hide-default-constructor", "-construction-remove-default-factories");
+        assertThat(removed.source(API_FACTORY)).doesNotContain(" createOrder()").doesNotContain(" createOrderItem()").doesNotContain(" createCardPayment()");
+        assertThat(removed.source(IMPL_FACTORY)).doesNotContain(" createOrder()").doesNotContain(" createOrderItem()").doesNotContain(" createCardPayment()");
+        removed.compile().close();
     }
 
     /** JAXB uses the object factory next to the implementation classes, and it still considers {@code private} factory methods. */

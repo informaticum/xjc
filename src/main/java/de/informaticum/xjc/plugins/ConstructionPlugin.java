@@ -1284,6 +1284,7 @@ extends AssignmentPlugin {
             LOG.info(SKIP_FACTORY, $ObjectFactory.fullName(), $factoryLookup.get().name(), clazz.implRef.fullName());
             return;
         }
+        this.removeInterfaceFactory(clazz);
         $factoryLookup.ifPresent($factory -> {
             final var anyOtherConstructorExists = !getConstructors(clazz, c -> c.params().size() > 0).isEmpty();
             LOG.info(MODIFY_FACTORY, "accessibility", $ObjectFactory.fullName(), $factory.name(), "private");
@@ -1310,10 +1311,25 @@ extends AssignmentPlugin {
             LOG.info(SKIP_FACTORY, $ObjectFactory.fullName(), $factoryLookup.get().name(), clazz.implRef.fullName());
             return;
         }
+        this.removeInterfaceFactory(clazz);
         $factoryLookup.ifPresent($factory -> {
             LOG.info(REMOVE_FACTORY, $ObjectFactory.fullName(), $factory.name());
             $ObjectFactory.methods().remove($factory);
             assertThat(getMethod($ObjectFactory, guessFactoryName(clazz))).isEmpty();
+        });
+    }
+
+    /**
+     * Removes the factory method of the object factory next to the interfaces (global binding customisation {@code generateValueClass="false"}), if any. JAXB only uses the object
+     * factory next to the implementation classes, so there is no need to keep a {@code private} method here. In addition, no method remains that depends on a public constructor of
+     * the implementation class or on a public factory method next to it.
+     */
+    private final void removeInterfaceFactory(final ClassOutline clazz) {
+        interfaceFactoryMethodOf(clazz).ifPresent($factory -> {
+            final var $ObjectFactory = clazz._package()._package()._getClass(clazz._package().objectFactory().name());
+            LOG.info(REMOVE_FACTORY, $ObjectFactory.fullName(), $factory.name());
+            $ObjectFactory.methods().remove($factory);
+            assertThat(interfaceFactoryMethodOf(clazz)).isEmpty();
         });
     }
 
