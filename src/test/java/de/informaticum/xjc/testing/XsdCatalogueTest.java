@@ -62,6 +62,15 @@ public class XsdCatalogueTest {
     }
 
     @Test
+    public void testChoices() {
+        final var result = plainXjc("choices.xsd");
+        // one field for each alternative, without any relation between them
+        assertThat(result.source("catalogue/choices/Payment.java")).contains("protected String iban;", "protected String cardNumber;", "protected String voucher;");
+        assertThat(result.source("catalogue/choices/FieldTypes.java")).contains("protected List<String> values;", "protected byte[] document;")
+                                                                      .contains("protected JAXBElement<String> nillable;", "protected Object untyped;", "protected Object any;");
+    }
+
+    @Test
     public void testValueClassBinaries() {
         final var result = plainXjc("valueclass-binaries.xsd");
         assertThat(result.source("catalogue/valueclassbinaries/Payload.java")).contains("public interface Payload").contains("byte[] getContent();");

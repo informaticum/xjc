@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+ ! Catalogue schema: the very same xs:choice twice within a class (including its super-class), so that XJC maps the whole content onto one single field (see
+ ! ChoiceAnalysisTest). Kept apart from choices.xsd, since XJC names the absolute path of the schema within the Javadoc of such a field, which must not be part of a snapshot.
+ !-->
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+           xmlns:jaxb="http://java.sun.com/xml/ns/jaxb" jaxb:version="2.1"
+           targetNamespace="urn:informaticum:xjc:test:repeatedchoices"
+           xmlns="urn:informaticum:xjc:test:repeatedchoices"
+           elementFormDefault="qualified">
+
+  <xs:annotation>
+    <xs:appinfo>
+      <jaxb:schemaBindings>
+        <jaxb:package name="catalogue.repeatedchoices"/>
+      </jaxb:schemaBindings>
+    </xs:appinfo>
+  </xs:annotation>
+
+  <xs:group name="means">
+    <xs:choice>
+      <xs:element name="iban" type="xs:string"/>
+      <xs:element name="voucher" type="xs:string"/>
+    </xs:choice>
+  </xs:group>
+
+  <!-- the very same choice twice within a class -->
+  <xs:complexType name="Repeated">
+    <xs:sequence>
+      <xs:element name="amount" type="xs:decimal"/>
+      <xs:group ref="means"/>
+      <xs:choice>
+        <xs:element name="iban" type="xs:string"/>
+        <xs:element name="voucher" type="xs:string"/>
+      </xs:choice>
+    </xs:sequence>
+  </xs:complexType>
+
+  <!-- the very same choice within a class and its super-class -->
+  <xs:complexType name="Payment">
+    <xs:group ref="means"/>
+  </xs:complexType>
+  <xs:complexType name="PaymentWithRefund">
+    <xs:complexContent>
+      <xs:extension base="Payment">
+        <xs:group ref="means"/>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+
+</xs:schema>

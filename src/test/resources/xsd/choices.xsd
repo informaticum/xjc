@@ -1,0 +1,219 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+ ! Catalogue schema: all kinds of xs:choice whose alternatives XJC maps onto one field each (see ChoiceAnalysisTest, ChoiceEnumsTest, ChoiceChecksTest, and
+ ! ChoiceFactoriesTest), as well as a repeated choice that XJC maps onto one single field. See repeatedchoices.xsd for equal choices within a class.
+ !-->
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+           xmlns:jaxb="http://java.sun.com/xml/ns/jaxb" jaxb:version="2.1"
+           targetNamespace="urn:informaticum:xjc:test:choices"
+           xmlns="urn:informaticum:xjc:test:choices"
+           elementFormDefault="qualified">
+
+  <xs:annotation>
+    <xs:appinfo>
+      <jaxb:schemaBindings>
+        <jaxb:package name="catalogue.choices"/>
+      </jaxb:schemaBindings>
+    </xs:appinfo>
+  </xs:annotation>
+
+  <!-- a required choice next to another field -->
+  <xs:complexType name="Payment">
+    <xs:sequence>
+      <xs:element name="amount" type="xs:decimal"/>
+      <xs:choice>
+        <xs:element name="iban" type="xs:string"/>
+        <xs:element name="cardNumber" type="xs:string"/>
+        <xs:element name="voucher" type="xs:string"/>
+      </xs:choice>
+    </xs:sequence>
+  </xs:complexType>
+
+  <!-- an optional choice -->
+  <xs:complexType name="Contact">
+    <xs:choice minOccurs="0">
+      <xs:element name="email" type="xs:string"/>
+      <xs:element name="phone" type="xs:string"/>
+    </xs:choice>
+    <xs:attribute name="language" type="xs:string"/>
+  </xs:complexType>
+
+  <!-- a required choice, but with an optional alternative -->
+  <xs:complexType name="OptionalAlternative">
+    <xs:choice>
+      <xs:element name="first" type="xs:string" minOccurs="0"/>
+      <xs:element name="second" type="xs:string"/>
+    </xs:choice>
+  </xs:complexType>
+
+  <!-- a choice within an optional sequence -->
+  <xs:complexType name="OptionalSequence">
+    <xs:sequence minOccurs="0">
+      <xs:element name="label" type="xs:string"/>
+      <xs:choice>
+        <xs:element name="first" type="xs:string"/>
+        <xs:element name="second" type="xs:string"/>
+      </xs:choice>
+    </xs:sequence>
+  </xs:complexType>
+
+  <!-- directly nested choices, equivalent to (a | b | c | d) -->
+  <xs:complexType name="Nested">
+    <xs:choice>
+      <xs:element name="a" type="xs:string"/>
+      <xs:choice>
+        <xs:element name="b" type="xs:string"/>
+        <xs:sequence>
+          <xs:choice>
+            <xs:element name="c" type="xs:string"/>
+            <xs:element name="d" type="xs:string"/>
+          </xs:choice>
+        </xs:sequence>
+      </xs:choice>
+    </xs:choice>
+  </xs:complexType>
+
+  <!-- an alternative of several fields (not supported), including a further choice -->
+  <xs:complexType name="SequenceAlternative">
+    <xs:choice>
+      <xs:element name="complete" type="xs:string"/>
+      <xs:sequence>
+        <xs:element name="part" type="xs:string"/>
+        <xs:choice>
+          <xs:element name="left" type="xs:string"/>
+          <xs:element name="right" type="xs:string"/>
+        </xs:choice>
+      </xs:sequence>
+    </xs:choice>
+  </xs:complexType>
+
+  <!-- several choices: a common one, one with more than three alternatives, and one of a group -->
+  <xs:group name="delivery">
+    <xs:choice>
+      <xs:element name="parcel" type="xs:string"/>
+      <xs:element name="pickup" type="xs:boolean"/>
+    </xs:choice>
+  </xs:group>
+  <xs:complexType name="Several">
+    <xs:sequence>
+      <xs:choice>
+        <xs:element name="email" type="xs:string"/>
+        <xs:element name="post" type="xs:string"/>
+      </xs:choice>
+      <xs:choice minOccurs="0">
+        <xs:element name="spring" type="xs:int"/>
+        <xs:element name="summer" type="xs:int"/>
+        <xs:element name="autumn" type="xs:int"/>
+        <xs:element name="winter" type="xs:int"/>
+      </xs:choice>
+      <xs:group ref="delivery"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <!-- the elements of the first choice once again, but with customised property names -->
+  <xs:complexType name="Renamed">
+    <xs:sequence>
+      <xs:choice>
+        <xs:element name="iban" type="xs:string"/>
+        <xs:element name="voucher" type="xs:string"/>
+      </xs:choice>
+      <xs:choice>
+        <xs:element name="iban" type="xs:string"><xs:annotation><xs:appinfo><jaxb:property name="refundIban"/></xs:appinfo></xs:annotation></xs:element>
+        <xs:element name="voucher" type="xs:string"><xs:annotation><xs:appinfo><jaxb:property name="refundVoucher"/></xs:appinfo></xs:annotation></xs:element>
+      </xs:choice>
+    </xs:sequence>
+  </xs:complexType>
+
+  <!-- a repeated choice: XJC maps the choice onto one single field -->
+  <xs:complexType name="Unbounded">
+    <xs:choice maxOccurs="unbounded">
+      <xs:element name="iban" type="xs:string"/>
+      <xs:element name="voucher" type="xs:string"/>
+    </xs:choice>
+  </xs:complexType>
+
+  <!-- inherited choices: next to another choice, and without an own choice -->
+  <xs:complexType name="PaymentWithReceipt">
+    <xs:complexContent>
+      <xs:extension base="Payment">
+        <xs:choice minOccurs="0">
+          <xs:element name="email" type="xs:string"/>
+          <xs:element name="post" type="xs:string"/>
+        </xs:choice>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:complexType name="PaymentWithNote">
+    <xs:complexContent>
+      <xs:extension base="Payment">
+        <xs:sequence>
+          <xs:element name="note" type="xs:string" minOccurs="0"/>
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+
+  <!-- an abstract class with a choice, and its sub-class -->
+  <xs:complexType name="AbstractIdentifier" abstract="true">
+    <xs:choice>
+      <xs:element name="number" type="xs:int"/>
+      <xs:element name="text" type="xs:string"/>
+    </xs:choice>
+  </xs:complexType>
+  <xs:complexType name="Identifier">
+    <xs:complexContent>
+      <xs:extension base="AbstractIdentifier"/>
+    </xs:complexContent>
+  </xs:complexType>
+
+  <!-- alternatives of other field types: a collection, binary data, a JAXBElement, an untyped element, and a wildcard -->
+  <xs:complexType name="FieldTypes">
+    <xs:choice>
+      <xs:element name="values" type="xs:string" maxOccurs="unbounded"/>
+      <xs:element name="document" type="xs:base64Binary"/>
+      <xs:element name="nillable" type="xs:string" nillable="true"/>
+      <xs:element name="untyped"/>
+      <xs:any namespace="##other" processContents="lax"/>
+    </xs:choice>
+  </xs:complexType>
+
+  <!-- untyped alternatives only -->
+  <xs:element name="recordState" type="RecordState"/>
+  <xs:complexType name="RecordState">
+    <xs:choice>
+      <xs:element name="unknown"/>
+      <xs:element name="activated"/>
+      <xs:element name="suspended"/>
+    </xs:choice>
+  </xs:complexType>
+
+  <!-- names that hinder a nested enum "Choice": the class itself, and the class of an element with an anonymous type; further, a field of the type "Choice" -->
+  <xs:complexType name="Choice">
+    <xs:choice>
+      <xs:element name="yes" type="xs:string"/>
+      <xs:element name="no" type="xs:string"/>
+    </xs:choice>
+  </xs:complexType>
+  <xs:element name="Survey">
+    <xs:complexType>
+      <xs:choice>
+        <xs:element name="choice">
+          <xs:complexType>
+            <xs:choice>
+              <xs:element name="red" type="xs:string"/>
+              <xs:element name="green" type="xs:string"/>
+            </xs:choice>
+          </xs:complexType>
+        </xs:element>
+        <xs:element name="comment" type="xs:string"/>
+      </xs:choice>
+    </xs:complexType>
+  </xs:element>
+  <xs:complexType name="Poll">
+    <xs:choice>
+      <xs:element name="selection" type="Choice"/>
+      <xs:element name="comment" type="xs:string"/>
+    </xs:choice>
+  </xs:complexType>
+
+</xs:schema>
