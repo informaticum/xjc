@@ -31,9 +31,9 @@ import de.informaticum.xjc.api.XjcOption;
 
 /**
  * Base class for custom {@linkplain Plugin XJC plug-ins} for the purpose of adopting the {@link Generated}-annotation behaviour of the
- * {@linkplain com.sun.tools.xjc.addon.at_generated.PluginImpl AtGenerated-Plugin}. In detail, it adopts the XJC options {@link #ADOPT_GENERATED}, {@link #ADOPT_GENERATED_NODATE},
- * and {@link #ADOPT_GENERATED_CLASS}. Depending on whether they are activated or not, the code will similarly create such annotations (or will copy and adopt these if already
- * present).
+ * {@linkplain com.sun.tools.xjc.addon.at_generated.PluginImpl AtGenerated-Plugin}. In detail, it adopts the XJC options {@link #optionAdoptGenerated},
+ * {@link #optionAdoptGeneratedNoDate}, and {@link #optionAdoptGeneratedClass}. Depending on whether they are activated or not, the code will similarly create such annotations (or
+ * will copy and adopt these if already present).
  * 
  * @implNote This plug-in adopts the {@link Generated}-annotation behaviour of the {@linkplain com.sun.tools.xjc.addon.at_generated.PluginImpl AtGenerated-Plugin}. Thus, the
  *           arguments of this plug-in must be listed as {@linkplain #getCadgerArguments() cadger arguments}.
@@ -65,19 +65,19 @@ extends BasePlugin {
     /**
      * The option name of the original {@code Generated}-plug-in: {@link com.sun.tools.xjc.addon.at_generated.PluginImpl#getOptionName()}.
      */
-    protected static final CommandLineArgument ADOPT_GENERATED = new CommandLineArgument(MARK_GENERATED, ADOPT_GENERATED_DESCRIPTION.format(DEFAULT_GENERATED_ANNOTATION));
+    protected final CommandLineArgument optionAdoptGenerated = new CommandLineArgument(MARK_GENERATED, ADOPT_GENERATED_DESCRIPTION.format(DEFAULT_GENERATED_ANNOTATION));
 
     /**
      * The additional argument of the original {@code Generated}-plug-in to decide whether or not to include a date field:
      * {@link com.sun.tools.xjc.addon.at_generated.PluginImpl#getUsage()}.
      */
-    protected static final CommandLineArgument ADOPT_GENERATED_NODATE = new CommandLineArgument("noDate", ADOPT_GENERATED_NODATE_DESCRIPTION.text());
+    protected final CommandLineArgument optionAdoptGeneratedNoDate = new CommandLineArgument("noDate", ADOPT_GENERATED_NODATE_DESCRIPTION.text());
 
     /**
      * The additional argument of the original {@code Generated}-plug-in to specify an alternate {@code Generated} annotation class:
      * {@link com.sun.tools.xjc.addon.at_generated.PluginImpl#getUsage()}.
      */
-    protected static final CommandLineArgument ADOPT_GENERATED_CLASS = new CommandLineArgument("Xann", ADOPT_GENERATED_CLASS_DESCRIPTION.format("annotation", DEFAULT_GENERATED_ANNOTATION), "annotation");
+    protected final CommandLineArgument optionAdoptGeneratedClass = new CommandLineArgument("Xann", ADOPT_GENERATED_CLASS_DESCRIPTION.format("annotation", DEFAULT_GENERATED_ANNOTATION), "annotation");
 
     /**
      * The model that has already been {@linkplain #postProcessModel(Model, ErrorHandler) handled} by this plug-in.
@@ -94,7 +94,7 @@ extends BasePlugin {
 
     @Override
     public List<XjcOption> getCadgerArguments() {
-        return asList(ADOPT_GENERATED, ADOPT_GENERATED_NODATE, ADOPT_GENERATED_CLASS);
+        return asList(this.optionAdoptGenerated, this.optionAdoptGeneratedNoDate, this.optionAdoptGeneratedClass);
     }
 
     /**
@@ -172,15 +172,15 @@ extends BasePlugin {
      *            the target of the {@code Generated} annotation
      * @param comment
      *            the comment to put into the {@code Generated} annotation
-     * @return the annotation instance for further actions; the {@linkplain Optional#empty() empty Optional} if {@link #ADOPT_GENERATED} is not activated or if XJC's
+     * @return the annotation instance for further actions; the {@linkplain Optional#empty() empty Optional} if {@link #optionAdoptGenerated} is not activated or if XJC's
      *         own {@code -mark-generated} plug-in {@linkplain #isMarkGeneratedRunningLater() runs later}
      */
     protected final Optional<JAnnotationUse> appendGeneratedAnnotation(final JAnnotatable $template, final JAnnotatable $target, final String comment) {
         if (this.isMarkGeneratedRunningLater()) {
             return Optional.empty();
         }
-        return ADOPT_GENERATED.doOnActivation(() -> this.getOrCopyOrAttachAnnotation($template, $target, comment))
-                              .map($a -> setDateIfMissing($a))
+        return this.optionAdoptGenerated.doOnActivation(() -> this.getOrCopyOrAttachAnnotation($template, $target, comment))
+                              .map($a -> this.setDateIfMissing($a))
                               .map($a -> appendComment($a, comment));
     }
 
@@ -189,7 +189,7 @@ extends BasePlugin {
      * {@linkplain de.informaticum.xjc.util.CodeRetrofit#copyAnnotation(com.sun.codemodel.JAnnotationUse, JAnnotatable) copied} from the given template component. If there is no
      * such template annotation, a new empty annotation will be attached.
      * 
-     * @implNote This method sets the {@code date} field if there is no current date value and unless {@link #ADOPT_GENERATED_NODATE date is suppressed}.
+     * @implNote This method sets the {@code date} field if there is no current date value and unless {@link #optionAdoptGeneratedNoDate date is suppressed}.
      * @param $template
      *            the template component to copy the {@code Generated} annotation from (if necessary and if present)
      * @param $target
@@ -198,21 +198,21 @@ extends BasePlugin {
      *            the XJC code generator class to be named as the origin of the {@code Generated} annotation
      * @param comment
      *            the comment to put into the {@code Generated} annotation
-     * @return the annotation instance for further actions; the {@linkplain Optional#empty() empty Optional} if {@link #ADOPT_GENERATED} is not activated or if XJC's
+     * @return the annotation instance for further actions; the {@linkplain Optional#empty() empty Optional} if {@link #optionAdoptGenerated} is not activated or if XJC's
      *         own {@code -mark-generated} plug-in {@linkplain #isMarkGeneratedRunningLater() runs later}
      */
     protected final Optional<JAnnotationUse> hijackGeneratedAnnotation(final JAnnotatable $template, final JAnnotatable $target, final Class<?> driver, final String comment) {
         if (this.isMarkGeneratedRunningLater()) {
             return Optional.empty();
         }
-        return ADOPT_GENERATED.doOnActivation(() -> this.getOrCopyOrAttachAnnotation($template, $target, comment))
+        return this.optionAdoptGenerated.doOnActivation(() -> this.getOrCopyOrAttachAnnotation($template, $target, comment))
                               .map($a -> setDriver($a, driver))
-                              .map($a -> setDateIfMissing($a))
+                              .map($a -> this.setDateIfMissing($a))
                               .map($a -> setComment($a, comment));
     }
 
     private final JAnnotationUse getOrCopyOrAttachAnnotation(final JAnnotatable $template, final JAnnotatable $target, final String comment) {
-        final var annotationClassName = ofNullable(ADOPT_GENERATED_CLASS.getParameterValues().get(0)).orElse(DEFAULT_GENERATED_ANNOTATION);
+        final var annotationClassName = ofNullable(this.optionAdoptGeneratedClass.getParameterValues().get(0)).orElse(DEFAULT_GENERATED_ANNOTATION);
         final var $annotationClass = this.reference(annotationClassName);
         return $target.annotations().stream()
                                     // either (a) find an existing annotation
@@ -228,8 +228,8 @@ extends BasePlugin {
         return $annotation.param("value", driver.getName());
     }
 
-    private static final JAnnotationUse setDateIfMissing(final JAnnotationUse $annotation) {
-        return ((!ADOPT_GENERATED_NODATE.isActivated()) && ($annotation.getAnnotationMembers().get("date") == null)) ? $annotation.param("date", TIMESTAMP) : $annotation;
+    private final JAnnotationUse setDateIfMissing(final JAnnotationUse $annotation) {
+        return ((!this.optionAdoptGeneratedNoDate.isActivated()) && ($annotation.getAnnotationMembers().get("date") == null)) ? $annotation.param("date", TIMESTAMP) : $annotation;
     }
 
     private static final JAnnotationUse setComment(final JAnnotationUse $annotation, final String comment) {

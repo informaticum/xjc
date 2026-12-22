@@ -72,7 +72,7 @@ import de.informaticum.xjc.util.CodeModelAnalysis;
         return unmodifiableViewFactoryFor(this.$returnType).arg(this.$prop);
     }
 
-    /*package*/ GetterBricks(final PropertyAccessor accessor) {
+    /*package*/ GetterBricks(final PropertyPlugin plugin, final PropertyAccessor accessor) {
         this.clazz = accessor.clazz;
         this.$ImplClass = accessor.$ImplClass;
         this.field = accessor.field;
@@ -82,8 +82,8 @@ import de.informaticum.xjc.util.CodeModelAnalysis;
         this.$returnType = this.$getter.type();
         this.$OptionalType = optionalTypeFor(this.$returnType);
         this.$prop = $this.ref(this.$field);
-        this.$default = PropertyPlugin.defaultResultExpressionFor(this.field);
-        this.$nonNull = PropertyPlugin.effectiveExpressionForNonNull(this.field, this.$field.type(), this.$prop);
+        this.$default = plugin.defaultResultExpressionFor(this.field);
+        this.$nonNull = plugin.effectiveExpressionForNonNull(this.field, this.$field.type(), this.$prop);
         this.$optionalEmpty = this.$OptionalType.erasure().staticInvoke("empty");
         this.$optionalOf = this.$OptionalType.erasure().staticInvoke("of");
         this.description = descriptionOf(this.info, this.$getter);

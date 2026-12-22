@@ -25,7 +25,7 @@ extends AdoptAnnotationsPlugin {
     private static final String PUBLIC_QNAME = "Modify accessibility of QName [{}#{}] to [public].";
 
     private static final String OPTION_NAME = "informaticum-xjc-reuse";
-    private static final CommandLineArgument REUSE_QNAMES = new CommandLineArgument("reuse-qnames", REUSE_QNAMES_DESCRIPTION.text());
+    private final CommandLineArgument optionReuseQNames = new CommandLineArgument("reuse-qnames", REUSE_QNAMES_DESCRIPTION.text());
 
     @Override
     public final Entry<String, String> getOptionEntry() {
@@ -42,12 +42,12 @@ extends AdoptAnnotationsPlugin {
 
     @Override
     public final List<XjcOption> getPluginArguments() {
-        return asList(REUSE_QNAMES);
+        return asList(this.optionReuseQNames);
     }
 
     @Override
     protected final boolean runObjectFactory(final JDefinedClass $Factory) {
-        REUSE_QNAMES.doOnActivation(this::setQNamesPublic, $Factory);
+        this.optionReuseQNames.doOnActivation(this::setQNamesPublic, $Factory);
         return true;
     }
 

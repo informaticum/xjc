@@ -12,6 +12,9 @@ import com.sun.tools.xjc.Options;
 
 /**
  * Specific kind of a {@link XjcOption}, intended to be controlled as a command line parameter for custom {@link BasePlugin XJC plug-ins}.
+ *
+ * @implNote The instances hold their own activation state. Thus, a plug-in must never declare them as static fields: XJC creates new plug-ins for each run, but static fields would
+ *           survive and leak the activated options into all subsequent runs within the same JVM.
  */
 public final class CommandLineArgument
 implements XjcOption {

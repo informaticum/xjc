@@ -17,7 +17,6 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.Comparator;
-import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.SortedMap;
@@ -38,13 +37,9 @@ import com.sun.tools.xjc.ErrorReceiver;
 import com.sun.tools.xjc.Language;
 import com.sun.tools.xjc.ModelLoader;
 import com.sun.tools.xjc.Options;
-import com.sun.tools.xjc.Plugin;
 import com.sun.tools.xjc.outline.ClassOutline;
 import com.sun.tools.xjc.outline.Outline;
 import de.informaticum.xjc.api.BasePlugin;
-import de.informaticum.xjc.api.CommandLineArgument;
-import de.informaticum.xjc.api.PluginWithXjcOptions;
-import de.informaticum.xjc.api.XjcOption;
 
 /**
  * Test helper that runs XJC in-process against an XML schema (from the test classpath) with arbitrary XJC arguments, including the informaticum's plug-ins (found via
@@ -60,9 +55,6 @@ import de.informaticum.xjc.api.XjcOption;
  *     final var personClass = compiled.loadClass("smoke.Person");
  * }
  * </pre>
- *
- * @implNote The informaticum's plug-ins keep the activation state of their XJC options in static fields. Thus, by default, this runner resets all these options
- *           before each run in order to isolate subsequent runs within the same JVM. Use {@link #keepOptionState()} to observe the original behaviour.
  */
 public final class XjcRunner {
 
@@ -71,8 +63,6 @@ public final class XjcRunner {
     private final List<String> arguments = new ArrayList<>();
 
     private final List<String> lateArguments = new ArrayList<>();
-
-    private boolean resetOptionState = true;
 
     private XjcRunner(final List<String> schemaResources) {
         this.schemaResources = schemaResources;
@@ -134,17 +124,6 @@ public final class XjcRunner {
     }
 
     /**
-     * Do not reset the (static) activation state of the plug-ins' XJC options before running. Intended only for tests documenting that the activation state leaks into subsequent
-     * runs.
-     *
-     * @return this runner
-     */
-    public XjcRunner keepOptionState() {
-        this.resetOptionState = false;
-        return this;
-    }
-
-    /**
      * Runs XJC: parses the arguments, loads the model, generates the code (incl. running all activated plug-ins), and renders all sources in memory.
      *
      * @return the result of this XJC run
@@ -168,9 +147,6 @@ public final class XjcRunner {
                 throw new IllegalArgumentException("Schema not found in test classpath: " + schemaResource);
             }
             options.addGrammar(new InputSource(schema.toExternalForm()));
-        }
-        if (this.resetOptionState) {
-            resetOptionState(options.getAllPlugins());
         }
         try {
             options.parseArguments(this.arguments.toArray(String[]::new));
@@ -210,37 +186,6 @@ public final class XjcRunner {
             throw new UncheckedIOException(e);
         }
         return sources;
-    }
-
-    /**
-     * Resets the activation state (and the parameter values) of all XJC options of all informaticum's plug-ins.
-     *
-     * @param plugins
-     *            the plug-ins to reset
-     */
-    private static void resetOptionState(final List<? extends Plugin> plugins) {
-        for (final var plugin : plugins) {
-            if (plugin instanceof PluginWithXjcOptions) {
-                final var informaticum = (PluginWithXjcOptions) plugin;
-                Stream.concat(informaticum.getPluginArguments().stream(), informaticum.getCadgerArguments().stream()).forEach(XjcRunner::reset);
-            }
-        }
-    }
-
-    @SuppressWarnings("unchecked")
-    private static void reset(final XjcOption option) {
-        if (option instanceof CommandLineArgument) {
-            try {
-                final var activated = CommandLineArgument.class.getDeclaredField("activated");
-                activated.setAccessible(true);
-                activated.setBoolean(option, false);
-                final var parameters = CommandLineArgument.class.getDeclaredField("optionParameters");
-                parameters.setAccessible(true);
-                ((LinkedHashMap<String, String>) parameters.get(option)).replaceAll((name, value) -> null);
-            } catch (final ReflectiveOperationException e) {
-                throw new IllegalStateException("Cannot reset XJC option " + option, e);
-            }
-        }
     }
 
     /**

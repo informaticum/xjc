@@ -272,20 +272,20 @@ extends AssignmentPlugin {
     private static final String BUILD_SIGNATURE = format("#%s()", build);
 
     private static final String OPTION_NAME = "informaticum-xjc-construction";
-    private static final CommandLineArgument GENERATE_DEFAULT_CONSTRUCTOR  = new CommandLineArgument("construction-default-constructor",      DEFAULT_CONSTRUCTOR_DESCRIPTION.text());
-    private static final CommandLineArgument GENERATE_BASIC_CONSTRUCTOR    = new CommandLineArgument("construction-basic-constructor",        BASIC_CONSTRUCTOR_DESCRIPTION.format(GENERATE_DEFAULT_CONSTRUCTOR));
-    private static final CommandLineArgument GENERATE_VALUES_CONSTRUCTOR   = new CommandLineArgument("construction-values-constructor",       VALUES_CONSTRUCTOR_DESCRIPTION.format(GENERATE_DEFAULT_CONSTRUCTOR));
-    private static final CommandLineArgument GENERATE_COPY_CONSTRUCTOR     = new CommandLineArgument("construction-copy-constructor",         COPY_CONSTRUCTOR_DESCRIPTION.format(GENERATE_DEFAULT_CONSTRUCTOR));
-    private static final CommandLineArgument PROTECTED_DEFAULT_CONSTRUCTOR = new CommandLineArgument("construction-hide-default-constructor", PROTECTED_DEFAULT_CONSTRUCTOR_DESCRIPTION.format(GENERATE_DEFAULT_CONSTRUCTOR));
-    private static final CommandLineArgument GENERATE_CLONE                = new CommandLineArgument("construction-clone",                    CLONE_DESCRIPTION.format(CLONE_SIGNATURE));
-    private static final CommandLineArgument GENERATE_BUILDER              = new CommandLineArgument("construction-builder",                  BUILDER_DESCRIPTION.format(GENERATE_VALUES_CONSTRUCTOR));
-    private static final CommandLineArgument GENERATE_FACTORY_WITHER       = new CommandLineArgument("construction-factory-withers",          FACTORY_WITHER_DESCRIPTION.format(GENERATE_BUILDER));
-    private static final CommandLineArgument GENERATE_ADDITIONAL_WITHER    = new CommandLineArgument("construction-additional-withers",       ADDITIONAL_WITHER_DESCRIPTION.format(GENERATE_BUILDER, GENERATE_FACTORY_WITHER));
-    private static final CommandLineArgument GENERATE_BINARY_WITHER        = new CommandLineArgument("construction-binary-withers",           BINARY_WITHER_DESCRIPTION.format(GENERATE_BUILDER, GENERATE_FACTORY_WITHER));
-    private static final CommandLineArgument GENERATE_CHOICE_CHECKS        = new CommandLineArgument("construction-choice-checks",            CHOICE_CHECKS_DESCRIPTION.format(GENERATE_VALUES_CONSTRUCTOR, GENERATE_FACTORY_WITHER));
-    private static final CommandLineArgument GENERATE_CHOICE_FACTORIES     = new CommandLineArgument("construction-choice-factories",         CHOICE_FACTORIES_DESCRIPTION.format(GENERATE_VALUES_CONSTRUCTOR));
-    private static final CommandLineArgument HIDE_DEFAULT_FACTORIES        = new CommandLineArgument("construction-hide-default-factories",   HIDDEN_FACTORIES_DESCRIPTION.text());
-    private static final CommandLineArgument REMOVE_DEFAULT_FACTORIES      = new CommandLineArgument("construction-remove-default-factories", REMOVE_FACTORIES_DESCRIPTION.format(HIDE_DEFAULT_FACTORIES));
+    private final CommandLineArgument optionGenerateDefaultConstructor  = new CommandLineArgument("construction-default-constructor",      DEFAULT_CONSTRUCTOR_DESCRIPTION.text());
+    private final CommandLineArgument optionGenerateBasicConstructor    = new CommandLineArgument("construction-basic-constructor",        BASIC_CONSTRUCTOR_DESCRIPTION.format(this.optionGenerateDefaultConstructor));
+    private final CommandLineArgument optionGenerateValuesConstructor   = new CommandLineArgument("construction-values-constructor",       VALUES_CONSTRUCTOR_DESCRIPTION.format(this.optionGenerateDefaultConstructor));
+    private final CommandLineArgument optionGenerateCopyConstructor     = new CommandLineArgument("construction-copy-constructor",         COPY_CONSTRUCTOR_DESCRIPTION.format(this.optionGenerateDefaultConstructor));
+    private final CommandLineArgument optionProtectedDefaultConstructor = new CommandLineArgument("construction-hide-default-constructor", PROTECTED_DEFAULT_CONSTRUCTOR_DESCRIPTION.format(this.optionGenerateDefaultConstructor));
+    private final CommandLineArgument optionGenerateClone               = new CommandLineArgument("construction-clone",                    CLONE_DESCRIPTION.format(CLONE_SIGNATURE));
+    private final CommandLineArgument optionGenerateBuilder             = new CommandLineArgument("construction-builder",                  BUILDER_DESCRIPTION.format(this.optionGenerateValuesConstructor));
+    private final CommandLineArgument optionGenerateFactoryWither       = new CommandLineArgument("construction-factory-withers",          FACTORY_WITHER_DESCRIPTION.format(this.optionGenerateBuilder));
+    private final CommandLineArgument optionGenerateAdditionalWither    = new CommandLineArgument("construction-additional-withers",       ADDITIONAL_WITHER_DESCRIPTION.format(this.optionGenerateBuilder, this.optionGenerateFactoryWither));
+    private final CommandLineArgument optionGenerateBinaryWither        = new CommandLineArgument("construction-binary-withers",           BINARY_WITHER_DESCRIPTION.format(this.optionGenerateBuilder, this.optionGenerateFactoryWither));
+    private final CommandLineArgument optionGenerateChoiceChecks        = new CommandLineArgument("construction-choice-checks",            CHOICE_CHECKS_DESCRIPTION.format(this.optionGenerateValuesConstructor, this.optionGenerateFactoryWither));
+    private final CommandLineArgument optionGenerateChoiceFactories     = new CommandLineArgument("construction-choice-factories",         CHOICE_FACTORIES_DESCRIPTION.format(this.optionGenerateValuesConstructor));
+    private final CommandLineArgument optionHideDefaultFactories        = new CommandLineArgument("construction-hide-default-factories",   HIDDEN_FACTORIES_DESCRIPTION.text());
+    private final CommandLineArgument optionRemoveDefaultFactories      = new CommandLineArgument("construction-remove-default-factories", REMOVE_FACTORIES_DESCRIPTION.format(this.optionHideDefaultFactories));
 
     /**
      * To be used as parameter for {@link #accordingAssignment(Entry, JMethod, JExpression, Optional, JExpression)} and
@@ -314,14 +314,14 @@ extends AssignmentPlugin {
 
     @Override
     public final List<XjcOption> getPluginArguments() {
-        final var args = asList(GENERATE_DEFAULT_CONSTRUCTOR, PROTECTED_DEFAULT_CONSTRUCTOR,           // default constructor options
-                                GENERATE_VALUES_CONSTRUCTOR, GENERATE_BASIC_CONSTRUCTOR,               // value constructor options
-                                GENERATE_COPY_CONSTRUCTOR,                                             // copy constructor options
-                                GENERATE_CLONE,                                                        // clone options
-                                GENERATE_BUILDER, GENERATE_FACTORY_WITHER, GENERATE_ADDITIONAL_WITHER, // builder/factory method options
-                                GENERATE_BINARY_WITHER,                                                // binary builder/factory method options
-                                GENERATE_CHOICE_CHECKS, GENERATE_CHOICE_FACTORIES,                     // choice options
-                                HIDE_DEFAULT_FACTORIES, REMOVE_DEFAULT_FACTORIES);                     // ObjectFactory options
+        final var args = asList(this.optionGenerateDefaultConstructor, this.optionProtectedDefaultConstructor,           // default constructor options
+                                this.optionGenerateValuesConstructor, this.optionGenerateBasicConstructor,               // value constructor options
+                                this.optionGenerateCopyConstructor,                                             // copy constructor options
+                                this.optionGenerateClone,                                                        // clone options
+                                this.optionGenerateBuilder, this.optionGenerateFactoryWither, this.optionGenerateAdditionalWither, // builder/factory method options
+                                this.optionGenerateBinaryWither,                                                // binary builder/factory method options
+                                this.optionGenerateChoiceChecks, this.optionGenerateChoiceFactories,                     // choice options
+                                this.optionHideDefaultFactories, this.optionRemoveDefaultFactories);                     // ObjectFactory options
         return concat(super.getPluginArguments().stream(), args.stream()).collect(toList());
     }
 
@@ -329,29 +329,29 @@ extends AssignmentPlugin {
     public final boolean prepareRun() {
         final var result = super.prepareRun();
         // Factory wither-methods require embedded Builder.
-        GENERATE_FACTORY_WITHER.activates(GENERATE_BUILDER);
+        this.optionGenerateFactoryWither.activates(this.optionGenerateBuilder);
         // Additional and binary wither-methods are methods of the embedded Builder (and, only if factory wither-methods are generated, also factory methods).
-        GENERATE_ADDITIONAL_WITHER.activates(GENERATE_BUILDER);
-        GENERATE_BINARY_WITHER.activates(GENERATE_BUILDER);
+        this.optionGenerateAdditionalWither.activates(this.optionGenerateBuilder);
+        this.optionGenerateBinaryWither.activates(this.optionGenerateBuilder);
         // The checks of the choices are part of the constructors taking the values of the alternatives.
-        GENERATE_CHOICE_CHECKS.activates(GENERATE_VALUES_CONSTRUCTOR);
+        this.optionGenerateChoiceChecks.activates(this.optionGenerateValuesConstructor);
         // The factory methods of the alternatives call the all-values constructor.
-        GENERATE_CHOICE_FACTORIES.activates(GENERATE_VALUES_CONSTRUCTOR);
-        // Builders refer to the according all-value constructor, so {@link #GENERATE_VALUES_CONSTRUCTOR} must be
+        this.optionGenerateChoiceFactories.activates(this.optionGenerateValuesConstructor);
+        // Builders refer to the according all-value constructor, so {@link #optionGenerateValuesConstructor} must be
         // activated.
-        GENERATE_BUILDER.activates(GENERATE_VALUES_CONSTRUCTOR);
+        this.optionGenerateBuilder.activates(this.optionGenerateValuesConstructor);
         // Further, any explicit constructor suppresses the implicit default constructor. Thus,
-        // {@link #GENERATE_DEFAULT_CONSTRUCTOR} must be activated when creating the all-values constructor, or the
+        // {@link #optionGenerateDefaultConstructor} must be activated when creating the all-values constructor, or the
         // required-values (a.k.a. basic) constructor, or the copy constructor. Similarly, the default constructor must
         // be created explicitly if that constructor shall be limited to 'protected' access.
-        GENERATE_VALUES_CONSTRUCTOR.activates(GENERATE_DEFAULT_CONSTRUCTOR);
-        GENERATE_BASIC_CONSTRUCTOR.activates(GENERATE_DEFAULT_CONSTRUCTOR);
-        GENERATE_COPY_CONSTRUCTOR.activates(GENERATE_DEFAULT_CONSTRUCTOR);
-        PROTECTED_DEFAULT_CONSTRUCTOR.activates(GENERATE_DEFAULT_CONSTRUCTOR);
-        // Skip {@link #HIDE_DEFAULT_FACTORIES} if factory methods shall be removed.
-        REMOVE_DEFAULT_FACTORIES.deactivates(HIDE_DEFAULT_FACTORIES);
+        this.optionGenerateValuesConstructor.activates(this.optionGenerateDefaultConstructor);
+        this.optionGenerateBasicConstructor.activates(this.optionGenerateDefaultConstructor);
+        this.optionGenerateCopyConstructor.activates(this.optionGenerateDefaultConstructor);
+        this.optionProtectedDefaultConstructor.activates(this.optionGenerateDefaultConstructor);
+        // Skip {@link #optionHideDefaultFactories} if factory methods shall be removed.
+        this.optionRemoveDefaultFactories.deactivates(this.optionHideDefaultFactories);
         // To generate #clone() methods correctly, all potential cloneable classes must implement the Cloneable interface.
-        GENERATE_CLONE.doOnActivation(() -> this.outline().getClasses().forEach(c -> this.addInterface(c, Cloneable.class)));
+        this.optionGenerateClone.doOnActivation(() -> this.outline().getClasses().forEach(c -> this.addInterface(c, Cloneable.class)));
         // TODO: What about final classes in general? Unfortunately, in a multi-XJC-run maven build
         //       some XJC runs may generate final classes but other runs require non-final ;-(
         //   Collection<? extends ClassOutline> classes = new ArrayList<>(this.outline().getClasses());
@@ -366,18 +366,18 @@ extends AssignmentPlugin {
 
     @Override
     protected final boolean runClass(final ClassOutline clazz) {
-        GENERATE_CHOICE_CHECKS.doOnActivation(this::generateChoiceChecks, clazz); // before the constructors, since they call the checks
-        final var $defCtor = GENERATE_DEFAULT_CONSTRUCTOR.doOnActivation((Function<ClassOutline,JMethod>) c -> this.generateConstructor(c, defoult, DEFAULT_CONSTRUCTOR_PARAMETER_FILTER), clazz);
-        final var $reqCtor = GENERATE_BASIC_CONSTRUCTOR.doOnActivation((Function<ClassOutline,JMethod>) c -> this.generateConstructor(c, required_values, MINIMUM_CONSTRUCTOR_PARAMETER_FILTER), clazz);
-        final var $valCtor = GENERATE_VALUES_CONSTRUCTOR.doOnActivation((Function<ClassOutline,JMethod>) c -> this.generateConstructor(c, all_values, VALUES_CONSTRUCTOR_PARAMETER_FILTER), clazz);
-        GENERATE_COPY_CONSTRUCTOR.doOnActivation(this::generateCopyConstructor, clazz);
-        GENERATE_CLONE.doOnActivation(this::generateClone, clazz);
-        GENERATE_CHOICE_FACTORIES.doOnActivation((Consumer<ClassOutline>) c -> $valCtor.ifPresent($vc -> this.generateChoiceFactories(c, $vc)), clazz);
-        final var $builder = GENERATE_BUILDER.doOnActivation((Function<ClassOutline,JDefinedClass>) c -> $valCtor.map($vc -> this.generateBuilder(c, $vc)).orElse(null), clazz);
-        GENERATE_FACTORY_WITHER.doOnActivation((Consumer<ClassOutline>) c -> $builder.ifPresent($b -> this.generateWithers(c, $b)), clazz);
-        PROTECTED_DEFAULT_CONSTRUCTOR.doOnActivation((Consumer<ClassOutline>) c -> $defCtor.ifPresent($dc -> this.hideDefaultConstructor(c, $dc, $reqCtor, $valCtor, $builder)), clazz);
-        HIDE_DEFAULT_FACTORIES.doOnActivation(this::hideDefaultFactory, clazz);
-        REMOVE_DEFAULT_FACTORIES.doOnActivation(this::removeDefaultFactory, clazz);
+        this.optionGenerateChoiceChecks.doOnActivation(this::generateChoiceChecks, clazz); // before the constructors, since they call the checks
+        final var $defCtor = this.optionGenerateDefaultConstructor.doOnActivation((Function<ClassOutline,JMethod>) c -> this.generateConstructor(c, defoult, DEFAULT_CONSTRUCTOR_PARAMETER_FILTER), clazz);
+        final var $reqCtor = this.optionGenerateBasicConstructor.doOnActivation((Function<ClassOutline,JMethod>) c -> this.generateConstructor(c, required_values, MINIMUM_CONSTRUCTOR_PARAMETER_FILTER), clazz);
+        final var $valCtor = this.optionGenerateValuesConstructor.doOnActivation((Function<ClassOutline,JMethod>) c -> this.generateConstructor(c, all_values, VALUES_CONSTRUCTOR_PARAMETER_FILTER), clazz);
+        this.optionGenerateCopyConstructor.doOnActivation(this::generateCopyConstructor, clazz);
+        this.optionGenerateClone.doOnActivation(this::generateClone, clazz);
+        this.optionGenerateChoiceFactories.doOnActivation((Consumer<ClassOutline>) c -> $valCtor.ifPresent($vc -> this.generateChoiceFactories(c, $vc)), clazz);
+        final var $builder = this.optionGenerateBuilder.doOnActivation((Function<ClassOutline,JDefinedClass>) c -> $valCtor.map($vc -> this.generateBuilder(c, $vc)).orElse(null), clazz);
+        this.optionGenerateFactoryWither.doOnActivation((Consumer<ClassOutline>) c -> $builder.ifPresent($b -> this.generateWithers(c, $b)), clazz);
+        this.optionProtectedDefaultConstructor.doOnActivation((Consumer<ClassOutline>) c -> $defCtor.ifPresent($dc -> this.hideDefaultConstructor(c, $dc, $reqCtor, $valCtor, $builder)), clazz);
+        this.optionHideDefaultFactories.doOnActivation(this::hideDefaultFactory, clazz);
+        this.optionRemoveDefaultFactories.doOnActivation(this::removeDefaultFactory, clazz);
         return true;
     }
 
@@ -396,7 +396,7 @@ extends AssignmentPlugin {
 
     private final JMethod generateConstructor(final ClassOutline clazz, final String label, final Predicate<? super FieldOutline> passedAsParameter) {
         // 0/4: Skip as necessary
-        final var $lookup = getConstructor(clazz, parameterTypesOf(filter(superAndGeneratedPropertiesOf(clazz), passedAsParameter)));
+        final var $lookup = getConstructor(clazz, this.parameterTypesOf(filter(superAndGeneratedPropertiesOf(clazz), passedAsParameter)));
         if ($lookup.isPresent()) {
             LOG.info(SKIP_CONSTRUCTOR, label, fullNameOf(clazz), BECAUSE_CONSTRUCTOR_ALREADY_EXISTS);
             return $lookup.get();
@@ -420,12 +420,12 @@ extends AssignmentPlugin {
             final var fieldsViaSuperConstructor = filter(superAndGeneratedPropertiesOf(sc), passedAsParameter);
             if (!fieldsViaSuperConstructor.isEmpty()) {
                 $constructor.body().directStatement("// below fields are assigned via super constructor");
-                final var $superConstructor = getConstructor(sc.getImplClass(), parameterTypesOf(fieldsViaSuperConstructor)).get();
+                final var $superConstructor = getConstructor(sc.getImplClass(), this.parameterTypesOf(fieldsViaSuperConstructor)).get();
                 final var $superInvocation = $constructor.body().invoke("super");
                 relayThrows($superConstructor, $constructor, COPY_JAVADOC); // @throws is not inherited for constructor Javadoc, so it must be relayed
                 for (final var property : fieldsViaSuperConstructor.entrySet()) {
                     final var $field = property.getValue();
-                    final var $parameter = $constructor.param(FINAL, parameterTypeOf(property.getKey(), $field), $field.name());
+                    final var $parameter = $constructor.param(FINAL, this.parameterTypeOf(property.getKey(), $field), $field.name());
                     $superInvocation.arg($parameter);
                     relayParamDoc($superConstructor, $constructor, $parameter); // @param is not inherited for constructor Javadoc, so it must be relayed
                 }
@@ -437,15 +437,15 @@ extends AssignmentPlugin {
             $constructor.body().directStatement("// below fields are assigned with their according parameter");
             for (final var property : fieldsWithParameter) {
                 final var $field = property.getValue();
-                final var $parameter = $constructor.param(FINAL, parameterTypeOf(property.getKey(), $field), $field.name());
-                accordingAssignmentAndJavadoc(property, $constructor, $parameter);
+                final var $parameter = $constructor.param(FINAL, this.parameterTypeOf(property.getKey(), $field), $field.name());
+                this.accordingAssignmentAndJavadoc(property, $constructor, $parameter);
             }
         }
         // (C) Thirdly, initialise all declared fields without an according parameter:
         final var fieldsWithInitialisation = filter(generatedPropertiesOf(clazz), not(passedAsParameter));
         if (!fieldsWithInitialisation.isEmpty()) {
             $constructor.body().directStatement("// below fields are assigned with their according initial value");
-            accordingInitialisationAndJavadoc(fieldsWithInitialisation, $constructor);
+            this.accordingInitialisationAndJavadoc(fieldsWithInitialisation, $constructor);
         }
         // (D) Finally, check the choices, but only if the values of the alternatives are given (they are optional fields, i.e., otherwise, none of them is set intentionally):
         if (label.equals(all_values)) {
@@ -492,7 +492,7 @@ extends AssignmentPlugin {
      * Calls the checks of all choices declared by the given class. (The constructor of the super-class checks its own choices.)
      */
     private final void callChoiceChecks(final ClassOutline clazz, final JMethod $constructor) {
-        if (!GENERATE_CHOICE_CHECKS.isActivated()) {
+        if (!this.optionGenerateChoiceChecks.isActivated()) {
             return;
         }
         for (final var choice : choicesOf(clazz)) {
@@ -537,7 +537,7 @@ extends AssignmentPlugin {
         final var $ImplClass = clazz.getImplClass();
         final var $field = properties.get(alternative);
         final var methodName = OF + alternative.getPropertyInfo().getName(true);
-        final var $type = parameterTypeOf(alternative, $field);
+        final var $type = this.parameterTypeOf(alternative, $field);
         if (getMethod(clazz, methodName, $type).isPresent()) {
             LOG.warn(SKIP_CHOICE_FACTORIES, fullNameOf(clazz), BECAUSE_METHOD_ALREADY_EXISTS);
             return;
@@ -636,7 +636,7 @@ extends AssignmentPlugin {
             $constructor.body().directStatement("// below fields are assigned with their according blueprint value");
             for (final var property : fields) {
                 final var $field = property.getValue();
-                // a copy is meant to be independent of its blueprint, and so it copies the values regardless of DEFENSIVE_COPIES (as clone() does)
+                // a copy is meant to be independent of its blueprint, and so it copies the values regardless of optionDefensiveCopies (as clone() does)
                 final var $nonNull = cloneExpressionFor($field.type(), $blueprint.ref($field), eagerCollectionClassOf(property.getKey())).orElse($blueprint.ref($field));
                 accordingAssignment(property, $constructor, $blueprint.ref($field), WITHOUT_DEFAULT_VALUE, $nonNull);
             }
@@ -677,7 +677,7 @@ extends AssignmentPlugin {
                 }
             }
             $defCtor.mods().setProtected();
-            if (!HIDE_DEFAULT_FACTORIES.isActivated() && !REMOVE_DEFAULT_FACTORIES.isActivated()) { // otherwise, there will be no such factory method (see removeInterfaceFactory)
+            if (!this.optionHideDefaultFactories.isActivated() && !this.optionRemoveDefaultFactories.isActivated()) { // otherwise, there will be no such factory method (see removeInterfaceFactory)
                 interfaceFactoryMethodOf(clazz).ifPresent($factory -> this.delegateFactory(clazz, $factory));
             }
         }
@@ -840,7 +840,7 @@ extends AssignmentPlugin {
             $toBuilder.body()._return(_new($Builder).arg($this));
             // Do not simply relay thrown IllegalArgumentException because the 'null' instance will not happen.
             // However, some fields may be invalid and this (unexpected) scenario must be identified.
-            if (!filterIllegalArgumentExceptionCandidates(superAndGeneratedPropertiesOf(clazz), false /* because builderBlueprintConstructor does not use default values */).isEmpty()) {
+            if (!this.filterIllegalArgumentExceptionCandidates(superAndGeneratedPropertiesOf(clazz), false /* because builderBlueprintConstructor does not use default values */).isEmpty()) {
                 $toBuilder._throws(IllegalArgumentException.class);
                 javadocSection($toBuilder.javadoc().addThrows(IllegalArgumentException.class)).append(TOBUILDER_ILLEGAL_INSTANCE.format(javadocNameOf($Builder)));
             }
@@ -856,7 +856,7 @@ extends AssignmentPlugin {
             final var field = property.getKey();
             final var $field = property.getValue();
             // (A.1++) Generate field into embedded Builder (must be 'protected' to be accessible by sub-builders) [XyzClass.Builder]
-            $Builder.field(PROTECTED, $field.type(), $field.name(), defaultExpressionFor(field).orElse($null));
+            $Builder.field(PROTECTED, $field.type(), $field.name(), this.defaultExpressionFor(field).orElse($null));
             // (A.3++) Declare blueprint constructor's field assignment (no defaults; always copied, since the builder's adders modify the stored collections, and so the
             //         blueprint must never share them) [XyzClass.Builder#Builder(XyzClass)]
             accordingAssignment(property, $builderBlueprintConstructor, $blueprintParam.ref($field), WITHOUT_DEFAULT_VALUE, cloneExpressionFor(property.getValue().type(), $blueprintParam.ref($field), eagerCollectionClassOf(field)).orElse($blueprintParam.ref($field)));
@@ -866,20 +866,20 @@ extends AssignmentPlugin {
             this.hijackGeneratedAnnotation($ImplClass, $wither, ConstructionPlugin.class, BUILDER_WITHER_COMMENT.text());
             javadocSection($wither).append(BUILDER_WITHER_JAVADOC.format(javadocNameOf(field.parent().getImplClass()), javadocNameOf($field)));
             javadocSection($wither.javadoc().addReturn()).append(BUILDER_WITHER_RETURN.text());
-            final var $witherParam = $wither.param(FINAL, parameterTypeOf(field, $field), $field.name());
+            final var $witherParam = $wither.param(FINAL, this.parameterTypeOf(field, $field), $field.name());
             // assignment without defaults; always copied, since the builder's adders modify the stored collections, and so the caller's value must never be shared
-            final var $storedWitherParam = storedExpressionOf(field, $field, $witherParam);
-            accordingAssignmentAndJavadoc(property, $wither, $witherParam, WITHOUT_DEFAULT_VALUE, cloneExpressionFor(property.getValue().type(), $storedWitherParam, eagerCollectionClassOf(field)).orElse($storedWitherParam));
+            final var $storedWitherParam = this.storedExpressionOf(field, $field, $witherParam);
+            this.accordingAssignmentAndJavadoc(property, $wither, $witherParam, WITHOUT_DEFAULT_VALUE, cloneExpressionFor(property.getValue().type(), $storedWitherParam, eagerCollectionClassOf(field)).orElse($storedWitherParam));
             $wither.body()._return($this);
 }
-            if (GENERATE_BINARY_WITHER.isActivated() && this.isBinaryType($field.type())) {
+            if (this.optionGenerateBinaryWither.isActivated() && this.isBinaryType($field.type())) {
                 // (F.1) Generate Builder's binary "wither"-methods for declared byte[] property
                 // [XyzClass.Builder#withAbcFrom(ByteBuffer), XyzClass.Builder#withAbcFrom(InputStream)]
                 this.generateBinaryBuilderWither(clazz, $Builder, property, modifiers, this.reference(ByteBuffer.class),
                                                  $source -> invoke(this.remainingBytesOf(clazz)).arg($source));
                 this.generateBinaryBuilderWither(clazz, $Builder, property, modifiers, this.reference(InputStream.class), $source -> $source.invoke("readAllBytes"));
             }
-            if (GENERATE_ADDITIONAL_WITHER.isActivated() && field.getPropertyInfo().isCollection() && !isIndexed(field)) {
+            if (this.optionGenerateAdditionalWither.isActivated() && field.getPropertyInfo().isCollection() && !isIndexed(field)) {
 {
                 // (D.1) Generate Builder's "adder"-method for declared Collection<T> property [XyzClass.Builder#addAbc(T)]
                 final var $adder = $Builder.method(modifiers & ~ABSTRACT, $Builder, guessAdderName(field));
@@ -926,12 +926,12 @@ extends AssignmentPlugin {
             final var $wither = $Builder.method(modifiers & ~ABSTRACT, $Builder, guessWitherName(field));
             $wither.annotate(Override.class);
             this.hijackGeneratedAnnotation($ImplClass, $wither, ConstructionPlugin.class, BUILDER_WITHER_COMMENT.text());
-            final var $witherParam = $wither.param(FINAL, parameterTypeOf(field, $field), $field.name());
+            final var $witherParam = $wither.param(FINAL, this.parameterTypeOf(field, $field), $field.name());
             $wither.body().invoke($super, $wither).arg($witherParam);
             $wither.body()._return($this);
-            relayThrows(getMethod($SuperBuilder, guessWitherName(field), parameterTypeOf(field, $field)).get(), $wither);
+            relayThrows(getMethod($SuperBuilder, guessWitherName(field), this.parameterTypeOf(field, $field)).get(), $wither);
 }
-            if (GENERATE_BINARY_WITHER.isActivated() && this.isBinaryType($field.type())) {
+            if (this.optionGenerateBinaryWither.isActivated() && this.isBinaryType($field.type())) {
                 // (F.1++) Override Builder's binary "wither"-methods for each inherited byte[] property [XyzClass.Builder#withAbcFrom(ByteBuffer), ...]
                 for (final var $SourceType : List.of(this.reference(ByteBuffer.class), this.reference(InputStream.class))) {
                     final var $superWither = getMethod($SuperBuilder, guessWitherName(field) + FROM, $SourceType).get();
@@ -945,7 +945,7 @@ extends AssignmentPlugin {
                     relayThrows($superWither, $binaryWither);
                 }
             }
-            if (GENERATE_ADDITIONAL_WITHER.isActivated() && field.getPropertyInfo().isCollection() && !isIndexed(field)) {
+            if (this.optionGenerateAdditionalWither.isActivated() && field.getPropertyInfo().isCollection() && !isIndexed(field)) {
 {
                 // (D.1++) Override Builder's "adder"-method for each inherited Collection<T> property [XyzClass.Builder#addAbc(T)]
                 final var $adder = $Builder.method(modifiers & ~ABSTRACT, $Builder, guessAdderName(field));
@@ -1066,7 +1066,7 @@ extends AssignmentPlugin {
             $binaryWither._throws($IOException);
             javadocSection($binaryWither.javadoc().addThrows($IOException)).append(BUILDER_INPUTSTREAM_WITHER_THROWS.text());
         }
-        accordingAssignmentAndJavadoc(property, $binaryWither, $binaryWitherParam, WITHOUT_DEFAULT_VALUE, read.apply($binaryWitherParam));
+        this.accordingAssignmentAndJavadoc(property, $binaryWither, $binaryWitherParam, WITHOUT_DEFAULT_VALUE, read.apply($binaryWitherParam));
         $binaryWither.body()._return($this);
     }
 
@@ -1123,7 +1123,7 @@ extends AssignmentPlugin {
      * @return all other alternatives; an empty list if the given field is no alternative or if the choices are not checked
      */
     private final List<Entry<FieldOutline, JFieldVar>> otherAlternativesOf(final ClassOutline clazz, final FieldOutline field) {
-        return GENERATE_CHOICE_CHECKS.isActivated() ? choiceOf(clazz, field).map(c -> c.othersThan(field)).orElse(List.of()) : List.of();
+        return this.optionGenerateChoiceChecks.isActivated() ? choiceOf(clazz, field).map(c -> c.othersThan(field)).orElse(List.of()) : List.of();
     }
 
     private static final JExpression reset(final JExpression $builder, final List<Entry<FieldOutline, JFieldVar>> alternatives) {
@@ -1161,7 +1161,7 @@ extends AssignmentPlugin {
             final var $builderBuild = getMethod($Builder, build).get();
 {
             // A.0/2: Preliminary
-            final var $builderWither = getMethod($Builder, guessWitherName(field), parameterTypeOf(field, $field)).get();
+            final var $builderWither = getMethod($Builder, guessWitherName(field), this.parameterTypeOf(field, $field)).get();
             final var $builderWitherParam = $builderWither.params().get(0);
             note($ImplClass, WITHERS, WITHER_NOTE, javadocNameOf($Builder));
             // A.1/2: Create "wither" factory method
@@ -1198,14 +1198,14 @@ extends AssignmentPlugin {
                 this.declareChoiceCheck($builderBuild, $wither, others, inheritedProperties.containsKey(field));
             }
 }
-            if (GENERATE_BINARY_WITHER.isActivated() && this.isBinaryType($field.type())) {
+            if (this.optionGenerateBinaryWither.isActivated() && this.isBinaryType($field.type())) {
                 note($ImplClass, WITHERS, BINARY_WITHER_NOTE);
                 // D.0/2: Generate binary "wither" factory methods [XyzClass#withAbcFrom(ByteBuffer), XyzClass#withAbcFrom(InputStream)]
                 for (final var $SourceType : List.of(this.reference(ByteBuffer.class), this.reference(InputStream.class))) {
                     this.generateBinaryWither(clazz, $Builder, property, modifiers, $SourceType, inheritedProperties.containsKey(field));
                 }
             }
-            if (GENERATE_ADDITIONAL_WITHER.isActivated() && field.getPropertyInfo().isCollection() && !isIndexed(field)) {
+            if (this.optionGenerateAdditionalWither.isActivated() && field.getPropertyInfo().isCollection() && !isIndexed(field)) {
                 note($ImplClass, WITHERS, ADDITIONAL_WITHER_NOTE);
 {
                 // B.0/2: Preliminary

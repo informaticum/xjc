@@ -117,9 +117,9 @@ extends AdoptAnnotationsPlugin {
     private static final String domChildrenOf = "domChildrenOf";
 
     private static final String OPTION_NAME = "informaticum-xjc-boilerplate";
-    private static final CommandLineArgument GENERATE_EQUALS   = new CommandLineArgument("boilerplate-equals",   GENERATE_EQUALS_DESCRIPTION  .format(EQUALS_SIGNATURE,   "-boilerplate-hashCode"));
-    private static final CommandLineArgument GENERATE_HASHCODE = new CommandLineArgument("boilerplate-hashCode", GENERATE_HASHCODE_DESCRIPTION.format(HASHCODE_SIGNATURE, "-boilerplate-equals"));
-    private static final CommandLineArgument GENERATE_TOSTRING = new CommandLineArgument("boilerplate-toString", GENERATE_TOSTRING_DESCRIPTION.format(TOSTRING_SIGNATURE));
+    private final CommandLineArgument optionGenerateEquals   = new CommandLineArgument("boilerplate-equals",   GENERATE_EQUALS_DESCRIPTION  .format(EQUALS_SIGNATURE,   "-boilerplate-hashCode"));
+    private final CommandLineArgument optionGenerateHashCode = new CommandLineArgument("boilerplate-hashCode", GENERATE_HASHCODE_DESCRIPTION.format(HASHCODE_SIGNATURE, "-boilerplate-equals"));
+    private final CommandLineArgument optionGenerateToString = new CommandLineArgument("boilerplate-toString", GENERATE_TOSTRING_DESCRIPTION.format(TOSTRING_SIGNATURE));
 
     @Override
     public final Entry<String, String> getOptionEntry() {
@@ -137,21 +137,21 @@ extends AdoptAnnotationsPlugin {
 
     @Override
     public final List<XjcOption> getPluginArguments() {
-        return asList(GENERATE_EQUALS, GENERATE_HASHCODE, GENERATE_TOSTRING);
+        return asList(this.optionGenerateEquals, this.optionGenerateHashCode, this.optionGenerateToString);
     }
 
     @Override
     public final boolean prepareRun() {
-        GENERATE_EQUALS.activates(GENERATE_HASHCODE);
-        GENERATE_HASHCODE.activates(GENERATE_EQUALS);
+        this.optionGenerateEquals.activates(this.optionGenerateHashCode);
+        this.optionGenerateHashCode.activates(this.optionGenerateEquals);
         return true;
     }
 
     @Override
     protected final boolean runClass(final ClassOutline clazz) {
-        GENERATE_EQUALS  .doOnActivation(this::generateEquals,   clazz);
-        GENERATE_HASHCODE.doOnActivation(this::generateHashCode, clazz);
-        GENERATE_TOSTRING.doOnActivation(this::generateToString, clazz);
+        this.optionGenerateEquals  .doOnActivation(this::generateEquals,   clazz);
+        this.optionGenerateHashCode.doOnActivation(this::generateHashCode, clazz);
+        this.optionGenerateToString.doOnActivation(this::generateToString, clazz);
         return true;
     }
 

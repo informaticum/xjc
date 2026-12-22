@@ -198,20 +198,20 @@ extends AssignmentPlugin {
     private static final String SKIP_ADOPTED_SETTER = "Skip refactoring of setter method [{}#{}({})] for property [{}] because there is no such setter method.";
 
     private static final String OPTION_NAME = "informaticum-xjc-properties";
-    private static final CommandLineArgument FINAL_GETTERS      = new CommandLineArgument("properties-final-getters",      FINAL_GETTERS_DESCRIPTION.text());
-    private static final CommandLineArgument BINARY_VIEWS       = new CommandLineArgument("properties-binary-views",       BINARY_VIEWS_DESCRIPTION.format(DEFENSIVE_COPIES));
-    private static final CommandLineArgument CHOICE_ENUMS       = new CommandLineArgument("properties-choice-enums",       CHOICE_ENUMS_DESCRIPTION.text());
-    private static final CommandLineArgument FINAL_SETTERS      = new CommandLineArgument("properties-final-setters",      FINAL_SETTERS_DESCRIPTION.text());
-    private static final CommandLineArgument ADOPT_GETTERS   = new CommandLineArgument("properties-adopt-getters",   ADOPT_GETTERS_DESCRIPTION.text());
-    private static final CommandLineArgument OPTIONAL_GETTERS   = new CommandLineArgument("properties-optional-getters",   OPTIONAL_GETTERS_DESCRIPTION.format(ADOPT_GETTERS));
-    private static final CommandLineArgument OPTIONAL_ORDEFAULT = new CommandLineArgument("properties-optional-ordefault", OPTIONAL_ORDEFAULT_DESCRIPTION.format(OPTIONAL_GETTERS));
-    private static final CommandLineArgument COLLECTION_SETTERS = new CommandLineArgument("properties-collection-setters", COLLECTION_SETTERS_DESCRIPTION.format(ADOPT_GETTERS, DEFENSIVE_COPIES));
-    private static final CommandLineArgument ADOPT_SETTERS   = new CommandLineArgument("properties-adopt-setters",   ADOPT_SETTERS_DESCRIPTION.format(DEFENSIVE_COPIES));
-    private static final CommandLineArgument BINARY_ASSIGNMENTS = new CommandLineArgument("properties-binary-assignments", BINARY_ASSIGNMENTS_DESCRIPTION.text());
-    private static final CommandLineArgument REMOVE_SETTERS     = new CommandLineArgument("properties-remove-setters",     REMOVE_SETTERS_DESCRIPTION.format(FINAL_SETTERS, COLLECTION_SETTERS, ADOPT_SETTERS,
-                                                                                                                                                BINARY_ASSIGNMENTS));
-    private static final CommandLineArgument PRIVATE_FIELDS     = new CommandLineArgument("properties-private-fields",     PRIVATE_FIELDS_DESCRIPTION.text());
-    private static final CommandLineArgument FINAL_FIELDS       = new CommandLineArgument("properties-final-fields",       FINAL_FIELDS_DESCRIPTION.format(ADOPT_GETTERS));
+    private final CommandLineArgument optionFinalGetters      = new CommandLineArgument("properties-final-getters",      FINAL_GETTERS_DESCRIPTION.text());
+    private final CommandLineArgument optionBinaryViews       = new CommandLineArgument("properties-binary-views",       BINARY_VIEWS_DESCRIPTION.format(this.optionDefensiveCopies));
+    private final CommandLineArgument optionChoiceEnums       = new CommandLineArgument("properties-choice-enums",       CHOICE_ENUMS_DESCRIPTION.text());
+    private final CommandLineArgument optionFinalSetters      = new CommandLineArgument("properties-final-setters",      FINAL_SETTERS_DESCRIPTION.text());
+    private final CommandLineArgument optionAdoptGetters      = new CommandLineArgument("properties-adopt-getters",      ADOPT_GETTERS_DESCRIPTION.text());
+    private final CommandLineArgument optionOptionalGetters   = new CommandLineArgument("properties-optional-getters",   OPTIONAL_GETTERS_DESCRIPTION.format(this.optionAdoptGetters));
+    private final CommandLineArgument optionOptionalOrDefault = new CommandLineArgument("properties-optional-ordefault", OPTIONAL_ORDEFAULT_DESCRIPTION.format(this.optionOptionalGetters));
+    private final CommandLineArgument optionCollectionSetters = new CommandLineArgument("properties-collection-setters", COLLECTION_SETTERS_DESCRIPTION.format(this.optionAdoptGetters, this.optionDefensiveCopies));
+    private final CommandLineArgument optionAdoptSetters      = new CommandLineArgument("properties-adopt-setters",      ADOPT_SETTERS_DESCRIPTION.format(this.optionDefensiveCopies));
+    private final CommandLineArgument optionBinaryAssignments = new CommandLineArgument("properties-binary-assignments", BINARY_ASSIGNMENTS_DESCRIPTION.text());
+    private final CommandLineArgument optionRemoveSetters     = new CommandLineArgument("properties-remove-setters",     REMOVE_SETTERS_DESCRIPTION.format(this.optionFinalSetters, this.optionCollectionSetters, this.optionAdoptSetters,
+                                                                                                                                                this.optionBinaryAssignments));
+    private final CommandLineArgument optionPrivateFields = new CommandLineArgument("properties-private-fields", PRIVATE_FIELDS_DESCRIPTION.text());
+    private final CommandLineArgument optionFinalFields   = new CommandLineArgument("properties-final-fields",   FINAL_FIELDS_DESCRIPTION.format(this.optionAdoptGetters));
     // TODO: What about unsetter?
 
     @Override
@@ -230,12 +230,12 @@ extends AssignmentPlugin {
 
     @Override
     public final List<XjcOption> getPluginArguments() {
-        final var args = asList(PRIVATE_FIELDS, FINAL_FIELDS,                                          // field options
-                                ADOPT_GETTERS, OPTIONAL_GETTERS, OPTIONAL_ORDEFAULT, FINAL_GETTERS, // getter options
-                                BINARY_VIEWS,                                                       // view options
-                                CHOICE_ENUMS,                                                       // choice options
-                                COLLECTION_SETTERS, ADOPT_SETTERS, FINAL_SETTERS, REMOVE_SETTERS,   // setter options
-                                BINARY_ASSIGNMENTS);                                                // assignment options
+        final var args = asList(this.optionPrivateFields, this.optionFinalFields,                                          // field options
+                                this.optionAdoptGetters, this.optionOptionalGetters, this.optionOptionalOrDefault, this.optionFinalGetters, // getter options
+                                this.optionBinaryViews,                                                       // view options
+                                this.optionChoiceEnums,                                                       // choice options
+                                this.optionCollectionSetters, this.optionAdoptSetters, this.optionFinalSetters, this.optionRemoveSetters,   // setter options
+                                this.optionBinaryAssignments);                                                // assignment options
         return concat(super.getPluginArguments().stream(), args.stream()).collect(toList());
     }
 
@@ -255,14 +255,14 @@ extends AssignmentPlugin {
     public final boolean prepareRun() {
         final var result = super.prepareRun();
         // For all collection fields, the out-of-the-box-getters create modifiable empty collection instances if there
-        // is no value assigned. That becomes impossible if fields are final and, thus, {@link #ADOPT_GETTERS} must
+        // is no value assigned. That becomes impossible if fields are final and, thus, {@link #optionAdoptGetters} must
         // be enabled too. Similarly, the out-of-the-box-getters' implementation is inconsistent with the idea of optional
-        // getters and, thus, {@link #ADOPT_GETTERS} must be enabled too.
-        FINAL_FIELDS.activates(ADOPT_GETTERS);
-        OPTIONAL_GETTERS.activates(ADOPT_GETTERS);
-        // Skip {@link #FINAL_SETTERS}, {@link #COLLECTION_SETTERS}, {@link #ADOPT_SETTERS}, and {@link #BINARY_ASSIGNMENTS} if setter methods shall be removed (the binary
-        // assignments accompany the setters).
-        REMOVE_SETTERS.deactivates(FINAL_SETTERS, COLLECTION_SETTERS, ADOPT_SETTERS, BINARY_ASSIGNMENTS);
+        // getters and, thus, {@link #optionAdoptGetters} must be enabled too.
+        this.optionFinalFields.activates(this.optionAdoptGetters);
+        this.optionOptionalGetters.activates(this.optionAdoptGetters);
+        // Skip {@link #optionFinalSetters}, {@link #optionCollectionSetters}, {@link #optionAdoptSetters}, and {@link #optionBinaryAssignments} if setter methods shall be
+        // removed (the binary assignments accompany the setters).
+        this.optionRemoveSetters.deactivates(this.optionFinalSetters, this.optionCollectionSetters, this.optionAdoptSetters, this.optionBinaryAssignments);
         return result;
     }
 
@@ -272,25 +272,25 @@ extends AssignmentPlugin {
         // the given class (i.e., final or private members, removed setters) skip a class it extends (directly or as a generated super-class), and a warning names them.
         final var extensible = this.keepExtensible(clazz);
         if (!extensible) {
-            PRIVATE_FIELDS.doOnActivation(this::setFieldsPrivate, clazz);
-            FINAL_FIELDS.doOnActivation(this::setFieldsFinal, clazz);
+            this.optionPrivateFields.doOnActivation(this::setFieldsPrivate, clazz);
+            this.optionFinalFields.doOnActivation(this::setFieldsFinal, clazz);
         }
-        ADOPT_GETTERS.doOnActivation(this::refactorGetter, clazz);
+        this.optionAdoptGetters.doOnActivation(this::refactorGetter, clazz);
         if (!extensible) {
-            FINAL_GETTERS.doOnActivation(this::setGettersFinal, clazz); // finalise after refactoring, but before optional getters (modifiers will be copied)
+            this.optionFinalGetters.doOnActivation(this::setGettersFinal, clazz); // finalise after refactoring, but before optional getters (modifiers will be copied)
         }
-        OPTIONAL_ORDEFAULT.doOnActivation(this::generateOrDefaultGetters, clazz);
-        BINARY_VIEWS.doOnActivation(this::generateBinaryViews, clazz); // after the getters are refactored and finalised (modifiers will be copied)
-        CHOICE_ENUMS.doOnActivation(this::generateChoiceEnums, clazz);
+        this.optionOptionalOrDefault.doOnActivation(this::generateOrDefaultGetters, clazz);
+        this.optionBinaryViews.doOnActivation(this::generateBinaryViews, clazz); // after the getters are refactored and finalised (modifiers will be copied)
+        this.optionChoiceEnums.doOnActivation(this::generateChoiceEnums, clazz);
         if (!extensible) {
-            REMOVE_SETTERS.doOnActivation(this::removeSetter, clazz);
+            this.optionRemoveSetters.doOnActivation(this::removeSetter, clazz);
         }
-        COLLECTION_SETTERS.doOnActivation(this::generateCollectionSetters, clazz);
-        ADOPT_SETTERS.doOnActivation(this::refactorSetters, clazz);
+        this.optionCollectionSetters.doOnActivation(this::generateCollectionSetters, clazz);
+        this.optionAdoptSetters.doOnActivation(this::refactorSetters, clazz);
         if (!extensible) {
-            FINAL_SETTERS.doOnActivation(this::setSettersFinal, clazz); // finalise after collection-setter creation and setter refactoring
+            this.optionFinalSetters.doOnActivation(this::setSettersFinal, clazz); // finalise after collection-setter creation and setter refactoring
         }
-        BINARY_ASSIGNMENTS.doOnActivation(this::generateBinaryAssignments, clazz); // after the setters are finalised (modifiers will be copied)
+        this.optionBinaryAssignments.doOnActivation(this::generateBinaryAssignments, clazz); // after the setters are finalised (modifiers will be copied)
         return true;
     }
 
@@ -307,19 +307,19 @@ extends AssignmentPlugin {
         if (userClasses.isEmpty()) {
             return false;
         }
-        final var skipped = Stream.of(PRIVATE_FIELDS, FINAL_FIELDS, FINAL_GETTERS, REMOVE_SETTERS, FINAL_SETTERS).filter(CommandLineArgument::isActivated)
+        final var skipped = Stream.of(this.optionPrivateFields, this.optionFinalFields, this.optionFinalGetters, this.optionRemoveSetters, this.optionFinalSetters).filter(CommandLineArgument::isActivated)
                                   .map(o -> "-" + o.getArgument()).collect(toList());
         if (!skipped.isEmpty()) {
             final var userClassNames = userClasses.stream().map(JClass::fullName).collect(toList());
             LOG.warn(SKIP_FOR_USER_CLASS, skipped, fullNameOf(clazz), userClassNames);
             // the automatic (de)activations of prepareRun() apply to all classes, also to a skipped one
             var message = OPTIONS_SKIP_EXTENDED_CLASS.format(skipped, fullNameOf(clazz), userClassNames);
-            if (REMOVE_SETTERS.isActivated()) {
-                message += " " + KEPT_SETTERS_AS_GENERATED.format("-" + REMOVE_SETTERS.getArgument(), "-" + ADOPT_SETTERS.getArgument(), "-" + COLLECTION_SETTERS.getArgument(),
-                                                                  "-" + FINAL_SETTERS.getArgument(), "-" + BINARY_ASSIGNMENTS.getArgument());
+            if (this.optionRemoveSetters.isActivated()) {
+                message += " " + KEPT_SETTERS_AS_GENERATED.format("-" + this.optionRemoveSetters.getArgument(), "-" + this.optionAdoptSetters.getArgument(), "-" + this.optionCollectionSetters.getArgument(),
+                                                                  "-" + this.optionFinalSetters.getArgument(), "-" + this.optionBinaryAssignments.getArgument());
             }
-            if (FINAL_FIELDS.isActivated()) {
-                message += " " + KEPT_GETTERS_ADOPTED.format("-" + FINAL_FIELDS.getArgument(), "-" + ADOPT_GETTERS.getArgument());
+            if (this.optionFinalFields.isActivated()) {
+                message += " " + KEPT_GETTERS_ADOPTED.format("-" + this.optionFinalFields.getArgument(), "-" + this.optionAdoptGetters.getArgument());
             }
             try {
                 this.errorHandler().warning(new SAXParseException(message, null));
@@ -384,7 +384,7 @@ extends AssignmentPlugin {
     /**
      * Refactors the setter methods generated by XJC itself (for single values, i.e., non-collection fields) to store the
      * {@linkplain #effectiveExpressionForNonNull(com.sun.codemodel.JType, com.sun.codemodel.JExpression) effective expression} of the given value, i.e., a defensive copy if
-     * {@link #DEFENSIVE_COPIES} is activated and such copy exists for the field's type (e.g., for arrays and {@link Cloneable} types). Setters of all other fields (e.g., of
+     * {@link #optionDefensiveCopies} is activated and such copy exists for the field's type (e.g., for arrays and {@link Cloneable} types). Setters of all other fields (e.g., of
      * primitive or immutable types) remain untouched, since their assignment would not change. A {@code null} value remains allowed and is stored as it is.
      *
      * @param clazz
@@ -396,7 +396,7 @@ extends AssignmentPlugin {
             final var field = property.getKey();
             final var $field = property.getValue();
             // Skip fields whose assignment would not change as early as possible, i.e., before looking up the setter (whose parameter type may differ for primitive types).
-            if (sameRendering(effectiveExpressionForNonNull($field.type(), $this.ref($field)), $this.ref($field))) {
+            if (sameRendering(this.effectiveExpressionForNonNull($field.type(), $this.ref($field)), $this.ref($field))) {
                 continue;
             }
             final var setterName = guessSetterName(field);
@@ -414,7 +414,7 @@ extends AssignmentPlugin {
             // the setter's parameter may have the exposed type instead of the field's type (see OutlineAnalysis#accessorTypesOf(FieldOutline, JFieldVar)), so cast it as XJC
             // does (e.g., "(BaseImpl) value") before copying (the exposed type, e.g., an interface, may lack the copying method, e.g., clone())
             final var $stored = $value.type().equals($field.type()) ? $value : cast($field.type(), $value);
-            eraseBody($setter).assign($this.ref($field), cond($value.eq($null), $null, effectiveExpressionForNonNull($field.type(), $stored)));
+            eraseBody($setter).assign($this.ref($field), cond($value.eq($null), $null, this.effectiveExpressionForNonNull($field.type(), $stored)));
         }
     }
 
@@ -441,7 +441,7 @@ extends AssignmentPlugin {
                 LOG.info(SKIP_INDEXED_PROPERTY, "refactoring of getter method", fullNameOf(clazz), getter.getValue().getKey().name());
                 continue;
             }
-            final var bricks = new GetterBricks(new PropertyAccessor(getter));
+            final var bricks = new GetterBricks(this, new PropertyAccessor(getter));
             // 1/3: Annotate
             this.hijackGeneratedAnnotation(bricks.$ImplClass, bricks.$getter, PropertyPlugin.class, GETTER_COMMENT.text());
             // 2/3: Refactor getter method (the original description remains the first part of its Javadoc)
@@ -457,25 +457,25 @@ extends AssignmentPlugin {
                 assertThat(isOptionalMethod(bricks.$getter)).isFalse();
                 assertThat(bricks.$returnType.isPrimitive()).isFalse();
                 assertThat(bricks.$returnType.isReference()).isTrue();
-                if (bricks.$default.isPresent() && UNMODIFIABLE_COLLECTIONS.isActivated()) {
+                if (bricks.$default.isPresent() && this.optionUnmodifiableCollections.isActivated()) {
                     LOG.info(REFACTOR_AS_UNMODIFIABLE_AND_DEFAULTED, fullNameOf(bricks.clazz), bricks.$getter.name());
                     GetterRefactoring.DEFAULTED_UNMODIFIABLE_COLLECTION_PROPERTY.supersedeGetter(bricks);
                 } else if (bricks.$default.isPresent()) {
-                    assertThat(UNMODIFIABLE_COLLECTIONS.isActivated()).isFalse();
+                    assertThat(this.optionUnmodifiableCollections.isActivated()).isFalse();
                     LOG.info(REFACTOR_AS_DEFAULTED, fullNameOf(bricks.clazz), bricks.$getter.name());
                     GetterRefactoring.DEFAULTED_MODIFIABLE_COLLECTION_PROPERTY.supersedeGetter(bricks);
-                } else if (OPTIONAL_GETTERS.isActivated() && isOptional(bricks.field) && UNMODIFIABLE_COLLECTIONS.isActivated()) {
+                } else if (this.optionOptionalGetters.isActivated() && isOptional(bricks.field) && this.optionUnmodifiableCollections.isActivated()) {
                     LOG.info(REFACTOR_AS_UNMODIFIABLE_AND_OPTIONAL, fullNameOf(bricks.clazz), bricks.$getter.name());
                     GetterRefactoring.OPTIONAL_UNMODIFIABLE_COLLECTION_PROPERTY.supersedeGetter(bricks);
-                } else if (OPTIONAL_GETTERS.isActivated() && isOptional(bricks.field)) {
-                    assertThat(UNMODIFIABLE_COLLECTIONS.isActivated()).isFalse();
+                } else if (this.optionOptionalGetters.isActivated() && isOptional(bricks.field)) {
+                    assertThat(this.optionUnmodifiableCollections.isActivated()).isFalse();
                     LOG.info(REFACTOR_AS_OPTIONAL, fullNameOf(bricks.clazz), bricks.$getter.name());
                     GetterRefactoring.OPTIONAL_MODIFIABLE_COLLECTION_PROPERTY.supersedeGetter(bricks);
-                } else if (UNMODIFIABLE_COLLECTIONS.isActivated()) {
+                } else if (this.optionUnmodifiableCollections.isActivated()) {
                     LOG.info(REFACTOR_AS_UNMODIFIABLE, fullNameOf(bricks.clazz), bricks.$getter.name());
                     GetterRefactoring.UNMODIFIABLE_COLLECTION_PROPERTY.supersedeGetter(bricks);
                 } else {
-                    assertThat(UNMODIFIABLE_COLLECTIONS.isActivated()).isFalse();
+                    assertThat(this.optionUnmodifiableCollections.isActivated()).isFalse();
                     LOG.info(REFACTOR_JUST_STRAIGHT, fullNameOf(bricks.clazz), bricks.$getter.name());
                     GetterRefactoring.MODIFIABLE_COLLECTION_PROPERTY.supersedeGetter(bricks);
                 }
@@ -488,7 +488,7 @@ extends AssignmentPlugin {
                 if (bricks.$default.isPresent()) {
                     LOG.info(REFACTOR_AS_DEFAULTED, fullNameOf(bricks.clazz), bricks.$getter.name());
                     GetterRefactoring.DEFAULTED_PROPERTY.supersedeGetter(bricks);
-                } else if (OPTIONAL_GETTERS.isActivated() && isOptional(bricks.field)) {
+                } else if (this.optionOptionalGetters.isActivated() && isOptional(bricks.field)) {
                     assertThat(isOptionalMethod(bricks.$getter)).withFailMessage("This case is not considered yet ;-(").isFalse(/* TODO: Handle getters that already return Optional */);
                     LOG.info(REFACTOR_AS_OPTIONAL, fullNameOf(bricks.clazz), bricks.$getter.name());
                     GetterRefactoring.OPTIONAL_PROPERTY.supersedeGetter(bricks);
@@ -529,7 +529,7 @@ extends AssignmentPlugin {
         LOG.info(GENERATE_ORDEFAULT, fullNameOf(accessor.clazz), methodName, $type, accessor.$field.name());
         final var methodMods = accessor.$method.mods().getValue();
         final var $getOrDefault = accessor.$ImplClass.method(methodMods, $type, methodName);
-        final var $defaultValue = $getOrDefault.param(FINAL, parameterTypeOf($type), "defaultValue");
+        final var $defaultValue = $getOrDefault.param(FINAL, this.parameterTypeOf($type), "defaultValue");
         // 2/4: Annotate
         this.hijackGeneratedAnnotation(accessor.$ImplClass, $getOrDefault, PropertyPlugin.class, ORDEFAULT_COMMENT.text());
         // 3/4: Document
@@ -539,9 +539,9 @@ extends AssignmentPlugin {
         javadocSection($getOrDefault.javadoc().addReturn()).append(ORDEFAULT_RETURN.format(javadocNameOf(accessor.clazz), javadocNameOf(accessor.$method), $defaultValue.name()));
         // 4/4: Implement
         // (the default value is returned but not stored, so a collection is treated as the getter treats the stored one, i.e., it is viewed instead of copied)
-        final var $nonNull = isCollectionType($type) && UNMODIFIABLE_COLLECTIONS.isActivated()
+        final var $nonNull = isCollectionType($type) && this.optionUnmodifiableCollections.isActivated()
             ? unmodifiableViewFactoryFor($type).arg($defaultValue)
-            : effectiveExpressionForNonNull(accessor.field, $type, $defaultValue);
+            : this.effectiveExpressionForNonNull(accessor.field, $type, $defaultValue);
         final var other = $type.isPrimitive() ? $defaultValue : cond($defaultValue.eq($null), $null, $nonNull);
         $getOrDefault.body()._return($this.invoke(accessor.$method).invoke("orElse").arg(other));
         // a separate interface (generateValueClass="false") declares the new method, too
@@ -557,7 +557,7 @@ extends AssignmentPlugin {
             LOG.warn(SKIP_ORDEFAULT, fullNameOf(accessor.clazz), methodName, "", accessor.$field.name(), BECAUSE_METHOD_ALREADY_EXISTS);
             return $lookup;
         }
-        final var $default = OutlineAnalysis.defaultExpressionFor(accessor.field, true, UNMODIFIABLE_COLLECTIONS.isActivated());
+        final var $default = OutlineAnalysis.defaultExpressionFor(accessor.field, true, this.optionUnmodifiableCollections.isActivated());
         if ($default.isEmpty()) {
             LOG.info(SKIP_ORDEFAULT, fullNameOf(accessor.clazz), methodName, "", accessor.$field.name(), BECAUSE_NO_DEFAULT_EXISTS);
             return Optional.empty();
@@ -585,12 +585,12 @@ extends AssignmentPlugin {
 
     /**
      * Generates the view methods for each {@code byte[]} property. They never copy the value. As the general options decide <em>how</em> a value is handed out, the views follow
-     * the semantics of the getters: Without {@link #DEFENSIVE_COPIES}, they hand out the live value (the {@link ByteBuffer} allows to modify it, as the array returned by the
-     * getter does). With {@link #DEFENSIVE_COPIES}, nobody outside the instance can modify the value: The {@link ByteBuffer} is read-only, and the {@link InputStream} never
+     * the semantics of the getters: Without {@link #optionDefensiveCopies}, they hand out the live value (the {@link ByteBuffer} allows to modify it, as the array returned by the
+     * getter does). With {@link #optionDefensiveCopies}, nobody outside the instance can modify the value: The {@link ByteBuffer} is read-only, and the {@link InputStream} never
      * hands out the array (see {@link #copyFreeInputStreamOf(ClassOutline)}).
      */
     private final void generateBinaryViews(final ClassOutline clazz) {
-        final var readonly = DEFENSIVE_COPIES.isActivated();
+        final var readonly = this.optionDefensiveCopies.isActivated();
         for (final var getter : generatedGettersOf(clazz).entrySet()) {
             final var accessor = new PropertyAccessor(getter);
             if (this.isBinaryType(accessor.$field.type())) {
@@ -637,7 +637,7 @@ extends AssignmentPlugin {
         // 3/4: Document
         final var nullCase = optional ? VIEW_OF_OPTIONAL.text() : $default.isPresent() ? VIEW_OF_DEFAULT.text() : VIEW_OF_NULL.text();
         javadocSection($view).append(javadoc);
-        javadocSection($view).append(DEFENSIVE_COPIES.isActivated() ? READONLY_BINARY_VIEW_HINT.text() : BINARY_VIEW_HINT.text());
+        javadocSection($view).append(this.optionDefensiveCopies.isActivated() ? READONLY_BINARY_VIEW_HINT.text() : BINARY_VIEW_HINT.text());
         note(accessor.$ImplClass, VIEWS, BINARY_VIEW_NOTE);
         javadocSection($view.javadoc().addReturn()).append(returnJavadoc + nullCase);
         // 4/4: Implement
@@ -799,14 +799,14 @@ extends AssignmentPlugin {
             LOG.info(GENERATE_SETTER, fullNameOf(clazz), setterName, $field.type(), $field.name());
             final var $ImplClass = clazz.getImplClass();
             final var $setter = $ImplClass.method(PUBLIC, this.codeModel().VOID, setterName);
-            final var $param = $setter.param(FINAL, parameterTypeOf($field), $field.name());
+            final var $param = $setter.param(FINAL, this.parameterTypeOf($field), $field.name());
             // 2/4: Annotate
             this.hijackGeneratedAnnotation($ImplClass, $setter, PropertyPlugin.class, COLLECTION_SETTER_COMMENT.text());
             // 3/4: Document
             javadocSection($setter).append(COLLECTION_SETTER_JAVADOC.format(javadocNameOf($ImplClass), javadocNameOf($field)));
             note($ImplClass, SETTERS, COLLECTION_SETTER_NOTE);
             // 4/4: Implement
-            accordingAssignmentAndJavadoc(property, $setter, $param);
+            this.accordingAssignmentAndJavadoc(property, $setter, $param);
             // a separate interface (generateValueClass="false") declares the new setter, too
             declareAtInterface(clazz, $setter, $setter.type());
         }

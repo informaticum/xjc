@@ -133,7 +133,40 @@ extends Plugin {
             return 1;
         } else {
             final var possiblyMatchedArgument = this.getPluginArguments().stream().filter(arg -> arg.getArgument().equals(arguments[index])).findFirst();
-            return possiblyMatchedArgument.isPresent() ? possiblyMatchedArgument.get().parseArgument(options, arguments, index) : 0;
+            if (possiblyMatchedArgument.isPresent()) {
+                this.shareArgument(options, arguments, index);
+                return possiblyMatchedArgument.get().parseArgument(options, arguments, index);
+            }
+            return 0;
+        }
+    }
+
+    /**
+     * Returns those of {@linkplain #getPluginArguments() this plug-in's arguments} that further plug-ins have in common.
+     *
+     * @return a list of all shared arguments (by default, there is none)
+     */
+    protected List<XjcOption> getSharedArguments() {
+        return emptyList();
+    }
+
+    /**
+     * Hands over a {@linkplain #getSharedArguments() shared argument} to all other plug-ins that have it in common. (XJC itself hands over each argument only to the first plug-in
+     * that consumes it.)
+     */
+    private final void shareArgument(final Options options, final String[] arguments, final int index)
+    throws BadCommandLineException {
+        if (this.getSharedArguments().stream().map(XjcOption::getArgument).noneMatch(arguments[index]::equals)) {
+            return;
+        }
+        for (final var plugin : options.getAllPlugins()) {
+            if (plugin != this && plugin instanceof PluginWithXjcOptions) {
+                for (final var shared : ((PluginWithXjcOptions) plugin).getSharedArguments()) {
+                    if (shared.getArgument().equals(arguments[index])) {
+                        shared.parseArgument(options, arguments, index);
+                    }
+                }
+            }
         }
     }
 

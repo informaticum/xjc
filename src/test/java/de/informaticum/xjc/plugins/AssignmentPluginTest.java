@@ -55,8 +55,8 @@ public class AssignmentPluginTest {
     @Test
     public void testIllegalArgumentExceptionCandidatesConsiderDefaultsOnlyIfEnabled() {
         final var properties = OutlineAnalysis.generatedPropertiesOf(fields);
-        final var withDefaults = AssignmentPlugin.filterIllegalArgumentExceptionCandidates(properties, true);
-        final var withoutDefaults = AssignmentPlugin.filterIllegalArgumentExceptionCandidates(properties, false);
+        final var withDefaults = new PropertyPlugin().filterIllegalArgumentExceptionCandidates(properties, true);
+        final var withoutDefaults = new PropertyPlugin().filterIllegalArgumentExceptionCandidates(properties, false);
         // required non-primitive fields are candidates, optional ones are not
         assertThat(withDefaults.values()).extracting(JFieldVar::name).contains("requiredString").doesNotContain("optionalString", "requiredInt");
         assertThat(withoutDefaults.values()).extracting(JFieldVar::name).contains("requiredString").doesNotContain("optionalString", "requiredInt");
