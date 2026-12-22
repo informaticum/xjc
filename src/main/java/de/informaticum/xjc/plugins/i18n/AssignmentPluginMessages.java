@@ -46,7 +46,11 @@ implements ResourceBundleEntry {
      * The {@code @return} text of the helper method that returns a copy-free stream.
      */
     COPY_FREE_STREAM_RETURN,
-    COPY_FREE_STREAM_IMPLNOTE,
+
+    /**
+     * The Javadoc hint why the copy-free stream overrides the method {@link java.io.ByteArrayInputStream#transferTo(java.io.OutputStream)}.
+     */
+    COPY_FREE_STREAM_HINT,
 
     /**
      * The comment within the {@code @Generated} annotation of the helper method that returns a copy-free stream.
@@ -67,7 +71,6 @@ implements ResourceBundleEntry {
      * The {@code @return} text of the helper method that reads the remaining bytes of a buffer.
      */
     REMAINING_BYTES_RETURN,
-    REMAINING_BYTES_IMPLNOTE,
 
     /**
      * The comment within the {@code @Generated} annotation of the helper method that reads the remaining bytes of a buffer.

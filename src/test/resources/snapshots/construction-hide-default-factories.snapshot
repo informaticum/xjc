@@ -297,6 +297,10 @@ import javax.xml.namespace.QName;
  * groups.  Factory methods for each of these are 
  * provided in this class.
  * 
+ * <p><strong>Implementation Note:</strong> This type has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process:<ul>
+ * <li>Factory methods: the default ones are {@code private} now</li>
+ * </ul>
+ * 
  */
 @XmlRegistry
 public class ObjectFactory {
@@ -313,8 +317,6 @@ public class ObjectFactory {
     /**
      * Create an instance of {@link Collections }
      * 
-     * @implNote In order to increase code robustness, this factory method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the access modifier is {@code private} now.
-     * 
      */
     @SuppressWarnings("unused")
     private Collections createCollections() {
@@ -324,8 +326,6 @@ public class ObjectFactory {
     /**
      * Create an instance of {@link Item }
      * 
-     * @implNote In order to increase code robustness, this factory method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the access modifier is {@code private} now.
-     * 
      */
     @SuppressWarnings("unused")
     private Item createItem() {
@@ -334,8 +334,6 @@ public class ObjectFactory {
 
     /**
      * Create an instance of {@link SingleCollection }
-     * 
-     * @implNote In order to increase code robustness, this factory method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the access modifier is {@code private} now.
      * 
      */
     @SuppressWarnings("unused")
@@ -726,6 +724,10 @@ import javax.xml.namespace.QName;
  * groups.  Factory methods for each of these are 
  * provided in this class.
  * 
+ * <p><strong>Implementation Note:</strong> This type has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process:<ul>
+ * <li>Factory methods: the default ones are {@code private} now</li>
+ * </ul>
+ * 
  */
 @XmlRegistry
 public class ObjectFactory {
@@ -745,8 +747,6 @@ public class ObjectFactory {
     /**
      * Create an instance of {@link Address }
      * 
-     * @implNote In order to increase code robustness, this factory method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the access modifier is {@code private} now.
-     * 
      */
     @SuppressWarnings("unused")
     private Address createAddress() {
@@ -755,8 +755,6 @@ public class ObjectFactory {
 
     /**
      * Create an instance of {@link Customer }
-     * 
-     * @implNote In order to increase code robustness, this factory method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the access modifier is {@code private} now.
      * 
      */
     @SuppressWarnings("unused")
@@ -1348,6 +1346,10 @@ import javax.xml.namespace.QName;
  * groups.  Factory methods for each of these are 
  * provided in this class.
  * 
+ * <p><strong>Implementation Note:</strong> This type has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process:<ul>
+ * <li>Factory methods: the default ones are {@code private} now</li>
+ * </ul>
+ * 
  */
 @XmlRegistry
 public class ObjectFactory {
@@ -1365,8 +1367,6 @@ public class ObjectFactory {
     /**
      * Create an instance of {@link Fields }
      * 
-     * @implNote In order to increase code robustness, this factory method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the access modifier is {@code private} now.
-     * 
      */
     @SuppressWarnings("unused")
     private Fields createFields() {
@@ -1375,8 +1375,6 @@ public class ObjectFactory {
 
     /**
      * Create an instance of {@link EmptyType }
-     * 
-     * @implNote In order to increase code robustness, this factory method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the access modifier is {@code private} now.
      * 
      */
     @SuppressWarnings("unused")
@@ -1795,6 +1793,10 @@ import javax.xml.bind.annotation.XmlRegistry;
  * groups.  Factory methods for each of these are 
  * provided in this class.
  * 
+ * <p><strong>Implementation Note:</strong> This type has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process:<ul>
+ * <li>Factory methods: the default ones are {@code private} now</li>
+ * </ul>
+ * 
  */
 @XmlRegistry
 public class ObjectFactory {
@@ -1810,8 +1812,6 @@ public class ObjectFactory {
     /**
      * Create an instance of {@link Middle }
      * 
-     * @implNote In order to increase code robustness, this factory method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the access modifier is {@code private} now.
-     * 
      */
     @SuppressWarnings("unused")
     private Middle createMiddle() {
@@ -1820,8 +1820,6 @@ public class ObjectFactory {
 
     /**
      * Create an instance of {@link Leaf }
-     * 
-     * @implNote In order to increase code robustness, this factory method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the access modifier is {@code private} now.
      * 
      */
     @SuppressWarnings("unused")
@@ -1832,8 +1830,6 @@ public class ObjectFactory {
     /**
      * Create an instance of {@link FieldlessBase }
      * 
-     * @implNote In order to increase code robustness, this factory method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the access modifier is {@code private} now.
-     * 
      */
     @SuppressWarnings("unused")
     private FieldlessBase createFieldlessBase() {
@@ -1843,8 +1839,6 @@ public class ObjectFactory {
     /**
      * Create an instance of {@link DerivedFromFieldless }
      * 
-     * @implNote In order to increase code robustness, this factory method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the access modifier is {@code private} now.
-     * 
      */
     @SuppressWarnings("unused")
     private DerivedFromFieldless createDerivedFromFieldless() {
@@ -1853,8 +1847,6 @@ public class ObjectFactory {
 
     /**
      * Create an instance of {@link FieldlessDerived }
-     * 
-     * @implNote In order to increase code robustness, this factory method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the access modifier is {@code private} now.
      * 
      */
     @SuppressWarnings("unused")
@@ -1926,6 +1918,10 @@ import javax.xml.bind.annotation.XmlRegistry;
  * groups.  Factory methods for each of these are 
  * provided in this class.
  * 
+ * <p><strong>Implementation Note:</strong> This type has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process:<ul>
+ * <li>Factory methods: the default ones are {@code private} now</li>
+ * </ul>
+ * 
  */
 @XmlRegistry
 public class ObjectFactory {
@@ -1941,8 +1937,6 @@ public class ObjectFactory {
     /**
      * Create an instance of {@link Outer }
      * 
-     * @implNote In order to increase code robustness, this factory method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the access modifier is {@code private} now.
-     * 
      */
     @SuppressWarnings("unused")
     private Outer createOuter() {
@@ -1951,8 +1945,6 @@ public class ObjectFactory {
 
     /**
      * Create an instance of {@link Outer.Inner }
-     * 
-     * @implNote In order to increase code robustness, this factory method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the access modifier is {@code private} now.
      * 
      */
     @SuppressWarnings("unused")
@@ -1963,8 +1955,6 @@ public class ObjectFactory {
     /**
      * Create an instance of {@link Outer.Inners }
      * 
-     * @implNote In order to increase code robustness, this factory method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the access modifier is {@code private} now.
-     * 
      */
     @SuppressWarnings("unused")
     private Outer.Inners createOuterInners() {
@@ -1973,8 +1963,6 @@ public class ObjectFactory {
 
     /**
      * Create an instance of {@link Outer.Inner.Innermost }
-     * 
-     * @implNote In order to increase code robustness, this factory method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the access modifier is {@code private} now.
      * 
      */
     @SuppressWarnings("unused")
@@ -2570,6 +2558,10 @@ import javax.xml.bind.annotation.XmlRegistry;
  * groups.  Factory methods for each of these are 
  * provided in this class.
  * 
+ * <p><strong>Implementation Note:</strong> This type has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process:<ul>
+ * <li>Factory methods: the default ones are {@code private} now</li>
+ * </ul>
+ * 
  */
 @XmlRegistry
 public class ObjectFactory {
@@ -2585,8 +2577,6 @@ public class ObjectFactory {
     /**
      * Create an instance of {@link Primitives }
      * 
-     * @implNote In order to increase code robustness, this factory method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the access modifier is {@code private} now.
-     * 
      */
     @SuppressWarnings("unused")
     private Primitives createPrimitives() {
@@ -2595,8 +2585,6 @@ public class ObjectFactory {
 
     /**
      * Create an instance of {@link Binaries }
-     * 
-     * @implNote In order to increase code robustness, this factory method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the access modifier is {@code private} now.
      * 
      */
     @SuppressWarnings("unused")

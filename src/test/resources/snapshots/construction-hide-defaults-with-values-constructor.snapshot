@@ -41,6 +41,10 @@ import javax.xml.bind.annotation.XmlType;
  * </pre>
  * 
  * 
+ * <p><strong>Implementation Note:</strong> This type has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process:<ul>
+ * <li>Constructors: the all-values constructor has been added; the default constructor has been added; the default constructor is {@code protected} now (JAXB and the sub-classes still need it, any other code uses another constructor)</li>
+ * </ul>
+ * 
  */
 @XmlAccessorType(XmlAccessType.FIELD)
 @XmlType(name = "Collections", propOrder = {
@@ -74,8 +78,6 @@ public class Collections {
      * <li>{@link catalogue.collections.Collections#items items} will be initialised with {@code null}</li>
      * <li>{@link catalogue.collections.Collections#textOrNumber textOrNumber} will be initialised with {@code null}</li>
      * </ul>
-     * 
-     * @implNote In order to increase code robustness, this constructor has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the access modifier is {@code protected} now. (Note, since JAX-B's reflective instantiation bases on a default constructor, it has not been removed entirely. Likewise, it cannot be set to {@code private} because the similarly kept sub-classes' constructors must have access to this constructor.) In order to create instances of this class, use any other constructor of this class.
      * 
      */
     protected Collections() {
@@ -297,6 +299,10 @@ import javax.xml.bind.annotation.XmlType;
  * </pre>
  * 
  * 
+ * <p><strong>Implementation Note:</strong> This type has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process:<ul>
+ * <li>Constructors: the all-values constructor has been added; the default constructor has been added; the default constructor is {@code protected} now (JAXB and the sub-classes still need it, any other code uses another constructor)</li>
+ * </ul>
+ * 
  */
 @XmlAccessorType(XmlAccessType.FIELD)
 @XmlType(name = "Item", propOrder = {
@@ -313,8 +319,6 @@ public class Item {
      * <ul>
      * <li>{@link catalogue.collections.Item#label label} will be initialised with {@code null}</li>
      * </ul>
-     * 
-     * @implNote In order to increase code robustness, this constructor has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the access modifier is {@code protected} now. (Note, since JAX-B's reflective instantiation bases on a default constructor, it has not been removed entirely. Likewise, it cannot be set to {@code private} because the similarly kept sub-classes' constructors must have access to this constructor.) In order to create instances of this class, use any other constructor of this class.
      * 
      */
     protected Item() {
@@ -389,6 +393,10 @@ import javax.xml.namespace.QName;
  * groups.  Factory methods for each of these are 
  * provided in this class.
  * 
+ * <p><strong>Implementation Note:</strong> This type has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process:<ul>
+ * <li>Factory methods: the default ones are {@code private} now</li>
+ * </ul>
+ * 
  */
 @XmlRegistry
 public class ObjectFactory {
@@ -405,10 +413,6 @@ public class ObjectFactory {
     /**
      * Create an instance of {@link Collections }
      * 
-     * @implNote In order to increase code robustness, this factory method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the access modifier is {@code private} now.
-     * 
-     * In order to create instances of this class, use any other constructor of this class.
-     * 
      */
     @SuppressWarnings("unused")
     private Collections createCollections() {
@@ -418,10 +422,6 @@ public class ObjectFactory {
     /**
      * Create an instance of {@link Item }
      * 
-     * @implNote In order to increase code robustness, this factory method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the access modifier is {@code private} now.
-     * 
-     * In order to create instances of this class, use any other constructor of this class.
-     * 
      */
     @SuppressWarnings("unused")
     private Item createItem() {
@@ -430,10 +430,6 @@ public class ObjectFactory {
 
     /**
      * Create an instance of {@link SingleCollection }
-     * 
-     * @implNote In order to increase code robustness, this factory method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the access modifier is {@code private} now.
-     * 
-     * In order to create instances of this class, use any other constructor of this class.
      * 
      */
     @SuppressWarnings("unused")
@@ -484,6 +480,10 @@ import javax.xml.bind.annotation.XmlType;
  * </pre>
  * 
  * 
+ * <p><strong>Implementation Note:</strong> This type has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process:<ul>
+ * <li>Constructors: the all-values constructor has been added; the default constructor has been added; the default constructor is {@code protected} now (JAXB and the sub-classes still need it, any other code uses another constructor)</li>
+ * </ul>
+ * 
  */
 @XmlAccessorType(XmlAccessType.FIELD)
 @XmlType(name = "SingleCollection", propOrder = {
@@ -499,8 +499,6 @@ public class SingleCollection {
      * <ul>
      * <li>{@link catalogue.collections.SingleCollection#values values} will be initialised with {@code null}</li>
      * </ul>
-     * 
-     * @implNote In order to increase code robustness, this constructor has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the access modifier is {@code protected} now. (Note, since JAX-B's reflective instantiation bases on a default constructor, it has not been removed entirely. Likewise, it cannot be set to {@code private} because the similarly kept sub-classes' constructors must have access to this constructor.) In order to create instances of this class, use any other constructor of this class.
      * 
      */
     protected SingleCollection() {
@@ -581,6 +579,10 @@ import javax.xml.bind.annotation.XmlType;
  * </pre>
  * 
  * 
+ * <p><strong>Implementation Note:</strong> This type has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process:<ul>
+ * <li>Constructors: the all-values constructor has been added; the default constructor has been added; the default constructor is {@code protected} now (JAXB and the sub-classes still need it, any other code uses another constructor)</li>
+ * </ul>
+ * 
  */
 @XmlAccessorType(XmlAccessType.FIELD)
 @XmlType(name = "Address", propOrder = {
@@ -601,8 +603,6 @@ public class Address {
      * <li>{@link catalogue.elements.Address#street street} will be initialised with {@code null}</li>
      * <li>{@link catalogue.elements.Address#city city} will be initialised with {@code null}</li>
      * </ul>
-     * 
-     * @implNote In order to increase code robustness, this constructor has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the access modifier is {@code protected} now. (Note, since JAX-B's reflective instantiation bases on a default constructor, it has not been removed entirely. Likewise, it cannot be set to {@code private} because the similarly kept sub-classes' constructors must have access to this constructor.) In order to create instances of this class, use any other constructor of this class.
      * 
      */
     protected Address() {
@@ -723,6 +723,10 @@ import javax.xml.bind.annotation.XmlType;
  * </pre>
  * 
  * 
+ * <p><strong>Implementation Note:</strong> This type has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process:<ul>
+ * <li>Constructors: the all-values constructor has been added; the default constructor has been added; the default constructor is {@code protected} now (JAXB and the sub-classes still need it, any other code uses another constructor)</li>
+ * </ul>
+ * 
  */
 @XmlAccessorType(XmlAccessType.FIELD)
 @XmlType(name = "", propOrder = {
@@ -754,8 +758,6 @@ public class Customer {
      * <li>{@link catalogue.elements.Customer#comment comment} will be initialised with {@code null}</li>
      * <li>{@link catalogue.elements.Customer#nickname nickname} will be initialised with {@code null}</li>
      * </ul>
-     * 
-     * @implNote In order to increase code robustness, this constructor has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the access modifier is {@code protected} now. (Note, since JAX-B's reflective instantiation bases on a default constructor, it has not been removed entirely. Likewise, it cannot be set to {@code private} because the similarly kept sub-classes' constructors must have access to this constructor.) In order to create instances of this class, use any other constructor of this class.
      * 
      */
     protected Customer() {
@@ -951,6 +953,10 @@ import javax.xml.namespace.QName;
  * groups.  Factory methods for each of these are 
  * provided in this class.
  * 
+ * <p><strong>Implementation Note:</strong> This type has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process:<ul>
+ * <li>Factory methods: the default ones are {@code private} now</li>
+ * </ul>
+ * 
  */
 @XmlRegistry
 public class ObjectFactory {
@@ -970,10 +976,6 @@ public class ObjectFactory {
     /**
      * Create an instance of {@link Address }
      * 
-     * @implNote In order to increase code robustness, this factory method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the access modifier is {@code private} now.
-     * 
-     * In order to create instances of this class, use any other constructor of this class.
-     * 
      */
     @SuppressWarnings("unused")
     private Address createAddress() {
@@ -982,10 +984,6 @@ public class ObjectFactory {
 
     /**
      * Create an instance of {@link Customer }
-     * 
-     * @implNote In order to increase code robustness, this factory method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the access modifier is {@code private} now.
-     * 
-     * In order to create instances of this class, use any other constructor of this class.
      * 
      */
     @SuppressWarnings("unused")
@@ -1075,6 +1073,10 @@ import javax.xml.bind.annotation.XmlType;
  * </pre>
  * 
  * 
+ * <p><strong>Implementation Note:</strong> This type has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process:<ul>
+ * <li>Constructors: the default constructor has been added</li>
+ * </ul>
+ * 
  */
 @XmlAccessorType(XmlAccessType.FIELD)
 @XmlType(name = "EmptyType")
@@ -1137,6 +1139,10 @@ import javax.xml.datatype.XMLGregorianCalendar;
  * &lt;/complexType&gt;
  * </pre>
  * 
+ * 
+ * <p><strong>Implementation Note:</strong> This type has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process:<ul>
+ * <li>Constructors: the all-values constructor has been added; the default constructor has been added; the default constructor is {@code protected} now (JAXB and the sub-classes still need it, any other code uses another constructor)</li>
+ * </ul>
  * 
  */
 @XmlAccessorType(XmlAccessType.FIELD)
@@ -1205,8 +1211,6 @@ public class Fields {
      * <li>{@link catalogue.fields.Fields#defaultedAttribute defaultedAttribute} will be initialised with {@code 4711L}</li>
      * <li>{@link catalogue.fields.Fields#fixedAttribute fixedAttribute} will be initialised with {@code "constant"}</li>
      * </ul>
-     * 
-     * @implNote In order to increase code robustness, this constructor has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the access modifier is {@code protected} now. (Note, since JAX-B's reflective instantiation bases on a default constructor, it has not been removed entirely. Likewise, it cannot be set to {@code private} because the similarly kept sub-classes' constructors must have access to this constructor.) In order to create instances of this class, use any other constructor of this class.
      * 
      */
     protected Fields() {
@@ -1705,6 +1709,10 @@ import javax.xml.namespace.QName;
  * groups.  Factory methods for each of these are 
  * provided in this class.
  * 
+ * <p><strong>Implementation Note:</strong> This type has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process:<ul>
+ * <li>Factory methods: the default ones are {@code private} now</li>
+ * </ul>
+ * 
  */
 @XmlRegistry
 public class ObjectFactory {
@@ -1722,10 +1730,6 @@ public class ObjectFactory {
     /**
      * Create an instance of {@link Fields }
      * 
-     * @implNote In order to increase code robustness, this factory method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the access modifier is {@code private} now.
-     * 
-     * In order to create instances of this class, use any other constructor of this class.
-     * 
      */
     @SuppressWarnings("unused")
     private Fields createFields() {
@@ -1734,8 +1738,6 @@ public class ObjectFactory {
 
     /**
      * Create an instance of {@link EmptyType }
-     * 
-     * @implNote In order to increase code robustness, this factory method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the access modifier is {@code private} now.
      * 
      */
     @SuppressWarnings("unused")
@@ -1802,6 +1804,10 @@ import javax.xml.bind.annotation.XmlType;
  * </pre>
  * 
  * 
+ * <p><strong>Implementation Note:</strong> This type has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process:<ul>
+ * <li>Constructors: the all-values constructor has been added; the default constructor has been added; the default constructor is {@code protected} now (JAXB and the sub-classes still need it, any other code uses another constructor)</li>
+ * </ul>
+ * 
  */
 @XmlAccessorType(XmlAccessType.FIELD)
 @XmlType(name = "AbstractBase", propOrder = {
@@ -1821,8 +1827,6 @@ public abstract class AbstractBase {
      * <ul>
      * <li>{@link catalogue.inheritance.AbstractBase#id id} will be initialised with {@code null}</li>
      * </ul>
-     * 
-     * @implNote In order to increase code robustness, this constructor has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the access modifier is {@code protected} now. (Note, since JAX-B's reflective instantiation bases on a default constructor, it has not been removed entirely. Likewise, it cannot be set to {@code private} because the similarly kept sub-classes' constructors must have access to this constructor.) In order to create instances of this class, use any other constructor of this class.
      * 
      */
     protected AbstractBase() {
@@ -1902,6 +1906,10 @@ import javax.xml.bind.annotation.XmlType;
  * </pre>
  * 
  * 
+ * <p><strong>Implementation Note:</strong> This type has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process:<ul>
+ * <li>Constructors: the all-values constructor has been added; the default constructor has been added; the default constructor is {@code protected} now (JAXB and the sub-classes still need it, any other code uses another constructor)</li>
+ * </ul>
+ * 
  */
 @XmlAccessorType(XmlAccessType.FIELD)
 @XmlType(name = "DerivedFromFieldless", propOrder = {
@@ -1920,8 +1928,6 @@ public class DerivedFromFieldless
      * <ul>
      * <li>{@link catalogue.inheritance.DerivedFromFieldless#value value} will be initialised with {@code null}</li>
      * </ul>
-     * 
-     * @implNote In order to increase code robustness, this constructor has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the access modifier is {@code protected} now. (Note, since JAX-B's reflective instantiation bases on a default constructor, it has not been removed entirely. Likewise, it cannot be set to {@code private} because the similarly kept sub-classes' constructors must have access to this constructor.) In order to create instances of this class, use any other constructor of this class.
      * 
      */
     protected DerivedFromFieldless() {
@@ -2000,6 +2006,10 @@ import javax.xml.bind.annotation.XmlType;
  * </pre>
  * 
  * 
+ * <p><strong>Implementation Note:</strong> This type has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process:<ul>
+ * <li>Constructors: the default constructor has been added</li>
+ * </ul>
+ * 
  */
 @XmlAccessorType(XmlAccessType.FIELD)
 @XmlType(name = "FieldlessBase")
@@ -2043,6 +2053,10 @@ import javax.xml.bind.annotation.XmlType;
  * </pre>
  * 
  * 
+ * <p><strong>Implementation Note:</strong> This type has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process:<ul>
+ * <li>Constructors: the all-values constructor has been added; the default constructor has been added; the default constructor is {@code protected} now (JAXB and the sub-classes still need it, any other code uses another constructor)</li>
+ * </ul>
+ * 
  */
 @XmlAccessorType(XmlAccessType.FIELD)
 @XmlType(name = "FieldlessDerived")
@@ -2053,8 +2067,6 @@ public class FieldlessDerived
 
     /**
      * <p>Creates a new instance of this class. In detail, the default constructor of the super class is called, and then all declared fields are assigned in succession.</p>
-     * 
-     * @implNote In order to increase code robustness, this constructor has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the access modifier is {@code protected} now. (Note, since JAX-B's reflective instantiation bases on a default constructor, it has not been removed entirely. Likewise, it cannot be set to {@code private} because the similarly kept sub-classes' constructors must have access to this constructor.) In order to create instances of this class, use any other constructor of this class.
      * 
      */
     protected FieldlessDerived() {
@@ -2108,6 +2120,10 @@ import javax.xml.bind.annotation.XmlType;
  * </pre>
  * 
  * 
+ * <p><strong>Implementation Note:</strong> This type has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process:<ul>
+ * <li>Constructors: the all-values constructor has been added; the default constructor has been added; the default constructor is {@code protected} now (JAXB and the sub-classes still need it, any other code uses another constructor)</li>
+ * </ul>
+ * 
  */
 @XmlAccessorType(XmlAccessType.FIELD)
 @XmlType(name = "Leaf", propOrder = {
@@ -2128,8 +2144,6 @@ public class Leaf
      * <li>{@link catalogue.inheritance.Leaf#count count} will be initialised with {@code 0}</li>
      * <li>{@link catalogue.inheritance.Leaf#tags tags} will be initialised with {@code null}</li>
      * </ul>
-     * 
-     * @implNote In order to increase code robustness, this constructor has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the access modifier is {@code protected} now. (Note, since JAX-B's reflective instantiation bases on a default constructor, it has not been removed entirely. Likewise, it cannot be set to {@code private} because the similarly kept sub-classes' constructors must have access to this constructor.) In order to create instances of this class, use any other constructor of this class.
      * 
      */
     protected Leaf() {
@@ -2236,6 +2250,10 @@ import javax.xml.bind.annotation.XmlType;
  * </pre>
  * 
  * 
+ * <p><strong>Implementation Note:</strong> This type has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process:<ul>
+ * <li>Constructors: the all-values constructor has been added; the default constructor has been added; the default constructor is {@code protected} now (JAXB and the sub-classes still need it, any other code uses another constructor)</li>
+ * </ul>
+ * 
  */
 @XmlAccessorType(XmlAccessType.FIELD)
 @XmlType(name = "Middle", propOrder = {
@@ -2257,8 +2275,6 @@ public class Middle
      * <ul>
      * <li>{@link catalogue.inheritance.Middle#name name} will be initialised with {@code null}</li>
      * </ul>
-     * 
-     * @implNote In order to increase code robustness, this constructor has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the access modifier is {@code protected} now. (Note, since JAX-B's reflective instantiation bases on a default constructor, it has not been removed entirely. Likewise, it cannot be set to {@code private} because the similarly kept sub-classes' constructors must have access to this constructor.) In order to create instances of this class, use any other constructor of this class.
      * 
      */
     protected Middle() {
@@ -2330,6 +2346,10 @@ import javax.xml.bind.annotation.XmlRegistry;
  * groups.  Factory methods for each of these are 
  * provided in this class.
  * 
+ * <p><strong>Implementation Note:</strong> This type has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process:<ul>
+ * <li>Factory methods: the default ones are {@code private} now</li>
+ * </ul>
+ * 
  */
 @XmlRegistry
 public class ObjectFactory {
@@ -2345,10 +2365,6 @@ public class ObjectFactory {
     /**
      * Create an instance of {@link Middle }
      * 
-     * @implNote In order to increase code robustness, this factory method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the access modifier is {@code private} now.
-     * 
-     * In order to create instances of this class, use any other constructor of this class.
-     * 
      */
     @SuppressWarnings("unused")
     private Middle createMiddle() {
@@ -2357,10 +2373,6 @@ public class ObjectFactory {
 
     /**
      * Create an instance of {@link Leaf }
-     * 
-     * @implNote In order to increase code robustness, this factory method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the access modifier is {@code private} now.
-     * 
-     * In order to create instances of this class, use any other constructor of this class.
      * 
      */
     @SuppressWarnings("unused")
@@ -2371,8 +2383,6 @@ public class ObjectFactory {
     /**
      * Create an instance of {@link FieldlessBase }
      * 
-     * @implNote In order to increase code robustness, this factory method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the access modifier is {@code private} now.
-     * 
      */
     @SuppressWarnings("unused")
     private FieldlessBase createFieldlessBase() {
@@ -2382,10 +2392,6 @@ public class ObjectFactory {
     /**
      * Create an instance of {@link DerivedFromFieldless }
      * 
-     * @implNote In order to increase code robustness, this factory method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the access modifier is {@code private} now.
-     * 
-     * In order to create instances of this class, use any other constructor of this class.
-     * 
      */
     @SuppressWarnings("unused")
     private DerivedFromFieldless createDerivedFromFieldless() {
@@ -2394,10 +2400,6 @@ public class ObjectFactory {
 
     /**
      * Create an instance of {@link FieldlessDerived }
-     * 
-     * @implNote In order to increase code robustness, this factory method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the access modifier is {@code private} now.
-     * 
-     * In order to create instances of this class, use any other constructor of this class.
      * 
      */
     @SuppressWarnings("unused")
@@ -2469,6 +2471,10 @@ import javax.xml.bind.annotation.XmlRegistry;
  * groups.  Factory methods for each of these are 
  * provided in this class.
  * 
+ * <p><strong>Implementation Note:</strong> This type has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process:<ul>
+ * <li>Factory methods: the default ones are {@code private} now</li>
+ * </ul>
+ * 
  */
 @XmlRegistry
 public class ObjectFactory {
@@ -2484,10 +2490,6 @@ public class ObjectFactory {
     /**
      * Create an instance of {@link Outer }
      * 
-     * @implNote In order to increase code robustness, this factory method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the access modifier is {@code private} now.
-     * 
-     * In order to create instances of this class, use any other constructor of this class.
-     * 
      */
     @SuppressWarnings("unused")
     private Outer createOuter() {
@@ -2496,10 +2498,6 @@ public class ObjectFactory {
 
     /**
      * Create an instance of {@link Outer.Inner }
-     * 
-     * @implNote In order to increase code robustness, this factory method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the access modifier is {@code private} now.
-     * 
-     * In order to create instances of this class, use any other constructor of this class.
      * 
      */
     @SuppressWarnings("unused")
@@ -2510,10 +2508,6 @@ public class ObjectFactory {
     /**
      * Create an instance of {@link Outer.Inners }
      * 
-     * @implNote In order to increase code robustness, this factory method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the access modifier is {@code private} now.
-     * 
-     * In order to create instances of this class, use any other constructor of this class.
-     * 
      */
     @SuppressWarnings("unused")
     private Outer.Inners createOuterInners() {
@@ -2522,10 +2516,6 @@ public class ObjectFactory {
 
     /**
      * Create an instance of {@link Outer.Inner.Innermost }
-     * 
-     * @implNote In order to increase code robustness, this factory method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the access modifier is {@code private} now.
-     * 
-     * In order to create instances of this class, use any other constructor of this class.
      * 
      */
     @SuppressWarnings("unused")
@@ -2606,6 +2596,10 @@ import javax.xml.bind.annotation.XmlType;
  * </pre>
  * 
  * 
+ * <p><strong>Implementation Note:</strong> This type has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process:<ul>
+ * <li>Constructors: the all-values constructor has been added; the default constructor has been added; the default constructor is {@code protected} now (JAXB and the sub-classes still need it, any other code uses another constructor)</li>
+ * </ul>
+ * 
  */
 @XmlAccessorType(XmlAccessType.FIELD)
 @XmlType(name = "Outer", propOrder = {
@@ -2633,8 +2627,6 @@ public class Outer {
      * <li>{@link catalogue.nested.Outer#inners inners} will be initialised with {@code null}</li>
      * <li>{@link catalogue.nested.Outer#size size} will be initialised with {@code null}</li>
      * </ul>
-     * 
-     * @implNote In order to increase code robustness, this constructor has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the access modifier is {@code protected} now. (Note, since JAX-B's reflective instantiation bases on a default constructor, it has not been removed entirely. Likewise, it cannot be set to {@code private} because the similarly kept sub-classes' constructors must have access to this constructor.) In order to create instances of this class, use any other constructor of this class.
      * 
      */
     protected Outer() {
@@ -2808,6 +2800,10 @@ public class Outer {
      * </pre>
      * 
      * 
+     * <p><strong>Implementation Note:</strong> This type has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process:<ul>
+     * <li>Constructors: the all-values constructor has been added; the default constructor has been added; the default constructor is {@code protected} now (JAXB and the sub-classes still need it, any other code uses another constructor)</li>
+     * </ul>
+     * 
      */
     @XmlAccessorType(XmlAccessType.FIELD)
     @XmlType(name = "", propOrder = {
@@ -2827,8 +2823,6 @@ public class Outer {
          * <li>{@link catalogue.nested.Outer.Inner#text text} will be initialised with {@code null}</li>
          * <li>{@link catalogue.nested.Outer.Inner#innermost innermost} will be initialised with {@code null}</li>
          * </ul>
-         * 
-         * @implNote In order to increase code robustness, this constructor has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the access modifier is {@code protected} now. (Note, since JAX-B's reflective instantiation bases on a default constructor, it has not been removed entirely. Likewise, it cannot be set to {@code private} because the similarly kept sub-classes' constructors must have access to this constructor.) In order to create instances of this class, use any other constructor of this class.
          * 
          */
         protected Inner() {
@@ -2926,6 +2920,10 @@ public class Outer {
          * </pre>
          * 
          * 
+         * <p><strong>Implementation Note:</strong> This type has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process:<ul>
+         * <li>Constructors: the all-values constructor has been added; the default constructor has been added; the default constructor is {@code protected} now (JAXB and the sub-classes still need it, any other code uses another constructor)</li>
+         * </ul>
+         * 
          */
         @XmlAccessorType(XmlAccessType.FIELD)
         @XmlType(name = "", propOrder = {
@@ -2941,8 +2939,6 @@ public class Outer {
              * <ul>
              * <li>{@link catalogue.nested.Outer.Inner.Innermost#flag flag} will be initialised with {@code false}</li>
              * </ul>
-             * 
-             * @implNote In order to increase code robustness, this constructor has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the access modifier is {@code protected} now. (Note, since JAX-B's reflective instantiation bases on a default constructor, it has not been removed entirely. Likewise, it cannot be set to {@code private} because the similarly kept sub-classes' constructors must have access to this constructor.) In order to create instances of this class, use any other constructor of this class.
              * 
              */
             protected Innermost() {
@@ -3000,6 +2996,10 @@ public class Outer {
      * </pre>
      * 
      * 
+     * <p><strong>Implementation Note:</strong> This type has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process:<ul>
+     * <li>Constructors: the all-values constructor has been added; the default constructor has been added; the default constructor is {@code protected} now (JAXB and the sub-classes still need it, any other code uses another constructor)</li>
+     * </ul>
+     * 
      */
     @XmlAccessorType(XmlAccessType.FIELD)
     @XmlType(name = "", propOrder = {
@@ -3015,8 +3015,6 @@ public class Outer {
          * <ul>
          * <li>{@link catalogue.nested.Outer.Inners#number number} will be initialised with {@code 0}</li>
          * </ul>
-         * 
-         * @implNote In order to increase code robustness, this constructor has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the access modifier is {@code protected} now. (Note, since JAX-B's reflective instantiation bases on a default constructor, it has not been removed entirely. Likewise, it cannot be set to {@code private} because the similarly kept sub-classes' constructors must have access to this constructor.) In order to create instances of this class, use any other constructor of this class.
          * 
          */
         protected Inners() {
@@ -3095,6 +3093,10 @@ import javax.xml.bind.annotation.adapters.XmlJavaTypeAdapter;
  * </pre>
  * 
  * 
+ * <p><strong>Implementation Note:</strong> This type has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process:<ul>
+ * <li>Constructors: the all-values constructor has been added; the default constructor has been added; the default constructor is {@code protected} now (JAXB and the sub-classes still need it, any other code uses another constructor)</li>
+ * </ul>
+ * 
  */
 @XmlAccessorType(XmlAccessType.FIELD)
 @XmlType(name = "Binaries", propOrder = {
@@ -3129,8 +3131,6 @@ public class Binaries {
      * <li>{@link catalogue.primitives.Binaries#base64S base64S} will be initialised with {@code null}</li>
      * <li>{@link catalogue.primitives.Binaries#ints ints} will be initialised with {@code null}</li>
      * </ul>
-     * 
-     * @implNote In order to increase code robustness, this constructor has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the access modifier is {@code protected} now. (Note, since JAX-B's reflective instantiation bases on a default constructor, it has not been removed entirely. Likewise, it cannot be set to {@code private} because the similarly kept sub-classes' constructors must have access to this constructor.) In order to create instances of this class, use any other constructor of this class.
      * 
      */
     protected Binaries() {
@@ -3327,6 +3327,10 @@ import javax.xml.bind.annotation.XmlRegistry;
  * groups.  Factory methods for each of these are 
  * provided in this class.
  * 
+ * <p><strong>Implementation Note:</strong> This type has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process:<ul>
+ * <li>Factory methods: the default ones are {@code private} now</li>
+ * </ul>
+ * 
  */
 @XmlRegistry
 public class ObjectFactory {
@@ -3342,10 +3346,6 @@ public class ObjectFactory {
     /**
      * Create an instance of {@link Primitives }
      * 
-     * @implNote In order to increase code robustness, this factory method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the access modifier is {@code private} now.
-     * 
-     * In order to create instances of this class, use any other constructor of this class.
-     * 
      */
     @SuppressWarnings("unused")
     private Primitives createPrimitives() {
@@ -3354,10 +3354,6 @@ public class ObjectFactory {
 
     /**
      * Create an instance of {@link Binaries }
-     * 
-     * @implNote In order to increase code robustness, this factory method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the access modifier is {@code private} now.
-     * 
-     * In order to create instances of this class, use any other constructor of this class.
      * 
      */
     @SuppressWarnings("unused")
@@ -3405,6 +3401,10 @@ import javax.xml.bind.annotation.XmlType;
  * &lt;/complexType&gt;
  * </pre>
  * 
+ * 
+ * <p><strong>Implementation Note:</strong> This type has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process:<ul>
+ * <li>Constructors: the all-values constructor has been added; the default constructor has been added; the default constructor is {@code protected} now (JAXB and the sub-classes still need it, any other code uses another constructor)</li>
+ * </ul>
  * 
  */
 @XmlAccessorType(XmlAccessType.FIELD)
@@ -3460,8 +3460,6 @@ public class Primitives {
      * <li>{@link catalogue.primitives.Primitives#optionalFloat optionalFloat} will be initialised with {@code null}</li>
      * <li>{@link catalogue.primitives.Primitives#optionalDouble optionalDouble} will be initialised with {@code null}</li>
      * </ul>
-     * 
-     * @implNote In order to increase code robustness, this constructor has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the access modifier is {@code protected} now. (Note, since JAX-B's reflective instantiation bases on a default constructor, it has not been removed entirely. Likewise, it cannot be set to {@code private} because the similarly kept sub-classes' constructors must have access to this constructor.) In order to create instances of this class, use any other constructor of this class.
      * 
      */
     protected Primitives() {

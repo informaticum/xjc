@@ -11,7 +11,7 @@ import static com.sun.codemodel.JMod.STATIC;
 import static com.sun.codemodel.JMod.SYNCHRONIZED;
 import static com.sun.codemodel.JOp.cond;
 import static de.informaticum.xjc.plugins.i18n.AssignmentPluginMessages.COPY_FREE_STREAM_COMMENT;
-import static de.informaticum.xjc.plugins.i18n.AssignmentPluginMessages.COPY_FREE_STREAM_IMPLNOTE;
+import static de.informaticum.xjc.plugins.i18n.AssignmentPluginMessages.COPY_FREE_STREAM_HINT;
 import static de.informaticum.xjc.plugins.i18n.AssignmentPluginMessages.COPY_FREE_STREAM_JAVADOC;
 import static de.informaticum.xjc.plugins.i18n.AssignmentPluginMessages.COPY_FREE_STREAM_PARAM;
 import static de.informaticum.xjc.plugins.i18n.AssignmentPluginMessages.COPY_FREE_STREAM_RETURN;
@@ -26,7 +26,6 @@ import static de.informaticum.xjc.plugins.i18n.AssignmentPluginMessages.OPTIONAL
 import static de.informaticum.xjc.plugins.i18n.AssignmentPluginMessages.PECS_PARAMETERS_DESCRIPTION;
 import static de.informaticum.xjc.plugins.i18n.AssignmentPluginMessages.PRIMITIVE_FIELD;
 import static de.informaticum.xjc.plugins.i18n.AssignmentPluginMessages.REMAINING_BYTES_COMMENT;
-import static de.informaticum.xjc.plugins.i18n.AssignmentPluginMessages.REMAINING_BYTES_IMPLNOTE;
 import static de.informaticum.xjc.plugins.i18n.AssignmentPluginMessages.REMAINING_BYTES_JAVADOC;
 import static de.informaticum.xjc.plugins.i18n.AssignmentPluginMessages.REMAINING_BYTES_PARAM;
 import static de.informaticum.xjc.plugins.i18n.AssignmentPluginMessages.REMAINING_BYTES_RETURN;
@@ -221,7 +220,7 @@ extends AdoptAnnotationsPlugin {
         $method.javadoc().append(COPY_FREE_STREAM_JAVADOC.text());
         $method.javadoc().addParam($param).append(COPY_FREE_STREAM_PARAM.text());
         $method.javadoc().addReturn().append(COPY_FREE_STREAM_RETURN.text());
-        javadocSection($method).append(COPY_FREE_STREAM_IMPLNOTE.format(COPY_FREE_INPUT_STREAM_OF));
+        javadocSection($method).append(COPY_FREE_STREAM_HINT.text());
         // Keep this sealed stream until the baseline is Java 25: Before Java 25, ByteArrayInputStream#transferTo(OutputStream) hands its internal array (i.e., the given bytes)
         // to the given stream, which then could modify the bytes. (Since Java 25, it copies the bytes into a temporary buffer unless the given stream is trusted.)
         final var $Stream = this.codeModel().anonymousClass(ByteArrayInputStream.class);
@@ -267,7 +266,6 @@ extends AdoptAnnotationsPlugin {
         $method.javadoc().append(REMAINING_BYTES_JAVADOC.text());
         $method.javadoc().addParam($buffer).append(REMAINING_BYTES_PARAM.text());
         $method.javadoc().addReturn().append(REMAINING_BYTES_RETURN.text());
-        javadocSection($method).append(REMAINING_BYTES_IMPLNOTE.format(REMAINING_BYTES_OF));
         final var $result = $method.body().decl(FINAL, $bytes, "bytes", newArray(this.codeModel().BYTE, $buffer.invoke("remaining")));
         $method.body().invoke($buffer, "get").arg($result);
         $method.body()._return($result);

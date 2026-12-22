@@ -41,6 +41,10 @@ import javax.xml.bind.annotation.XmlType;
  * </pre>
  * 
  * 
+ * <p><strong>Implementation Note:</strong> This type has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process:<ul>
+ * <li>Constructors: the all-values constructor has been added; the default constructor has been added</li>
+ * </ul>
+ * 
  */
 @XmlAccessorType(XmlAccessType.FIELD)
 @XmlType(name = "Collections", propOrder = {
@@ -295,6 +299,10 @@ import javax.xml.bind.annotation.XmlType;
  * </pre>
  * 
  * 
+ * <p><strong>Implementation Note:</strong> This type has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process:<ul>
+ * <li>Constructors: the all-values constructor has been added; the default constructor has been added</li>
+ * </ul>
+ * 
  */
 @XmlAccessorType(XmlAccessType.FIELD)
 @XmlType(name = "Item", propOrder = {
@@ -465,6 +473,10 @@ import javax.xml.bind.annotation.XmlType;
  * </pre>
  * 
  * 
+ * <p><strong>Implementation Note:</strong> This type has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process:<ul>
+ * <li>Constructors: the all-values constructor has been added; the default constructor has been added</li>
+ * </ul>
+ * 
  */
 @XmlAccessorType(XmlAccessType.FIELD)
 @XmlType(name = "SingleCollection", propOrder = {
@@ -559,6 +571,10 @@ import javax.xml.bind.annotation.XmlType;
  * &lt;/complexType&gt;
  * </pre>
  * 
+ * 
+ * <p><strong>Implementation Note:</strong> This type has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process:<ul>
+ * <li>Constructors: the all-values constructor has been added; the default constructor has been added</li>
+ * </ul>
  * 
  */
 @XmlAccessorType(XmlAccessType.FIELD)
@@ -699,6 +715,10 @@ import javax.xml.bind.annotation.XmlType;
  * &lt;/complexType&gt;
  * </pre>
  * 
+ * 
+ * <p><strong>Implementation Note:</strong> This type has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process:<ul>
+ * <li>Constructors: the all-values constructor has been added; the default constructor has been added</li>
+ * </ul>
  * 
  */
 @XmlAccessorType(XmlAccessType.FIELD)
@@ -1040,6 +1060,10 @@ import javax.xml.bind.annotation.XmlType;
  * </pre>
  * 
  * 
+ * <p><strong>Implementation Note:</strong> This type has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process:<ul>
+ * <li>Constructors: the default constructor has been added</li>
+ * </ul>
+ * 
  */
 @XmlAccessorType(XmlAccessType.FIELD)
 @XmlType(name = "EmptyType")
@@ -1102,6 +1126,10 @@ import javax.xml.datatype.XMLGregorianCalendar;
  * &lt;/complexType&gt;
  * </pre>
  * 
+ * 
+ * <p><strong>Implementation Note:</strong> This type has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process:<ul>
+ * <li>Constructors: the all-values constructor has been added; the default constructor has been added</li>
+ * </ul>
  * 
  */
 @XmlAccessorType(XmlAccessType.FIELD)
@@ -1757,6 +1785,10 @@ import javax.xml.bind.annotation.XmlType;
  * </pre>
  * 
  * 
+ * <p><strong>Implementation Note:</strong> This type has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process:<ul>
+ * <li>Constructors: the all-values constructor has been added; the default constructor has been added</li>
+ * </ul>
+ * 
  */
 @XmlAccessorType(XmlAccessType.FIELD)
 @XmlType(name = "AbstractBase", propOrder = {
@@ -1855,6 +1887,10 @@ import javax.xml.bind.annotation.XmlType;
  * </pre>
  * 
  * 
+ * <p><strong>Implementation Note:</strong> This type has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process:<ul>
+ * <li>Constructors: the all-values constructor has been added; the default constructor has been added</li>
+ * </ul>
+ * 
  */
 @XmlAccessorType(XmlAccessType.FIELD)
 @XmlType(name = "DerivedFromFieldless", propOrder = {
@@ -1951,6 +1987,10 @@ import javax.xml.bind.annotation.XmlType;
  * </pre>
  * 
  * 
+ * <p><strong>Implementation Note:</strong> This type has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process:<ul>
+ * <li>Constructors: the default constructor has been added</li>
+ * </ul>
+ * 
  */
 @XmlAccessorType(XmlAccessType.FIELD)
 @XmlType(name = "FieldlessBase")
@@ -1993,6 +2033,10 @@ import javax.xml.bind.annotation.XmlType;
  * &lt;/complexType&gt;
  * </pre>
  * 
+ * 
+ * <p><strong>Implementation Note:</strong> This type has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process:<ul>
+ * <li>Constructors: the all-values constructor has been added; the default constructor has been added</li>
+ * </ul>
  * 
  */
 @XmlAccessorType(XmlAccessType.FIELD)
@@ -2056,6 +2100,10 @@ import javax.xml.bind.annotation.XmlType;
  * &lt;/complexType&gt;
  * </pre>
  * 
+ * 
+ * <p><strong>Implementation Note:</strong> This type has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process:<ul>
+ * <li>Constructors: the all-values constructor has been added; the default constructor has been added</li>
+ * </ul>
  * 
  */
 @XmlAccessorType(XmlAccessType.FIELD)
@@ -2182,6 +2230,10 @@ import javax.xml.bind.annotation.XmlType;
  * &lt;/complexType&gt;
  * </pre>
  * 
+ * 
+ * <p><strong>Implementation Note:</strong> This type has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process:<ul>
+ * <li>Constructors: the all-values constructor has been added; the default constructor has been added</li>
+ * </ul>
  * 
  */
 @XmlAccessorType(XmlAccessType.FIELD)
@@ -2508,6 +2560,10 @@ import javax.xml.bind.annotation.XmlType;
  * </pre>
  * 
  * 
+ * <p><strong>Implementation Note:</strong> This type has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process:<ul>
+ * <li>Constructors: the all-values constructor has been added; the default constructor has been added</li>
+ * </ul>
+ * 
  */
 @XmlAccessorType(XmlAccessType.FIELD)
 @XmlType(name = "Outer", propOrder = {
@@ -2708,6 +2764,10 @@ public class Outer {
      * </pre>
      * 
      * 
+     * <p><strong>Implementation Note:</strong> This type has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process:<ul>
+     * <li>Constructors: the all-values constructor has been added; the default constructor has been added</li>
+     * </ul>
+     * 
      */
     @XmlAccessorType(XmlAccessType.FIELD)
     @XmlType(name = "", propOrder = {
@@ -2824,6 +2884,10 @@ public class Outer {
          * </pre>
          * 
          * 
+         * <p><strong>Implementation Note:</strong> This type has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process:<ul>
+         * <li>Constructors: the all-values constructor has been added; the default constructor has been added</li>
+         * </ul>
+         * 
          */
         @XmlAccessorType(XmlAccessType.FIELD)
         @XmlType(name = "", propOrder = {
@@ -2895,6 +2959,10 @@ public class Outer {
      * &lt;/complexType&gt;
      * </pre>
      * 
+     * 
+     * <p><strong>Implementation Note:</strong> This type has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process:<ul>
+     * <li>Constructors: the all-values constructor has been added; the default constructor has been added</li>
+     * </ul>
      * 
      */
     @XmlAccessorType(XmlAccessType.FIELD)
@@ -2988,6 +3056,10 @@ import javax.xml.bind.annotation.adapters.XmlJavaTypeAdapter;
  * &lt;/complexType&gt;
  * </pre>
  * 
+ * 
+ * <p><strong>Implementation Note:</strong> This type has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process:<ul>
+ * <li>Constructors: the all-values constructor has been added; the default constructor has been added</li>
+ * </ul>
  * 
  */
 @XmlAccessorType(XmlAccessType.FIELD)
@@ -3287,6 +3359,10 @@ import javax.xml.bind.annotation.XmlType;
  * &lt;/complexType&gt;
  * </pre>
  * 
+ * 
+ * <p><strong>Implementation Note:</strong> This type has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process:<ul>
+ * <li>Constructors: the all-values constructor has been added; the default constructor has been added</li>
+ * </ul>
  * 
  */
 @XmlAccessorType(XmlAccessType.FIELD)

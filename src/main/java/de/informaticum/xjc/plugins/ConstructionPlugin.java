@@ -15,31 +15,53 @@ import static com.sun.codemodel.JOp.not;
 import static de.informaticum.xjc.plugins.BoilerplatePlugin.BECAUSE_METHOD_ALREADY_EXISTS;
 import static de.informaticum.xjc.plugins.BoilerplatePlugin.GENERATE_METHOD;
 import static de.informaticum.xjc.plugins.BoilerplatePlugin.SKIP_METHOD;
+import static de.informaticum.xjc.plugins.ClassNotes.note;
+import static de.informaticum.xjc.plugins.ClassNotes.noteGenerated;
+import static de.informaticum.xjc.plugins.i18n.ClassNotesMessages.BUILDER;
+import static de.informaticum.xjc.plugins.i18n.ClassNotesMessages.CHOICES;
+import static de.informaticum.xjc.plugins.i18n.ClassNotesMessages.CLONING;
+import static de.informaticum.xjc.plugins.i18n.ClassNotesMessages.CONSTRUCTORS;
+import static de.informaticum.xjc.plugins.i18n.ClassNotesMessages.FACTORY_METHODS;
+import static de.informaticum.xjc.plugins.i18n.ClassNotesMessages.WITHERS;
+import static de.informaticum.xjc.plugins.i18n.ConstructionPluginMessages.ADDITIONAL_WITHER_NOTE;
 import static de.informaticum.xjc.plugins.i18n.ConstructionPluginMessages.ATTRIBUTES_PARAM;
+import static de.informaticum.xjc.plugins.i18n.ConstructionPluginMessages.BINARY_WITHER_NOTE;
+import static de.informaticum.xjc.plugins.i18n.ConstructionPluginMessages.BUILDER_ABSTRACT_NOTE;
 import static de.informaticum.xjc.plugins.i18n.ConstructionPluginMessages.BUILDER_ATTRIBUTES_JAVADOC;
+import static de.informaticum.xjc.plugins.i18n.ConstructionPluginMessages.BUILDER_BINARY_WITHER_HINT;
+import static de.informaticum.xjc.plugins.i18n.ConstructionPluginMessages.BUILDER_BUILD_IMPLCLASS_HINT;
+import static de.informaticum.xjc.plugins.i18n.ConstructionPluginMessages.BUILDER_COPIES_NOTE;
+import static de.informaticum.xjc.plugins.i18n.ConstructionPluginMessages.BUILDER_NOTE;
+import static de.informaticum.xjc.plugins.i18n.ConstructionPluginMessages.CHOICE_CHECK_NOTE;
+import static de.informaticum.xjc.plugins.i18n.ConstructionPluginMessages.CHOICE_FACTORY_EMPTY_HINT;
+import static de.informaticum.xjc.plugins.i18n.ConstructionPluginMessages.CHOICE_FACTORY_NOTE;
+import static de.informaticum.xjc.plugins.i18n.ConstructionPluginMessages.CLONE_JAVADOC;
+import static de.informaticum.xjc.plugins.i18n.ConstructionPluginMessages.CLONE_NOTE;
+import static de.informaticum.xjc.plugins.i18n.ConstructionPluginMessages.CLONE_RETURN;
+import static de.informaticum.xjc.plugins.i18n.ConstructionPluginMessages.CONSTRUCTOR_NOTE;
+import static de.informaticum.xjc.plugins.i18n.ConstructionPluginMessages.COPY_CONSTRUCTOR_COPIES_HINT;
+import static de.informaticum.xjc.plugins.i18n.ConstructionPluginMessages.DELEGATING_FACTORY_NOTE;
+import static de.informaticum.xjc.plugins.i18n.ConstructionPluginMessages.IMPLEMENTS_NOTE;
+import static de.informaticum.xjc.plugins.i18n.ConstructionPluginMessages.PRIVATE_FACTORY_NOTE;
+import static de.informaticum.xjc.plugins.i18n.ConstructionPluginMessages.PROTECTED_CONSTRUCTOR_BUILDER_NOTE;
+import static de.informaticum.xjc.plugins.i18n.ConstructionPluginMessages.PROTECTED_CONSTRUCTOR_NOTE;
+import static de.informaticum.xjc.plugins.i18n.ConstructionPluginMessages.REMOVED_FACTORY_NOTE;
 import static de.informaticum.xjc.plugins.i18n.ConstructionPluginMessages.TRANSFER_ATTRIBUTES_COMMENT;
 import static de.informaticum.xjc.plugins.i18n.ConstructionPluginMessages.TRANSFER_ATTRIBUTES_JAVADOC;
 import static de.informaticum.xjc.plugins.i18n.ConstructionPluginMessages.TRANSFER_ATTRIBUTES_PARAM;
 import static de.informaticum.xjc.plugins.i18n.ConstructionPluginMessages.TRANSFER_ATTRIBUTES_RETURN;
 import static de.informaticum.xjc.plugins.i18n.ConstructionPluginMessages.TRANSFER_ATTRIBUTES_TYPE;
-import static de.informaticum.xjc.plugins.i18n.ConstructionPluginMessages.ADDER_ABSTRACT_IMPLNOTE;
 import static de.informaticum.xjc.plugins.i18n.ConstructionPluginMessages.ADDER_ARGUMENT;
 import static de.informaticum.xjc.plugins.i18n.ConstructionPluginMessages.ADDER_COMMENT;
-import static de.informaticum.xjc.plugins.i18n.ConstructionPluginMessages.ADDER_IMPLNOTE;
 import static de.informaticum.xjc.plugins.i18n.ConstructionPluginMessages.ADDER_JAVADOC;
 import static de.informaticum.xjc.plugins.i18n.ConstructionPluginMessages.ADDER_RETURN;
 import static de.informaticum.xjc.plugins.i18n.ConstructionPluginMessages.ADDITIONAL_WITHER_DESCRIPTION;
 import static de.informaticum.xjc.plugins.i18n.ConstructionPluginMessages.BINARY_WITHER_DESCRIPTION;
 import static de.informaticum.xjc.plugins.i18n.ConstructionPluginMessages.BUILDER_BINARY_WITHER_COMMENT;
-import static de.informaticum.xjc.plugins.i18n.ConstructionPluginMessages.BUILDER_BINARY_WITHER_IMPLNOTE;
 import static de.informaticum.xjc.plugins.i18n.ConstructionPluginMessages.BUILDER_BYTEBUFFER_WITHER_JAVADOC;
 import static de.informaticum.xjc.plugins.i18n.ConstructionPluginMessages.BUILDER_INPUTSTREAM_WITHER_JAVADOC;
 import static de.informaticum.xjc.plugins.i18n.ConstructionPluginMessages.BUILDER_INPUTSTREAM_WITHER_THROWS;
-import static de.informaticum.xjc.plugins.i18n.ConstructionPluginMessages.ALTERNATIVE_BUILDER;
-import static de.informaticum.xjc.plugins.i18n.ConstructionPluginMessages.ALTERNATIVE_CONSTRUCTORS;
-import static de.informaticum.xjc.plugins.i18n.ConstructionPluginMessages.ALTERNATIVE_INSTANTIATION;
 import static de.informaticum.xjc.plugins.i18n.ConstructionPluginMessages.BASIC_CONSTRUCTOR_DESCRIPTION;
-import static de.informaticum.xjc.plugins.i18n.ConstructionPluginMessages.BUILDER_ABSTRACT_IMPLNOTE;
 import static de.informaticum.xjc.plugins.i18n.ConstructionPluginMessages.BUILDER_ADDER_ARGUMENT;
 import static de.informaticum.xjc.plugins.i18n.ConstructionPluginMessages.BUILDER_ADDER_COMMENT;
 import static de.informaticum.xjc.plugins.i18n.ConstructionPluginMessages.BUILDER_ADDER_JAVADOC;
@@ -47,11 +69,7 @@ import static de.informaticum.xjc.plugins.i18n.ConstructionPluginMessages.BUILDE
 import static de.informaticum.xjc.plugins.i18n.ConstructionPluginMessages.BUILDER_BLUEPRINT_ARGUMENT;
 import static de.informaticum.xjc.plugins.i18n.ConstructionPluginMessages.BUILDER_BLUEPRINT_CONSTRUCTOR;
 import static de.informaticum.xjc.plugins.i18n.ConstructionPluginMessages.BUILDER_BLUEPRINT_CONSTRUCTOR_COMMENT;
-import static de.informaticum.xjc.plugins.i18n.ConstructionPluginMessages.BUILDER_BUILD_ABSTRACT_IMPLNOTE;
 import static de.informaticum.xjc.plugins.i18n.ConstructionPluginMessages.BUILDER_BUILD_COMMENT;
-import static de.informaticum.xjc.plugins.i18n.ConstructionPluginMessages.BUILDER_BUILD_IMPLCLASS_IMPLNOTE;
-import static de.informaticum.xjc.plugins.i18n.ConstructionPluginMessages.BUILDER_BUILD_IMPLNOTE;
-import static de.informaticum.xjc.plugins.i18n.ConstructionPluginMessages.BUILDER_COPIES_IMPLNOTE;
 import static de.informaticum.xjc.plugins.i18n.ConstructionPluginMessages.BUILDER_BUILD_JAVADOC;
 import static de.informaticum.xjc.plugins.i18n.ConstructionPluginMessages.BUILDER_BUILD_RELAY_THROWS;
 import static de.informaticum.xjc.plugins.i18n.ConstructionPluginMessages.BUILDER_BUILD_RETURN;
@@ -60,10 +78,8 @@ import static de.informaticum.xjc.plugins.i18n.ConstructionPluginMessages.BUILDE
 import static de.informaticum.xjc.plugins.i18n.ConstructionPluginMessages.BUILDER_DEFAULT_CONSTRUCTOR_COMMENT;
 import static de.informaticum.xjc.plugins.i18n.ConstructionPluginMessages.BUILDER_DESCRIPTION;
 import static de.informaticum.xjc.plugins.i18n.ConstructionPluginMessages.BUILDER_ILLEGAL_BLUEPRINT;
-import static de.informaticum.xjc.plugins.i18n.ConstructionPluginMessages.BUILDER_IMPLNOTE;
 import static de.informaticum.xjc.plugins.i18n.ConstructionPluginMessages.BUILDER_JAVADOC;
 import static de.informaticum.xjc.plugins.i18n.ConstructionPluginMessages.BUILDER_METHOD_COMMENT;
-import static de.informaticum.xjc.plugins.i18n.ConstructionPluginMessages.BUILDER_METHOD_IMPLNOTE;
 import static de.informaticum.xjc.plugins.i18n.ConstructionPluginMessages.BUILDER_METHOD_JAVADOC;
 import static de.informaticum.xjc.plugins.i18n.ConstructionPluginMessages.BUILDER_METHOD_RETURN;
 import static de.informaticum.xjc.plugins.i18n.ConstructionPluginMessages.BUILDER_REMOVER_ARGUMENT;
@@ -79,15 +95,12 @@ import static de.informaticum.xjc.plugins.i18n.ConstructionPluginMessages.CHOICE
 import static de.informaticum.xjc.plugins.i18n.ConstructionPluginMessages.CHOICE_CHECK_THROWS;
 import static de.informaticum.xjc.plugins.i18n.ConstructionPluginMessages.CHOICE_FACTORIES_DESCRIPTION;
 import static de.informaticum.xjc.plugins.i18n.ConstructionPluginMessages.CHOICE_FACTORY_COMMENT;
-import static de.informaticum.xjc.plugins.i18n.ConstructionPluginMessages.CHOICE_FACTORY_EMPTY_IMPLNOTE;
-import static de.informaticum.xjc.plugins.i18n.ConstructionPluginMessages.CHOICE_FACTORY_IMPLNOTE;
 import static de.informaticum.xjc.plugins.i18n.ConstructionPluginMessages.CHOICE_FACTORY_JAVADOC;
 import static de.informaticum.xjc.plugins.i18n.ConstructionPluginMessages.CHOICE_FACTORY_PARAM;
 import static de.informaticum.xjc.plugins.i18n.ConstructionPluginMessages.CHOICE_FACTORY_RETURN;
 import static de.informaticum.xjc.plugins.i18n.ConstructionPluginMessages.CHOICE_FACTORY_THROWS;
 import static de.informaticum.xjc.plugins.i18n.ConstructionPluginMessages.CLONE_COMMENT;
 import static de.informaticum.xjc.plugins.i18n.ConstructionPluginMessages.CLONE_DESCRIPTION;
-import static de.informaticum.xjc.plugins.i18n.ConstructionPluginMessages.CLONE_IMPLNOTE;
 import static de.informaticum.xjc.plugins.i18n.ConstructionPluginMessages.CONSTRUCTOR_BLUEPRINT_ARGUMENT;
 import static de.informaticum.xjc.plugins.i18n.ConstructionPluginMessages.CONSTRUCTOR_COMMENT;
 import static de.informaticum.xjc.plugins.i18n.ConstructionPluginMessages.CONSTRUCTOR_ILLEGAL_BLUEPRINT;
@@ -95,7 +108,6 @@ import static de.informaticum.xjc.plugins.i18n.ConstructionPluginMessages.CONSTR
 import static de.informaticum.xjc.plugins.i18n.ConstructionPluginMessages.CONSTRUCTOR_JAVADOC_END;
 import static de.informaticum.xjc.plugins.i18n.ConstructionPluginMessages.CONSTRUCTOR_JAVADOC_SUPER_CLASS;
 import static de.informaticum.xjc.plugins.i18n.ConstructionPluginMessages.COPY_CONSTRUCTOR_DESCRIPTION;
-import static de.informaticum.xjc.plugins.i18n.ConstructionPluginMessages.COPY_CONSTRUCTOR_COPIES_IMPLNOTE;
 import static de.informaticum.xjc.plugins.i18n.ConstructionPluginMessages.DEFAULT_CONSTRUCTOR_DESCRIPTION;
 import static de.informaticum.xjc.plugins.i18n.ConstructionPluginMessages.EMPTY_ELEMENT_COMMENT;
 import static de.informaticum.xjc.plugins.i18n.ConstructionPluginMessages.EMPTY_ELEMENT_JAVADOC;
@@ -104,32 +116,23 @@ import static de.informaticum.xjc.plugins.i18n.ConstructionPluginMessages.EMPTY_
 import static de.informaticum.xjc.plugins.i18n.ConstructionPluginMessages.EMPTY_ELEMENT_RETURN;
 import static de.informaticum.xjc.plugins.i18n.ConstructionPluginMessages.FACTORY_WITHER_DESCRIPTION;
 import static de.informaticum.xjc.plugins.i18n.ConstructionPluginMessages.HIDDEN_FACTORIES_DESCRIPTION;
-import static de.informaticum.xjc.plugins.i18n.ConstructionPluginMessages.IMPLEMENTS_IMPLNOTE;
 import static de.informaticum.xjc.plugins.i18n.ConstructionPluginMessages.OPTION_DESCRIPTION;
-import static de.informaticum.xjc.plugins.i18n.ConstructionPluginMessages.DELEGATING_FACTORY_IMPLNOTE;
-import static de.informaticum.xjc.plugins.i18n.ConstructionPluginMessages.PRIVATE_FACTORY_IMPLNOTE;
 import static de.informaticum.xjc.plugins.i18n.ConstructionPluginMessages.PROTECTED_CONSTRUCTOR_COMMENT;
-import static de.informaticum.xjc.plugins.i18n.ConstructionPluginMessages.PROTECTED_CONSTRUCTOR_IMPLNOTE;
 import static de.informaticum.xjc.plugins.i18n.ConstructionPluginMessages.PROTECTED_DEFAULT_CONSTRUCTOR_DESCRIPTION;
-import static de.informaticum.xjc.plugins.i18n.ConstructionPluginMessages.REMOVER_ABSTRACT_IMPLNOTE;
 import static de.informaticum.xjc.plugins.i18n.ConstructionPluginMessages.REMOVER_ARGUMENT;
 import static de.informaticum.xjc.plugins.i18n.ConstructionPluginMessages.REMOVER_COMMENT;
-import static de.informaticum.xjc.plugins.i18n.ConstructionPluginMessages.REMOVER_IMPLNOTE;
 import static de.informaticum.xjc.plugins.i18n.ConstructionPluginMessages.REMOVER_JAVADOC;
 import static de.informaticum.xjc.plugins.i18n.ConstructionPluginMessages.REMOVER_RETURN;
 import static de.informaticum.xjc.plugins.i18n.ConstructionPluginMessages.REMOVE_FACTORIES_DESCRIPTION;
 import static de.informaticum.xjc.plugins.i18n.ConstructionPluginMessages.TOBUILDER_ILLEGAL_INSTANCE;
-import static de.informaticum.xjc.plugins.i18n.ConstructionPluginMessages.TOBUILDER_METHOD_ABSTRACT_IMPLNOTE;
 import static de.informaticum.xjc.plugins.i18n.ConstructionPluginMessages.TOBUILDER_METHOD_COMMENT;
-import static de.informaticum.xjc.plugins.i18n.ConstructionPluginMessages.TOBUILDER_METHOD_IMPLNOTE;
 import static de.informaticum.xjc.plugins.i18n.ConstructionPluginMessages.TOBUILDER_METHOD_JAVADOC;
 import static de.informaticum.xjc.plugins.i18n.ConstructionPluginMessages.TOBUILDER_METHOD_RETURN;
 import static de.informaticum.xjc.plugins.i18n.ConstructionPluginMessages.VALUES_CONSTRUCTOR_DESCRIPTION;
-import static de.informaticum.xjc.plugins.i18n.ConstructionPluginMessages.WITHER_ABSTRACT_IMPLNOTE;
-import static de.informaticum.xjc.plugins.i18n.ConstructionPluginMessages.WITHER_CHOICE_IMPLNOTE;
+import static de.informaticum.xjc.plugins.i18n.ConstructionPluginMessages.WITHER_CHOICE_HINT;
 import static de.informaticum.xjc.plugins.i18n.ConstructionPluginMessages.WITHER_COMMENT;
-import static de.informaticum.xjc.plugins.i18n.ConstructionPluginMessages.WITHER_IMPLNOTE;
 import static de.informaticum.xjc.plugins.i18n.ConstructionPluginMessages.WITHER_JAVADOC;
+import static de.informaticum.xjc.plugins.i18n.ConstructionPluginMessages.WITHER_NOTE;
 import static de.informaticum.xjc.plugins.i18n.ConstructionPluginMessages.WITHER_RETURN;
 import static de.informaticum.xjc.util.ChoiceAnalysis.CHOICE;
 import static de.informaticum.xjc.util.ChoiceAnalysis.choiceOf;
@@ -373,7 +376,7 @@ extends AssignmentPlugin {
         final var $builder = GENERATE_BUILDER.doOnActivation((Function<ClassOutline,JDefinedClass>) c -> $valCtor.map($vc -> this.generateBuilder(c, $vc)).orElse(null), clazz);
         GENERATE_FACTORY_WITHER.doOnActivation((Consumer<ClassOutline>) c -> $builder.ifPresent($b -> this.generateWithers(c, $b)), clazz);
         PROTECTED_DEFAULT_CONSTRUCTOR.doOnActivation((Consumer<ClassOutline>) c -> $defCtor.ifPresent($dc -> this.hideDefaultConstructor(c, $dc, $reqCtor, $valCtor, $builder)), clazz);
-        HIDE_DEFAULT_FACTORIES.doOnActivation((Consumer<ClassOutline>) c -> this.hideDefaultFactory(c, $builder), clazz);
+        HIDE_DEFAULT_FACTORIES.doOnActivation(this::hideDefaultFactory, clazz);
         REMOVE_DEFAULT_FACTORIES.doOnActivation(this::removeDefaultFactory, clazz);
         return true;
     }
@@ -386,7 +389,7 @@ extends AssignmentPlugin {
             LOG.warn(SKIP_INTERFACE, interfaceClass, fullNameOf(clazz));
         } else {
             LOG.info(ADD_INTERFACE, interfaceClass, fullNameOf(clazz));
-            javadocSection($ImplClass).append(IMPLEMENTS_IMPLNOTE.format(javadocNameOf($InterfaceClass)));
+            note($ImplClass, CLONING, IMPLEMENTS_NOTE, javadocNameOf($InterfaceClass));
             $ImplClass._implements(interfaceClass);
         }
     }
@@ -410,6 +413,7 @@ extends AssignmentPlugin {
         javadocSection($constructor).append(CONSTRUCTOR_JAVADOC_BEGIN.text());
         superClass.ifPresent(sc -> $constructor.javadoc().append(CONSTRUCTOR_JAVADOC_SUPER_CLASS.format(label)));
         $constructor.javadoc().append(CONSTRUCTOR_JAVADOC_END.text());
+        note($ImplClass, CONSTRUCTORS, CONSTRUCTOR_NOTE, label);
         // 4/4: Implement
         // (A) Firstly, call super constructor (and pass through according parameters):
         superClass.ifPresent(sc -> {
@@ -466,6 +470,7 @@ extends AssignmentPlugin {
             LOG.info(GENERATE_CHOICE_CHECK, choice.fieldNames(), fullNameOf(clazz));
             final var $check = $ImplClass.method(PRIVATE | FINAL, this.codeModel().VOID, checkNameOf(choice));
             this.hijackGeneratedAnnotation($ImplClass, $check, ConstructionPlugin.class, CHOICE_CHECK_COMMENT.text());
+            note($ImplClass, CHOICES, CHOICE_CHECK_NOTE);
             $check._throws(IllegalArgumentException.class);
             javadocSection($check).append(CHOICE_CHECK_JAVADOC.format(choice.isOptional() ? "at most" : "exactly", choice.fieldNames()));
             javadocSection($check.javadoc().addThrows(IllegalArgumentException.class)).append(CHOICE_CHECK_THROWS.format(choice.isOptional() ? "" : "none or ", choice.fieldNames()));
@@ -545,7 +550,7 @@ extends AssignmentPlugin {
         $factory._throws($IllegalArgumentException);
         this.hijackGeneratedAnnotation($ImplClass, $factory, ConstructionPlugin.class, CHOICE_FACTORY_COMMENT.text());
         javadocSection($factory).append(CHOICE_FACTORY_JAVADOC.format(javadocNameOf(alternative.parent()), javadocNameOf($field)));
-        javadocSection($factory).append(CHOICE_FACTORY_IMPLNOTE.format(javadocNameOf(clazz), javadocNameOf($valCtor)));
+        note($ImplClass, CHOICES, CHOICE_FACTORY_NOTE);
         javadocSection($factory.javadoc().addParam($value)).append(CHOICE_FACTORY_PARAM.format(javadocNameOf(alternative.parent()), javadocNameOf($field)));
         javadocSection($factory.javadoc().addReturn()).append(CHOICE_FACTORY_RETURN.text());
         final var collection = alternative.getPropertyInfo().isCollection();
@@ -559,7 +564,7 @@ extends AssignmentPlugin {
             final var $emptyFactory = $ImplClass.method(PUBLIC | STATIC, $ImplClass, methodName);
             this.hijackGeneratedAnnotation($ImplClass, $emptyFactory, ConstructionPlugin.class, CHOICE_FACTORY_COMMENT.text());
             javadocSection($emptyFactory).append(CHOICE_FACTORY_JAVADOC.format(javadocNameOf(alternative.parent()), javadocNameOf($field)));
-            javadocSection($emptyFactory).append(CHOICE_FACTORY_EMPTY_IMPLNOTE.text());
+            javadocSection($emptyFactory).append(CHOICE_FACTORY_EMPTY_HINT.text());
             javadocSection($emptyFactory.javadoc().addReturn()).append(CHOICE_FACTORY_RETURN.text());
             final var $element = invoke(this.emptyElementOf(clazz)).arg(lit(name.getNamespaceURI())).arg(lit(name.getLocalPart()));
             $emptyFactory.body()._return(invoke($factory).arg($element));
@@ -615,7 +620,8 @@ extends AssignmentPlugin {
         $constructor.javadoc().append(CONSTRUCTOR_JAVADOC_END.text());
         javadocSection($constructor.javadoc().addParam($blueprint)).append(CONSTRUCTOR_BLUEPRINT_ARGUMENT.text());
         javadocSection($constructor.javadoc().addThrows(IllegalArgumentException.class)).append(CONSTRUCTOR_ILLEGAL_BLUEPRINT.text());
-        javadocSection($constructor).append(COPY_CONSTRUCTOR_COPIES_IMPLNOTE.text());
+        javadocSection($constructor).append(COPY_CONSTRUCTOR_COPIES_HINT.text());
+        note($ImplClass, CONSTRUCTORS, CONSTRUCTOR_NOTE, copy);
         // 4/4: Implement
         // (A) Firstly, call super constructor:
         $constructor._throws(IllegalArgumentException.class);
@@ -655,9 +661,9 @@ extends AssignmentPlugin {
             this.appendGeneratedAnnotation(enclosingClass($defCtor), $defCtor, PROTECTED_CONSTRUCTOR_COMMENT.format(ConstructionPlugin.class.getName()));
             if (anyOtherConstructorExists) {
                 if ($Builder.isPresent()) {
-                    javadocSection($defCtor).append(PROTECTED_CONSTRUCTOR_IMPLNOTE.text()).append(ALTERNATIVE_INSTANTIATION.format(javadocNameOf($Builder.get())));
+                    note(clazz.getImplClass(), CONSTRUCTORS, PROTECTED_CONSTRUCTOR_BUILDER_NOTE, javadocNameOf($Builder.get()));
                 } else {
-                    javadocSection($defCtor).append(PROTECTED_CONSTRUCTOR_IMPLNOTE.text()).append(ALTERNATIVE_CONSTRUCTORS.text());
+                    note(clazz.getImplClass(), CONSTRUCTORS, PROTECTED_CONSTRUCTOR_NOTE);
                 }
             } else {
                 // Unreachable:
@@ -671,7 +677,9 @@ extends AssignmentPlugin {
                 }
             }
             $defCtor.mods().setProtected();
-            interfaceFactoryMethodOf(clazz).ifPresent($factory -> this.delegateFactory(clazz, $factory));
+            if (!HIDE_DEFAULT_FACTORIES.isActivated() && !REMOVE_DEFAULT_FACTORIES.isActivated()) { // otherwise, there will be no such factory method (see removeInterfaceFactory)
+                interfaceFactoryMethodOf(clazz).ifPresent($factory -> this.delegateFactory(clazz, $factory));
+            }
         }
     }
 
@@ -684,7 +692,7 @@ extends AssignmentPlugin {
         assertThat(getMethod($ObjectFactory, $factory.name())).isPresent();
         LOG.info(DELEGATE_FACTORY, clazz._package()._package().name(), $factory.name(), $ObjectFactory.fullName());
         eraseBody($factory)._return(_new($ObjectFactory).invoke($factory.name()));
-        javadocSection($factory).append(DELEGATING_FACTORY_IMPLNOTE.format(javadocNameOf($ObjectFactory), $factory.name()));
+        note(interfaceFactoryOf(clazz), FACTORY_METHODS, DELEGATING_FACTORY_NOTE, javadocNameOf($ObjectFactory));
     }
 
     private final void generateClone(final ClassOutline clazz) {
@@ -704,7 +712,9 @@ extends AssignmentPlugin {
         $clone.annotate(Override.class);
         this.hijackGeneratedAnnotation($ImplClass, $clone, ConstructionPlugin.class, CLONE_COMMENT.text());
         // 3/4: Document
-        javadocSection($clone).append(CLONE_IMPLNOTE.text()); // No further method/@param Javadoc; will be inherited instead
+        javadocSection($clone).append(CLONE_JAVADOC.text());
+        javadocSection($clone.javadoc().addReturn()).append(CLONE_RETURN.text());
+        note($ImplClass, CLONING, CLONE_NOTE);
         // 4/4: Implement
         final JBlock $body;
         if (clazz.getSuperClass() == null) {
@@ -759,6 +769,10 @@ extends AssignmentPlugin {
         final var $Builder = this.outline().getClassFactory().createClass($ImplClass, modifiers, builderClassName, clazz.target.getLocator());
         this.hijackGeneratedAnnotation($ImplClass, $Builder, ConstructionPlugin.class, BUILDER_COMMENT.text());
         javadocSection($Builder).append(BUILDER_JAVADOC.format(javadocNameOf(clazz)));
+        noteGenerated($Builder);
+        if (!superAndGeneratedPropertiesOf(clazz).isEmpty()) {
+            note($Builder, WITHERS, BUILDER_COPIES_NOTE);
+        }
         // ... (A.2) including the default constructor [XyzClass.Builder#Builder()] ...
         LOG.debug(GENERATE_CONSTRUCTOR, defoult, $Builder.fullName());
         final var $builderDefaultConstructor = $Builder.constructor(PROTECTED /* keep protected, programmer should call Xyz#builder() instead */);
@@ -769,7 +783,6 @@ extends AssignmentPlugin {
         final var $builderBlueprintConstructor = $Builder.constructor(PROTECTED/* keep protected, programmer must call Xyz#toBuilder() instead */);
         this.hijackGeneratedAnnotation($ImplClass, $builderBlueprintConstructor, ConstructionPlugin.class, BUILDER_BLUEPRINT_CONSTRUCTOR_COMMENT.text());
         javadocSection($builderBlueprintConstructor).append(BUILDER_BLUEPRINT_CONSTRUCTOR.text());
-        javadocSection($builderBlueprintConstructor).append(BUILDER_COPIES_IMPLNOTE.text());
         final var $blueprintParam = $builderBlueprintConstructor.param(FINAL, $ImplClass, "blueprint");
         javadocSection($builderBlueprintConstructor.javadoc().addParam($blueprintParam)).append(BUILDER_BLUEPRINT_ARGUMENT.text());
         // ... (A.4) including the #build() method [XyzClass.Builder#build()]
@@ -799,23 +812,16 @@ extends AssignmentPlugin {
         }
         this.hijackGeneratedAnnotation($ImplClass, $toBuilder, ConstructionPlugin.class, TOBUILDER_METHOD_COMMENT.text());
         this.hijackGeneratedAnnotation($ImplClass, $build, ConstructionPlugin.class, BUILDER_BUILD_COMMENT.text());
-        // 3/5: Either document or implement relevant builder methods
+        // 3/5: Implement relevant builder methods (they remain abstract if the class is abstract; the explicit declaration forces sub-classes to override them accordingly)
         if ($Builder.isAbstract()) {
-            // (A.1++) Document embedded Builder [XyzClass.Builder]
-            javadocSection($Builder).append(BUILDER_ABSTRACT_IMPLNOTE.text());
-            // (A.4++) Document embedded Builder's #build() method [XyzClass.Builder#build()]
-            javadocSection($build).append(BUILDER_BUILD_ABSTRACT_IMPLNOTE.text());
-            // (B.2++) Document ImplClass's #toBuilder() method [XyzClass#toBuilder()]
-            javadocSection($toBuilder).append(TOBUILDER_METHOD_ABSTRACT_IMPLNOTE.text());
+            note($ImplClass, BUILDER, BUILDER_ABSTRACT_NOTE, javadocNameOf($Builder));
         } else {
-            // (A.1++) Document embedded Builder [XyzClass.Builder]
-            javadocSection($Builder).append(BUILDER_IMPLNOTE.text());
+            note($ImplClass, BUILDER, BUILDER_NOTE, javadocNameOf($Builder));
             // (A.4++) Implement embedded Builder's #build() method [XyzClass.Builder#build()]
-            javadocSection($build).append(BUILDER_BUILD_IMPLNOTE.format(javadocNameOf(clazz), javadocNameOf($valCtor)));
             // a user-specified implementation class (JAXB class customisation implClass) is the one and only class to instantiate (as the object factory does)
             if (clazz.implRef != $ImplClass) {
                 LOG.info(USE_IMPLEMENTATION_CLASS, fullNameOf(clazz), clazz.implRef.fullName());
-                javadocSection($build).append(BUILDER_BUILD_IMPLCLASS_IMPLNOTE.format(clazz.implRef.fullName(), javadocNameOf(clazz)));
+                javadocSection($build).append(BUILDER_BUILD_IMPLCLASS_HINT.format(clazz.implRef.fullName(), javadocNameOf(clazz)));
             }
             final var $instance = superAndGeneratedPropertiesOf(clazz).values().stream().map($p -> $this.ref($p)).reduce(_new(clazz.implRef), JInvocation::arg, JInvocation::arg);
             // the constructor does not take the attributes of an attribute wildcard, so the builder puts them into the new instance
@@ -827,12 +833,10 @@ extends AssignmentPlugin {
             final var $builder = $ImplClass.method(modifiers | STATIC, $Builder, builder);
             this.hijackGeneratedAnnotation($ImplClass, $builder, ConstructionPlugin.class, BUILDER_METHOD_COMMENT.text());
             javadocSection($builder).append(BUILDER_METHOD_JAVADOC.format(javadocNameOf($Builder)));
-            javadocSection($builder).append(BUILDER_METHOD_IMPLNOTE.format(javadocNameOf($Builder), javadocNameOf($builderDefaultConstructor)));
             javadocSection($builder.javadoc().addReturn()).append(BUILDER_METHOD_RETURN.format(javadocNameOf($Builder)));
             $builder.body()._return(_new($Builder));
 }
             // (B.2++) ImplClass's #toBuilder() method returns new Builder instance [XyzClass#toBuilder()]
-            javadocSection($toBuilder).append(TOBUILDER_METHOD_IMPLNOTE.format(javadocNameOf($Builder), javadocNameOf($builderBlueprintConstructor)));
             $toBuilder.body()._return(_new($Builder).arg($this));
             // Do not simply relay thrown IllegalArgumentException because the 'null' instance will not happen.
             // However, some fields may be invalid and this (unexpected) scenario must be identified.
@@ -864,7 +868,6 @@ extends AssignmentPlugin {
             javadocSection($wither.javadoc().addReturn()).append(BUILDER_WITHER_RETURN.text());
             final var $witherParam = $wither.param(FINAL, parameterTypeOf(field, $field), $field.name());
             // assignment without defaults; always copied, since the builder's adders modify the stored collections, and so the caller's value must never be shared
-            javadocSection($wither).append(BUILDER_COPIES_IMPLNOTE.text());
             final var $storedWitherParam = storedExpressionOf(field, $field, $witherParam);
             accordingAssignmentAndJavadoc(property, $wither, $witherParam, WITHOUT_DEFAULT_VALUE, cloneExpressionFor(property.getValue().type(), $storedWitherParam, eagerCollectionClassOf(field)).orElse($storedWitherParam));
             $wither.body()._return($this);
@@ -1023,6 +1026,7 @@ extends AssignmentPlugin {
     private final void generateAttributesWither(final ClassOutline clazz, final JDefinedClass $Builder, final JFieldVar $attributes, final int modifiers) {
         final var $ImplClass = clazz.getImplClass();
         final var $wither = $ImplClass.method(modifiers, $ImplClass, WITH_ATTRIBUTES);
+        note($ImplClass, WITHERS, WITHER_NOTE, javadocNameOf($Builder));
         final var $param = $wither.param(FINAL, $attributes.type(), $attributes.name());
         declareAtInterface(clazz, $wither, clazz.ref);
         final var inherited = attributeWildcardOf(clazz).isEmpty();
@@ -1034,10 +1038,7 @@ extends AssignmentPlugin {
             javadocSection($wither.javadoc().addReturn()).append(WITHER_RETURN.text());
         }
         this.hijackGeneratedAnnotation($ImplClass, $wither, ConstructionPlugin.class, WITHER_COMMENT.text());
-        if ($wither.mods().isAbstract()) {
-            javadocSection($wither).append(WITHER_ABSTRACT_IMPLNOTE.text());
-        } else {
-            javadocSection($wither).append(WITHER_IMPLNOTE.format(javadocNameOf($Builder), String.format("this.%s().%s(%s).%s()", toBuilder, WITH_ATTRIBUTES, $param.name(), build)));
+        if (!$wither.mods().isAbstract()) {
             $wither.body()._return($this.invoke(toBuilder).invoke(WITH_ATTRIBUTES).arg($param).invoke(build));
         }
     }
@@ -1057,7 +1058,7 @@ extends AssignmentPlugin {
         this.hijackGeneratedAnnotation(clazz.getImplClass(), $binaryWither, ConstructionPlugin.class, BUILDER_BINARY_WITHER_COMMENT.text());
         final var javadoc = stream ? BUILDER_INPUTSTREAM_WITHER_JAVADOC : BUILDER_BYTEBUFFER_WITHER_JAVADOC;
         javadocSection($binaryWither).append(javadoc.format(javadocNameOf(field.parent().getImplClass()), javadocNameOf($field)));
-        javadocSection($binaryWither).append(BUILDER_BINARY_WITHER_IMPLNOTE.text());
+        javadocSection($binaryWither).append(BUILDER_BINARY_WITHER_HINT.text());
         javadocSection($binaryWither.javadoc().addReturn()).append(BUILDER_WITHER_RETURN.text());
         final var $binaryWitherParam = $binaryWither.param(FINAL, $SourceType, $field.name());
         if (stream) {
@@ -1096,12 +1097,8 @@ extends AssignmentPlugin {
             relayParamDoc($builderWither, $wither, $builderWitherParam);
         }
         this.hijackGeneratedAnnotation($ImplClass, $wither, ConstructionPlugin.class, WITHER_COMMENT.text());
-        if ($wither.mods().isAbstract()) {
-            javadocSection($wither).append(WITHER_ABSTRACT_IMPLNOTE.text());
-        } else {
+        if (!$wither.mods().isAbstract()) {
             final var others = this.otherAlternativesOf(clazz, field);
-            final var code = String.format("this.%s()%s.%s(%s).%s()", $implClassToBuilder.name(), resetCode(others), $builderWither.name(), $witherParam.name(), $builderBuild.name());
-            javadocSection($wither).append(WITHER_IMPLNOTE.format(javadocNameOf($Builder), code));
             this.documentReplacedAlternatives($wither, others);
             if (!others.isEmpty()) {
                 $wither.body()._if($witherParam.eq($null))._then()._return($this.invoke($implClassToBuilder).invoke($builderWither).arg($witherParam).invoke($builderBuild));
@@ -1137,13 +1134,9 @@ extends AssignmentPlugin {
         return $reset;
     }
 
-    private static final String resetCode(final List<Entry<FieldOutline, JFieldVar>> alternatives) {
-        return alternatives.stream().map(a -> "." + guessWitherName(a.getKey()) + "(null)").collect(joining());
-    }
-
     private final void documentReplacedAlternatives(final JMethod $wither, final List<Entry<FieldOutline, JFieldVar>> alternatives) {
         if (!alternatives.isEmpty()) {
-            javadocSection($wither).append(WITHER_CHOICE_IMPLNOTE.format(alternatives.stream().map(a -> a.getValue().name()).collect(joining(", ", "[", "]"))));
+            javadocSection($wither).append(WITHER_CHOICE_HINT.format(alternatives.stream().map(a -> a.getValue().name()).collect(joining(", ", "[", "]"))));
         }
     }
 
@@ -1170,6 +1163,7 @@ extends AssignmentPlugin {
             // A.0/2: Preliminary
             final var $builderWither = getMethod($Builder, guessWitherName(field), parameterTypeOf(field, $field)).get();
             final var $builderWitherParam = $builderWither.params().get(0);
+            note($ImplClass, WITHERS, WITHER_NOTE, javadocNameOf($Builder));
             // A.1/2: Create "wither" factory method
             final var $wither = $ImplClass.method(modifiers, $ImplClass, guessWitherName(field));
             final var $witherParam = $wither.param(FINAL, $builderWitherParam.type(), $builderWitherParam.name());
@@ -1185,12 +1179,8 @@ extends AssignmentPlugin {
             }
             this.hijackGeneratedAnnotation($ImplClass, $wither, ConstructionPlugin.class, WITHER_COMMENT.text());
             // A.2/2: Implement "wither" factory method
-            if ($wither.mods().isAbstract()) {
-                javadocSection($wither).append(WITHER_ABSTRACT_IMPLNOTE.text());
-            } else {
+            if (!$wither.mods().isAbstract()) {
                 final var others = this.otherAlternativesOf(clazz, field);
-                final var code = String.format("this.%s()%s.%s(%s).%s()", $implClassToBuilder.name(), resetCode(others), $builderWither.name(), $witherParam.name(), $builderBuild.name());
-                javadocSection($wither).append(WITHER_IMPLNOTE.format(javadocNameOf($Builder), code));
                 this.documentReplacedAlternatives($wither, others);
                 if (!others.isEmpty()) {
                     // no other alternative is replaced if the given value does not choose this one
@@ -1209,12 +1199,14 @@ extends AssignmentPlugin {
             }
 }
             if (GENERATE_BINARY_WITHER.isActivated() && this.isBinaryType($field.type())) {
+                note($ImplClass, WITHERS, BINARY_WITHER_NOTE);
                 // D.0/2: Generate binary "wither" factory methods [XyzClass#withAbcFrom(ByteBuffer), XyzClass#withAbcFrom(InputStream)]
                 for (final var $SourceType : List.of(this.reference(ByteBuffer.class), this.reference(InputStream.class))) {
                     this.generateBinaryWither(clazz, $Builder, property, modifiers, $SourceType, inheritedProperties.containsKey(field));
                 }
             }
             if (GENERATE_ADDITIONAL_WITHER.isActivated() && field.getPropertyInfo().isCollection() && !isIndexed(field)) {
+                note($ImplClass, WITHERS, ADDITIONAL_WITHER_NOTE);
 {
                 // B.0/2: Preliminary
                 final var $builderAdder = getMethod($Builder, guessAdderName(field), typeParameterOf($field.type().boxify())).get();
@@ -1233,12 +1225,8 @@ extends AssignmentPlugin {
                 }
                 this.hijackGeneratedAnnotation($ImplClass, $adder, ConstructionPlugin.class, ADDER_COMMENT.text());
                 // B.2/2: Implement "adder" factory method
-                if ($adder.mods().isAbstract()) {
-                    javadocSection($adder).append(ADDER_ABSTRACT_IMPLNOTE.text());
-                } else {
+                if (!$adder.mods().isAbstract()) {
                     final var others = this.otherAlternativesOf(clazz, field);
-                    final var code = String.format("this.%s()%s.%s(%s).%s()", $implClassToBuilder.name(), resetCode(others), $builderAdder.name(), $adderParam.name(), $builderBuild.name());
-                    javadocSection($adder).append(ADDER_IMPLNOTE.format(javadocNameOf($Builder), code));
                     this.documentReplacedAlternatives($adder, others);
                     $adder.body()._return(reset($this.invoke($implClassToBuilder), others).invoke($builderAdder).arg($adderParam).invoke($builderBuild));
                     this.declareChoiceCheck($builderBuild, $adder, others, inheritedProperties.containsKey(field));
@@ -1263,11 +1251,7 @@ extends AssignmentPlugin {
                 }
                 this.hijackGeneratedAnnotation($ImplClass, $remover, ConstructionPlugin.class, REMOVER_COMMENT.text());
                 // C.2/2: Implement "remover" factory method
-                if ($remover.mods().isAbstract()) {
-                    javadocSection($remover).append(REMOVER_ABSTRACT_IMPLNOTE.text());
-                } else {
-                    final var code = String.format("this.%s().%s(%s).%s()", $implClassToBuilder.name(), $builderRemover.name(), $removerParam.name(), $builderBuild.name());
-                    javadocSection($remover).append(REMOVER_IMPLNOTE.format(javadocNameOf($Builder), code));
+                if (!$remover.mods().isAbstract()) {
                     $remover.body()._return($this.invoke($implClassToBuilder).invoke($builderRemover).arg($removerParam).invoke($builderBuild));
                     // TODO: Relay @throws? Currently $builderRemover does not throw exception.
                 }
@@ -1276,7 +1260,7 @@ extends AssignmentPlugin {
         }
     }
 
-    private final void hideDefaultFactory(final ClassOutline clazz, final Optional<? extends JDefinedClass> $Builder) {
+    private final void hideDefaultFactory(final ClassOutline clazz) {
         final var $ObjectFactory = clazz._package().objectFactory();
         final var $factoryLookup = getMethod($ObjectFactory, guessFactoryName(clazz));
         // the factory method of a user-specified implementation class (JAXB class customisation implClass) is the only one creating an instance of that class
@@ -1286,20 +1270,10 @@ extends AssignmentPlugin {
         }
         this.removeInterfaceFactory(clazz);
         $factoryLookup.ifPresent($factory -> {
-            final var anyOtherConstructorExists = !getConstructors(clazz, c -> c.params().size() > 0).isEmpty();
             LOG.info(MODIFY_FACTORY, "accessibility", $ObjectFactory.fullName(), $factory.name(), "private");
             $factory.mods().setPrivate();
             $factory.annotate(SuppressWarnings.class).param("value", "unused");
-            javadocSection($factory).append(PRIVATE_FACTORY_IMPLNOTE.text());
-            if (anyOtherConstructorExists && $Builder.isPresent()) {
-                javadocSection($factory).append(ALTERNATIVE_INSTANTIATION.format(javadocNameOf($Builder.get())));
-            } else if (anyOtherConstructorExists) {
-                javadocSection($factory).append(ALTERNATIVE_CONSTRUCTORS.text());
-            } else if ($Builder.isPresent()) {
-                javadocSection($factory).append(ALTERNATIVE_BUILDER.format(javadocNameOf($Builder.get())));
-            } else {
-                // nothing to say
-            }
+            note($ObjectFactory, FACTORY_METHODS, PRIVATE_FACTORY_NOTE);
         });
     }
 
@@ -1316,6 +1290,7 @@ extends AssignmentPlugin {
             LOG.info(REMOVE_FACTORY, $ObjectFactory.fullName(), $factory.name());
             $ObjectFactory.methods().remove($factory);
             assertThat(getMethod($ObjectFactory, guessFactoryName(clazz))).isEmpty();
+            note($ObjectFactory, FACTORY_METHODS, REMOVED_FACTORY_NOTE);
         });
     }
 
@@ -1326,11 +1301,16 @@ extends AssignmentPlugin {
      */
     private final void removeInterfaceFactory(final ClassOutline clazz) {
         interfaceFactoryMethodOf(clazz).ifPresent($factory -> {
-            final var $ObjectFactory = clazz._package()._package()._getClass(clazz._package().objectFactory().name());
+            final var $ObjectFactory = interfaceFactoryOf(clazz);
             LOG.info(REMOVE_FACTORY, $ObjectFactory.fullName(), $factory.name());
             $ObjectFactory.methods().remove($factory);
             assertThat(interfaceFactoryMethodOf(clazz)).isEmpty();
+            note($ObjectFactory, FACTORY_METHODS, REMOVED_FACTORY_NOTE);
         });
+    }
+
+    private static final JDefinedClass interfaceFactoryOf(final ClassOutline clazz) {
+        return clazz._package()._package()._getClass(clazz._package().objectFactory().name());
     }
 
 }

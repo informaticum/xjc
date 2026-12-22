@@ -41,6 +41,10 @@ import javax.xml.bind.annotation.XmlType;
  * </pre>
  * 
  * 
+ * <p><strong>Implementation Note:</strong> This type has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process:<ul>
+ * <li>Constructors: the copy constructor has been added; the default constructor has been added</li>
+ * </ul>
+ * 
  */
 @XmlAccessorType(XmlAccessType.FIELD)
 @XmlType(name = "Collections", propOrder = {
@@ -88,7 +92,7 @@ public class Collections {
     /**
      * <p>Creates a new instance of this class. In detail, all declared fields are assigned in succession.</p>
      * 
-     * @implNote The values of the blueprint instance are copied (e.g., collections and arrays) regardless of the option '-general-defensive-copies', since a copy is meant to be independent of its blueprint (as a clone is).
+     * <p>The values of the blueprint instance are copied (e.g., collections and arrays), so both instances are independent of each other.</p>
      * 
      * @param blueprint
      *     the blueprint instance
@@ -292,6 +296,10 @@ import javax.xml.bind.annotation.XmlType;
  * </pre>
  * 
  * 
+ * <p><strong>Implementation Note:</strong> This type has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process:<ul>
+ * <li>Constructors: the copy constructor has been added; the default constructor has been added</li>
+ * </ul>
+ * 
  */
 @XmlAccessorType(XmlAccessType.FIELD)
 @XmlType(name = "Item", propOrder = {
@@ -318,7 +326,7 @@ public class Item {
     /**
      * <p>Creates a new instance of this class. In detail, all declared fields are assigned in succession.</p>
      * 
-     * @implNote The values of the blueprint instance are copied (e.g., collections and arrays) regardless of the option '-general-defensive-copies', since a copy is meant to be independent of its blueprint (as a clone is).
+     * <p>The values of the blueprint instance are copied (e.g., collections and arrays), so both instances are independent of each other.</p>
      * 
      * @param blueprint
      *     the blueprint instance
@@ -467,6 +475,10 @@ import javax.xml.bind.annotation.XmlType;
  * </pre>
  * 
  * 
+ * <p><strong>Implementation Note:</strong> This type has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process:<ul>
+ * <li>Constructors: the copy constructor has been added; the default constructor has been added</li>
+ * </ul>
+ * 
  */
 @XmlAccessorType(XmlAccessType.FIELD)
 @XmlType(name = "SingleCollection", propOrder = {
@@ -492,7 +504,7 @@ public class SingleCollection {
     /**
      * <p>Creates a new instance of this class. In detail, all declared fields are assigned in succession.</p>
      * 
-     * @implNote The values of the blueprint instance are copied (e.g., collections and arrays) regardless of the option '-general-defensive-copies', since a copy is meant to be independent of its blueprint (as a clone is).
+     * <p>The values of the blueprint instance are copied (e.g., collections and arrays), so both instances are independent of each other.</p>
      * 
      * @param blueprint
      *     the blueprint instance
@@ -571,6 +583,10 @@ import javax.xml.bind.annotation.XmlType;
  * </pre>
  * 
  * 
+ * <p><strong>Implementation Note:</strong> This type has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process:<ul>
+ * <li>Constructors: the copy constructor has been added; the default constructor has been added</li>
+ * </ul>
+ * 
  */
 @XmlAccessorType(XmlAccessType.FIELD)
 @XmlType(name = "Address", propOrder = {
@@ -602,7 +618,7 @@ public class Address {
     /**
      * <p>Creates a new instance of this class. In detail, all declared fields are assigned in succession.</p>
      * 
-     * @implNote The values of the blueprint instance are copied (e.g., collections and arrays) regardless of the option '-general-defensive-copies', since a copy is meant to be independent of its blueprint (as a clone is).
+     * <p>The values of the blueprint instance are copied (e.g., collections and arrays), so both instances are independent of each other.</p>
      * 
      * @param blueprint
      *     the blueprint instance
@@ -714,6 +730,10 @@ import javax.xml.bind.annotation.XmlType;
  * </pre>
  * 
  * 
+ * <p><strong>Implementation Note:</strong> This type has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process:<ul>
+ * <li>Constructors: the copy constructor has been added; the default constructor has been added</li>
+ * </ul>
+ * 
  */
 @XmlAccessorType(XmlAccessType.FIELD)
 @XmlType(name = "", propOrder = {
@@ -759,7 +779,7 @@ public class Customer {
     /**
      * <p>Creates a new instance of this class. In detail, all declared fields are assigned in succession.</p>
      * 
-     * @implNote The values of the blueprint instance are copied (e.g., collections and arrays) regardless of the option '-general-defensive-copies', since a copy is meant to be independent of its blueprint (as a clone is).
+     * <p>The values of the blueprint instance are copied (e.g., collections and arrays), so both instances are independent of each other.</p>
      * 
      * @param blueprint
      *     the blueprint instance
@@ -1051,6 +1071,10 @@ import javax.xml.bind.annotation.XmlType;
  * </pre>
  * 
  * 
+ * <p><strong>Implementation Note:</strong> This type has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process:<ul>
+ * <li>Constructors: the copy constructor has been added; the default constructor has been added</li>
+ * </ul>
+ * 
  */
 @XmlAccessorType(XmlAccessType.FIELD)
 @XmlType(name = "EmptyType")
@@ -1067,7 +1091,7 @@ public class EmptyType {
     /**
      * <p>Creates a new instance of this class. In detail, all declared fields are assigned in succession.</p>
      * 
-     * @implNote The values of the blueprint instance are copied (e.g., collections and arrays) regardless of the option '-general-defensive-copies', since a copy is meant to be independent of its blueprint (as a clone is).
+     * <p>The values of the blueprint instance are copied (e.g., collections and arrays), so both instances are independent of each other.</p>
      * 
      * @param blueprint
      *     the blueprint instance
@@ -1131,6 +1155,10 @@ import javax.xml.datatype.XMLGregorianCalendar;
  * &lt;/complexType&gt;
  * </pre>
  * 
+ * 
+ * <p><strong>Implementation Note:</strong> This type has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process:<ul>
+ * <li>Constructors: the copy constructor has been added; the default constructor has been added</li>
+ * </ul>
  * 
  */
 @XmlAccessorType(XmlAccessType.FIELD)
@@ -1224,7 +1252,7 @@ public class Fields {
     /**
      * <p>Creates a new instance of this class. In detail, all declared fields are assigned in succession.</p>
      * 
-     * @implNote The values of the blueprint instance are copied (e.g., collections and arrays) regardless of the option '-general-defensive-copies', since a copy is meant to be independent of its blueprint (as a clone is).
+     * <p>The values of the blueprint instance are copied (e.g., collections and arrays), so both instances are independent of each other.</p>
      * 
      * @param blueprint
      *     the blueprint instance
@@ -1761,6 +1789,10 @@ import javax.xml.bind.annotation.XmlType;
  * </pre>
  * 
  * 
+ * <p><strong>Implementation Note:</strong> This type has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process:<ul>
+ * <li>Constructors: the copy constructor has been added; the default constructor has been added</li>
+ * </ul>
+ * 
  */
 @XmlAccessorType(XmlAccessType.FIELD)
 @XmlType(name = "AbstractBase", propOrder = {
@@ -1790,7 +1822,7 @@ public abstract class AbstractBase {
     /**
      * <p>Creates a new instance of this class. In detail, all declared fields are assigned in succession.</p>
      * 
-     * @implNote The values of the blueprint instance are copied (e.g., collections and arrays) regardless of the option '-general-defensive-copies', since a copy is meant to be independent of its blueprint (as a clone is).
+     * <p>The values of the blueprint instance are copied (e.g., collections and arrays), so both instances are independent of each other.</p>
      * 
      * @param blueprint
      *     the blueprint instance
@@ -1864,6 +1896,10 @@ import javax.xml.bind.annotation.XmlType;
  * </pre>
  * 
  * 
+ * <p><strong>Implementation Note:</strong> This type has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process:<ul>
+ * <li>Constructors: the copy constructor has been added; the default constructor has been added</li>
+ * </ul>
+ * 
  */
 @XmlAccessorType(XmlAccessType.FIELD)
 @XmlType(name = "DerivedFromFieldless", propOrder = {
@@ -1892,7 +1928,7 @@ public class DerivedFromFieldless
     /**
      * <p>Creates a new instance of this class. In detail, the copy constructor of the super class is called, and then all declared fields are assigned in succession.</p>
      * 
-     * @implNote The values of the blueprint instance are copied (e.g., collections and arrays) regardless of the option '-general-defensive-copies', since a copy is meant to be independent of its blueprint (as a clone is).
+     * <p>The values of the blueprint instance are copied (e.g., collections and arrays), so both instances are independent of each other.</p>
      * 
      * @param blueprint
      *     the blueprint instance
@@ -1963,6 +1999,10 @@ import javax.xml.bind.annotation.XmlType;
  * </pre>
  * 
  * 
+ * <p><strong>Implementation Note:</strong> This type has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process:<ul>
+ * <li>Constructors: the copy constructor has been added; the default constructor has been added</li>
+ * </ul>
+ * 
  */
 @XmlAccessorType(XmlAccessType.FIELD)
 @XmlType(name = "FieldlessBase")
@@ -1982,7 +2022,7 @@ public class FieldlessBase {
     /**
      * <p>Creates a new instance of this class. In detail, all declared fields are assigned in succession.</p>
      * 
-     * @implNote The values of the blueprint instance are copied (e.g., collections and arrays) regardless of the option '-general-defensive-copies', since a copy is meant to be independent of its blueprint (as a clone is).
+     * <p>The values of the blueprint instance are copied (e.g., collections and arrays), so both instances are independent of each other.</p>
      * 
      * @param blueprint
      *     the blueprint instance
@@ -2024,6 +2064,10 @@ import javax.xml.bind.annotation.XmlType;
  * </pre>
  * 
  * 
+ * <p><strong>Implementation Note:</strong> This type has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process:<ul>
+ * <li>Constructors: the copy constructor has been added; the default constructor has been added</li>
+ * </ul>
+ * 
  */
 @XmlAccessorType(XmlAccessType.FIELD)
 @XmlType(name = "FieldlessDerived")
@@ -2042,7 +2086,7 @@ public class FieldlessDerived
     /**
      * <p>Creates a new instance of this class. In detail, the copy constructor of the super class is called, and then all declared fields are assigned in succession.</p>
      * 
-     * @implNote The values of the blueprint instance are copied (e.g., collections and arrays) regardless of the option '-general-defensive-copies', since a copy is meant to be independent of its blueprint (as a clone is).
+     * <p>The values of the blueprint instance are copied (e.g., collections and arrays), so both instances are independent of each other.</p>
      * 
      * @param blueprint
      *     the blueprint instance
@@ -2086,6 +2130,10 @@ import javax.xml.bind.annotation.XmlType;
  * </pre>
  * 
  * 
+ * <p><strong>Implementation Note:</strong> This type has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process:<ul>
+ * <li>Constructors: the copy constructor has been added; the default constructor has been added</li>
+ * </ul>
+ * 
  */
 @XmlAccessorType(XmlAccessType.FIELD)
 @XmlType(name = "Leaf", propOrder = {
@@ -2117,7 +2165,7 @@ public class Leaf
     /**
      * <p>Creates a new instance of this class. In detail, the copy constructor of the super class is called, and then all declared fields are assigned in succession.</p>
      * 
-     * @implNote The values of the blueprint instance are copied (e.g., collections and arrays) regardless of the option '-general-defensive-copies', since a copy is meant to be independent of its blueprint (as a clone is).
+     * <p>The values of the blueprint instance are copied (e.g., collections and arrays), so both instances are independent of each other.</p>
      * 
      * @param blueprint
      *     the blueprint instance
@@ -2207,6 +2255,10 @@ import javax.xml.bind.annotation.XmlType;
  * </pre>
  * 
  * 
+ * <p><strong>Implementation Note:</strong> This type has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process:<ul>
+ * <li>Constructors: the copy constructor has been added; the default constructor has been added</li>
+ * </ul>
+ * 
  */
 @XmlAccessorType(XmlAccessType.FIELD)
 @XmlType(name = "Middle", propOrder = {
@@ -2238,7 +2290,7 @@ public class Middle
     /**
      * <p>Creates a new instance of this class. In detail, the copy constructor of the super class is called, and then all declared fields are assigned in succession.</p>
      * 
-     * @implNote The values of the blueprint instance are copied (e.g., collections and arrays) regardless of the option '-general-defensive-copies', since a copy is meant to be independent of its blueprint (as a clone is).
+     * <p>The values of the blueprint instance are copied (e.g., collections and arrays), so both instances are independent of each other.</p>
      * 
      * @param blueprint
      *     the blueprint instance
@@ -2531,6 +2583,10 @@ import javax.xml.bind.annotation.XmlType;
  * </pre>
  * 
  * 
+ * <p><strong>Implementation Note:</strong> This type has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process:<ul>
+ * <li>Constructors: the copy constructor has been added; the default constructor has been added</li>
+ * </ul>
+ * 
  */
 @XmlAccessorType(XmlAccessType.FIELD)
 @XmlType(name = "Outer", propOrder = {
@@ -2571,7 +2627,7 @@ public class Outer {
     /**
      * <p>Creates a new instance of this class. In detail, all declared fields are assigned in succession.</p>
      * 
-     * @implNote The values of the blueprint instance are copied (e.g., collections and arrays) regardless of the option '-general-defensive-copies', since a copy is meant to be independent of its blueprint (as a clone is).
+     * <p>The values of the blueprint instance are copied (e.g., collections and arrays), so both instances are independent of each other.</p>
      * 
      * @param blueprint
      *     the blueprint instance
@@ -2730,6 +2786,10 @@ public class Outer {
      * </pre>
      * 
      * 
+     * <p><strong>Implementation Note:</strong> This type has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process:<ul>
+     * <li>Constructors: the copy constructor has been added; the default constructor has been added</li>
+     * </ul>
+     * 
      */
     @XmlAccessorType(XmlAccessType.FIELD)
     @XmlType(name = "", propOrder = {
@@ -2760,7 +2820,7 @@ public class Outer {
         /**
          * <p>Creates a new instance of this class. In detail, all declared fields are assigned in succession.</p>
          * 
-         * @implNote The values of the blueprint instance are copied (e.g., collections and arrays) regardless of the option '-general-defensive-copies', since a copy is meant to be independent of its blueprint (as a clone is).
+         * <p>The values of the blueprint instance are copied (e.g., collections and arrays), so both instances are independent of each other.</p>
          * 
          * @param blueprint
          *     the blueprint instance
@@ -2849,6 +2909,10 @@ public class Outer {
          * </pre>
          * 
          * 
+         * <p><strong>Implementation Note:</strong> This type has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process:<ul>
+         * <li>Constructors: the copy constructor has been added; the default constructor has been added</li>
+         * </ul>
+         * 
          */
         @XmlAccessorType(XmlAccessType.FIELD)
         @XmlType(name = "", propOrder = {
@@ -2874,7 +2938,7 @@ public class Outer {
             /**
              * <p>Creates a new instance of this class. In detail, all declared fields are assigned in succession.</p>
              * 
-             * @implNote The values of the blueprint instance are copied (e.g., collections and arrays) regardless of the option '-general-defensive-copies', since a copy is meant to be independent of its blueprint (as a clone is).
+             * <p>The values of the blueprint instance are copied (e.g., collections and arrays), so both instances are independent of each other.</p>
              * 
              * @param blueprint
              *     the blueprint instance
@@ -2930,6 +2994,10 @@ public class Outer {
      * </pre>
      * 
      * 
+     * <p><strong>Implementation Note:</strong> This type has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process:<ul>
+     * <li>Constructors: the copy constructor has been added; the default constructor has been added</li>
+     * </ul>
+     * 
      */
     @XmlAccessorType(XmlAccessType.FIELD)
     @XmlType(name = "", propOrder = {
@@ -2955,7 +3023,7 @@ public class Outer {
         /**
          * <p>Creates a new instance of this class. In detail, all declared fields are assigned in succession.</p>
          * 
-         * @implNote The values of the blueprint instance are copied (e.g., collections and arrays) regardless of the option '-general-defensive-copies', since a copy is meant to be independent of its blueprint (as a clone is).
+         * <p>The values of the blueprint instance are copied (e.g., collections and arrays), so both instances are independent of each other.</p>
          * 
          * @param blueprint
          *     the blueprint instance
@@ -3032,6 +3100,10 @@ import javax.xml.bind.annotation.adapters.XmlJavaTypeAdapter;
  * </pre>
  * 
  * 
+ * <p><strong>Implementation Note:</strong> This type has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process:<ul>
+ * <li>Constructors: the copy constructor has been added; the default constructor has been added</li>
+ * </ul>
+ * 
  */
 @XmlAccessorType(XmlAccessType.FIELD)
 @XmlType(name = "Binaries", propOrder = {
@@ -3080,7 +3152,7 @@ public class Binaries {
     /**
      * <p>Creates a new instance of this class. In detail, all declared fields are assigned in succession.</p>
      * 
-     * @implNote The values of the blueprint instance are copied (e.g., collections and arrays) regardless of the option '-general-defensive-copies', since a copy is meant to be independent of its blueprint (as a clone is).
+     * <p>The values of the blueprint instance are copied (e.g., collections and arrays), so both instances are independent of each other.</p>
      * 
      * @param blueprint
      *     the blueprint instance
@@ -3328,6 +3400,10 @@ import javax.xml.bind.annotation.XmlType;
  * </pre>
  * 
  * 
+ * <p><strong>Implementation Note:</strong> This type has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process:<ul>
+ * <li>Constructors: the copy constructor has been added; the default constructor has been added</li>
+ * </ul>
+ * 
  */
 @XmlAccessorType(XmlAccessType.FIELD)
 @XmlType(name = "Primitives", propOrder = {
@@ -3405,7 +3481,7 @@ public class Primitives {
     /**
      * <p>Creates a new instance of this class. In detail, all declared fields are assigned in succession.</p>
      * 
-     * @implNote The values of the blueprint instance are copied (e.g., collections and arrays) regardless of the option '-general-defensive-copies', since a copy is meant to be independent of its blueprint (as a clone is).
+     * <p>The values of the blueprint instance are copied (e.g., collections and arrays), so both instances are independent of each other.</p>
      * 
      * @param blueprint
      *     the blueprint instance

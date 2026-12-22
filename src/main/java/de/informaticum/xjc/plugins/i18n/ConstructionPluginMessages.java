@@ -48,23 +48,68 @@ implements ResourceBundleEntry {
     CONSTRUCTOR_COMMENT,
     CONSTRUCTOR_BLUEPRINT_ARGUMENT,
     CONSTRUCTOR_ILLEGAL_BLUEPRINT,
-    COPY_CONSTRUCTOR_COPIES_IMPLNOTE,
-    PROTECTED_CONSTRUCTOR_IMPLNOTE,
+
+    /**
+     * The Javadoc hint that the copy constructor copies the values of the blueprint instance.
+     */
+    COPY_CONSTRUCTOR_COPIES_HINT,
+
+    /**
+     * The note per class that a constructor has been added.
+     */
+    CONSTRUCTOR_NOTE,
+
+    /**
+     * The note per class that the default constructor is {@code protected} now.
+     */
+    PROTECTED_CONSTRUCTOR_NOTE,
+
+    /**
+     * The note per class that the default constructor is {@code protected} now (if the class has an embedded builder).
+     */
+    PROTECTED_CONSTRUCTOR_BUILDER_NOTE,
     PROTECTED_CONSTRUCTOR_COMMENT,
-    ALTERNATIVE_CONSTRUCTORS,
-    ALTERNATIVE_BUILDER,
-    ALTERNATIVE_INSTANTIATION,
-    IMPLEMENTS_IMPLNOTE,
-    CLONE_IMPLNOTE,
+
+    /**
+     * The note per class that an interface has been added.
+     */
+    IMPLEMENTS_NOTE,
+
+    /**
+     * The Javadoc of the generated {@code clone()} method.
+     */
+    CLONE_JAVADOC,
+
+    /**
+     * The {@code @return} text of the generated {@code clone()} method.
+     */
+    CLONE_RETURN,
+
+    /**
+     * The note per class that the {@code clone()} method has been added.
+     */
+    CLONE_NOTE,
     CLONE_COMMENT,
     BUILDER_JAVADOC,
-    BUILDER_IMPLNOTE,
+
+    /**
+     * The note per class that the embedded builder has been added.
+     */
+    BUILDER_NOTE,
     BUILDER_COMMENT,
-    BUILDER_ABSTRACT_IMPLNOTE,
+
+    /**
+     * The note per class that the embedded builder of an {@code abstract} class has been added.
+     */
+    BUILDER_ABSTRACT_NOTE,
     BUILDER_DEFAULT_CONSTRUCTOR,
     BUILDER_DEFAULT_CONSTRUCTOR_COMMENT,
     BUILDER_BLUEPRINT_CONSTRUCTOR,
-    BUILDER_COPIES_IMPLNOTE,
+
+    /**
+     * The note per class that the builder copies the given values.
+     */
+    BUILDER_COPIES_NOTE,
     BUILDER_BLUEPRINT_CONSTRUCTOR_COMMENT,
     BUILDER_BLUEPRINT_ARGUMENT,
     BUILDER_ILLEGAL_BLUEPRINT,
@@ -85,7 +130,11 @@ implements ResourceBundleEntry {
      * The {@code @throws} text of a binary "wither"-method that reads an {@link java.io.InputStream}.
      */
     BUILDER_INPUTSTREAM_WITHER_THROWS,
-    BUILDER_BINARY_WITHER_IMPLNOTE,
+
+    /**
+     * The Javadoc hint that a binary "wither"-method stores the read bytes without a further copy.
+     */
+    BUILDER_BINARY_WITHER_HINT,
 
     /**
      * The comment within the {@code @Generated} annotation of a binary "wither"-method.
@@ -101,43 +150,68 @@ implements ResourceBundleEntry {
     BUILDER_REMOVER_ARGUMENT,
     BUILDER_REMOVER_RETURN,
     BUILDER_BUILD_JAVADOC,
-    BUILDER_BUILD_IMPLNOTE,
-    BUILDER_BUILD_IMPLCLASS_IMPLNOTE,
+
+    /**
+     * The Javadoc hint that the builder's {@code build()} method creates an instance of the user-specified implementation class.
+     */
+    BUILDER_BUILD_IMPLCLASS_HINT,
     BUILDER_BUILD_COMMENT,
-    BUILDER_BUILD_ABSTRACT_IMPLNOTE,
     BUILDER_BUILD_RETURN,
     BUILDER_BUILD_RELAY_THROWS,
     BUILDER_METHOD_JAVADOC,
-    BUILDER_METHOD_IMPLNOTE,
     BUILDER_METHOD_COMMENT,
     BUILDER_METHOD_RETURN,
     TOBUILDER_METHOD_JAVADOC,
-    TOBUILDER_METHOD_IMPLNOTE,
     TOBUILDER_METHOD_COMMENT,
-    TOBUILDER_METHOD_ABSTRACT_IMPLNOTE,
     TOBUILDER_METHOD_RETURN,
     TOBUILDER_ILLEGAL_INSTANCE,
     WITHER_JAVADOC,
     WITHER_ARGUMENT,
     WITHER_RETURN,
-    WITHER_IMPLNOTE,
+
+    /**
+     * The note per class that the "wither"-methods have been added.
+     */
+    WITHER_NOTE,
+
+    /**
+     * The note per class that the binary "wither"-methods have been added.
+     */
+    BINARY_WITHER_NOTE,
+
+    /**
+     * The note per class that the {@code withAdditionalXyz(T)} and {@code withoutSpecificXyz(T)} methods have been added.
+     */
+    ADDITIONAL_WITHER_NOTE,
     WITHER_COMMENT,
-    WITHER_ABSTRACT_IMPLNOTE,
-    WITHER_CHOICE_IMPLNOTE,
+
+    /**
+     * The Javadoc hint that a "wither"-method resets all other alternatives of the {@code xs:choice}.
+     */
+    WITHER_CHOICE_HINT,
     ADDER_JAVADOC,
     ADDER_ARGUMENT,
     ADDER_RETURN,
-    ADDER_IMPLNOTE,
     ADDER_COMMENT,
-    ADDER_ABSTRACT_IMPLNOTE,
     REMOVER_JAVADOC,
     REMOVER_ARGUMENT,
     REMOVER_RETURN,
-    REMOVER_IMPLNOTE,
     REMOVER_COMMENT,
-    REMOVER_ABSTRACT_IMPLNOTE,
-    PRIVATE_FACTORY_IMPLNOTE,
-    DELEGATING_FACTORY_IMPLNOTE,
+
+    /**
+     * The note per class that the default factory methods are {@code private} now.
+     */
+    PRIVATE_FACTORY_NOTE,
+
+    /**
+     * The note per class that the default factory methods have been removed.
+     */
+    REMOVED_FACTORY_NOTE,
+
+    /**
+     * The note per class that the default factory methods delegate to another object factory now.
+     */
+    DELEGATING_FACTORY_NOTE,
 
     /**
      * The Javadoc of the builder's method to replace the attributes of an attribute wildcard ({@code xs:anyAttribute}).
@@ -193,8 +267,21 @@ implements ResourceBundleEntry {
      * The Javadoc of the factory method for an alternative of an {@code xs:choice}.
      */
     CHOICE_FACTORY_JAVADOC,
-    CHOICE_FACTORY_IMPLNOTE,
-    CHOICE_FACTORY_EMPTY_IMPLNOTE,
+
+    /**
+     * The note per class that the constructors reject an invalid number of alternatives.
+     */
+    CHOICE_CHECK_NOTE,
+
+    /**
+     * The note per class that a factory method has been added for each alternative of an {@code xs:choice}.
+     */
+    CHOICE_FACTORY_NOTE,
+
+    /**
+     * The Javadoc hint that the factory method sets an empty DOM element.
+     */
+    CHOICE_FACTORY_EMPTY_HINT,
 
     /**
      * The comment within the {@code @Generated} annotation of the factory method for an alternative of an {@code xs:choice}.
