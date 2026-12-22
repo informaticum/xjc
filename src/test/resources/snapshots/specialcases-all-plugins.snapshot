@@ -116,13 +116,15 @@ public class Builder implements Cloneable
     }
 
     /**
+     * Ruft den Wert der name-Eigenschaft ab.
+     * 
      * <p>This method returns the current value of the field {@link catalogue.specialcases.Builder#name name}; plus notably:</p><ul>
      * <li>this field represents a required value</li>
      * <li>this method neither checks for {@code null} value nor returns an alternative value</li>
      * <li>hence, your application code either must handle {@code null} values appropriately or must ensure valid (i.e., non-{@code null}) instances at all times (even if unmarshalled from unknown, untrustworthy XML sources)</li>
      * </ul>
      * 
-     * @implNote The implementation of this method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process.<br/>For your information, the description of the former implementation was:<blockquote><del>Ruft den Wert der name-Eigenschaft ab.</del></blockquote>
+     * @implNote The implementation of this method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process.
      * 
      * @implNote In order to increase code robustness, this getter method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the {@code final} modifier has been added.
      * 
@@ -534,12 +536,14 @@ public class Price implements Cloneable
     }
 
     /**
+     * Ruft den Wert der value-Eigenschaft ab.
+     * 
      * <p>This method returns an optional container of the current value of the field {@link catalogue.specialcases.Price#value value}; plus notably:</p><ul>
      * <li>this field represents an optional value</li>
      * <li>if the current value is {@code null}, an {@linkplain Optional#empty empty Optional} will be returned instead</li>
      * </ul>
      * 
-     * @implNote The implementation of this method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process.<br/>For your information, the description of the former implementation was:<blockquote><del>Ruft den Wert der value-Eigenschaft ab.</del></blockquote>
+     * @implNote The implementation of this method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process.
      * 
      * @implNote In order to increase code robustness, this getter method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the {@code final} modifier has been added.
      * 
@@ -567,13 +571,15 @@ public class Price implements Cloneable
     }
 
     /**
+     * Ruft den Wert der currency-Eigenschaft ab.
+     * 
      * <p>This method returns the current value of the field {@link catalogue.specialcases.Price#currency currency}; plus notably:</p><ul>
      * <li>this field represents a required value</li>
      * <li>this method neither checks for {@code null} value nor returns an alternative value</li>
      * <li>hence, your application code either must handle {@code null} values appropriately or must ensure valid (i.e., non-{@code null}) instances at all times (even if unmarshalled from unknown, untrustworthy XML sources)</li>
      * </ul>
      * 
-     * @implNote The implementation of this method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process.<br/>For your information, the description of the former implementation was:<blockquote><del>Ruft den Wert der currency-Eigenschaft ab.</del></blockquote>
+     * @implNote The implementation of this method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process.
      * 
      * @implNote In order to increase code robustness, this getter method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the {@code final} modifier has been added.
      * 

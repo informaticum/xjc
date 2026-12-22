@@ -58,8 +58,7 @@ import static de.informaticum.xjc.plugins.i18n.PropertyPluginMessages.PRIVATE_FI
 import static de.informaticum.xjc.plugins.i18n.PropertyPluginMessages.READONLY_BINARY_VIEW_IMPLNOTE;
 import static de.informaticum.xjc.plugins.i18n.PropertyPluginMessages.READONLY_BYTEBUFFER_VIEW_JAVADOC;
 import static de.informaticum.xjc.plugins.i18n.PropertyPluginMessages.READONLY_BYTEBUFFER_VIEW_RETURN;
-import static de.informaticum.xjc.plugins.i18n.PropertyPluginMessages.REFACTORED_GETTER_IMPLNOTE_INTRO;
-import static de.informaticum.xjc.plugins.i18n.PropertyPluginMessages.REFACTORED_GETTER_IMPLNOTE_OUTRO;
+import static de.informaticum.xjc.plugins.i18n.PropertyPluginMessages.REFACTORED_GETTER_IMPLNOTE;
 import static de.informaticum.xjc.plugins.i18n.PropertyPluginMessages.REMOVED_SETTERS_COMMENT;
 import static de.informaticum.xjc.plugins.i18n.PropertyPluginMessages.REMOVED_SETTERS_IMPLNOTE;
 import static de.informaticum.xjc.plugins.i18n.PropertyPluginMessages.REMOVE_SETTERS_DESCRIPTION;
@@ -125,7 +124,6 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.nio.ByteBuffer;
 import java.util.AbstractMap.SimpleImmutableEntry;
-import java.util.ArrayList;
 import java.util.EnumSet;
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -431,11 +429,9 @@ extends AssignmentPlugin {
                 continue;
             }
             final var bricks = new GetterBricks(new PropertyAccessor(getter));
-            // 1/4: Dump current Javadoc
-            final var originJavadoc = new ArrayList<>(bricks.$getter.javadoc());
-            // 2/4: Annotate
+            // 1/3: Annotate
             this.hijackGeneratedAnnotation(bricks.$ImplClass, bricks.$getter, PropertyPlugin.class, GETTER_COMMENT.text());
-            // 3/4: Refactor getter method
+            // 2/3: Refactor getter method (the original description remains the first part of its Javadoc)
             if (bricks.$field.type().isPrimitive()) {
                 assertThat(bricks.$getter).matches(not(CodeModelAnalysis::isCollectionMethod));
                 assertThat(isOptionalMethod(bricks.$getter)).isFalse();
@@ -488,10 +484,8 @@ extends AssignmentPlugin {
                     GetterRefactoring.STRAIGHT_PROPERTY.supersedeGetter(bricks);
                 }
             }
-            // 4/4: Update Javadoc
-            javadocSection(bricks.$getter).append(REFACTORED_GETTER_IMPLNOTE_INTRO.text());
-            bricks.$getter.javadoc().addAll(originJavadoc);
-            bricks.$getter.javadoc().append(REFACTORED_GETTER_IMPLNOTE_OUTRO.text());
+            // 3/3: Update Javadoc
+            javadocSection(bricks.$getter).append(REFACTORED_GETTER_IMPLNOTE.text());
         }
     }
 

@@ -224,11 +224,13 @@ public class Point implements Cloneable
     }
 
     /**
+     * Ruft den Wert der x-Eigenschaft ab.
+     * 
      * <p>This method returns the current value of the field {@link catalogue.elementclasses.Point#x x}; plus notably:</p><ul>
      * <li>this field represents a required value</li>
      * </ul>
      * 
-     * @implNote The implementation of this method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process.<br/>For your information, the description of the former implementation was:<blockquote><del>Ruft den Wert der x-Eigenschaft ab.</del></blockquote>
+     * @implNote The implementation of this method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process.
      * 
      * @implNote In order to increase code robustness, this getter method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the {@code final} modifier has been added.
      * 
@@ -252,11 +254,13 @@ public class Point implements Cloneable
     }
 
     /**
+     * Ruft den Wert der y-Eigenschaft ab.
+     * 
      * <p>This method returns the current value of the field {@link catalogue.elementclasses.Point#y y}; plus notably:</p><ul>
      * <li>this field represents a required value</li>
      * </ul>
      * 
-     * @implNote The implementation of this method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process.<br/>For your information, the description of the former implementation was:<blockquote><del>Ruft den Wert der y-Eigenschaft ab.</del></blockquote>
+     * @implNote The implementation of this method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process.
      * 
      * @implNote In order to increase code robustness, this getter method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the {@code final} modifier has been added.
      * 
@@ -647,13 +651,15 @@ public class Shape implements Cloneable
     }
 
     /**
+     * Ruft den Wert der origin-Eigenschaft ab.
+     * 
      * <p>This method returns the current value of the field {@link catalogue.elementclasses.Shape#origin origin}; plus notably:</p><ul>
      * <li>this field represents a required value</li>
      * <li>this method neither checks for {@code null} value nor returns an alternative value</li>
      * <li>hence, your application code either must handle {@code null} values appropriately or must ensure valid (i.e., non-{@code null}) instances at all times (even if unmarshalled from unknown, untrustworthy XML sources)</li>
      * </ul>
      * 
-     * @implNote The implementation of this method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process.<br/>For your information, the description of the former implementation was:<blockquote><del>Ruft den Wert der origin-Eigenschaft ab.</del></blockquote>
+     * @implNote The implementation of this method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process.
      * 
      * @implNote In order to increase code robustness, this getter method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the {@code final} modifier has been added.
      * 
@@ -681,6 +687,13 @@ public class Shape implements Cloneable
     }
 
     /**
+     * Gets the value of the label property.
+     * 
+     * <p>
+     * Objects of the following type(s) are allowed in the list
+     * {@link Label }
+     * 
+     * 
      * <p>This method returns the current value of the field {@link catalogue.elementclasses.Shape#label label}; plus notably:</p><ul>
      * <li>this field represents an optional value</li>
      * <li>if the current value is {@code null}, an unmodifiable empty {@link List} will be returned instead</li>
@@ -689,25 +702,7 @@ public class Shape implements Cloneable
      * <li>in particular, the unmodifiable view cannot be utilised to add/remove items</li>
      * </ul>
      * 
-     * @implNote The implementation of this method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process.<br/>For your information, the description of the former implementation was:<blockquote><del>Gets the value of the label property.
-     * 
-     * <p>
-     * This accessor method returns a reference to the live list,
-     * not a snapshot. Therefore any modification you make to the
-     * returned list will be present inside the JAXB object.
-     * This is why there is not a <CODE>set</CODE> method for the label property.
-     * 
-     * <p>
-     * For example, to add a new item, do as follows:
-     * <pre>
-     *    getLabel().add(newItem);
-     * </pre>
-     * 
-     * 
-     * <p>
-     * Objects of the following type(s) are allowed in the list
-     * {@link Label }
-     * </del></blockquote>
+     * @implNote The implementation of this method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process.
      * 
      * @implNote In order to increase code robustness, this getter method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the {@code final} modifier has been added.
      * 

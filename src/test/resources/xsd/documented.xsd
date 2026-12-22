@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+ ! Catalogue schema: elements with and without documentation (see GetterDescriptionTest). XJC considers the documentation of
+ ! an element reference, but not the one of an element declared in place.
+ !-->
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+           xmlns:jaxb="http://java.sun.com/xml/ns/jaxb" jaxb:version="2.1"
+           targetNamespace="urn:informaticum:xjc:test:documented"
+           xmlns="urn:informaticum:xjc:test:documented"
+           elementFormDefault="qualified">
+
+  <xs:annotation>
+    <xs:appinfo>
+      <jaxb:schemaBindings>
+        <jaxb:package name="catalogue.documented"/>
+      </jaxb:schemaBindings>
+    </xs:appinfo>
+  </xs:annotation>
+
+  <xs:element name="gender" type="xs:string"/>
+  <xs:element name="phone" type="xs:string"/>
+
+  <xs:complexType name="Documented">
+    <xs:sequence>
+      <xs:element ref="gender" minOccurs="0">
+        <xs:annotation>
+          <xs:documentation>The gender of the insured person: M, W, X, or D.</xs:documentation>
+        </xs:annotation>
+      </xs:element>
+      <xs:element name="plain" type="xs:string" minOccurs="0"/>
+      <xs:element ref="phone" minOccurs="0" maxOccurs="unbounded">
+        <xs:annotation>
+          <xs:documentation>The phone numbers in descending priority.</xs:documentation>
+        </xs:annotation>
+      </xs:element>
+      <xs:element name="tag" type="xs:string" minOccurs="0" maxOccurs="unbounded"/>
+    </xs:sequence>
+  </xs:complexType>
+
+</xs:schema>

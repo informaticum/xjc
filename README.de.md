@@ -2395,6 +2395,10 @@ Diese Methoden kopieren das Array bereits, und der Array-Getter liefert nie `nul
 Deshalb überspringen alle Collection-spezifischen Umbauten indizierte Properties und lassen diese Methoden unverändert: `-properties-adopt-getters` und `-properties-optional-getters` bauen die Getter nicht um, `-properties-collection-setters` fügt keinen Setter hinzu, `-construction-additional-withers` fügt keine Adder-Methoden hinzu, und `-general-initialise-collections` initialisiert die Arrays nicht.
 Alle übrigen Optionen (z. B. `-general-defensive-copies` für die Konstruktoren, den Builder und `clone()`) behandeln diese Arrays wie jedes andere Array.
 
+## Generiertes Javadoc
+
+Das Javadoc eines umgebauten Getters beginnt mit der ursprünglichen Beschreibung, d. h. mit der Dokumentation des Schemas, soweit `xjc` sie übernimmt (d. h. nur die an einem Verweis, z. B. `<xs:element ref="…">`, nicht die eines direkt deklarierten Elements oder Attributs), sonst mit dem ersten Satz von `xjc` selbst.
+
 ## Generierte Annotationen
 
 Alle Plugins (außer dem Trace-Plugin) berücksichtigen zusätzlich die Absicht der `xjc`-Argumente `-mark-generated`, `-noDate` und `-Xann <annotation>`.

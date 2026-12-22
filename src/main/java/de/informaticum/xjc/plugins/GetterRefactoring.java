@@ -43,6 +43,7 @@ import static de.informaticum.xjc.util.CodeModelAnalysis.sameRendering;
 import static de.informaticum.xjc.util.CodeRetrofit.eraseBody;
 import static de.informaticum.xjc.util.CodeRetrofit.eraseJavadoc;
 import static de.informaticum.xjc.util.CodeRetrofit.javadocBreak;
+import static de.informaticum.xjc.util.CodeRetrofit.javadocSection;
 import static de.informaticum.xjc.util.OutlineAnalysis.isRequired;
 import static de.informaticum.xjc.util.OutlineAnalysis.retypeAtInterface;
 import static org.assertj.core.api.Assertions.assertThat;
@@ -203,7 +204,14 @@ import de.informaticum.xjc.util.CodeModelAnalysis;
 
     /*package*/ final void supersedeJavadoc(final GetterBricks bricks, final String noteArg) {
         final var $javadoc = bricks.$getter.javadoc();
-        eraseJavadoc($javadoc).append(this.introJavadoc.format(javadocNameOf(bricks.field.parent().getImplClass()), javadocNameOf(bricks.$field)));
+        eraseJavadoc($javadoc);
+        if (!bricks.description.isEmpty()) {
+            $javadoc.append(bricks.description);
+        }
+        if (!bricks.allowedTypes.isEmpty()) {
+            javadocSection($javadoc).addAll(bricks.allowedTypes);
+        }
+        javadocSection($javadoc).append(this.introJavadoc.format(javadocNameOf(bricks.field.parent().getImplClass()), javadocNameOf(bricks.$field)));
         for (final var note : this.notes(bricks)) {
             javadocBreak($javadoc).append(note.format(noteArg));
         }

@@ -64,6 +64,13 @@ public class Collections {
     protected List<Serializable> textOrNumber;
 
     /**
+     * Gets the value of the optionalStrings property.
+     * 
+     * <p>
+     * Objects of the following type(s) are allowed in the list
+     * {@link String }
+     * 
+     * 
      * <p>This method returns an unmodifiable view of the current value of the field {@link catalogue.collections.Collections#optionalStrings optionalStrings}; plus notably:</p><ul>
      * <li>this field represents an optional value</li>
      * <li>this method neither checks for {@code null} value nor returns an alternative value</li>
@@ -72,25 +79,7 @@ public class Collections {
      * <li>in particular, the unmodifiable view cannot be utilised to add/remove items</li>
      * </ul>
      * 
-     * @implNote The implementation of this method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process.<br/>For your information, the description of the former implementation was:<blockquote><del>Gets the value of the optionalStrings property.
-     * 
-     * <p>
-     * This accessor method returns a reference to the live list,
-     * not a snapshot. Therefore any modification you make to the
-     * returned list will be present inside the JAXB object.
-     * This is why there is not a <CODE>set</CODE> method for the optionalStrings property.
-     * 
-     * <p>
-     * For example, to add a new item, do as follows:
-     * <pre>
-     *    getOptionalStrings().add(newItem);
-     * </pre>
-     * 
-     * 
-     * <p>
-     * Objects of the following type(s) are allowed in the list
-     * {@link String }
-     * </del></blockquote>
+     * @implNote The implementation of this method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process.
      * 
      * @return
      *     an unmodifiable view of the value of collection field {@link catalogue.collections.Collections#optionalStrings optionalStrings}
@@ -100,6 +89,13 @@ public class Collections {
     }
 
     /**
+     * Gets the value of the requiredStrings property.
+     * 
+     * <p>
+     * Objects of the following type(s) are allowed in the list
+     * {@link String }
+     * 
+     * 
      * <p>This method returns an unmodifiable view of the current value of the field {@link catalogue.collections.Collections#requiredStrings requiredStrings}; plus notably:</p><ul>
      * <li>this field represents a required value</li>
      * <li>this method neither checks for {@code null} value nor returns an alternative value</li>
@@ -108,25 +104,7 @@ public class Collections {
      * <li>in particular, the unmodifiable view cannot be utilised to add/remove items</li>
      * </ul>
      * 
-     * @implNote The implementation of this method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process.<br/>For your information, the description of the former implementation was:<blockquote><del>Gets the value of the requiredStrings property.
-     * 
-     * <p>
-     * This accessor method returns a reference to the live list,
-     * not a snapshot. Therefore any modification you make to the
-     * returned list will be present inside the JAXB object.
-     * This is why there is not a <CODE>set</CODE> method for the requiredStrings property.
-     * 
-     * <p>
-     * For example, to add a new item, do as follows:
-     * <pre>
-     *    getRequiredStrings().add(newItem);
-     * </pre>
-     * 
-     * 
-     * <p>
-     * Objects of the following type(s) are allowed in the list
-     * {@link String }
-     * </del></blockquote>
+     * @implNote The implementation of this method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process.
      * 
      * @return
      *     an unmodifiable view of the value of collection field {@link catalogue.collections.Collections#requiredStrings requiredStrings}
@@ -136,6 +114,13 @@ public class Collections {
     }
 
     /**
+     * Gets the value of the boundedInts property.
+     * 
+     * <p>
+     * Objects of the following type(s) are allowed in the list
+     * {@link Integer }
+     * 
+     * 
      * <p>This method returns an unmodifiable view of the current value of the field {@link catalogue.collections.Collections#boundedInts boundedInts}; plus notably:</p><ul>
      * <li>this field represents a required value</li>
      * <li>this method neither checks for {@code null} value nor returns an alternative value</li>
@@ -144,25 +129,7 @@ public class Collections {
      * <li>in particular, the unmodifiable view cannot be utilised to add/remove items</li>
      * </ul>
      * 
-     * @implNote The implementation of this method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process.<br/>For your information, the description of the former implementation was:<blockquote><del>Gets the value of the boundedInts property.
-     * 
-     * <p>
-     * This accessor method returns a reference to the live list,
-     * not a snapshot. Therefore any modification you make to the
-     * returned list will be present inside the JAXB object.
-     * This is why there is not a <CODE>set</CODE> method for the boundedInts property.
-     * 
-     * <p>
-     * For example, to add a new item, do as follows:
-     * <pre>
-     *    getBoundedInts().add(newItem);
-     * </pre>
-     * 
-     * 
-     * <p>
-     * Objects of the following type(s) are allowed in the list
-     * {@link Integer }
-     * </del></blockquote>
+     * @implNote The implementation of this method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process.
      * 
      * @return
      *     an unmodifiable view of the value of collection field {@link catalogue.collections.Collections#boundedInts boundedInts}
@@ -172,6 +139,13 @@ public class Collections {
     }
 
     /**
+     * Gets the value of the items property.
+     * 
+     * <p>
+     * Objects of the following type(s) are allowed in the list
+     * {@link Item }
+     * 
+     * 
      * <p>This method returns an unmodifiable view of the current value of the field {@link catalogue.collections.Collections#items items}; plus notably:</p><ul>
      * <li>this field represents an optional value</li>
      * <li>this method neither checks for {@code null} value nor returns an alternative value</li>
@@ -180,25 +154,7 @@ public class Collections {
      * <li>in particular, the unmodifiable view cannot be utilised to add/remove items</li>
      * </ul>
      * 
-     * @implNote The implementation of this method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process.<br/>For your information, the description of the former implementation was:<blockquote><del>Gets the value of the items property.
-     * 
-     * <p>
-     * This accessor method returns a reference to the live list,
-     * not a snapshot. Therefore any modification you make to the
-     * returned list will be present inside the JAXB object.
-     * This is why there is not a <CODE>set</CODE> method for the items property.
-     * 
-     * <p>
-     * For example, to add a new item, do as follows:
-     * <pre>
-     *    getItems().add(newItem);
-     * </pre>
-     * 
-     * 
-     * <p>
-     * Objects of the following type(s) are allowed in the list
-     * {@link Item }
-     * </del></blockquote>
+     * @implNote The implementation of this method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process.
      * 
      * @return
      *     an unmodifiable view of the value of collection field {@link catalogue.collections.Collections#items items}
@@ -208,6 +164,14 @@ public class Collections {
     }
 
     /**
+     * Gets the value of the textOrNumber property.
+     * 
+     * <p>
+     * Objects of the following type(s) are allowed in the list
+     * {@link Integer }
+     * {@link String }
+     * 
+     * 
      * <p>This method returns an unmodifiable view of the current value of the field {@link catalogue.collections.Collections#textOrNumber textOrNumber}; plus notably:</p><ul>
      * <li>this field represents an optional value</li>
      * <li>this method neither checks for {@code null} value nor returns an alternative value</li>
@@ -216,26 +180,7 @@ public class Collections {
      * <li>in particular, the unmodifiable view cannot be utilised to add/remove items</li>
      * </ul>
      * 
-     * @implNote The implementation of this method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process.<br/>For your information, the description of the former implementation was:<blockquote><del>Gets the value of the textOrNumber property.
-     * 
-     * <p>
-     * This accessor method returns a reference to the live list,
-     * not a snapshot. Therefore any modification you make to the
-     * returned list will be present inside the JAXB object.
-     * This is why there is not a <CODE>set</CODE> method for the textOrNumber property.
-     * 
-     * <p>
-     * For example, to add a new item, do as follows:
-     * <pre>
-     *    getTextOrNumber().add(newItem);
-     * </pre>
-     * 
-     * 
-     * <p>
-     * Objects of the following type(s) are allowed in the list
-     * {@link Integer }
-     * {@link String }
-     * </del></blockquote>
+     * @implNote The implementation of this method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process.
      * 
      * @return
      *     an unmodifiable view of the value of collection field {@link catalogue.collections.Collections#textOrNumber textOrNumber}
@@ -284,13 +229,15 @@ public class Item {
     protected String label;
 
     /**
+     * Ruft den Wert der label-Eigenschaft ab.
+     * 
      * <p>This method returns the current value of the field {@link catalogue.collections.Item#label label}; plus notably:</p><ul>
      * <li>this field represents a required value</li>
      * <li>this method neither checks for {@code null} value nor returns an alternative value</li>
      * <li>hence, your application code either must handle {@code null} values appropriately or must ensure valid (i.e., non-{@code null}) instances at all times (even if unmarshalled from unknown, untrustworthy XML sources)</li>
      * </ul>
      * 
-     * @implNote The implementation of this method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process.<br/>For your information, the description of the former implementation was:<blockquote><del>Ruft den Wert der label-Eigenschaft ab.</del></blockquote>
+     * @implNote The implementation of this method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process.
      * 
      * @return
      *     the value of field {@link catalogue.collections.Item#label label}
@@ -425,6 +372,13 @@ public class SingleCollection {
     protected List<String> values;
 
     /**
+     * Gets the value of the values property.
+     * 
+     * <p>
+     * Objects of the following type(s) are allowed in the list
+     * {@link String }
+     * 
+     * 
      * <p>This method returns an unmodifiable view of the current value of the field {@link catalogue.collections.SingleCollection#values values}; plus notably:</p><ul>
      * <li>this field represents an optional value</li>
      * <li>this method neither checks for {@code null} value nor returns an alternative value</li>
@@ -433,25 +387,7 @@ public class SingleCollection {
      * <li>in particular, the unmodifiable view cannot be utilised to add/remove items</li>
      * </ul>
      * 
-     * @implNote The implementation of this method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process.<br/>For your information, the description of the former implementation was:<blockquote><del>Gets the value of the values property.
-     * 
-     * <p>
-     * This accessor method returns a reference to the live list,
-     * not a snapshot. Therefore any modification you make to the
-     * returned list will be present inside the JAXB object.
-     * This is why there is not a <CODE>set</CODE> method for the values property.
-     * 
-     * <p>
-     * For example, to add a new item, do as follows:
-     * <pre>
-     *    getValues().add(newItem);
-     * </pre>
-     * 
-     * 
-     * <p>
-     * Objects of the following type(s) are allowed in the list
-     * {@link String }
-     * </del></blockquote>
+     * @implNote The implementation of this method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process.
      * 
      * @return
      *     an unmodifiable view of the value of collection field {@link catalogue.collections.SingleCollection#values values}
@@ -507,13 +443,15 @@ public class Address {
     protected String city;
 
     /**
+     * Ruft den Wert der street-Eigenschaft ab.
+     * 
      * <p>This method returns the current value of the field {@link catalogue.elements.Address#street street}; plus notably:</p><ul>
      * <li>this field represents a required value</li>
      * <li>this method neither checks for {@code null} value nor returns an alternative value</li>
      * <li>hence, your application code either must handle {@code null} values appropriately or must ensure valid (i.e., non-{@code null}) instances at all times (even if unmarshalled from unknown, untrustworthy XML sources)</li>
      * </ul>
      * 
-     * @implNote The implementation of this method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process.<br/>For your information, the description of the former implementation was:<blockquote><del>Ruft den Wert der street-Eigenschaft ab.</del></blockquote>
+     * @implNote The implementation of this method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process.
      * 
      * @return
      *     the value of field {@link catalogue.elements.Address#street street}
@@ -535,13 +473,15 @@ public class Address {
     }
 
     /**
+     * Ruft den Wert der city-Eigenschaft ab.
+     * 
      * <p>This method returns the current value of the field {@link catalogue.elements.Address#city city}; plus notably:</p><ul>
      * <li>this field represents a required value</li>
      * <li>this method neither checks for {@code null} value nor returns an alternative value</li>
      * <li>hence, your application code either must handle {@code null} values appropriately or must ensure valid (i.e., non-{@code null}) instances at all times (even if unmarshalled from unknown, untrustworthy XML sources)</li>
      * </ul>
      * 
-     * @implNote The implementation of this method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process.<br/>For your information, the description of the former implementation was:<blockquote><del>Ruft den Wert der city-Eigenschaft ab.</del></blockquote>
+     * @implNote The implementation of this method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process.
      * 
      * @return
      *     the value of field {@link catalogue.elements.Address#city city}
@@ -622,13 +562,15 @@ public class Customer {
     protected JAXBElement<String> nickname;
 
     /**
+     * Ruft den Wert der name-Eigenschaft ab.
+     * 
      * <p>This method returns the current value of the field {@link catalogue.elements.Customer#name name}; plus notably:</p><ul>
      * <li>this field represents a required value</li>
      * <li>this method neither checks for {@code null} value nor returns an alternative value</li>
      * <li>hence, your application code either must handle {@code null} values appropriately or must ensure valid (i.e., non-{@code null}) instances at all times (even if unmarshalled from unknown, untrustworthy XML sources)</li>
      * </ul>
      * 
-     * @implNote The implementation of this method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process.<br/>For your information, the description of the former implementation was:<blockquote><del>Ruft den Wert der name-Eigenschaft ab.</del></blockquote>
+     * @implNote The implementation of this method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process.
      * 
      * @return
      *     the value of field {@link catalogue.elements.Customer#name name}
@@ -650,13 +592,15 @@ public class Customer {
     }
 
     /**
+     * Ruft den Wert der homeAddress-Eigenschaft ab.
+     * 
      * <p>This method returns the current value of the field {@link catalogue.elements.Customer#homeAddress homeAddress}; plus notably:</p><ul>
      * <li>this field represents a required value</li>
      * <li>this method neither checks for {@code null} value nor returns an alternative value</li>
      * <li>hence, your application code either must handle {@code null} values appropriately or must ensure valid (i.e., non-{@code null}) instances at all times (even if unmarshalled from unknown, untrustworthy XML sources)</li>
      * </ul>
      * 
-     * @implNote The implementation of this method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process.<br/>For your information, the description of the former implementation was:<blockquote><del>Ruft den Wert der homeAddress-Eigenschaft ab.</del></blockquote>
+     * @implNote The implementation of this method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process.
      * 
      * @return
      *     the value of field {@link catalogue.elements.Customer#homeAddress homeAddress}
@@ -678,13 +622,15 @@ public class Customer {
     }
 
     /**
+     * Ruft den Wert der workAddress-Eigenschaft ab.
+     * 
      * <p>This method returns the current value of the field {@link catalogue.elements.Customer#workAddress workAddress}; plus notably:</p><ul>
      * <li>this field represents an optional value</li>
      * <li>this method neither checks for {@code null} value nor returns an alternative value</li>
      * <li>hence, your application code either must handle {@code null} values appropriately or must ensure valid (i.e., non-{@code null}) instances at all times (even if unmarshalled from unknown, untrustworthy XML sources)</li>
      * </ul>
      * 
-     * @implNote The implementation of this method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process.<br/>For your information, the description of the former implementation was:<blockquote><del>Ruft den Wert der workAddress-Eigenschaft ab.</del></blockquote>
+     * @implNote The implementation of this method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process.
      * 
      * @return
      *     the value of field {@link catalogue.elements.Customer#workAddress workAddress}
@@ -706,6 +652,13 @@ public class Customer {
     }
 
     /**
+     * Gets the value of the comment property.
+     * 
+     * <p>
+     * Objects of the following type(s) are allowed in the list
+     * {@link String }
+     * 
+     * 
      * <p>This method returns an unmodifiable view of the current value of the field {@link catalogue.elements.Customer#comment comment}; plus notably:</p><ul>
      * <li>this field represents an optional value</li>
      * <li>this method neither checks for {@code null} value nor returns an alternative value</li>
@@ -714,25 +667,7 @@ public class Customer {
      * <li>in particular, the unmodifiable view cannot be utilised to add/remove items</li>
      * </ul>
      * 
-     * @implNote The implementation of this method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process.<br/>For your information, the description of the former implementation was:<blockquote><del>Gets the value of the comment property.
-     * 
-     * <p>
-     * This accessor method returns a reference to the live list,
-     * not a snapshot. Therefore any modification you make to the
-     * returned list will be present inside the JAXB object.
-     * This is why there is not a <CODE>set</CODE> method for the comment property.
-     * 
-     * <p>
-     * For example, to add a new item, do as follows:
-     * <pre>
-     *    getComment().add(newItem);
-     * </pre>
-     * 
-     * 
-     * <p>
-     * Objects of the following type(s) are allowed in the list
-     * {@link String }
-     * </del></blockquote>
+     * @implNote The implementation of this method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process.
      * 
      * @return
      *     an unmodifiable view of the value of collection field {@link catalogue.elements.Customer#comment comment}
@@ -742,13 +677,15 @@ public class Customer {
     }
 
     /**
+     * Ruft den Wert der nickname-Eigenschaft ab.
+     * 
      * <p>This method returns the current value of the field {@link catalogue.elements.Customer#nickname nickname}; plus notably:</p><ul>
      * <li>this field represents an optional value</li>
      * <li>this method neither checks for {@code null} value nor returns an alternative value</li>
      * <li>hence, your application code either must handle {@code null} values appropriately or must ensure valid (i.e., non-{@code null}) instances at all times (even if unmarshalled from unknown, untrustworthy XML sources)</li>
      * </ul>
      * 
-     * @implNote The implementation of this method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process.<br/>For your information, the description of the former implementation was:<blockquote><del>Ruft den Wert der nickname-Eigenschaft ab.</del></blockquote>
+     * @implNote The implementation of this method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process.
      * 
      * @return
      *     the value of field {@link catalogue.elements.Customer#nickname nickname}
@@ -1010,13 +947,15 @@ public class Fields {
     protected String fixedAttribute;
 
     /**
+     * Ruft den Wert der requiredString-Eigenschaft ab.
+     * 
      * <p>This method returns the current value of the field {@link catalogue.fields.Fields#requiredString requiredString}; plus notably:</p><ul>
      * <li>this field represents a required value</li>
      * <li>this method neither checks for {@code null} value nor returns an alternative value</li>
      * <li>hence, your application code either must handle {@code null} values appropriately or must ensure valid (i.e., non-{@code null}) instances at all times (even if unmarshalled from unknown, untrustworthy XML sources)</li>
      * </ul>
      * 
-     * @implNote The implementation of this method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process.<br/>For your information, the description of the former implementation was:<blockquote><del>Ruft den Wert der requiredString-Eigenschaft ab.</del></blockquote>
+     * @implNote The implementation of this method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process.
      * 
      * @return
      *     the value of field {@link catalogue.fields.Fields#requiredString requiredString}
@@ -1038,13 +977,15 @@ public class Fields {
     }
 
     /**
+     * Ruft den Wert der optionalString-Eigenschaft ab.
+     * 
      * <p>This method returns the current value of the field {@link catalogue.fields.Fields#optionalString optionalString}; plus notably:</p><ul>
      * <li>this field represents an optional value</li>
      * <li>this method neither checks for {@code null} value nor returns an alternative value</li>
      * <li>hence, your application code either must handle {@code null} values appropriately or must ensure valid (i.e., non-{@code null}) instances at all times (even if unmarshalled from unknown, untrustworthy XML sources)</li>
      * </ul>
      * 
-     * @implNote The implementation of this method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process.<br/>For your information, the description of the former implementation was:<blockquote><del>Ruft den Wert der optionalString-Eigenschaft ab.</del></blockquote>
+     * @implNote The implementation of this method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process.
      * 
      * @return
      *     the value of field {@link catalogue.fields.Fields#optionalString optionalString}
@@ -1066,13 +1007,15 @@ public class Fields {
     }
 
     /**
+     * Ruft den Wert der defaultedString-Eigenschaft ab.
+     * 
      * <p>This method returns the current value of the field {@link catalogue.fields.Fields#defaultedString defaultedString}; plus notably:</p><ul>
      * <li>this field represents an optional value</li>
      * <li>this method neither checks for {@code null} value nor returns an alternative value</li>
      * <li>hence, your application code either must handle {@code null} values appropriately or must ensure valid (i.e., non-{@code null}) instances at all times (even if unmarshalled from unknown, untrustworthy XML sources)</li>
      * </ul>
      * 
-     * @implNote The implementation of this method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process.<br/>For your information, the description of the former implementation was:<blockquote><del>Ruft den Wert der defaultedString-Eigenschaft ab.</del></blockquote>
+     * @implNote The implementation of this method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process.
      * 
      * @return
      *     the value of field {@link catalogue.fields.Fields#defaultedString defaultedString}
@@ -1094,11 +1037,13 @@ public class Fields {
     }
 
     /**
+     * Ruft den Wert der requiredInt-Eigenschaft ab.
+     * 
      * <p>This method returns the current value of the field {@link catalogue.fields.Fields#requiredInt requiredInt}; plus notably:</p><ul>
      * <li>this field represents a required value</li>
      * </ul>
      * 
-     * @implNote The implementation of this method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process.<br/>For your information, the description of the former implementation was:<blockquote><del>Ruft den Wert der requiredInt-Eigenschaft ab.</del></blockquote>
+     * @implNote The implementation of this method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process.
      * 
      * @return
      *     the value of field {@link catalogue.fields.Fields#requiredInt requiredInt}
@@ -1116,13 +1061,15 @@ public class Fields {
     }
 
     /**
+     * Ruft den Wert der optionalInt-Eigenschaft ab.
+     * 
      * <p>This method returns the current value of the field {@link catalogue.fields.Fields#optionalInt optionalInt}; plus notably:</p><ul>
      * <li>this field represents an optional value</li>
      * <li>this method neither checks for {@code null} value nor returns an alternative value</li>
      * <li>hence, your application code either must handle {@code null} values appropriately or must ensure valid (i.e., non-{@code null}) instances at all times (even if unmarshalled from unknown, untrustworthy XML sources)</li>
      * </ul>
      * 
-     * @implNote The implementation of this method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process.<br/>For your information, the description of the former implementation was:<blockquote><del>Ruft den Wert der optionalInt-Eigenschaft ab.</del></blockquote>
+     * @implNote The implementation of this method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process.
      * 
      * @return
      *     the value of field {@link catalogue.fields.Fields#optionalInt optionalInt}
@@ -1144,13 +1091,15 @@ public class Fields {
     }
 
     /**
+     * Ruft den Wert der defaultedInt-Eigenschaft ab.
+     * 
      * <p>This method returns the current value of the field {@link catalogue.fields.Fields#defaultedInt defaultedInt}; plus notably:</p><ul>
      * <li>this field represents an optional value</li>
      * <li>this method neither checks for {@code null} value nor returns an alternative value</li>
      * <li>hence, your application code either must handle {@code null} values appropriately or must ensure valid (i.e., non-{@code null}) instances at all times (even if unmarshalled from unknown, untrustworthy XML sources)</li>
      * </ul>
      * 
-     * @implNote The implementation of this method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process.<br/>For your information, the description of the former implementation was:<blockquote><del>Ruft den Wert der defaultedInt-Eigenschaft ab.</del></blockquote>
+     * @implNote The implementation of this method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process.
      * 
      * @return
      *     the value of field {@link catalogue.fields.Fields#defaultedInt defaultedInt}
@@ -1172,11 +1121,13 @@ public class Fields {
     }
 
     /**
+     * Ruft den Wert der requiredBoolean-Eigenschaft ab.
+     * 
      * <p>This method returns the current value of the field {@link catalogue.fields.Fields#requiredBoolean requiredBoolean}; plus notably:</p><ul>
      * <li>this field represents a required value</li>
      * </ul>
      * 
-     * @implNote The implementation of this method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process.<br/>For your information, the description of the former implementation was:<blockquote><del>Ruft den Wert der requiredBoolean-Eigenschaft ab.</del></blockquote>
+     * @implNote The implementation of this method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process.
      * 
      * @return
      *     the value of field {@link catalogue.fields.Fields#requiredBoolean requiredBoolean}
@@ -1194,13 +1145,15 @@ public class Fields {
     }
 
     /**
+     * Ruft den Wert der optionalBoolean-Eigenschaft ab.
+     * 
      * <p>This method returns the current value of the field {@link catalogue.fields.Fields#optionalBoolean optionalBoolean}; plus notably:</p><ul>
      * <li>this field represents an optional value</li>
      * <li>this method neither checks for {@code null} value nor returns an alternative value</li>
      * <li>hence, your application code either must handle {@code null} values appropriately or must ensure valid (i.e., non-{@code null}) instances at all times (even if unmarshalled from unknown, untrustworthy XML sources)</li>
      * </ul>
      * 
-     * @implNote The implementation of this method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process.<br/>For your information, the description of the former implementation was:<blockquote><del>Ruft den Wert der optionalBoolean-Eigenschaft ab.</del></blockquote>
+     * @implNote The implementation of this method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process.
      * 
      * @return
      *     the value of field {@link catalogue.fields.Fields#optionalBoolean optionalBoolean}
@@ -1222,13 +1175,15 @@ public class Fields {
     }
 
     /**
+     * Ruft den Wert der requiredDecimal-Eigenschaft ab.
+     * 
      * <p>This method returns the current value of the field {@link catalogue.fields.Fields#requiredDecimal requiredDecimal}; plus notably:</p><ul>
      * <li>this field represents a required value</li>
      * <li>this method neither checks for {@code null} value nor returns an alternative value</li>
      * <li>hence, your application code either must handle {@code null} values appropriately or must ensure valid (i.e., non-{@code null}) instances at all times (even if unmarshalled from unknown, untrustworthy XML sources)</li>
      * </ul>
      * 
-     * @implNote The implementation of this method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process.<br/>For your information, the description of the former implementation was:<blockquote><del>Ruft den Wert der requiredDecimal-Eigenschaft ab.</del></blockquote>
+     * @implNote The implementation of this method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process.
      * 
      * @return
      *     the value of field {@link catalogue.fields.Fields#requiredDecimal requiredDecimal}
@@ -1250,13 +1205,15 @@ public class Fields {
     }
 
     /**
+     * Ruft den Wert der optionalDate-Eigenschaft ab.
+     * 
      * <p>This method returns the current value of the field {@link catalogue.fields.Fields#optionalDate optionalDate}; plus notably:</p><ul>
      * <li>this field represents an optional value</li>
      * <li>this method neither checks for {@code null} value nor returns an alternative value</li>
      * <li>hence, your application code either must handle {@code null} values appropriately or must ensure valid (i.e., non-{@code null}) instances at all times (even if unmarshalled from unknown, untrustworthy XML sources)</li>
      * </ul>
      * 
-     * @implNote The implementation of this method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process.<br/>For your information, the description of the former implementation was:<blockquote><del>Ruft den Wert der optionalDate-Eigenschaft ab.</del></blockquote>
+     * @implNote The implementation of this method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process.
      * 
      * @return
      *     the value of field {@link catalogue.fields.Fields#optionalDate optionalDate}
@@ -1278,13 +1235,15 @@ public class Fields {
     }
 
     /**
+     * Ruft den Wert der nillableString-Eigenschaft ab.
+     * 
      * <p>This method returns the current value of the field {@link catalogue.fields.Fields#nillableString nillableString}; plus notably:</p><ul>
      * <li>this field represents a required value</li>
      * <li>this method neither checks for {@code null} value nor returns an alternative value</li>
      * <li>hence, your application code either must handle {@code null} values appropriately or must ensure valid (i.e., non-{@code null}) instances at all times (even if unmarshalled from unknown, untrustworthy XML sources)</li>
      * </ul>
      * 
-     * @implNote The implementation of this method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process.<br/>For your information, the description of the former implementation was:<blockquote><del>Ruft den Wert der nillableString-Eigenschaft ab.</del></blockquote>
+     * @implNote The implementation of this method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process.
      * 
      * @return
      *     the value of field {@link catalogue.fields.Fields#nillableString nillableString}
@@ -1306,13 +1265,15 @@ public class Fields {
     }
 
     /**
+     * Ruft den Wert der optionalNillableString-Eigenschaft ab.
+     * 
      * <p>This method returns the current value of the field {@link catalogue.fields.Fields#optionalNillableString optionalNillableString}; plus notably:</p><ul>
      * <li>this field represents an optional value</li>
      * <li>this method neither checks for {@code null} value nor returns an alternative value</li>
      * <li>hence, your application code either must handle {@code null} values appropriately or must ensure valid (i.e., non-{@code null}) instances at all times (even if unmarshalled from unknown, untrustworthy XML sources)</li>
      * </ul>
      * 
-     * @implNote The implementation of this method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process.<br/>For your information, the description of the former implementation was:<blockquote><del>Ruft den Wert der optionalNillableString-Eigenschaft ab.</del></blockquote>
+     * @implNote The implementation of this method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process.
      * 
      * @return
      *     the value of field {@link catalogue.fields.Fields#optionalNillableString optionalNillableString}
@@ -1334,13 +1295,15 @@ public class Fields {
     }
 
     /**
+     * Ruft den Wert der requiredAttribute-Eigenschaft ab.
+     * 
      * <p>This method returns the current value of the field {@link catalogue.fields.Fields#requiredAttribute requiredAttribute}; plus notably:</p><ul>
      * <li>this field represents a required value</li>
      * <li>this method neither checks for {@code null} value nor returns an alternative value</li>
      * <li>hence, your application code either must handle {@code null} values appropriately or must ensure valid (i.e., non-{@code null}) instances at all times (even if unmarshalled from unknown, untrustworthy XML sources)</li>
      * </ul>
      * 
-     * @implNote The implementation of this method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process.<br/>For your information, the description of the former implementation was:<blockquote><del>Ruft den Wert der requiredAttribute-Eigenschaft ab.</del></blockquote>
+     * @implNote The implementation of this method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process.
      * 
      * @return
      *     the value of field {@link catalogue.fields.Fields#requiredAttribute requiredAttribute}
@@ -1362,13 +1325,15 @@ public class Fields {
     }
 
     /**
+     * Ruft den Wert der optionalAttribute-Eigenschaft ab.
+     * 
      * <p>This method returns the current value of the field {@link catalogue.fields.Fields#optionalAttribute optionalAttribute}; plus notably:</p><ul>
      * <li>this field represents an optional value</li>
      * <li>this method neither checks for {@code null} value nor returns an alternative value</li>
      * <li>hence, your application code either must handle {@code null} values appropriately or must ensure valid (i.e., non-{@code null}) instances at all times (even if unmarshalled from unknown, untrustworthy XML sources)</li>
      * </ul>
      * 
-     * @implNote The implementation of this method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process.<br/>For your information, the description of the former implementation was:<blockquote><del>Ruft den Wert der optionalAttribute-Eigenschaft ab.</del></blockquote>
+     * @implNote The implementation of this method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process.
      * 
      * @return
      *     the value of field {@link catalogue.fields.Fields#optionalAttribute optionalAttribute}
@@ -1390,12 +1355,14 @@ public class Fields {
     }
 
     /**
+     * Ruft den Wert der defaultedAttribute-Eigenschaft ab.
+     * 
      * <p>This method returns the current value of the field {@link catalogue.fields.Fields#defaultedAttribute defaultedAttribute}; plus notably:</p><ul>
      * <li>this field represents an optional value</li>
      * <li>if the current value is {@code null}, a default value (i.e., {@code 4711L}) will be returned instead</li>
      * </ul>
      * 
-     * @implNote The implementation of this method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process.<br/>For your information, the description of the former implementation was:<blockquote><del>Ruft den Wert der defaultedAttribute-Eigenschaft ab.</del></blockquote>
+     * @implNote The implementation of this method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process.
      * 
      * @return
      *     the value of field {@link catalogue.fields.Fields#defaultedAttribute defaultedAttribute} (or {@code 4711L} if the current value is {@code null})
@@ -1417,12 +1384,14 @@ public class Fields {
     }
 
     /**
+     * Ruft den Wert der fixedAttribute-Eigenschaft ab.
+     * 
      * <p>This method returns the current value of the field {@link catalogue.fields.Fields#fixedAttribute fixedAttribute}; plus notably:</p><ul>
      * <li>this field represents an optional value</li>
      * <li>if the current value is {@code null}, a default value (i.e., {@code "constant"}) will be returned instead</li>
      * </ul>
      * 
-     * @implNote The implementation of this method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process.<br/>For your information, the description of the former implementation was:<blockquote><del>Ruft den Wert der fixedAttribute-Eigenschaft ab.</del></blockquote>
+     * @implNote The implementation of this method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process.
      * 
      * @return
      *     the value of field {@link catalogue.fields.Fields#fixedAttribute fixedAttribute} (or {@code "constant"} if the current value is {@code null})
@@ -1570,13 +1539,15 @@ public abstract class AbstractBase {
     protected String id;
 
     /**
+     * Ruft den Wert der id-Eigenschaft ab.
+     * 
      * <p>This method returns the current value of the field {@link catalogue.inheritance.AbstractBase#id id}; plus notably:</p><ul>
      * <li>this field represents a required value</li>
      * <li>this method neither checks for {@code null} value nor returns an alternative value</li>
      * <li>hence, your application code either must handle {@code null} values appropriately or must ensure valid (i.e., non-{@code null}) instances at all times (even if unmarshalled from unknown, untrustworthy XML sources)</li>
      * </ul>
      * 
-     * @implNote The implementation of this method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process.<br/>For your information, the description of the former implementation was:<blockquote><del>Ruft den Wert der id-Eigenschaft ab.</del></blockquote>
+     * @implNote The implementation of this method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process.
      * 
      * @return
      *     the value of field {@link catalogue.inheritance.AbstractBase#id id}
@@ -1639,13 +1610,15 @@ public class DerivedFromFieldless
     protected String value;
 
     /**
+     * Ruft den Wert der value-Eigenschaft ab.
+     * 
      * <p>This method returns the current value of the field {@link catalogue.inheritance.DerivedFromFieldless#value value}; plus notably:</p><ul>
      * <li>this field represents a required value</li>
      * <li>this method neither checks for {@code null} value nor returns an alternative value</li>
      * <li>hence, your application code either must handle {@code null} values appropriately or must ensure valid (i.e., non-{@code null}) instances at all times (even if unmarshalled from unknown, untrustworthy XML sources)</li>
      * </ul>
      * 
-     * @implNote The implementation of this method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process.<br/>For your information, the description of the former implementation was:<blockquote><del>Ruft den Wert der value-Eigenschaft ab.</del></blockquote>
+     * @implNote The implementation of this method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process.
      * 
      * @return
      *     the value of field {@link catalogue.inheritance.DerivedFromFieldless#value value}
@@ -1783,11 +1756,13 @@ public class Leaf
     protected List<String> tags;
 
     /**
+     * Ruft den Wert der count-Eigenschaft ab.
+     * 
      * <p>This method returns the current value of the field {@link catalogue.inheritance.Leaf#count count}; plus notably:</p><ul>
      * <li>this field represents a required value</li>
      * </ul>
      * 
-     * @implNote The implementation of this method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process.<br/>For your information, the description of the former implementation was:<blockquote><del>Ruft den Wert der count-Eigenschaft ab.</del></blockquote>
+     * @implNote The implementation of this method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process.
      * 
      * @return
      *     the value of field {@link catalogue.inheritance.Leaf#count count}
@@ -1805,6 +1780,13 @@ public class Leaf
     }
 
     /**
+     * Gets the value of the tags property.
+     * 
+     * <p>
+     * Objects of the following type(s) are allowed in the list
+     * {@link String }
+     * 
+     * 
      * <p>This method returns an unmodifiable view of the current value of the field {@link catalogue.inheritance.Leaf#tags tags}; plus notably:</p><ul>
      * <li>this field represents an optional value</li>
      * <li>this method neither checks for {@code null} value nor returns an alternative value</li>
@@ -1813,25 +1795,7 @@ public class Leaf
      * <li>in particular, the unmodifiable view cannot be utilised to add/remove items</li>
      * </ul>
      * 
-     * @implNote The implementation of this method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process.<br/>For your information, the description of the former implementation was:<blockquote><del>Gets the value of the tags property.
-     * 
-     * <p>
-     * This accessor method returns a reference to the live list,
-     * not a snapshot. Therefore any modification you make to the
-     * returned list will be present inside the JAXB object.
-     * This is why there is not a <CODE>set</CODE> method for the tags property.
-     * 
-     * <p>
-     * For example, to add a new item, do as follows:
-     * <pre>
-     *    getTags().add(newItem);
-     * </pre>
-     * 
-     * 
-     * <p>
-     * Objects of the following type(s) are allowed in the list
-     * {@link String }
-     * </del></blockquote>
+     * @implNote The implementation of this method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process.
      * 
      * @return
      *     an unmodifiable view of the value of collection field {@link catalogue.inheritance.Leaf#tags tags}
@@ -1885,13 +1849,15 @@ public class Middle
     protected String name;
 
     /**
+     * Ruft den Wert der name-Eigenschaft ab.
+     * 
      * <p>This method returns the current value of the field {@link catalogue.inheritance.Middle#name name}; plus notably:</p><ul>
      * <li>this field represents an optional value</li>
      * <li>this method neither checks for {@code null} value nor returns an alternative value</li>
      * <li>hence, your application code either must handle {@code null} values appropriately or must ensure valid (i.e., non-{@code null}) instances at all times (even if unmarshalled from unknown, untrustworthy XML sources)</li>
      * </ul>
      * 
-     * @implNote The implementation of this method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process.<br/>For your information, the description of the former implementation was:<blockquote><del>Ruft den Wert der name-Eigenschaft ab.</del></blockquote>
+     * @implNote The implementation of this method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process.
      * 
      * @return
      *     the value of field {@link catalogue.inheritance.Middle#name name}
@@ -2185,13 +2151,15 @@ public class Outer {
     protected String size;
 
     /**
+     * Ruft den Wert der colour-Eigenschaft ab.
+     * 
      * <p>This method returns the current value of the field {@link catalogue.nested.Outer#colour colour}; plus notably:</p><ul>
      * <li>this field represents a required value</li>
      * <li>this method neither checks for {@code null} value nor returns an alternative value</li>
      * <li>hence, your application code either must handle {@code null} values appropriately or must ensure valid (i.e., non-{@code null}) instances at all times (even if unmarshalled from unknown, untrustworthy XML sources)</li>
      * </ul>
      * 
-     * @implNote The implementation of this method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process.<br/>For your information, the description of the former implementation was:<blockquote><del>Ruft den Wert der colour-Eigenschaft ab.</del></blockquote>
+     * @implNote The implementation of this method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process.
      * 
      * @return
      *     the value of field {@link catalogue.nested.Outer#colour colour}
@@ -2213,13 +2181,15 @@ public class Outer {
     }
 
     /**
+     * Ruft den Wert der inner-Eigenschaft ab.
+     * 
      * <p>This method returns the current value of the field {@link catalogue.nested.Outer#inner inner}; plus notably:</p><ul>
      * <li>this field represents a required value</li>
      * <li>this method neither checks for {@code null} value nor returns an alternative value</li>
      * <li>hence, your application code either must handle {@code null} values appropriately or must ensure valid (i.e., non-{@code null}) instances at all times (even if unmarshalled from unknown, untrustworthy XML sources)</li>
      * </ul>
      * 
-     * @implNote The implementation of this method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process.<br/>For your information, the description of the former implementation was:<blockquote><del>Ruft den Wert der inner-Eigenschaft ab.</del></blockquote>
+     * @implNote The implementation of this method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process.
      * 
      * @return
      *     the value of field {@link catalogue.nested.Outer#inner inner}
@@ -2241,6 +2211,13 @@ public class Outer {
     }
 
     /**
+     * Gets the value of the inners property.
+     * 
+     * <p>
+     * Objects of the following type(s) are allowed in the list
+     * {@link Outer.Inners }
+     * 
+     * 
      * <p>This method returns an unmodifiable view of the current value of the field {@link catalogue.nested.Outer#inners inners}; plus notably:</p><ul>
      * <li>this field represents an optional value</li>
      * <li>this method neither checks for {@code null} value nor returns an alternative value</li>
@@ -2249,25 +2226,7 @@ public class Outer {
      * <li>in particular, the unmodifiable view cannot be utilised to add/remove items</li>
      * </ul>
      * 
-     * @implNote The implementation of this method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process.<br/>For your information, the description of the former implementation was:<blockquote><del>Gets the value of the inners property.
-     * 
-     * <p>
-     * This accessor method returns a reference to the live list,
-     * not a snapshot. Therefore any modification you make to the
-     * returned list will be present inside the JAXB object.
-     * This is why there is not a <CODE>set</CODE> method for the inners property.
-     * 
-     * <p>
-     * For example, to add a new item, do as follows:
-     * <pre>
-     *    getInners().add(newItem);
-     * </pre>
-     * 
-     * 
-     * <p>
-     * Objects of the following type(s) are allowed in the list
-     * {@link Outer.Inners }
-     * </del></blockquote>
+     * @implNote The implementation of this method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process.
      * 
      * @return
      *     an unmodifiable view of the value of collection field {@link catalogue.nested.Outer#inners inners}
@@ -2277,13 +2236,15 @@ public class Outer {
     }
 
     /**
+     * Ruft den Wert der size-Eigenschaft ab.
+     * 
      * <p>This method returns the current value of the field {@link catalogue.nested.Outer#size size}; plus notably:</p><ul>
      * <li>this field represents an optional value</li>
      * <li>this method neither checks for {@code null} value nor returns an alternative value</li>
      * <li>hence, your application code either must handle {@code null} values appropriately or must ensure valid (i.e., non-{@code null}) instances at all times (even if unmarshalled from unknown, untrustworthy XML sources)</li>
      * </ul>
      * 
-     * @implNote The implementation of this method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process.<br/>For your information, the description of the former implementation was:<blockquote><del>Ruft den Wert der size-Eigenschaft ab.</del></blockquote>
+     * @implNote The implementation of this method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process.
      * 
      * @return
      *     the value of field {@link catalogue.nested.Outer#size size}
@@ -2347,13 +2308,15 @@ public class Outer {
         protected Outer.Inner.Innermost innermost;
 
         /**
+         * Ruft den Wert der text-Eigenschaft ab.
+         * 
          * <p>This method returns the current value of the field {@link catalogue.nested.Outer.Inner#text text}; plus notably:</p><ul>
          * <li>this field represents a required value</li>
          * <li>this method neither checks for {@code null} value nor returns an alternative value</li>
          * <li>hence, your application code either must handle {@code null} values appropriately or must ensure valid (i.e., non-{@code null}) instances at all times (even if unmarshalled from unknown, untrustworthy XML sources)</li>
          * </ul>
          * 
-         * @implNote The implementation of this method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process.<br/>For your information, the description of the former implementation was:<blockquote><del>Ruft den Wert der text-Eigenschaft ab.</del></blockquote>
+         * @implNote The implementation of this method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process.
          * 
          * @return
          *     the value of field {@link catalogue.nested.Outer.Inner#text text}
@@ -2375,13 +2338,15 @@ public class Outer {
         }
 
         /**
+         * Ruft den Wert der innermost-Eigenschaft ab.
+         * 
          * <p>This method returns the current value of the field {@link catalogue.nested.Outer.Inner#innermost innermost}; plus notably:</p><ul>
          * <li>this field represents an optional value</li>
          * <li>this method neither checks for {@code null} value nor returns an alternative value</li>
          * <li>hence, your application code either must handle {@code null} values appropriately or must ensure valid (i.e., non-{@code null}) instances at all times (even if unmarshalled from unknown, untrustworthy XML sources)</li>
          * </ul>
          * 
-         * @implNote The implementation of this method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process.<br/>For your information, the description of the former implementation was:<blockquote><del>Ruft den Wert der innermost-Eigenschaft ab.</del></blockquote>
+         * @implNote The implementation of this method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process.
          * 
          * @return
          *     the value of field {@link catalogue.nested.Outer.Inner#innermost innermost}
@@ -2431,11 +2396,13 @@ public class Outer {
             protected boolean flag;
 
             /**
+             * Ruft den Wert der flag-Eigenschaft ab.
+             * 
              * <p>This method returns the current value of the field {@link catalogue.nested.Outer.Inner.Innermost#flag flag}; plus notably:</p><ul>
              * <li>this field represents a required value</li>
              * </ul>
              * 
-             * @implNote The implementation of this method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process.<br/>For your information, the description of the former implementation was:<blockquote><del>Ruft den Wert der flag-Eigenschaft ab.</del></blockquote>
+             * @implNote The implementation of this method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process.
              * 
              * @return
              *     the value of field {@link catalogue.nested.Outer.Inner.Innermost#flag flag}
@@ -2485,11 +2452,13 @@ public class Outer {
         protected int number;
 
         /**
+         * Ruft den Wert der number-Eigenschaft ab.
+         * 
          * <p>This method returns the current value of the field {@link catalogue.nested.Outer.Inners#number number}; plus notably:</p><ul>
          * <li>this field represents a required value</li>
          * </ul>
          * 
-         * @implNote The implementation of this method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process.<br/>For your information, the description of the former implementation was:<blockquote><del>Ruft den Wert der number-Eigenschaft ab.</del></blockquote>
+         * @implNote The implementation of this method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process.
          * 
          * @return
          *     the value of field {@link catalogue.nested.Outer.Inners#number number}
@@ -2575,13 +2544,15 @@ public class Binaries {
     protected List<Integer> ints;
 
     /**
+     * Ruft den Wert der base64-Eigenschaft ab.
+     * 
      * <p>This method returns the current value of the field {@link catalogue.primitives.Binaries#base64 base64}; plus notably:</p><ul>
      * <li>this field represents a required value</li>
      * <li>this method neither checks for {@code null} value nor returns an alternative value</li>
      * <li>hence, your application code either must handle {@code null} values appropriately or must ensure valid (i.e., non-{@code null}) instances at all times (even if unmarshalled from unknown, untrustworthy XML sources)</li>
      * </ul>
      * 
-     * @implNote The implementation of this method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process.<br/>For your information, the description of the former implementation was:<blockquote><del>Ruft den Wert der base64-Eigenschaft ab.</del></blockquote>
+     * @implNote The implementation of this method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process.
      * 
      * @return
      *     the value of field {@link catalogue.primitives.Binaries#base64 base64}
@@ -2602,13 +2573,15 @@ public class Binaries {
     }
 
     /**
+     * Ruft den Wert der optionalBase64-Eigenschaft ab.
+     * 
      * <p>This method returns the current value of the field {@link catalogue.primitives.Binaries#optionalBase64 optionalBase64}; plus notably:</p><ul>
      * <li>this field represents an optional value</li>
      * <li>this method neither checks for {@code null} value nor returns an alternative value</li>
      * <li>hence, your application code either must handle {@code null} values appropriately or must ensure valid (i.e., non-{@code null}) instances at all times (even if unmarshalled from unknown, untrustworthy XML sources)</li>
      * </ul>
      * 
-     * @implNote The implementation of this method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process.<br/>For your information, the description of the former implementation was:<blockquote><del>Ruft den Wert der optionalBase64-Eigenschaft ab.</del></blockquote>
+     * @implNote The implementation of this method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process.
      * 
      * @return
      *     the value of field {@link catalogue.primitives.Binaries#optionalBase64 optionalBase64}
@@ -2629,13 +2602,15 @@ public class Binaries {
     }
 
     /**
+     * Ruft den Wert der hex-Eigenschaft ab.
+     * 
      * <p>This method returns the current value of the field {@link catalogue.primitives.Binaries#hex hex}; plus notably:</p><ul>
      * <li>this field represents a required value</li>
      * <li>this method neither checks for {@code null} value nor returns an alternative value</li>
      * <li>hence, your application code either must handle {@code null} values appropriately or must ensure valid (i.e., non-{@code null}) instances at all times (even if unmarshalled from unknown, untrustworthy XML sources)</li>
      * </ul>
      * 
-     * @implNote The implementation of this method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process.<br/>For your information, the description of the former implementation was:<blockquote><del>Ruft den Wert der hex-Eigenschaft ab.</del></blockquote>
+     * @implNote The implementation of this method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process.
      * 
      * @return
      *     the value of field {@link catalogue.primitives.Binaries#hex hex}
@@ -2657,6 +2632,12 @@ public class Binaries {
     }
 
     /**
+     * Gets the value of the base64S property.
+     * 
+     * <p>
+     * Objects of the following type(s) are allowed in the list
+     * byte[]
+     * 
      * <p>This method returns an unmodifiable view of the current value of the field {@link catalogue.primitives.Binaries#base64S base64S}; plus notably:</p><ul>
      * <li>this field represents an optional value</li>
      * <li>this method neither checks for {@code null} value nor returns an alternative value</li>
@@ -2665,24 +2646,7 @@ public class Binaries {
      * <li>in particular, the unmodifiable view cannot be utilised to add/remove items</li>
      * </ul>
      * 
-     * @implNote The implementation of this method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process.<br/>For your information, the description of the former implementation was:<blockquote><del>Gets the value of the base64S property.
-     * 
-     * <p>
-     * This accessor method returns a reference to the live list,
-     * not a snapshot. Therefore any modification you make to the
-     * returned list will be present inside the JAXB object.
-     * This is why there is not a <CODE>set</CODE> method for the base64S property.
-     * 
-     * <p>
-     * For example, to add a new item, do as follows:
-     * <pre>
-     *    getBase64S().add(newItem);
-     * </pre>
-     * 
-     * 
-     * <p>
-     * Objects of the following type(s) are allowed in the list
-     * byte[]</del></blockquote>
+     * @implNote The implementation of this method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process.
      * 
      * @return
      *     an unmodifiable view of the value of collection field {@link catalogue.primitives.Binaries#base64S base64S}
@@ -2692,6 +2656,13 @@ public class Binaries {
     }
 
     /**
+     * Gets the value of the ints property.
+     * 
+     * <p>
+     * Objects of the following type(s) are allowed in the list
+     * {@link Integer }
+     * 
+     * 
      * <p>This method returns an unmodifiable view of the current value of the field {@link catalogue.primitives.Binaries#ints ints}; plus notably:</p><ul>
      * <li>this field represents a required value</li>
      * <li>this method neither checks for {@code null} value nor returns an alternative value</li>
@@ -2700,25 +2671,7 @@ public class Binaries {
      * <li>in particular, the unmodifiable view cannot be utilised to add/remove items</li>
      * </ul>
      * 
-     * @implNote The implementation of this method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process.<br/>For your information, the description of the former implementation was:<blockquote><del>Gets the value of the ints property.
-     * 
-     * <p>
-     * This accessor method returns a reference to the live list,
-     * not a snapshot. Therefore any modification you make to the
-     * returned list will be present inside the JAXB object.
-     * This is why there is not a <CODE>set</CODE> method for the ints property.
-     * 
-     * <p>
-     * For example, to add a new item, do as follows:
-     * <pre>
-     *    getInts().add(newItem);
-     * </pre>
-     * 
-     * 
-     * <p>
-     * Objects of the following type(s) are allowed in the list
-     * {@link Integer }
-     * </del></blockquote>
+     * @implNote The implementation of this method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process.
      * 
      * @return
      *     an unmodifiable view of the value of collection field {@link catalogue.primitives.Binaries#ints ints}
@@ -2853,11 +2806,13 @@ public class Primitives {
     protected Double optionalDouble;
 
     /**
+     * Ruft den Wert der aBoolean-Eigenschaft ab.
+     * 
      * <p>This method returns the current value of the field {@link catalogue.primitives.Primitives#aBoolean aBoolean}; plus notably:</p><ul>
      * <li>this field represents a required value</li>
      * </ul>
      * 
-     * @implNote The implementation of this method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process.<br/>For your information, the description of the former implementation was:<blockquote><del>Ruft den Wert der aBoolean-Eigenschaft ab.</del></blockquote>
+     * @implNote The implementation of this method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process.
      * 
      * @return
      *     the value of field {@link catalogue.primitives.Primitives#aBoolean aBoolean}
@@ -2875,11 +2830,13 @@ public class Primitives {
     }
 
     /**
+     * Ruft den Wert der aByte-Eigenschaft ab.
+     * 
      * <p>This method returns the current value of the field {@link catalogue.primitives.Primitives#aByte aByte}; plus notably:</p><ul>
      * <li>this field represents a required value</li>
      * </ul>
      * 
-     * @implNote The implementation of this method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process.<br/>For your information, the description of the former implementation was:<blockquote><del>Ruft den Wert der aByte-Eigenschaft ab.</del></blockquote>
+     * @implNote The implementation of this method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process.
      * 
      * @return
      *     the value of field {@link catalogue.primitives.Primitives#aByte aByte}
@@ -2897,11 +2854,13 @@ public class Primitives {
     }
 
     /**
+     * Ruft den Wert der aShort-Eigenschaft ab.
+     * 
      * <p>This method returns the current value of the field {@link catalogue.primitives.Primitives#aShort aShort}; plus notably:</p><ul>
      * <li>this field represents a required value</li>
      * </ul>
      * 
-     * @implNote The implementation of this method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process.<br/>For your information, the description of the former implementation was:<blockquote><del>Ruft den Wert der aShort-Eigenschaft ab.</del></blockquote>
+     * @implNote The implementation of this method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process.
      * 
      * @return
      *     the value of field {@link catalogue.primitives.Primitives#aShort aShort}
@@ -2919,11 +2878,13 @@ public class Primitives {
     }
 
     /**
+     * Ruft den Wert der anInt-Eigenschaft ab.
+     * 
      * <p>This method returns the current value of the field {@link catalogue.primitives.Primitives#anInt anInt}; plus notably:</p><ul>
      * <li>this field represents a required value</li>
      * </ul>
      * 
-     * @implNote The implementation of this method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process.<br/>For your information, the description of the former implementation was:<blockquote><del>Ruft den Wert der anInt-Eigenschaft ab.</del></blockquote>
+     * @implNote The implementation of this method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process.
      * 
      * @return
      *     the value of field {@link catalogue.primitives.Primitives#anInt anInt}
@@ -2941,11 +2902,13 @@ public class Primitives {
     }
 
     /**
+     * Ruft den Wert der aLong-Eigenschaft ab.
+     * 
      * <p>This method returns the current value of the field {@link catalogue.primitives.Primitives#aLong aLong}; plus notably:</p><ul>
      * <li>this field represents a required value</li>
      * </ul>
      * 
-     * @implNote The implementation of this method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process.<br/>For your information, the description of the former implementation was:<blockquote><del>Ruft den Wert der aLong-Eigenschaft ab.</del></blockquote>
+     * @implNote The implementation of this method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process.
      * 
      * @return
      *     the value of field {@link catalogue.primitives.Primitives#aLong aLong}
@@ -2963,11 +2926,13 @@ public class Primitives {
     }
 
     /**
+     * Ruft den Wert der aFloat-Eigenschaft ab.
+     * 
      * <p>This method returns the current value of the field {@link catalogue.primitives.Primitives#aFloat aFloat}; plus notably:</p><ul>
      * <li>this field represents a required value</li>
      * </ul>
      * 
-     * @implNote The implementation of this method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process.<br/>For your information, the description of the former implementation was:<blockquote><del>Ruft den Wert der aFloat-Eigenschaft ab.</del></blockquote>
+     * @implNote The implementation of this method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process.
      * 
      * @return
      *     the value of field {@link catalogue.primitives.Primitives#aFloat aFloat}
@@ -2985,11 +2950,13 @@ public class Primitives {
     }
 
     /**
+     * Ruft den Wert der aDouble-Eigenschaft ab.
+     * 
      * <p>This method returns the current value of the field {@link catalogue.primitives.Primitives#aDouble aDouble}; plus notably:</p><ul>
      * <li>this field represents a required value</li>
      * </ul>
      * 
-     * @implNote The implementation of this method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process.<br/>For your information, the description of the former implementation was:<blockquote><del>Ruft den Wert der aDouble-Eigenschaft ab.</del></blockquote>
+     * @implNote The implementation of this method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process.
      * 
      * @return
      *     the value of field {@link catalogue.primitives.Primitives#aDouble aDouble}
@@ -3007,13 +2974,15 @@ public class Primitives {
     }
 
     /**
+     * Ruft den Wert der optionalBoolean-Eigenschaft ab.
+     * 
      * <p>This method returns the current value of the field {@link catalogue.primitives.Primitives#optionalBoolean optionalBoolean}; plus notably:</p><ul>
      * <li>this field represents an optional value</li>
      * <li>this method neither checks for {@code null} value nor returns an alternative value</li>
      * <li>hence, your application code either must handle {@code null} values appropriately or must ensure valid (i.e., non-{@code null}) instances at all times (even if unmarshalled from unknown, untrustworthy XML sources)</li>
      * </ul>
      * 
-     * @implNote The implementation of this method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process.<br/>For your information, the description of the former implementation was:<blockquote><del>Ruft den Wert der optionalBoolean-Eigenschaft ab.</del></blockquote>
+     * @implNote The implementation of this method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process.
      * 
      * @return
      *     the value of field {@link catalogue.primitives.Primitives#optionalBoolean optionalBoolean}
@@ -3035,13 +3004,15 @@ public class Primitives {
     }
 
     /**
+     * Ruft den Wert der optionalByte-Eigenschaft ab.
+     * 
      * <p>This method returns the current value of the field {@link catalogue.primitives.Primitives#optionalByte optionalByte}; plus notably:</p><ul>
      * <li>this field represents an optional value</li>
      * <li>this method neither checks for {@code null} value nor returns an alternative value</li>
      * <li>hence, your application code either must handle {@code null} values appropriately or must ensure valid (i.e., non-{@code null}) instances at all times (even if unmarshalled from unknown, untrustworthy XML sources)</li>
      * </ul>
      * 
-     * @implNote The implementation of this method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process.<br/>For your information, the description of the former implementation was:<blockquote><del>Ruft den Wert der optionalByte-Eigenschaft ab.</del></blockquote>
+     * @implNote The implementation of this method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process.
      * 
      * @return
      *     the value of field {@link catalogue.primitives.Primitives#optionalByte optionalByte}
@@ -3063,13 +3034,15 @@ public class Primitives {
     }
 
     /**
+     * Ruft den Wert der optionalShort-Eigenschaft ab.
+     * 
      * <p>This method returns the current value of the field {@link catalogue.primitives.Primitives#optionalShort optionalShort}; plus notably:</p><ul>
      * <li>this field represents an optional value</li>
      * <li>this method neither checks for {@code null} value nor returns an alternative value</li>
      * <li>hence, your application code either must handle {@code null} values appropriately or must ensure valid (i.e., non-{@code null}) instances at all times (even if unmarshalled from unknown, untrustworthy XML sources)</li>
      * </ul>
      * 
-     * @implNote The implementation of this method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process.<br/>For your information, the description of the former implementation was:<blockquote><del>Ruft den Wert der optionalShort-Eigenschaft ab.</del></blockquote>
+     * @implNote The implementation of this method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process.
      * 
      * @return
      *     the value of field {@link catalogue.primitives.Primitives#optionalShort optionalShort}
@@ -3091,13 +3064,15 @@ public class Primitives {
     }
 
     /**
+     * Ruft den Wert der optionalInt-Eigenschaft ab.
+     * 
      * <p>This method returns the current value of the field {@link catalogue.primitives.Primitives#optionalInt optionalInt}; plus notably:</p><ul>
      * <li>this field represents an optional value</li>
      * <li>this method neither checks for {@code null} value nor returns an alternative value</li>
      * <li>hence, your application code either must handle {@code null} values appropriately or must ensure valid (i.e., non-{@code null}) instances at all times (even if unmarshalled from unknown, untrustworthy XML sources)</li>
      * </ul>
      * 
-     * @implNote The implementation of this method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process.<br/>For your information, the description of the former implementation was:<blockquote><del>Ruft den Wert der optionalInt-Eigenschaft ab.</del></blockquote>
+     * @implNote The implementation of this method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process.
      * 
      * @return
      *     the value of field {@link catalogue.primitives.Primitives#optionalInt optionalInt}
@@ -3119,13 +3094,15 @@ public class Primitives {
     }
 
     /**
+     * Ruft den Wert der optionalLong-Eigenschaft ab.
+     * 
      * <p>This method returns the current value of the field {@link catalogue.primitives.Primitives#optionalLong optionalLong}; plus notably:</p><ul>
      * <li>this field represents an optional value</li>
      * <li>this method neither checks for {@code null} value nor returns an alternative value</li>
      * <li>hence, your application code either must handle {@code null} values appropriately or must ensure valid (i.e., non-{@code null}) instances at all times (even if unmarshalled from unknown, untrustworthy XML sources)</li>
      * </ul>
      * 
-     * @implNote The implementation of this method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process.<br/>For your information, the description of the former implementation was:<blockquote><del>Ruft den Wert der optionalLong-Eigenschaft ab.</del></blockquote>
+     * @implNote The implementation of this method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process.
      * 
      * @return
      *     the value of field {@link catalogue.primitives.Primitives#optionalLong optionalLong}
@@ -3147,13 +3124,15 @@ public class Primitives {
     }
 
     /**
+     * Ruft den Wert der optionalFloat-Eigenschaft ab.
+     * 
      * <p>This method returns the current value of the field {@link catalogue.primitives.Primitives#optionalFloat optionalFloat}; plus notably:</p><ul>
      * <li>this field represents an optional value</li>
      * <li>this method neither checks for {@code null} value nor returns an alternative value</li>
      * <li>hence, your application code either must handle {@code null} values appropriately or must ensure valid (i.e., non-{@code null}) instances at all times (even if unmarshalled from unknown, untrustworthy XML sources)</li>
      * </ul>
      * 
-     * @implNote The implementation of this method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process.<br/>For your information, the description of the former implementation was:<blockquote><del>Ruft den Wert der optionalFloat-Eigenschaft ab.</del></blockquote>
+     * @implNote The implementation of this method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process.
      * 
      * @return
      *     the value of field {@link catalogue.primitives.Primitives#optionalFloat optionalFloat}
@@ -3175,13 +3154,15 @@ public class Primitives {
     }
 
     /**
+     * Ruft den Wert der optionalDouble-Eigenschaft ab.
+     * 
      * <p>This method returns the current value of the field {@link catalogue.primitives.Primitives#optionalDouble optionalDouble}; plus notably:</p><ul>
      * <li>this field represents an optional value</li>
      * <li>this method neither checks for {@code null} value nor returns an alternative value</li>
      * <li>hence, your application code either must handle {@code null} values appropriately or must ensure valid (i.e., non-{@code null}) instances at all times (even if unmarshalled from unknown, untrustworthy XML sources)</li>
      * </ul>
      * 
-     * @implNote The implementation of this method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process.<br/>For your information, the description of the former implementation was:<blockquote><del>Ruft den Wert der optionalDouble-Eigenschaft ab.</del></blockquote>
+     * @implNote The implementation of this method has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process.
      * 
      * @return
      *     the value of field {@link catalogue.primitives.Primitives#optionalDouble optionalDouble}

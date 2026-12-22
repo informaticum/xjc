@@ -2395,6 +2395,10 @@ These methods already copy the array, and the array getter never returns `null`.
 Therefore, all collection-specific refactorings skip indexed properties and keep these methods as they are: `-properties-adopt-getters` and `-properties-optional-getters` do not refactor the getters, `-properties-collection-setters` does not add a setter, `-construction-additional-withers` does not add adder methods, and `-general-initialise-collections` does not initialise the arrays.
 All other options (e.g., `-general-defensive-copies` for the constructors, the builder, and `clone()`) treat these arrays like any other array.
 
+## Generated Javadoc
+
+The Javadoc of a refactored getter starts with the original description, i.e., the documentation of the schema as far as `xjc` adopts it (i.e., only the one given at a reference, e.g., `<xs:element ref="…">`, but not the one of an element or attribute declared in place), or otherwise `xjc`'s own first sentence.
+
 ## Generated Annotations
 
 All plugins (except the trace plugin) additionally respect the intention of the `xjc` arguments `-mark-generated`, `-noDate`, and `-Xann <annotation>`.
