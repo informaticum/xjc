@@ -41,42 +41,43 @@ Each option only takes effect if its plugin is activated (e.g., `-informaticum-x
 
 Read each row as: "Given the row option, the column option is …".
 
-| | | `RQ` | `BE` | `BH` | `BT` | `CD` | `CH` | `CV` | `CB` | `CC` | `CL` | `CU` | `CF` | `CA` | `CW` | `CK` | `CX` | `CR` | `PP` | `PF` | `PG` | `PO` | `PD` | `PI` | `PV` | `PN` | `PC` | `PS` | `PT` | `PR` | `PA` | `GI` | `GU` | `GD` | `GP` |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| `-reuse-qnames` | `RQ` | ➖ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
-| `-boilerplate-equals` | `BE` | ✅ | ➖ | ⚡ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
-| `-boilerplate-hashCode` | `BH` | ✅ | ⚡ | ➖ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
-| `-boilerplate-toString` | `BT` | ✅ | ✅ | ✅ | ➖ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
-| `-construction-default-constructor` | `CD` | ✅ | ✅ | ✅ | ✅ | ➖ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
-| `-construction-hide-default-constructor` | `CH` | ✅ | ✅ | ✅ | ✅ | ⚡ | ➖ | 🔗 | ⛓️ | ✅ | ✅ | ⛓️ | ⛓️ | ⛓️ | ⛓️ | ⛓️ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
-| `-construction-values-constructor` | `CV` | ✅ | ✅ | ✅ | ✅ | ⚡ | ✅ | ➖ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
-| `-construction-basic-constructor` | `CB` | ✅ | ✅ | ✅ | ✅ | ⚡ | ✅ | ✅ | ➖ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
-| `-construction-copy-constructor` | `CC` | ✅ | ✅ | ✅ | ✅ | ⚡ | ✅ | ✅ | ✅ | ➖ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
-| `-construction-clone` | `CL` | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ➖ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ⛔ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
-| `-construction-builder` | `CU` | ✅ | ✅ | ✅ | ✅ | ⚡ | ✅ | ⚡ | ✅ | ✅ | ✅ | ➖ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
-| `-construction-factory-withers` | `CF` | ✅ | ✅ | ✅ | ✅ | ⚡ | ✅ | ⚡ | ✅ | ✅ | ✅ | ⚡ | ➖ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
-| `-construction-additional-withers` | `CA` | ✅ | ✅ | ✅ | ✅ | ⚡ | ✅ | ⚡ | ✅ | ✅ | ✅ | ⚡ | 💪 | ➖ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
-| `-construction-binary-withers` | `CW` | ✅ | ✅ | ✅ | ✅ | ⚡ | ✅ | ⚡ | ✅ | ✅ | ✅ | ⚡ | 💪 | ✅ | ➖ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
-| `-construction-choice-checks` | `CK` | ✅ | ✅ | ✅ | ✅ | ⚡ | ✅ | ⚡ | ✅ | ✅ | ✅ | ✅ | 💪 | ✅ | ✅ | ➖ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
-| `-construction-hide-default-factories` | `CX` | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ➖ | 🗑️ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
-| `-construction-remove-default-factories` | `CR` | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | 🗑️ | ➖ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
-| `-properties-private-fields` | `PP` | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ➖ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
-| `-properties-final-fields` | `PF` | ✅ | ✅ | ✅ | ✅ | ⭐ | ✨ | ✨ | ✨ | ✨ | ⛔ | ✨ | ✨ | ✨ | ✨ | ✨ | ✅ | ✅ | ✅ | ➖ | ⚡ | ✅ | ✅ | ✅ | ✅ | ✅ | ⛔ | ⛔ | ⛔ | ⭐ | ⛔ | ✅ | ✅ | ✅ | ✅ |
-| `-properties-adopt-getters` | `PG` | ✅ | ✅ | ✅ | ✅ | ⭐¹ | ✨¹ | ✨¹ | ✨¹ | ✨¹ | ✅ | ✨¹ | ✨¹ | ✨¹ | ✨¹ | ✨¹ | ✅ | ✅ | ✅ | ✅ | ➖ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
-| `-properties-optional-getters` | `PO` | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ⚡ | ➖ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ⚠️ | ✅ | ✅ | ✅ |
-| `-properties-optional-ordefault` | `PD` | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | 🔗 | ➖ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
-| `-properties-final-getters` | `PI` | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ➖ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
-| `-properties-binary-views` | `PV` | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ➖ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
-| `-properties-choice-enums` | `PN` | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ➖ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
-| `-properties-collection-setters` | `PC` | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ⛔ | ⭐² | ✨² | ✅ | ✅ | ✅ | ✅ | ➖ | ✅ | ✅ | 🗑️ | ✅ | ✅ | ✅ | ✅ | ✅ |
-| `-properties-adopt-setters` | `PS` | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ⛔ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ➖ | ✅ | 🗑️ | ✅ | ✅ | ⛓️ | 🔗 | ⛓️ |
-| `-properties-final-setters` | `PT` | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ⛔ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ➖ | 🗑️ | ✅ | ✅ | ✅ | ✅ | ✅ |
-| `-properties-remove-setters` | `PR` | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | 🗑️ | 🗑️ | 🗑️ | ➖ | 🗑️ | ✅ | ✅ | ✅ | ✅ |
-| `-properties-binary-assignments` | `PA` | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ⛔ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | 🗑️ | ➖ | ✅ | ✅ | ✅ | ✅ |
-| `-general-initialise-collections` | `GI` | ✅ | ✅ | ✅ | ✅ | ⭐³ | ✨³ | ✨³ | ✨³ | ✨³ | ✅ | ✨³ | ✨³ | ✨³ | ✨³ | ✨³ | ✅ | ✅ | ✅ | ✅ | ✅ | ⚠️ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ➖ | ✅ | ✅ | ✅ |
-| `-general-unmodifiable-collections` | `GU` | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ⭐ | ✨ | ✅ | ✅ | ✅ | ✅ | ✅ | ⭐ | ✅ | ✅ | ✅ | ✅ | ➖ | ⚡ | ✅ |
-| `-general-defensive-copies` | `GD` | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ⭐ | ✨ | ✅ | ✅ | ✅ | ✅ | ✅ | ⭐ | ✅ | ✅ | ✅ | ✅ | ✅ | ➖ | ✅ |
-| `-general-pecs-parameters` | `GP` | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ⭐ | ✨ | ✅ | ✅ | ✅ | ✅ | ✅ | ⭐ | ✅ | ✅ | ✅ | ✅ | ✅ | ⚡ | ➖ |
+| | | `RQ` | `BE` | `BH` | `BT` | `CD` | `CH` | `CV` | `CB` | `CC` | `CL` | `CU` | `CF` | `CA` | `CW` | `CK` | `CY` | `CX` | `CR` | `PP` | `PF` | `PG` | `PO` | `PD` | `PI` | `PV` | `PN` | `PC` | `PS` | `PT` | `PR` | `PA` | `GI` | `GU` | `GD` | `GP` |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| `-reuse-qnames` | `RQ` | ➖ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| `-boilerplate-equals` | `BE` | ✅ | ➖ | ⚡ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| `-boilerplate-hashCode` | `BH` | ✅ | ⚡ | ➖ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| `-boilerplate-toString` | `BT` | ✅ | ✅ | ✅ | ➖ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| `-construction-default-constructor` | `CD` | ✅ | ✅ | ✅ | ✅ | ➖ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| `-construction-hide-default-constructor` | `CH` | ✅ | ✅ | ✅ | ✅ | ⚡ | ➖ | 🔗 | ⛓️ | ✅ | ✅ | ⛓️ | ⛓️ | ⛓️ | ⛓️ | ⛓️ | ⛓️ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| `-construction-values-constructor` | `CV` | ✅ | ✅ | ✅ | ✅ | ⚡ | ✅ | ➖ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| `-construction-basic-constructor` | `CB` | ✅ | ✅ | ✅ | ✅ | ⚡ | ✅ | ✅ | ➖ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| `-construction-copy-constructor` | `CC` | ✅ | ✅ | ✅ | ✅ | ⚡ | ✅ | ✅ | ✅ | ➖ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| `-construction-clone` | `CL` | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ➖ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ⛔ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| `-construction-builder` | `CU` | ✅ | ✅ | ✅ | ✅ | ⚡ | ✅ | ⚡ | ✅ | ✅ | ✅ | ➖ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| `-construction-factory-withers` | `CF` | ✅ | ✅ | ✅ | ✅ | ⚡ | ✅ | ⚡ | ✅ | ✅ | ✅ | ⚡ | ➖ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| `-construction-additional-withers` | `CA` | ✅ | ✅ | ✅ | ✅ | ⚡ | ✅ | ⚡ | ✅ | ✅ | ✅ | ⚡ | 💪 | ➖ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| `-construction-binary-withers` | `CW` | ✅ | ✅ | ✅ | ✅ | ⚡ | ✅ | ⚡ | ✅ | ✅ | ✅ | ⚡ | 💪 | ✅ | ➖ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| `-construction-choice-checks` | `CK` | ✅ | ✅ | ✅ | ✅ | ⚡ | ✅ | ⚡ | ✅ | ✅ | ✅ | ✅ | 💪 | ✅ | ✅ | ➖ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| `-construction-choice-factories` | `CY` | ✅ | ✅ | ✅ | ✅ | ⚡ | ✅ | ⚡ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ➖ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| `-construction-hide-default-factories` | `CX` | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ➖ | 🗑️ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| `-construction-remove-default-factories` | `CR` | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | 🗑️ | ➖ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| `-properties-private-fields` | `PP` | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ➖ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| `-properties-final-fields` | `PF` | ✅ | ✅ | ✅ | ✅ | ⭐ | ✨ | ✨ | ✨ | ✨ | ⛔ | ✨ | ✨ | ✨ | ✨ | ✨ | ✨ | ✅ | ✅ | ✅ | ➖ | ⚡ | ✅ | ✅ | ✅ | ✅ | ✅ | ⛔ | ⛔ | ⛔ | ⭐ | ⛔ | ✅ | ✅ | ✅ | ✅ |
+| `-properties-adopt-getters` | `PG` | ✅ | ✅ | ✅ | ✅ | ⭐¹ | ✨¹ | ✨¹ | ✨¹ | ✨¹ | ✅ | ✨¹ | ✨¹ | ✨¹ | ✨¹ | ✨¹ | ✨¹ | ✅ | ✅ | ✅ | ✅ | ➖ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| `-properties-optional-getters` | `PO` | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ⚡ | ➖ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ⚠️ | ✅ | ✅ | ✅ |
+| `-properties-optional-ordefault` | `PD` | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | 🔗 | ➖ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| `-properties-final-getters` | `PI` | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ➖ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| `-properties-binary-views` | `PV` | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ➖ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| `-properties-choice-enums` | `PN` | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ➖ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| `-properties-collection-setters` | `PC` | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ⛔ | ⭐² | ✨² | ✅ | ✅ | ✅ | ✅ | ➖ | ✅ | ✅ | 🗑️ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| `-properties-adopt-setters` | `PS` | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ⛔ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ➖ | ✅ | 🗑️ | ✅ | ✅ | ⛓️ | 🔗 | ⛓️ |
+| `-properties-final-setters` | `PT` | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ⛔ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ➖ | 🗑️ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| `-properties-remove-setters` | `PR` | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | 🗑️ | 🗑️ | 🗑️ | ➖ | 🗑️ | ✅ | ✅ | ✅ | ✅ |
+| `-properties-binary-assignments` | `PA` | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ⛔ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | 🗑️ | ➖ | ✅ | ✅ | ✅ | ✅ |
+| `-general-initialise-collections` | `GI` | ✅ | ✅ | ✅ | ✅ | ⭐³ | ✨³ | ✨³ | ✨³ | ✨³ | ✅ | ✨³ | ✨³ | ✨³ | ✨³ | ✨³ | ✨³ | ✅ | ✅ | ✅ | ✅ | ✅ | ⚠️ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ➖ | ✅ | ✅ | ✅ |
+| `-general-unmodifiable-collections` | `GU` | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ⭐ | ✨ | ✅ | ✅ | ✅ | ✅ | ✅ | ⭐ | ✅ | ✅ | ✅ | ✅ | ➖ | ⚡ | ✅ |
+| `-general-defensive-copies` | `GD` | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ⭐ | ✨ | ✅ | ✅ | ✅ | ✅ | ✅ | ⭐ | ✅ | ✅ | ✅ | ✅ | ✅ | ➖ | ✅ |
+| `-general-pecs-parameters` | `GP` | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ⭐ | ✨ | ✅ | ✅ | ✅ | ✅ | ✅ | ⭐ | ✅ | ✅ | ✅ | ✅ | ✅ | ⚡ | ➖ |
 
 ¹ only together with `-general-initialise-collections`  
 ² only together with `-general-defensive-copies` (or an option that activates it)  
@@ -97,7 +98,7 @@ Read each row as: "Given the row option, the column option is …".
 - **`-construction-hide-default-constructor` 🔗 `-construction-values-constructor`**: The default constructor is hidden only if there is an alternative to instantiate the class.
 - **`-construction-additional-withers`, `-construction-binary-withers` 💪 `-construction-factory-withers`**: Both options always add methods to the builder; only with factory withers, they add the according factory methods to the class itself, too.
 - **`-construction-choice-checks` 💪 `-construction-factory-withers`**: The option always checks the choices within the constructors; only with factory withers, these methods replace the chosen alternative.
-- **⚡ automatic activations**: `-boilerplate-equals` ↔ `-boilerplate-hashCode`; `-construction-factory-withers`, `-construction-additional-withers`, `-construction-binary-withers` → `-construction-builder` → `-construction-values-constructor` → `-construction-default-constructor`; `-construction-choice-checks` → `-construction-values-constructor` → `-construction-default-constructor`; `-construction-hide-default-constructor`, `-construction-basic-constructor`, `-construction-copy-constructor` → `-construction-default-constructor`; `-properties-final-fields`, `-properties-optional-getters` → `-properties-adopt-getters`; `-general-unmodifiable-collections`, `-general-pecs-parameters` → `-general-defensive-copies`.
+- **⚡ automatic activations**: `-boilerplate-equals` ↔ `-boilerplate-hashCode`; `-construction-factory-withers`, `-construction-additional-withers`, `-construction-binary-withers` → `-construction-builder` → `-construction-values-constructor` → `-construction-default-constructor`; `-construction-choice-checks`, `-construction-choice-factories` → `-construction-values-constructor` → `-construction-default-constructor`; `-construction-hide-default-constructor`, `-construction-basic-constructor`, `-construction-copy-constructor` → `-construction-default-constructor`; `-properties-final-fields`, `-properties-optional-getters` → `-properties-adopt-getters`; `-general-unmodifiable-collections`, `-general-pecs-parameters` → `-general-defensive-copies`.
 
 ## Example Schema
 
@@ -560,6 +561,7 @@ The plugin parameter(s) are:
 * `-construction-additional-withers`: Generates additional Builder `#addXyz(T)` and `#removeXyz(T)` methods for collection fields (automatically activates option `-construction-builder`); Further, generates additional `#withAdditionalXyz(T)` and `#withoutSpecificXyz(T)` factory methods (has no effect if `-construction-factory-withers` is deactivated). Default: false
 * `-construction-binary-withers`: Generates Builder `#withXyzFrom(ByteBuffer)` and `#withXyzFrom(InputStream)` methods for `byte[]` fields, which store the read bytes without a further copy (automatically activates option `-construction-builder`); As usual for NIO, the buffer's position is advanced to its limit, and the stream is read to its end but not closed; Further, generates according `#withXyzFrom(...)` factory methods (has no effect if `-construction-factory-withers` is deactivated). Default: false
 * `-construction-choice-checks`: Checks the alternatives of each `xs:choice` within the all-values constructor (automatically activates option `-construction-values-constructor`), within the copy constructor, and so within `#build()` of the builder, too: If the number of set alternatives contradicts the schema, an `IllegalArgumentException` is thrown; Further, the factory methods of option `-construction-factory-withers` then replace the chosen alternative by the given one, i.e., they reset all other alternatives; Not applied to a choice with an alternative of several fields (i.e., a sequence of elements), which is reported by a log message. Default: false
+* `-construction-choice-factories`: Generates a static `#ofXyz(T)` factory method for each alternative of a class whose content consists of one single `xs:choice` only, apart from optional attributes (automatically activates option `-construction-values-constructor`); For an element without a type, further generates `#ofXyz()`, which sets an empty element. Default: false
 * `-construction-hide-default-factories`: Hides default factory methods of object factories (except for types with a user-specified implementation class, JAXB class customisation `implClass`, whose factory method is the only one creating an instance of that class). Default: false
 * `-construction-remove-default-factories`: Removes default factory methods of object factories (except for types with a user-specified implementation class, JAXB class customisation `implClass`, whose factory method is the only one creating an instance of that class; automatically deactivates option `-construction-hide-default-factories`). Default: false
 * further, the [general parameters](#general-parameters-of-the-construction-and-properties-plugin) are respected
@@ -1302,6 +1304,57 @@ public class Payment {
             return this.toBuilder().withCardNumber(cardNumber).build();
         }
         return this.toBuilder().withIban(null).withVoucher(null).withCardNumber(cardNumber).build();
+    }
+
+    [...]
+
+}
+```
+
+#### `-construction-choice-factories`
+
+Generates a static factory method `#ofXyz(T)` for each alternative of a class whose content consists of one single `xs:choice` only (and activates `-construction-values-constructor`, which these methods use). So an invalid number of alternatives is not even possible. Optional attributes next to the choice remain unset.
+For an element without a type (here `anonymous`), there is a further method without a parameter, which sets an empty element.
+Not applied to abstract classes and to classes with further content next to the choice.
+As the constructor does, the methods store copies of the given values with `-general-defensive-copies`, and with `-general-pecs-parameters`, they accept covariant collections (see [general parameters](#general-parameters-of-the-construction-and-properties-plugin)).
+The examples are based on the class `Contact` of the [note on choices](#note-choices-xschoice), which also shows how to use the generated code.
+
+Without this parameter (`-informaticum-xjc-construction`):
+
+```java
+public class Contact {
+
+    protected String email;
+    protected String phone;
+    protected Object anonymous;
+
+    [...]
+
+}
+```
+
+With this parameter (`-informaticum-xjc-construction -construction-choice-factories`):
+
+```java
+public class Contact {
+
+    [...]
+
+    public Contact(final String email, final String phone, final Object anonymous) {
+        [...]
+    }
+
+    public static Contact ofEmail(final String email)
+        throws IllegalArgumentException
+    {
+        if (email == null) {
+            throw new IllegalArgumentException("Alternative 'email' must not be null!");
+        }
+        return new Contact(email, null, null);
+    }
+
+    public static Contact ofAnonymous() {
+        return ofAnonymous(emptyElement("urn:example", "anonymous"));
     }
 
     [...]
@@ -2832,6 +2885,23 @@ To change the alternative of an existing instance, use the factory methods of `-
 
 ```java
 final var paymentByCard = paymentByIban.withCardNumber("4111…");    // the same payment, but by card instead of IBAN
+```
+
+If a class consists of a choice only, `-construction-choice-factories` rules out this mistake right from the start:
+
+```xml
+<xs:complexType name="Contact">
+  <xs:choice>
+    <xs:element name="email" type="xs:string"/>
+    <xs:element name="phone" type="xs:string"/>
+    <xs:element name="anonymous"/>
+  </xs:choice>
+</xs:complexType>
+```
+
+```java
+final var byEmail = Contact.ofEmail("jane@example.org");
+final var anonymous = Contact.ofAnonymous();                        // an empty element, i.e., <anonymous/>
 ```
 
 ### Limits

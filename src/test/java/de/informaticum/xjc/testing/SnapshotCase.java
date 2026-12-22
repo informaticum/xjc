@@ -90,7 +90,7 @@ public final class SnapshotCase {
                                                                      "-construction-copy-constructor", "-construction-clone", "-construction-builder",
                                                                      "-construction-factory-withers", "-construction-additional-withers",
                                                                      "-construction-binary-withers", "-construction-choice-checks",
-                                                                     "-construction-hide-default-factories", "-construction-remove-default-factories");
+                                                                     "-construction-choice-factories", "-construction-hide-default-factories", "-construction-remove-default-factories");
 
     /**
      * Known option combinations that make the generated code of a case uncompilable and that are documented as incompatible (e.g., {@code clone()} with final fields):
@@ -204,6 +204,7 @@ public final class SnapshotCase {
         cases.add(new SnapshotCase("choices-properties-choice-enums", CHOICES, PROPERTIES, "-properties-choice-enums"));
         cases.add(new SnapshotCase("choices-construction-choice-checks", CHOICES, CONSTRUCTION, "-construction-choice-checks", "-construction-copy-constructor",
                                    "-construction-factory-withers", "-construction-additional-withers", "-construction-binary-withers"));
+        cases.add(new SnapshotCase("choices-construction-choice-factories", CHOICES, CONSTRUCTION, "-construction-choice-factories"));
         cases.add(new SnapshotCase("choices-all-plugins", CHOICES, allPluginsAllOptions()));
         // root package (namespace-less schema)
         cases.add(new SnapshotCase("rootpackage-baseline", ROOT_PACKAGE, "-p", ""));

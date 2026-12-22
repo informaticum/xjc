@@ -1,0 +1,3727 @@
+# Snapshot of case: choices-construction-choice-factories
+# Schemas: /xsd/choices.xsd
+# XJC arguments: -informaticum-xjc-construction -construction-choice-factories
+# Successful: true
+=== FILE catalogue/choices/AbstractIdentifier.java ===
+
+package catalogue.choices;
+
+import javax.xml.bind.annotation.XmlAccessType;
+import javax.xml.bind.annotation.XmlAccessorType;
+import javax.xml.bind.annotation.XmlSeeAlso;
+import javax.xml.bind.annotation.XmlType;
+
+
+/**
+ * <p>Java-Klasse für AbstractIdentifier complex type.
+ * 
+ * <p>Das folgende Schemafragment gibt den erwarteten Content an, der in dieser Klasse enthalten ist.
+ * 
+ * <pre>
+ * &lt;complexType name="AbstractIdentifier"&gt;
+ *   &lt;complexContent&gt;
+ *     &lt;restriction base="{http://www.w3.org/2001/XMLSchema}anyType"&gt;
+ *       &lt;choice&gt;
+ *         &lt;element name="number" type="{http://www.w3.org/2001/XMLSchema}int"/&gt;
+ *         &lt;element name="text" type="{http://www.w3.org/2001/XMLSchema}string"/&gt;
+ *       &lt;/choice&gt;
+ *     &lt;/restriction&gt;
+ *   &lt;/complexContent&gt;
+ * &lt;/complexType&gt;
+ * </pre>
+ * 
+ * 
+ */
+@XmlAccessorType(XmlAccessType.FIELD)
+@XmlType(name = "AbstractIdentifier", propOrder = {
+    "number",
+    "text"
+})
+@XmlSeeAlso({
+    Identifier.class
+})
+public abstract class AbstractIdentifier {
+
+    protected Integer number;
+    protected String text;
+
+    /**
+     * <p>Creates a new instance of this class. In detail, all declared fields are assigned in succession.</p>
+     * 
+     * <ul>
+     * <li>{@link catalogue.choices.AbstractIdentifier#number number} will be initialised with {@code null}</li>
+     * <li>{@link catalogue.choices.AbstractIdentifier#text text} will be initialised with {@code null}</li>
+     * </ul>
+     * 
+     */
+    public AbstractIdentifier() {
+        // below fields are assigned with their according initial value
+        this.number = null;
+        this.text = null;
+    }
+
+    /**
+     * <p>Creates a new instance of this class. In detail, all declared fields are assigned in succession.</p>
+     * 
+     * @param number
+     *     new value for {@link catalogue.choices.AbstractIdentifier#number number} (can be {@code null} because field is optional)
+     * @param text
+     *     new value for {@link catalogue.choices.AbstractIdentifier#text text} (can be {@code null} because field is optional)
+     */
+    public AbstractIdentifier(final Integer number, final String text) {
+        // below fields are assigned with their according parameter
+        this.number = number;
+        this.text = text;
+    }
+
+    /**
+     * Ruft den Wert der number-Eigenschaft ab.
+     * 
+     * @return
+     *     possible object is
+     *     {@link Integer }
+     *     
+     */
+    public Integer getNumber() {
+        return number;
+    }
+
+    /**
+     * Legt den Wert der number-Eigenschaft fest.
+     * 
+     * @param value
+     *     allowed object is
+     *     {@link Integer }
+     *     
+     */
+    public void setNumber(Integer value) {
+        this.number = value;
+    }
+
+    /**
+     * Ruft den Wert der text-Eigenschaft ab.
+     * 
+     * @return
+     *     possible object is
+     *     {@link String }
+     *     
+     */
+    public String getText() {
+        return text;
+    }
+
+    /**
+     * Legt den Wert der text-Eigenschaft fest.
+     * 
+     * @param value
+     *     allowed object is
+     *     {@link String }
+     *     
+     */
+    public void setText(String value) {
+        this.text = value;
+    }
+
+}
+=== FILE catalogue/choices/Choice.java ===
+
+package catalogue.choices;
+
+import javax.xml.bind.annotation.XmlAccessType;
+import javax.xml.bind.annotation.XmlAccessorType;
+import javax.xml.bind.annotation.XmlType;
+
+
+/**
+ * <p>Java-Klasse für Choice complex type.
+ * 
+ * <p>Das folgende Schemafragment gibt den erwarteten Content an, der in dieser Klasse enthalten ist.
+ * 
+ * <pre>
+ * &lt;complexType name="Choice"&gt;
+ *   &lt;complexContent&gt;
+ *     &lt;restriction base="{http://www.w3.org/2001/XMLSchema}anyType"&gt;
+ *       &lt;choice&gt;
+ *         &lt;element name="yes" type="{http://www.w3.org/2001/XMLSchema}string"/&gt;
+ *         &lt;element name="no" type="{http://www.w3.org/2001/XMLSchema}string"/&gt;
+ *       &lt;/choice&gt;
+ *     &lt;/restriction&gt;
+ *   &lt;/complexContent&gt;
+ * &lt;/complexType&gt;
+ * </pre>
+ * 
+ * 
+ */
+@XmlAccessorType(XmlAccessType.FIELD)
+@XmlType(name = "Choice", propOrder = {
+    "yes",
+    "no"
+})
+public class Choice {
+
+    protected String yes;
+    protected String no;
+
+    /**
+     * <p>Creates a new instance of this class. In detail, all declared fields are assigned in succession.</p>
+     * 
+     * <ul>
+     * <li>{@link catalogue.choices.Choice#yes yes} will be initialised with {@code null}</li>
+     * <li>{@link catalogue.choices.Choice#no no} will be initialised with {@code null}</li>
+     * </ul>
+     * 
+     */
+    public Choice() {
+        // below fields are assigned with their according initial value
+        this.yes = null;
+        this.no = null;
+    }
+
+    /**
+     * <p>Creates a new instance of this class. In detail, all declared fields are assigned in succession.</p>
+     * 
+     * @param no
+     *     new value for {@link catalogue.choices.Choice#no no} (can be {@code null} because field is optional)
+     * @param yes
+     *     new value for {@link catalogue.choices.Choice#yes yes} (can be {@code null} because field is optional)
+     */
+    public Choice(final String yes, final String no) {
+        // below fields are assigned with their according parameter
+        this.yes = yes;
+        this.no = no;
+    }
+
+    /**
+     * Ruft den Wert der yes-Eigenschaft ab.
+     * 
+     * @return
+     *     possible object is
+     *     {@link String }
+     *     
+     */
+    public String getYes() {
+        return yes;
+    }
+
+    /**
+     * Legt den Wert der yes-Eigenschaft fest.
+     * 
+     * @param value
+     *     allowed object is
+     *     {@link String }
+     *     
+     */
+    public void setYes(String value) {
+        this.yes = value;
+    }
+
+    /**
+     * Ruft den Wert der no-Eigenschaft ab.
+     * 
+     * @return
+     *     possible object is
+     *     {@link String }
+     *     
+     */
+    public String getNo() {
+        return no;
+    }
+
+    /**
+     * Legt den Wert der no-Eigenschaft fest.
+     * 
+     * @param value
+     *     allowed object is
+     *     {@link String }
+     *     
+     */
+    public void setNo(String value) {
+        this.no = value;
+    }
+
+    /**
+     * <p>Creates a new instance of this class with the alternative {@link catalogue.choices.Choice#yes yes}. All other alternatives are unset.</p>
+     * 
+     * @implNote This method has been generated by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. The current implementation refers to the {@linkplain catalogue.choices.Choice#Choice(java.lang.String,java.lang.String) all-values constructor}.
+     * 
+     * @param yes
+     *     the value of {@link catalogue.choices.Choice#yes yes}
+     * @return
+     *     a new instance of this class
+     * @throws IllegalArgumentException
+     *     iff the given value is {@code null}
+     */
+    public static Choice ofYes(final String yes)
+        throws IllegalArgumentException
+    {
+        if (yes == null) {
+            throw new IllegalArgumentException("Alternative 'yes' must not be null!");
+        }
+        return new Choice(yes, null);
+    }
+
+    /**
+     * <p>Creates a new instance of this class with the alternative {@link catalogue.choices.Choice#no no}. All other alternatives are unset.</p>
+     * 
+     * @implNote This method has been generated by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. The current implementation refers to the {@linkplain catalogue.choices.Choice#Choice(java.lang.String,java.lang.String) all-values constructor}.
+     * 
+     * @param no
+     *     the value of {@link catalogue.choices.Choice#no no}
+     * @return
+     *     a new instance of this class
+     * @throws IllegalArgumentException
+     *     iff the given value is {@code null}
+     */
+    public static Choice ofNo(final String no)
+        throws IllegalArgumentException
+    {
+        if (no == null) {
+            throw new IllegalArgumentException("Alternative 'no' must not be null!");
+        }
+        return new Choice(null, no);
+    }
+
+}
+=== FILE catalogue/choices/Contact.java ===
+
+package catalogue.choices;
+
+import javax.xml.bind.annotation.XmlAccessType;
+import javax.xml.bind.annotation.XmlAccessorType;
+import javax.xml.bind.annotation.XmlAttribute;
+import javax.xml.bind.annotation.XmlType;
+
+
+/**
+ * <p>Java-Klasse für Contact complex type.
+ * 
+ * <p>Das folgende Schemafragment gibt den erwarteten Content an, der in dieser Klasse enthalten ist.
+ * 
+ * <pre>
+ * &lt;complexType name="Contact"&gt;
+ *   &lt;complexContent&gt;
+ *     &lt;restriction base="{http://www.w3.org/2001/XMLSchema}anyType"&gt;
+ *       &lt;choice minOccurs="0"&gt;
+ *         &lt;element name="email" type="{http://www.w3.org/2001/XMLSchema}string"/&gt;
+ *         &lt;element name="phone" type="{http://www.w3.org/2001/XMLSchema}string"/&gt;
+ *       &lt;/choice&gt;
+ *       &lt;attribute name="language" type="{http://www.w3.org/2001/XMLSchema}string" /&gt;
+ *     &lt;/restriction&gt;
+ *   &lt;/complexContent&gt;
+ * &lt;/complexType&gt;
+ * </pre>
+ * 
+ * 
+ */
+@XmlAccessorType(XmlAccessType.FIELD)
+@XmlType(name = "Contact", propOrder = {
+    "email",
+    "phone"
+})
+public class Contact {
+
+    protected String email;
+    protected String phone;
+    @XmlAttribute(name = "language")
+    protected String language;
+
+    /**
+     * <p>Creates a new instance of this class. In detail, all declared fields are assigned in succession.</p>
+     * 
+     * <ul>
+     * <li>{@link catalogue.choices.Contact#email email} will be initialised with {@code null}</li>
+     * <li>{@link catalogue.choices.Contact#phone phone} will be initialised with {@code null}</li>
+     * <li>{@link catalogue.choices.Contact#language language} will be initialised with {@code null}</li>
+     * </ul>
+     * 
+     */
+    public Contact() {
+        // below fields are assigned with their according initial value
+        this.email = null;
+        this.phone = null;
+        this.language = null;
+    }
+
+    /**
+     * <p>Creates a new instance of this class. In detail, all declared fields are assigned in succession.</p>
+     * 
+     * @param phone
+     *     new value for {@link catalogue.choices.Contact#phone phone} (can be {@code null} because field is optional)
+     * @param language
+     *     new value for {@link catalogue.choices.Contact#language language} (can be {@code null} because field is optional)
+     * @param email
+     *     new value for {@link catalogue.choices.Contact#email email} (can be {@code null} because field is optional)
+     */
+    public Contact(final String email, final String phone, final String language) {
+        // below fields are assigned with their according parameter
+        this.email = email;
+        this.phone = phone;
+        this.language = language;
+    }
+
+    /**
+     * Ruft den Wert der email-Eigenschaft ab.
+     * 
+     * @return
+     *     possible object is
+     *     {@link String }
+     *     
+     */
+    public String getEmail() {
+        return email;
+    }
+
+    /**
+     * Legt den Wert der email-Eigenschaft fest.
+     * 
+     * @param value
+     *     allowed object is
+     *     {@link String }
+     *     
+     */
+    public void setEmail(String value) {
+        this.email = value;
+    }
+
+    /**
+     * Ruft den Wert der phone-Eigenschaft ab.
+     * 
+     * @return
+     *     possible object is
+     *     {@link String }
+     *     
+     */
+    public String getPhone() {
+        return phone;
+    }
+
+    /**
+     * Legt den Wert der phone-Eigenschaft fest.
+     * 
+     * @param value
+     *     allowed object is
+     *     {@link String }
+     *     
+     */
+    public void setPhone(String value) {
+        this.phone = value;
+    }
+
+    /**
+     * Ruft den Wert der language-Eigenschaft ab.
+     * 
+     * @return
+     *     possible object is
+     *     {@link String }
+     *     
+     */
+    public String getLanguage() {
+        return language;
+    }
+
+    /**
+     * Legt den Wert der language-Eigenschaft fest.
+     * 
+     * @param value
+     *     allowed object is
+     *     {@link String }
+     *     
+     */
+    public void setLanguage(String value) {
+        this.language = value;
+    }
+
+    /**
+     * <p>Creates a new instance of this class with the alternative {@link catalogue.choices.Contact#email email}. All other alternatives are unset.</p>
+     * 
+     * @implNote This method has been generated by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. The current implementation refers to the {@linkplain catalogue.choices.Contact#Contact(java.lang.String,java.lang.String,java.lang.String) all-values constructor}.
+     * 
+     * @param email
+     *     the value of {@link catalogue.choices.Contact#email email}
+     * @return
+     *     a new instance of this class
+     * @throws IllegalArgumentException
+     *     iff the given value is {@code null}
+     */
+    public static Contact ofEmail(final String email)
+        throws IllegalArgumentException
+    {
+        if (email == null) {
+            throw new IllegalArgumentException("Alternative 'email' must not be null!");
+        }
+        return new Contact(email, null, null);
+    }
+
+    /**
+     * <p>Creates a new instance of this class with the alternative {@link catalogue.choices.Contact#phone phone}. All other alternatives are unset.</p>
+     * 
+     * @implNote This method has been generated by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. The current implementation refers to the {@linkplain catalogue.choices.Contact#Contact(java.lang.String,java.lang.String,java.lang.String) all-values constructor}.
+     * 
+     * @param phone
+     *     the value of {@link catalogue.choices.Contact#phone phone}
+     * @return
+     *     a new instance of this class
+     * @throws IllegalArgumentException
+     *     iff the given value is {@code null}
+     */
+    public static Contact ofPhone(final String phone)
+        throws IllegalArgumentException
+    {
+        if (phone == null) {
+            throw new IllegalArgumentException("Alternative 'phone' must not be null!");
+        }
+        return new Contact(null, phone, null);
+    }
+
+}
+=== FILE catalogue/choices/FieldTypes.java ===
+
+package catalogue.choices;
+
+import java.util.ArrayList;
+import java.util.List;
+import javax.xml.bind.JAXBElement;
+import javax.xml.bind.annotation.XmlAccessType;
+import javax.xml.bind.annotation.XmlAccessorType;
+import javax.xml.bind.annotation.XmlAnyElement;
+import javax.xml.bind.annotation.XmlElementRef;
+import javax.xml.bind.annotation.XmlType;
+import javax.xml.parsers.DocumentBuilderFactory;
+import javax.xml.parsers.ParserConfigurationException;
+import org.w3c.dom.Element;
+
+
+/**
+ * <p>Java-Klasse für FieldTypes complex type.
+ * 
+ * <p>Das folgende Schemafragment gibt den erwarteten Content an, der in dieser Klasse enthalten ist.
+ * 
+ * <pre>
+ * &lt;complexType name="FieldTypes"&gt;
+ *   &lt;complexContent&gt;
+ *     &lt;restriction base="{http://www.w3.org/2001/XMLSchema}anyType"&gt;
+ *       &lt;choice&gt;
+ *         &lt;element name="values" type="{http://www.w3.org/2001/XMLSchema}string" maxOccurs="unbounded"/&gt;
+ *         &lt;element name="document" type="{http://www.w3.org/2001/XMLSchema}base64Binary"/&gt;
+ *         &lt;element name="nillable" type="{http://www.w3.org/2001/XMLSchema}string"/&gt;
+ *         &lt;element name="untyped" type="{http://www.w3.org/2001/XMLSchema}anyType"/&gt;
+ *         &lt;any processContents='lax' namespace='##other'/&gt;
+ *       &lt;/choice&gt;
+ *     &lt;/restriction&gt;
+ *   &lt;/complexContent&gt;
+ * &lt;/complexType&gt;
+ * </pre>
+ * 
+ * 
+ */
+@XmlAccessorType(XmlAccessType.FIELD)
+@XmlType(name = "FieldTypes", propOrder = {
+    "values",
+    "document",
+    "nillable",
+    "untyped",
+    "any"
+})
+public class FieldTypes {
+
+    protected List<String> values;
+    protected byte[] document;
+    @XmlElementRef(name = "nillable", namespace = "urn:informaticum:xjc:test:choices", type = JAXBElement.class, required = false)
+    protected JAXBElement<String> nillable;
+    protected Object untyped;
+    @XmlAnyElement(lax = true)
+    protected Object any;
+
+    /**
+     * <p>Creates a new instance of this class. In detail, all declared fields are assigned in succession.</p>
+     * 
+     * <ul>
+     * <li>{@link catalogue.choices.FieldTypes#values values} will be initialised with {@code null}</li>
+     * <li>{@link catalogue.choices.FieldTypes#document document} will be initialised with {@code null}</li>
+     * <li>{@link catalogue.choices.FieldTypes#nillable nillable} will be initialised with {@code null}</li>
+     * <li>{@link catalogue.choices.FieldTypes#untyped untyped} will be initialised with {@code null}</li>
+     * <li>{@link catalogue.choices.FieldTypes#any any} will be initialised with {@code null}</li>
+     * </ul>
+     * 
+     */
+    public FieldTypes() {
+        // below fields are assigned with their according initial value
+        this.values = null;
+        this.document = null;
+        this.nillable = null;
+        this.untyped = null;
+        this.any = null;
+    }
+
+    /**
+     * <p>Creates a new instance of this class. In detail, all declared fields are assigned in succession.</p>
+     * 
+     * @param values
+     *     new value for {@link catalogue.choices.FieldTypes#values values} (can be {@code null} because field is optional)
+     * @param document
+     *     new value for {@link catalogue.choices.FieldTypes#document document} (can be {@code null} because field is optional)
+     * @param untyped
+     *     new value for {@link catalogue.choices.FieldTypes#untyped untyped} (can be {@code null} because field is optional)
+     * @param any
+     *     new value for {@link catalogue.choices.FieldTypes#any any} (can be {@code null} because field is optional)
+     * @param nillable
+     *     new value for {@link catalogue.choices.FieldTypes#nillable nillable} (can be {@code null} because field is optional)
+     */
+    public FieldTypes(final List<String> values, final byte[] document, final JAXBElement<String> nillable, final Object untyped, final Object any) {
+        // below fields are assigned with their according parameter
+        this.values = values;
+        this.document = document;
+        this.nillable = nillable;
+        this.untyped = untyped;
+        this.any = any;
+    }
+
+    /**
+     * Gets the value of the values property.
+     * 
+     * <p>
+     * This accessor method returns a reference to the live list,
+     * not a snapshot. Therefore any modification you make to the
+     * returned list will be present inside the JAXB object.
+     * This is why there is not a <CODE>set</CODE> method for the values property.
+     * 
+     * <p>
+     * For example, to add a new item, do as follows:
+     * <pre>
+     *    getValues().add(newItem);
+     * </pre>
+     * 
+     * 
+     * <p>
+     * Objects of the following type(s) are allowed in the list
+     * {@link String }
+     * 
+     * 
+     */
+    public List<String> getValues() {
+        if (values == null) {
+            values = new ArrayList<String>();
+        }
+        return this.values;
+    }
+
+    /**
+     * Ruft den Wert der document-Eigenschaft ab.
+     * 
+     * @return
+     *     possible object is
+     *     byte[]
+     */
+    public byte[] getDocument() {
+        return document;
+    }
+
+    /**
+     * Legt den Wert der document-Eigenschaft fest.
+     * 
+     * @param value
+     *     allowed object is
+     *     byte[]
+     */
+    public void setDocument(byte[] value) {
+        this.document = value;
+    }
+
+    /**
+     * Ruft den Wert der nillable-Eigenschaft ab.
+     * 
+     * @return
+     *     possible object is
+     *     {@link JAXBElement }{@code <}{@link String }{@code >}
+     *     
+     */
+    public JAXBElement<String> getNillable() {
+        return nillable;
+    }
+
+    /**
+     * Legt den Wert der nillable-Eigenschaft fest.
+     * 
+     * @param value
+     *     allowed object is
+     *     {@link JAXBElement }{@code <}{@link String }{@code >}
+     *     
+     */
+    public void setNillable(JAXBElement<String> value) {
+        this.nillable = value;
+    }
+
+    /**
+     * Ruft den Wert der untyped-Eigenschaft ab.
+     * 
+     * @return
+     *     possible object is
+     *     {@link Object }
+     *     
+     */
+    public Object getUntyped() {
+        return untyped;
+    }
+
+    /**
+     * Legt den Wert der untyped-Eigenschaft fest.
+     * 
+     * @param value
+     *     allowed object is
+     *     {@link Object }
+     *     
+     */
+    public void setUntyped(Object value) {
+        this.untyped = value;
+    }
+
+    /**
+     * Ruft den Wert der any-Eigenschaft ab.
+     * 
+     * @return
+     *     possible object is
+     *     {@link Object }
+     *     {@link Element }
+     *     
+     */
+    public Object getAny() {
+        return any;
+    }
+
+    /**
+     * Legt den Wert der any-Eigenschaft fest.
+     * 
+     * @param value
+     *     allowed object is
+     *     {@link Object }
+     *     {@link Element }
+     *     
+     */
+    public void setAny(Object value) {
+        this.any = value;
+    }
+
+    /**
+     * <p>Creates a new instance of this class with the alternative {@link catalogue.choices.FieldTypes#values values}. All other alternatives are unset.</p>
+     * 
+     * @implNote This method has been generated by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. The current implementation refers to the {@linkplain catalogue.choices.FieldTypes#FieldTypes(java.util.List,byte[],javax.xml.bind.JAXBElement,java.lang.Object,java.lang.Object) all-values constructor}.
+     * 
+     * @param values
+     *     the value of {@link catalogue.choices.FieldTypes#values values}
+     * @return
+     *     a new instance of this class
+     * @throws IllegalArgumentException
+     *     iff the given value is {@code null} or empty
+     */
+    public static FieldTypes ofValues(final List<String> values)
+        throws IllegalArgumentException
+    {
+        if ((values == null)||values.isEmpty()) {
+            throw new IllegalArgumentException("Alternative 'values' must not be null or empty!");
+        }
+        return new FieldTypes(values, null, null, null, null);
+    }
+
+    /**
+     * <p>Creates a new instance of this class with the alternative {@link catalogue.choices.FieldTypes#document document}. All other alternatives are unset.</p>
+     * 
+     * @implNote This method has been generated by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. The current implementation refers to the {@linkplain catalogue.choices.FieldTypes#FieldTypes(java.util.List,byte[],javax.xml.bind.JAXBElement,java.lang.Object,java.lang.Object) all-values constructor}.
+     * 
+     * @param document
+     *     the value of {@link catalogue.choices.FieldTypes#document document}
+     * @return
+     *     a new instance of this class
+     * @throws IllegalArgumentException
+     *     iff the given value is {@code null}
+     */
+    public static FieldTypes ofDocument(final byte[] document)
+        throws IllegalArgumentException
+    {
+        if (document == null) {
+            throw new IllegalArgumentException("Alternative 'document' must not be null!");
+        }
+        return new FieldTypes(null, document, null, null, null);
+    }
+
+    /**
+     * <p>Creates a new instance of this class with the alternative {@link catalogue.choices.FieldTypes#nillable nillable}. All other alternatives are unset.</p>
+     * 
+     * @implNote This method has been generated by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. The current implementation refers to the {@linkplain catalogue.choices.FieldTypes#FieldTypes(java.util.List,byte[],javax.xml.bind.JAXBElement,java.lang.Object,java.lang.Object) all-values constructor}.
+     * 
+     * @param nillable
+     *     the value of {@link catalogue.choices.FieldTypes#nillable nillable}
+     * @return
+     *     a new instance of this class
+     * @throws IllegalArgumentException
+     *     iff the given value is {@code null}
+     */
+    public static FieldTypes ofNillable(final JAXBElement<String> nillable)
+        throws IllegalArgumentException
+    {
+        if (nillable == null) {
+            throw new IllegalArgumentException("Alternative 'nillable' must not be null!");
+        }
+        return new FieldTypes(null, null, nillable, null, null);
+    }
+
+    /**
+     * <p>Creates a new instance of this class with the alternative {@link catalogue.choices.FieldTypes#untyped untyped}. All other alternatives are unset.</p>
+     * 
+     * @implNote This method has been generated by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. The current implementation refers to the {@linkplain catalogue.choices.FieldTypes#FieldTypes(java.util.List,byte[],javax.xml.bind.JAXBElement,java.lang.Object,java.lang.Object) all-values constructor}.
+     * 
+     * @param untyped
+     *     the value of {@link catalogue.choices.FieldTypes#untyped untyped}
+     * @return
+     *     a new instance of this class
+     * @throws IllegalArgumentException
+     *     iff the given value is {@code null}
+     */
+    public static FieldTypes ofUntyped(final Object untyped)
+        throws IllegalArgumentException
+    {
+        if (untyped == null) {
+            throw new IllegalArgumentException("Alternative 'untyped' must not be null!");
+        }
+        return new FieldTypes(null, null, null, untyped, null);
+    }
+
+    /**
+     * <p>Creates a new instance of this class with the alternative {@link catalogue.choices.FieldTypes#untyped untyped}. All other alternatives are unset.</p>
+     * 
+     * @implNote This method has been generated by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. The value is an empty DOM element, since the schema does not specify any type.
+     * 
+     * @return
+     *     a new instance of this class
+     */
+    public static FieldTypes ofUntyped() {
+        return ofUntyped(emptyElement("urn:informaticum:xjc:test:choices", "untyped"));
+    }
+
+    /**
+     * <p>Creates an empty DOM element.</p>
+     * 
+     * @param localName
+     *     the local name of the element
+     * @param namespaceURI
+     *     the namespace of the element
+     * @return
+     *     a new DOM element
+     */
+    private static Element emptyElement(final String namespaceURI, final String localName) {
+        try {
+            return DocumentBuilderFactory.newInstance().newDocumentBuilder().newDocument().createElementNS(namespaceURI, localName);
+        } catch (ParserConfigurationException unexpected) {
+            throw new IllegalStateException(unexpected);
+        }
+    }
+
+    /**
+     * <p>Creates a new instance of this class with the alternative {@link catalogue.choices.FieldTypes#any any}. All other alternatives are unset.</p>
+     * 
+     * @implNote This method has been generated by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. The current implementation refers to the {@linkplain catalogue.choices.FieldTypes#FieldTypes(java.util.List,byte[],javax.xml.bind.JAXBElement,java.lang.Object,java.lang.Object) all-values constructor}.
+     * 
+     * @param any
+     *     the value of {@link catalogue.choices.FieldTypes#any any}
+     * @return
+     *     a new instance of this class
+     * @throws IllegalArgumentException
+     *     iff the given value is {@code null}
+     */
+    public static FieldTypes ofAny(final Object any)
+        throws IllegalArgumentException
+    {
+        if (any == null) {
+            throw new IllegalArgumentException("Alternative 'any' must not be null!");
+        }
+        return new FieldTypes(null, null, null, null, any);
+    }
+
+}
+=== FILE catalogue/choices/Identifier.java ===
+
+package catalogue.choices;
+
+import javax.xml.bind.annotation.XmlAccessType;
+import javax.xml.bind.annotation.XmlAccessorType;
+import javax.xml.bind.annotation.XmlType;
+
+
+/**
+ * <p>Java-Klasse für Identifier complex type.
+ * 
+ * <p>Das folgende Schemafragment gibt den erwarteten Content an, der in dieser Klasse enthalten ist.
+ * 
+ * <pre>
+ * &lt;complexType name="Identifier"&gt;
+ *   &lt;complexContent&gt;
+ *     &lt;extension base="{urn:informaticum:xjc:test:choices}AbstractIdentifier"&gt;
+ *     &lt;/extension&gt;
+ *   &lt;/complexContent&gt;
+ * &lt;/complexType&gt;
+ * </pre>
+ * 
+ * 
+ */
+@XmlAccessorType(XmlAccessType.FIELD)
+@XmlType(name = "Identifier")
+public class Identifier
+    extends AbstractIdentifier
+{
+
+
+    /**
+     * <p>Creates a new instance of this class. In detail, the default constructor of the super class is called, and then all declared fields are assigned in succession.</p>
+     * 
+     */
+    public Identifier() {
+    }
+
+    /**
+     * <p>Creates a new instance of this class. In detail, the all-values constructor of the super class is called, and then all declared fields are assigned in succession.</p>
+     * 
+     * @param number
+     *     new value for {@link catalogue.choices.AbstractIdentifier#number number} (can be {@code null} because field is optional)
+     * @param text
+     *     new value for {@link catalogue.choices.AbstractIdentifier#text text} (can be {@code null} because field is optional)
+     */
+    public Identifier(final Integer number, final String text) {
+        // below fields are assigned via super constructor
+        super(number, text);
+    }
+
+    /**
+     * <p>Creates a new instance of this class with the alternative {@link catalogue.choices.AbstractIdentifier#number number}. All other alternatives are unset.</p>
+     * 
+     * @implNote This method has been generated by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. The current implementation refers to the {@linkplain catalogue.choices.Identifier#Identifier(java.lang.Integer,java.lang.String) all-values constructor}.
+     * 
+     * @param number
+     *     the value of {@link catalogue.choices.AbstractIdentifier#number number}
+     * @return
+     *     a new instance of this class
+     * @throws IllegalArgumentException
+     *     iff the given value is {@code null}
+     */
+    public static Identifier ofNumber(final Integer number)
+        throws IllegalArgumentException
+    {
+        if (number == null) {
+            throw new IllegalArgumentException("Alternative 'number' must not be null!");
+        }
+        return new Identifier(number, null);
+    }
+
+    /**
+     * <p>Creates a new instance of this class with the alternative {@link catalogue.choices.AbstractIdentifier#text text}. All other alternatives are unset.</p>
+     * 
+     * @implNote This method has been generated by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. The current implementation refers to the {@linkplain catalogue.choices.Identifier#Identifier(java.lang.Integer,java.lang.String) all-values constructor}.
+     * 
+     * @param text
+     *     the value of {@link catalogue.choices.AbstractIdentifier#text text}
+     * @return
+     *     a new instance of this class
+     * @throws IllegalArgumentException
+     *     iff the given value is {@code null}
+     */
+    public static Identifier ofText(final String text)
+        throws IllegalArgumentException
+    {
+        if (text == null) {
+            throw new IllegalArgumentException("Alternative 'text' must not be null!");
+        }
+        return new Identifier(null, text);
+    }
+
+}
+=== FILE catalogue/choices/Nested.java ===
+
+package catalogue.choices;
+
+import javax.xml.bind.annotation.XmlAccessType;
+import javax.xml.bind.annotation.XmlAccessorType;
+import javax.xml.bind.annotation.XmlType;
+
+
+/**
+ * <p>Java-Klasse für Nested complex type.
+ * 
+ * <p>Das folgende Schemafragment gibt den erwarteten Content an, der in dieser Klasse enthalten ist.
+ * 
+ * <pre>
+ * &lt;complexType name="Nested"&gt;
+ *   &lt;complexContent&gt;
+ *     &lt;restriction base="{http://www.w3.org/2001/XMLSchema}anyType"&gt;
+ *       &lt;choice&gt;
+ *         &lt;element name="a" type="{http://www.w3.org/2001/XMLSchema}string"/&gt;
+ *         &lt;choice&gt;
+ *           &lt;element name="b" type="{http://www.w3.org/2001/XMLSchema}string"/&gt;
+ *           &lt;sequence&gt;
+ *             &lt;choice&gt;
+ *               &lt;element name="c" type="{http://www.w3.org/2001/XMLSchema}string"/&gt;
+ *               &lt;element name="d" type="{http://www.w3.org/2001/XMLSchema}string"/&gt;
+ *             &lt;/choice&gt;
+ *           &lt;/sequence&gt;
+ *         &lt;/choice&gt;
+ *       &lt;/choice&gt;
+ *     &lt;/restriction&gt;
+ *   &lt;/complexContent&gt;
+ * &lt;/complexType&gt;
+ * </pre>
+ * 
+ * 
+ */
+@XmlAccessorType(XmlAccessType.FIELD)
+@XmlType(name = "Nested", propOrder = {
+    "a",
+    "b",
+    "c",
+    "d"
+})
+public class Nested {
+
+    protected String a;
+    protected String b;
+    protected String c;
+    protected String d;
+
+    /**
+     * <p>Creates a new instance of this class. In detail, all declared fields are assigned in succession.</p>
+     * 
+     * <ul>
+     * <li>{@link catalogue.choices.Nested#a a} will be initialised with {@code null}</li>
+     * <li>{@link catalogue.choices.Nested#b b} will be initialised with {@code null}</li>
+     * <li>{@link catalogue.choices.Nested#c c} will be initialised with {@code null}</li>
+     * <li>{@link catalogue.choices.Nested#d d} will be initialised with {@code null}</li>
+     * </ul>
+     * 
+     */
+    public Nested() {
+        // below fields are assigned with their according initial value
+        this.a = null;
+        this.b = null;
+        this.c = null;
+        this.d = null;
+    }
+
+    /**
+     * <p>Creates a new instance of this class. In detail, all declared fields are assigned in succession.</p>
+     * 
+     * @param a
+     *     new value for {@link catalogue.choices.Nested#a a} (can be {@code null} because field is optional)
+     * @param b
+     *     new value for {@link catalogue.choices.Nested#b b} (can be {@code null} because field is optional)
+     * @param c
+     *     new value for {@link catalogue.choices.Nested#c c} (can be {@code null} because field is optional)
+     * @param d
+     *     new value for {@link catalogue.choices.Nested#d d} (can be {@code null} because field is optional)
+     */
+    public Nested(final String a, final String b, final String c, final String d) {
+        // below fields are assigned with their according parameter
+        this.a = a;
+        this.b = b;
+        this.c = c;
+        this.d = d;
+    }
+
+    /**
+     * Ruft den Wert der a-Eigenschaft ab.
+     * 
+     * @return
+     *     possible object is
+     *     {@link String }
+     *     
+     */
+    public String getA() {
+        return a;
+    }
+
+    /**
+     * Legt den Wert der a-Eigenschaft fest.
+     * 
+     * @param value
+     *     allowed object is
+     *     {@link String }
+     *     
+     */
+    public void setA(String value) {
+        this.a = value;
+    }
+
+    /**
+     * Ruft den Wert der b-Eigenschaft ab.
+     * 
+     * @return
+     *     possible object is
+     *     {@link String }
+     *     
+     */
+    public String getB() {
+        return b;
+    }
+
+    /**
+     * Legt den Wert der b-Eigenschaft fest.
+     * 
+     * @param value
+     *     allowed object is
+     *     {@link String }
+     *     
+     */
+    public void setB(String value) {
+        this.b = value;
+    }
+
+    /**
+     * Ruft den Wert der c-Eigenschaft ab.
+     * 
+     * @return
+     *     possible object is
+     *     {@link String }
+     *     
+     */
+    public String getC() {
+        return c;
+    }
+
+    /**
+     * Legt den Wert der c-Eigenschaft fest.
+     * 
+     * @param value
+     *     allowed object is
+     *     {@link String }
+     *     
+     */
+    public void setC(String value) {
+        this.c = value;
+    }
+
+    /**
+     * Ruft den Wert der d-Eigenschaft ab.
+     * 
+     * @return
+     *     possible object is
+     *     {@link String }
+     *     
+     */
+    public String getD() {
+        return d;
+    }
+
+    /**
+     * Legt den Wert der d-Eigenschaft fest.
+     * 
+     * @param value
+     *     allowed object is
+     *     {@link String }
+     *     
+     */
+    public void setD(String value) {
+        this.d = value;
+    }
+
+    /**
+     * <p>Creates a new instance of this class with the alternative {@link catalogue.choices.Nested#a a}. All other alternatives are unset.</p>
+     * 
+     * @implNote This method has been generated by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. The current implementation refers to the {@linkplain catalogue.choices.Nested#Nested(java.lang.String,java.lang.String,java.lang.String,java.lang.String) all-values constructor}.
+     * 
+     * @param a
+     *     the value of {@link catalogue.choices.Nested#a a}
+     * @return
+     *     a new instance of this class
+     * @throws IllegalArgumentException
+     *     iff the given value is {@code null}
+     */
+    public static Nested ofA(final String a)
+        throws IllegalArgumentException
+    {
+        if (a == null) {
+            throw new IllegalArgumentException("Alternative 'a' must not be null!");
+        }
+        return new Nested(a, null, null, null);
+    }
+
+    /**
+     * <p>Creates a new instance of this class with the alternative {@link catalogue.choices.Nested#b b}. All other alternatives are unset.</p>
+     * 
+     * @implNote This method has been generated by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. The current implementation refers to the {@linkplain catalogue.choices.Nested#Nested(java.lang.String,java.lang.String,java.lang.String,java.lang.String) all-values constructor}.
+     * 
+     * @param b
+     *     the value of {@link catalogue.choices.Nested#b b}
+     * @return
+     *     a new instance of this class
+     * @throws IllegalArgumentException
+     *     iff the given value is {@code null}
+     */
+    public static Nested ofB(final String b)
+        throws IllegalArgumentException
+    {
+        if (b == null) {
+            throw new IllegalArgumentException("Alternative 'b' must not be null!");
+        }
+        return new Nested(null, b, null, null);
+    }
+
+    /**
+     * <p>Creates a new instance of this class with the alternative {@link catalogue.choices.Nested#c c}. All other alternatives are unset.</p>
+     * 
+     * @implNote This method has been generated by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. The current implementation refers to the {@linkplain catalogue.choices.Nested#Nested(java.lang.String,java.lang.String,java.lang.String,java.lang.String) all-values constructor}.
+     * 
+     * @param c
+     *     the value of {@link catalogue.choices.Nested#c c}
+     * @return
+     *     a new instance of this class
+     * @throws IllegalArgumentException
+     *     iff the given value is {@code null}
+     */
+    public static Nested ofC(final String c)
+        throws IllegalArgumentException
+    {
+        if (c == null) {
+            throw new IllegalArgumentException("Alternative 'c' must not be null!");
+        }
+        return new Nested(null, null, c, null);
+    }
+
+    /**
+     * <p>Creates a new instance of this class with the alternative {@link catalogue.choices.Nested#d d}. All other alternatives are unset.</p>
+     * 
+     * @implNote This method has been generated by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. The current implementation refers to the {@linkplain catalogue.choices.Nested#Nested(java.lang.String,java.lang.String,java.lang.String,java.lang.String) all-values constructor}.
+     * 
+     * @param d
+     *     the value of {@link catalogue.choices.Nested#d d}
+     * @return
+     *     a new instance of this class
+     * @throws IllegalArgumentException
+     *     iff the given value is {@code null}
+     */
+    public static Nested ofD(final String d)
+        throws IllegalArgumentException
+    {
+        if (d == null) {
+            throw new IllegalArgumentException("Alternative 'd' must not be null!");
+        }
+        return new Nested(null, null, null, d);
+    }
+
+}
+=== FILE catalogue/choices/ObjectFactory.java ===
+
+package catalogue.choices;
+
+import javax.xml.bind.JAXBElement;
+import javax.xml.bind.annotation.XmlElementDecl;
+import javax.xml.bind.annotation.XmlRegistry;
+import javax.xml.namespace.QName;
+
+
+/**
+ * This object contains factory methods for each 
+ * Java content interface and Java element interface 
+ * generated in the catalogue.choices package. 
+ * <p>An ObjectFactory allows you to programatically 
+ * construct new instances of the Java representation 
+ * for XML content. The Java representation of XML 
+ * content can consist of schema derived interfaces 
+ * and classes representing the binding of schema 
+ * type definitions, element declarations and model 
+ * groups.  Factory methods for each of these are 
+ * provided in this class.
+ * 
+ */
+@XmlRegistry
+public class ObjectFactory {
+
+    private final static QName _RecordState_QNAME = new QName("urn:informaticum:xjc:test:choices", "recordState");
+    private final static QName _FieldTypesNillable_QNAME = new QName("urn:informaticum:xjc:test:choices", "nillable");
+    private final static QName _UnboundedIban_QNAME = new QName("urn:informaticum:xjc:test:choices", "iban");
+    private final static QName _UnboundedVoucher_QNAME = new QName("urn:informaticum:xjc:test:choices", "voucher");
+
+    /**
+     * Create a new ObjectFactory that can be used to create new instances of schema derived classes for package: catalogue.choices
+     * 
+     */
+    public ObjectFactory() {
+    }
+
+    /**
+     * Create an instance of {@link Survey }
+     * 
+     */
+    public Survey createSurvey() {
+        return new Survey();
+    }
+
+    /**
+     * Create an instance of {@link RecordState }
+     * 
+     */
+    public RecordState createRecordState() {
+        return new RecordState();
+    }
+
+    /**
+     * Create an instance of {@link Survey.Choice }
+     * 
+     */
+    public Survey.Choice createSurveyChoice() {
+        return new Survey.Choice();
+    }
+
+    /**
+     * Create an instance of {@link Payment }
+     * 
+     */
+    public Payment createPayment() {
+        return new Payment();
+    }
+
+    /**
+     * Create an instance of {@link Contact }
+     * 
+     */
+    public Contact createContact() {
+        return new Contact();
+    }
+
+    /**
+     * Create an instance of {@link OptionalAlternative }
+     * 
+     */
+    public OptionalAlternative createOptionalAlternative() {
+        return new OptionalAlternative();
+    }
+
+    /**
+     * Create an instance of {@link OptionalSequence }
+     * 
+     */
+    public OptionalSequence createOptionalSequence() {
+        return new OptionalSequence();
+    }
+
+    /**
+     * Create an instance of {@link Nested }
+     * 
+     */
+    public Nested createNested() {
+        return new Nested();
+    }
+
+    /**
+     * Create an instance of {@link SequenceAlternative }
+     * 
+     */
+    public SequenceAlternative createSequenceAlternative() {
+        return new SequenceAlternative();
+    }
+
+    /**
+     * Create an instance of {@link Several }
+     * 
+     */
+    public Several createSeveral() {
+        return new Several();
+    }
+
+    /**
+     * Create an instance of {@link Renamed }
+     * 
+     */
+    public Renamed createRenamed() {
+        return new Renamed();
+    }
+
+    /**
+     * Create an instance of {@link Unbounded }
+     * 
+     */
+    public Unbounded createUnbounded() {
+        return new Unbounded();
+    }
+
+    /**
+     * Create an instance of {@link PaymentWithReceipt }
+     * 
+     */
+    public PaymentWithReceipt createPaymentWithReceipt() {
+        return new PaymentWithReceipt();
+    }
+
+    /**
+     * Create an instance of {@link PaymentWithNote }
+     * 
+     */
+    public PaymentWithNote createPaymentWithNote() {
+        return new PaymentWithNote();
+    }
+
+    /**
+     * Create an instance of {@link Identifier }
+     * 
+     */
+    public Identifier createIdentifier() {
+        return new Identifier();
+    }
+
+    /**
+     * Create an instance of {@link FieldTypes }
+     * 
+     */
+    public FieldTypes createFieldTypes() {
+        return new FieldTypes();
+    }
+
+    /**
+     * Create an instance of {@link catalogue.choices.Choice }
+     * 
+     */
+    public catalogue.choices.Choice createChoice() {
+        return new catalogue.choices.Choice();
+    }
+
+    /**
+     * Create an instance of {@link Poll }
+     * 
+     */
+    public Poll createPoll() {
+        return new Poll();
+    }
+
+    /**
+     * Create an instance of {@link JAXBElement }{@code <}{@link RecordState }{@code >}
+     * 
+     * @param value
+     *     Java instance representing xml element's value.
+     * @return
+     *     the new instance of {@link JAXBElement }{@code <}{@link RecordState }{@code >}
+     */
+    @XmlElementDecl(namespace = "urn:informaticum:xjc:test:choices", name = "recordState")
+    public JAXBElement<RecordState> createRecordState(RecordState value) {
+        return new JAXBElement<RecordState>(_RecordState_QNAME, RecordState.class, null, value);
+    }
+
+    /**
+     * Create an instance of {@link JAXBElement }{@code <}{@link String }{@code >}
+     * 
+     * @param value
+     *     Java instance representing xml element's value.
+     * @return
+     *     the new instance of {@link JAXBElement }{@code <}{@link String }{@code >}
+     */
+    @XmlElementDecl(namespace = "urn:informaticum:xjc:test:choices", name = "nillable", scope = FieldTypes.class)
+    public JAXBElement<String> createFieldTypesNillable(String value) {
+        return new JAXBElement<String>(_FieldTypesNillable_QNAME, String.class, FieldTypes.class, value);
+    }
+
+    /**
+     * Create an instance of {@link JAXBElement }{@code <}{@link String }{@code >}
+     * 
+     * @param value
+     *     Java instance representing xml element's value.
+     * @return
+     *     the new instance of {@link JAXBElement }{@code <}{@link String }{@code >}
+     */
+    @XmlElementDecl(namespace = "urn:informaticum:xjc:test:choices", name = "iban", scope = Unbounded.class)
+    public JAXBElement<String> createUnboundedIban(String value) {
+        return new JAXBElement<String>(_UnboundedIban_QNAME, String.class, Unbounded.class, value);
+    }
+
+    /**
+     * Create an instance of {@link JAXBElement }{@code <}{@link String }{@code >}
+     * 
+     * @param value
+     *     Java instance representing xml element's value.
+     * @return
+     *     the new instance of {@link JAXBElement }{@code <}{@link String }{@code >}
+     */
+    @XmlElementDecl(namespace = "urn:informaticum:xjc:test:choices", name = "voucher", scope = Unbounded.class)
+    public JAXBElement<String> createUnboundedVoucher(String value) {
+        return new JAXBElement<String>(_UnboundedVoucher_QNAME, String.class, Unbounded.class, value);
+    }
+
+}
+=== FILE catalogue/choices/OptionalAlternative.java ===
+
+package catalogue.choices;
+
+import javax.xml.bind.annotation.XmlAccessType;
+import javax.xml.bind.annotation.XmlAccessorType;
+import javax.xml.bind.annotation.XmlType;
+
+
+/**
+ * <p>Java-Klasse für OptionalAlternative complex type.
+ * 
+ * <p>Das folgende Schemafragment gibt den erwarteten Content an, der in dieser Klasse enthalten ist.
+ * 
+ * <pre>
+ * &lt;complexType name="OptionalAlternative"&gt;
+ *   &lt;complexContent&gt;
+ *     &lt;restriction base="{http://www.w3.org/2001/XMLSchema}anyType"&gt;
+ *       &lt;choice&gt;
+ *         &lt;element name="first" type="{http://www.w3.org/2001/XMLSchema}string" minOccurs="0"/&gt;
+ *         &lt;element name="second" type="{http://www.w3.org/2001/XMLSchema}string"/&gt;
+ *       &lt;/choice&gt;
+ *     &lt;/restriction&gt;
+ *   &lt;/complexContent&gt;
+ * &lt;/complexType&gt;
+ * </pre>
+ * 
+ * 
+ */
+@XmlAccessorType(XmlAccessType.FIELD)
+@XmlType(name = "OptionalAlternative", propOrder = {
+    "first",
+    "second"
+})
+public class OptionalAlternative {
+
+    protected String first;
+    protected String second;
+
+    /**
+     * <p>Creates a new instance of this class. In detail, all declared fields are assigned in succession.</p>
+     * 
+     * <ul>
+     * <li>{@link catalogue.choices.OptionalAlternative#first first} will be initialised with {@code null}</li>
+     * <li>{@link catalogue.choices.OptionalAlternative#second second} will be initialised with {@code null}</li>
+     * </ul>
+     * 
+     */
+    public OptionalAlternative() {
+        // below fields are assigned with their according initial value
+        this.first = null;
+        this.second = null;
+    }
+
+    /**
+     * <p>Creates a new instance of this class. In detail, all declared fields are assigned in succession.</p>
+     * 
+     * @param first
+     *     new value for {@link catalogue.choices.OptionalAlternative#first first} (can be {@code null} because field is optional)
+     * @param second
+     *     new value for {@link catalogue.choices.OptionalAlternative#second second} (can be {@code null} because field is optional)
+     */
+    public OptionalAlternative(final String first, final String second) {
+        // below fields are assigned with their according parameter
+        this.first = first;
+        this.second = second;
+    }
+
+    /**
+     * Ruft den Wert der first-Eigenschaft ab.
+     * 
+     * @return
+     *     possible object is
+     *     {@link String }
+     *     
+     */
+    public String getFirst() {
+        return first;
+    }
+
+    /**
+     * Legt den Wert der first-Eigenschaft fest.
+     * 
+     * @param value
+     *     allowed object is
+     *     {@link String }
+     *     
+     */
+    public void setFirst(String value) {
+        this.first = value;
+    }
+
+    /**
+     * Ruft den Wert der second-Eigenschaft ab.
+     * 
+     * @return
+     *     possible object is
+     *     {@link String }
+     *     
+     */
+    public String getSecond() {
+        return second;
+    }
+
+    /**
+     * Legt den Wert der second-Eigenschaft fest.
+     * 
+     * @param value
+     *     allowed object is
+     *     {@link String }
+     *     
+     */
+    public void setSecond(String value) {
+        this.second = value;
+    }
+
+    /**
+     * <p>Creates a new instance of this class with the alternative {@link catalogue.choices.OptionalAlternative#first first}. All other alternatives are unset.</p>
+     * 
+     * @implNote This method has been generated by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. The current implementation refers to the {@linkplain catalogue.choices.OptionalAlternative#OptionalAlternative(java.lang.String,java.lang.String) all-values constructor}.
+     * 
+     * @param first
+     *     the value of {@link catalogue.choices.OptionalAlternative#first first}
+     * @return
+     *     a new instance of this class
+     * @throws IllegalArgumentException
+     *     iff the given value is {@code null}
+     */
+    public static OptionalAlternative ofFirst(final String first)
+        throws IllegalArgumentException
+    {
+        if (first == null) {
+            throw new IllegalArgumentException("Alternative 'first' must not be null!");
+        }
+        return new OptionalAlternative(first, null);
+    }
+
+    /**
+     * <p>Creates a new instance of this class with the alternative {@link catalogue.choices.OptionalAlternative#second second}. All other alternatives are unset.</p>
+     * 
+     * @implNote This method has been generated by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. The current implementation refers to the {@linkplain catalogue.choices.OptionalAlternative#OptionalAlternative(java.lang.String,java.lang.String) all-values constructor}.
+     * 
+     * @param second
+     *     the value of {@link catalogue.choices.OptionalAlternative#second second}
+     * @return
+     *     a new instance of this class
+     * @throws IllegalArgumentException
+     *     iff the given value is {@code null}
+     */
+    public static OptionalAlternative ofSecond(final String second)
+        throws IllegalArgumentException
+    {
+        if (second == null) {
+            throw new IllegalArgumentException("Alternative 'second' must not be null!");
+        }
+        return new OptionalAlternative(null, second);
+    }
+
+}
+=== FILE catalogue/choices/OptionalSequence.java ===
+
+package catalogue.choices;
+
+import javax.xml.bind.annotation.XmlAccessType;
+import javax.xml.bind.annotation.XmlAccessorType;
+import javax.xml.bind.annotation.XmlType;
+
+
+/**
+ * <p>Java-Klasse für OptionalSequence complex type.
+ * 
+ * <p>Das folgende Schemafragment gibt den erwarteten Content an, der in dieser Klasse enthalten ist.
+ * 
+ * <pre>
+ * &lt;complexType name="OptionalSequence"&gt;
+ *   &lt;complexContent&gt;
+ *     &lt;restriction base="{http://www.w3.org/2001/XMLSchema}anyType"&gt;
+ *       &lt;sequence minOccurs="0"&gt;
+ *         &lt;element name="label" type="{http://www.w3.org/2001/XMLSchema}string"/&gt;
+ *         &lt;choice&gt;
+ *           &lt;element name="first" type="{http://www.w3.org/2001/XMLSchema}string"/&gt;
+ *           &lt;element name="second" type="{http://www.w3.org/2001/XMLSchema}string"/&gt;
+ *         &lt;/choice&gt;
+ *       &lt;/sequence&gt;
+ *     &lt;/restriction&gt;
+ *   &lt;/complexContent&gt;
+ * &lt;/complexType&gt;
+ * </pre>
+ * 
+ * 
+ */
+@XmlAccessorType(XmlAccessType.FIELD)
+@XmlType(name = "OptionalSequence", propOrder = {
+    "label",
+    "first",
+    "second"
+})
+public class OptionalSequence {
+
+    protected String label;
+    protected String first;
+    protected String second;
+
+    /**
+     * <p>Creates a new instance of this class. In detail, all declared fields are assigned in succession.</p>
+     * 
+     * <ul>
+     * <li>{@link catalogue.choices.OptionalSequence#label label} will be initialised with {@code null}</li>
+     * <li>{@link catalogue.choices.OptionalSequence#first first} will be initialised with {@code null}</li>
+     * <li>{@link catalogue.choices.OptionalSequence#second second} will be initialised with {@code null}</li>
+     * </ul>
+     * 
+     */
+    public OptionalSequence() {
+        // below fields are assigned with their according initial value
+        this.label = null;
+        this.first = null;
+        this.second = null;
+    }
+
+    /**
+     * <p>Creates a new instance of this class. In detail, all declared fields are assigned in succession.</p>
+     * 
+     * @param label
+     *     new value for {@link catalogue.choices.OptionalSequence#label label} (can be {@code null} because field is optional)
+     * @param first
+     *     new value for {@link catalogue.choices.OptionalSequence#first first} (can be {@code null} because field is optional)
+     * @param second
+     *     new value for {@link catalogue.choices.OptionalSequence#second second} (can be {@code null} because field is optional)
+     */
+    public OptionalSequence(final String label, final String first, final String second) {
+        // below fields are assigned with their according parameter
+        this.label = label;
+        this.first = first;
+        this.second = second;
+    }
+
+    /**
+     * Ruft den Wert der label-Eigenschaft ab.
+     * 
+     * @return
+     *     possible object is
+     *     {@link String }
+     *     
+     */
+    public String getLabel() {
+        return label;
+    }
+
+    /**
+     * Legt den Wert der label-Eigenschaft fest.
+     * 
+     * @param value
+     *     allowed object is
+     *     {@link String }
+     *     
+     */
+    public void setLabel(String value) {
+        this.label = value;
+    }
+
+    /**
+     * Ruft den Wert der first-Eigenschaft ab.
+     * 
+     * @return
+     *     possible object is
+     *     {@link String }
+     *     
+     */
+    public String getFirst() {
+        return first;
+    }
+
+    /**
+     * Legt den Wert der first-Eigenschaft fest.
+     * 
+     * @param value
+     *     allowed object is
+     *     {@link String }
+     *     
+     */
+    public void setFirst(String value) {
+        this.first = value;
+    }
+
+    /**
+     * Ruft den Wert der second-Eigenschaft ab.
+     * 
+     * @return
+     *     possible object is
+     *     {@link String }
+     *     
+     */
+    public String getSecond() {
+        return second;
+    }
+
+    /**
+     * Legt den Wert der second-Eigenschaft fest.
+     * 
+     * @param value
+     *     allowed object is
+     *     {@link String }
+     *     
+     */
+    public void setSecond(String value) {
+        this.second = value;
+    }
+
+}
+=== FILE catalogue/choices/Payment.java ===
+
+package catalogue.choices;
+
+import java.math.BigDecimal;
+import javax.xml.bind.annotation.XmlAccessType;
+import javax.xml.bind.annotation.XmlAccessorType;
+import javax.xml.bind.annotation.XmlElement;
+import javax.xml.bind.annotation.XmlSeeAlso;
+import javax.xml.bind.annotation.XmlType;
+
+
+/**
+ * <p>Java-Klasse für Payment complex type.
+ * 
+ * <p>Das folgende Schemafragment gibt den erwarteten Content an, der in dieser Klasse enthalten ist.
+ * 
+ * <pre>
+ * &lt;complexType name="Payment"&gt;
+ *   &lt;complexContent&gt;
+ *     &lt;restriction base="{http://www.w3.org/2001/XMLSchema}anyType"&gt;
+ *       &lt;sequence&gt;
+ *         &lt;element name="amount" type="{http://www.w3.org/2001/XMLSchema}decimal"/&gt;
+ *         &lt;choice&gt;
+ *           &lt;element name="iban" type="{http://www.w3.org/2001/XMLSchema}string"/&gt;
+ *           &lt;element name="cardNumber" type="{http://www.w3.org/2001/XMLSchema}string"/&gt;
+ *           &lt;element name="voucher" type="{http://www.w3.org/2001/XMLSchema}string"/&gt;
+ *         &lt;/choice&gt;
+ *       &lt;/sequence&gt;
+ *     &lt;/restriction&gt;
+ *   &lt;/complexContent&gt;
+ * &lt;/complexType&gt;
+ * </pre>
+ * 
+ * 
+ */
+@XmlAccessorType(XmlAccessType.FIELD)
+@XmlType(name = "Payment", propOrder = {
+    "amount",
+    "iban",
+    "cardNumber",
+    "voucher"
+})
+@XmlSeeAlso({
+    PaymentWithReceipt.class,
+    PaymentWithNote.class
+})
+public class Payment {
+
+    @XmlElement(required = true)
+    protected BigDecimal amount;
+    protected String iban;
+    protected String cardNumber;
+    protected String voucher;
+
+    /**
+     * <p>Creates a new instance of this class. In detail, all declared fields are assigned in succession.</p>
+     * 
+     * <ul>
+     * <li>{@link catalogue.choices.Payment#amount amount} will be initialised with {@code null}</li>
+     * <li>{@link catalogue.choices.Payment#iban iban} will be initialised with {@code null}</li>
+     * <li>{@link catalogue.choices.Payment#cardNumber cardNumber} will be initialised with {@code null}</li>
+     * <li>{@link catalogue.choices.Payment#voucher voucher} will be initialised with {@code null}</li>
+     * </ul>
+     * 
+     */
+    public Payment() {
+        // below fields are assigned with their according initial value
+        this.amount = null;
+        this.iban = null;
+        this.cardNumber = null;
+        this.voucher = null;
+    }
+
+    /**
+     * <p>Creates a new instance of this class. In detail, all declared fields are assigned in succession.</p>
+     * 
+     * @param amount
+     *     new value for {@link catalogue.choices.Payment#amount amount} (cannot be {@code null} because field is required)
+     * @param voucher
+     *     new value for {@link catalogue.choices.Payment#voucher voucher} (can be {@code null} because field is optional)
+     * @param iban
+     *     new value for {@link catalogue.choices.Payment#iban iban} (can be {@code null} because field is optional)
+     * @param cardNumber
+     *     new value for {@link catalogue.choices.Payment#cardNumber cardNumber} (can be {@code null} because field is optional)
+     * @throws IllegalArgumentException
+     *     iff a given argument is invalid (e.g., illegally {@code null})
+     */
+    public Payment(final BigDecimal amount, final String iban, final String cardNumber, final String voucher)
+        throws IllegalArgumentException
+    {
+        // below fields are assigned with their according parameter
+        if (amount == null) {
+            throw new IllegalArgumentException("Required field 'amount' cannot be assigned to null!");
+        } else {
+            this.amount = amount;
+        }
+        this.iban = iban;
+        this.cardNumber = cardNumber;
+        this.voucher = voucher;
+    }
+
+    /**
+     * Ruft den Wert der amount-Eigenschaft ab.
+     * 
+     * @return
+     *     possible object is
+     *     {@link BigDecimal }
+     *     
+     */
+    public BigDecimal getAmount() {
+        return amount;
+    }
+
+    /**
+     * Legt den Wert der amount-Eigenschaft fest.
+     * 
+     * @param value
+     *     allowed object is
+     *     {@link BigDecimal }
+     *     
+     */
+    public void setAmount(BigDecimal value) {
+        this.amount = value;
+    }
+
+    /**
+     * Ruft den Wert der iban-Eigenschaft ab.
+     * 
+     * @return
+     *     possible object is
+     *     {@link String }
+     *     
+     */
+    public String getIban() {
+        return iban;
+    }
+
+    /**
+     * Legt den Wert der iban-Eigenschaft fest.
+     * 
+     * @param value
+     *     allowed object is
+     *     {@link String }
+     *     
+     */
+    public void setIban(String value) {
+        this.iban = value;
+    }
+
+    /**
+     * Ruft den Wert der cardNumber-Eigenschaft ab.
+     * 
+     * @return
+     *     possible object is
+     *     {@link String }
+     *     
+     */
+    public String getCardNumber() {
+        return cardNumber;
+    }
+
+    /**
+     * Legt den Wert der cardNumber-Eigenschaft fest.
+     * 
+     * @param value
+     *     allowed object is
+     *     {@link String }
+     *     
+     */
+    public void setCardNumber(String value) {
+        this.cardNumber = value;
+    }
+
+    /**
+     * Ruft den Wert der voucher-Eigenschaft ab.
+     * 
+     * @return
+     *     possible object is
+     *     {@link String }
+     *     
+     */
+    public String getVoucher() {
+        return voucher;
+    }
+
+    /**
+     * Legt den Wert der voucher-Eigenschaft fest.
+     * 
+     * @param value
+     *     allowed object is
+     *     {@link String }
+     *     
+     */
+    public void setVoucher(String value) {
+        this.voucher = value;
+    }
+
+}
+=== FILE catalogue/choices/PaymentWithNote.java ===
+
+package catalogue.choices;
+
+import java.math.BigDecimal;
+import javax.xml.bind.annotation.XmlAccessType;
+import javax.xml.bind.annotation.XmlAccessorType;
+import javax.xml.bind.annotation.XmlType;
+
+
+/**
+ * <p>Java-Klasse für PaymentWithNote complex type.
+ * 
+ * <p>Das folgende Schemafragment gibt den erwarteten Content an, der in dieser Klasse enthalten ist.
+ * 
+ * <pre>
+ * &lt;complexType name="PaymentWithNote"&gt;
+ *   &lt;complexContent&gt;
+ *     &lt;extension base="{urn:informaticum:xjc:test:choices}Payment"&gt;
+ *       &lt;sequence&gt;
+ *         &lt;element name="note" type="{http://www.w3.org/2001/XMLSchema}string" minOccurs="0"/&gt;
+ *       &lt;/sequence&gt;
+ *     &lt;/extension&gt;
+ *   &lt;/complexContent&gt;
+ * &lt;/complexType&gt;
+ * </pre>
+ * 
+ * 
+ */
+@XmlAccessorType(XmlAccessType.FIELD)
+@XmlType(name = "PaymentWithNote", propOrder = {
+    "note"
+})
+public class PaymentWithNote
+    extends Payment
+{
+
+    protected String note;
+
+    /**
+     * <p>Creates a new instance of this class. In detail, the default constructor of the super class is called, and then all declared fields are assigned in succession.</p>
+     * 
+     * <ul>
+     * <li>{@link catalogue.choices.PaymentWithNote#note note} will be initialised with {@code null}</li>
+     * </ul>
+     * 
+     */
+    public PaymentWithNote() {
+        // below fields are assigned with their according initial value
+        this.note = null;
+    }
+
+    /**
+     * <p>Creates a new instance of this class. In detail, the all-values constructor of the super class is called, and then all declared fields are assigned in succession.</p>
+     * 
+     * @param note
+     *     new value for {@link catalogue.choices.PaymentWithNote#note note} (can be {@code null} because field is optional)
+     * @param amount
+     *     new value for {@link catalogue.choices.Payment#amount amount} (cannot be {@code null} because field is required)
+     * @param voucher
+     *     new value for {@link catalogue.choices.Payment#voucher voucher} (can be {@code null} because field is optional)
+     * @param iban
+     *     new value for {@link catalogue.choices.Payment#iban iban} (can be {@code null} because field is optional)
+     * @param cardNumber
+     *     new value for {@link catalogue.choices.Payment#cardNumber cardNumber} (can be {@code null} because field is optional)
+     * @throws IllegalArgumentException
+     *     iff a given argument is invalid (e.g., illegally {@code null})
+     */
+    public PaymentWithNote(final BigDecimal amount, final String iban, final String cardNumber, final String voucher, final String note)
+        throws IllegalArgumentException
+    {
+        // below fields are assigned via super constructor
+        super(amount, iban, cardNumber, voucher);
+        // below fields are assigned with their according parameter
+        this.note = note;
+    }
+
+    /**
+     * Ruft den Wert der note-Eigenschaft ab.
+     * 
+     * @return
+     *     possible object is
+     *     {@link String }
+     *     
+     */
+    public String getNote() {
+        return note;
+    }
+
+    /**
+     * Legt den Wert der note-Eigenschaft fest.
+     * 
+     * @param value
+     *     allowed object is
+     *     {@link String }
+     *     
+     */
+    public void setNote(String value) {
+        this.note = value;
+    }
+
+}
+=== FILE catalogue/choices/PaymentWithReceipt.java ===
+
+package catalogue.choices;
+
+import java.math.BigDecimal;
+import javax.xml.bind.annotation.XmlAccessType;
+import javax.xml.bind.annotation.XmlAccessorType;
+import javax.xml.bind.annotation.XmlType;
+
+
+/**
+ * <p>Java-Klasse für PaymentWithReceipt complex type.
+ * 
+ * <p>Das folgende Schemafragment gibt den erwarteten Content an, der in dieser Klasse enthalten ist.
+ * 
+ * <pre>
+ * &lt;complexType name="PaymentWithReceipt"&gt;
+ *   &lt;complexContent&gt;
+ *     &lt;extension base="{urn:informaticum:xjc:test:choices}Payment"&gt;
+ *       &lt;choice minOccurs="0"&gt;
+ *         &lt;element name="email" type="{http://www.w3.org/2001/XMLSchema}string"/&gt;
+ *         &lt;element name="post" type="{http://www.w3.org/2001/XMLSchema}string"/&gt;
+ *       &lt;/choice&gt;
+ *     &lt;/extension&gt;
+ *   &lt;/complexContent&gt;
+ * &lt;/complexType&gt;
+ * </pre>
+ * 
+ * 
+ */
+@XmlAccessorType(XmlAccessType.FIELD)
+@XmlType(name = "PaymentWithReceipt", propOrder = {
+    "email",
+    "post"
+})
+public class PaymentWithReceipt
+    extends Payment
+{
+
+    protected String email;
+    protected String post;
+
+    /**
+     * <p>Creates a new instance of this class. In detail, the default constructor of the super class is called, and then all declared fields are assigned in succession.</p>
+     * 
+     * <ul>
+     * <li>{@link catalogue.choices.PaymentWithReceipt#email email} will be initialised with {@code null}</li>
+     * <li>{@link catalogue.choices.PaymentWithReceipt#post post} will be initialised with {@code null}</li>
+     * </ul>
+     * 
+     */
+    public PaymentWithReceipt() {
+        // below fields are assigned with their according initial value
+        this.email = null;
+        this.post = null;
+    }
+
+    /**
+     * <p>Creates a new instance of this class. In detail, the all-values constructor of the super class is called, and then all declared fields are assigned in succession.</p>
+     * 
+     * @param amount
+     *     new value for {@link catalogue.choices.Payment#amount amount} (cannot be {@code null} because field is required)
+     * @param post
+     *     new value for {@link catalogue.choices.PaymentWithReceipt#post post} (can be {@code null} because field is optional)
+     * @param voucher
+     *     new value for {@link catalogue.choices.Payment#voucher voucher} (can be {@code null} because field is optional)
+     * @param iban
+     *     new value for {@link catalogue.choices.Payment#iban iban} (can be {@code null} because field is optional)
+     * @param cardNumber
+     *     new value for {@link catalogue.choices.Payment#cardNumber cardNumber} (can be {@code null} because field is optional)
+     * @param email
+     *     new value for {@link catalogue.choices.PaymentWithReceipt#email email} (can be {@code null} because field is optional)
+     * @throws IllegalArgumentException
+     *     iff a given argument is invalid (e.g., illegally {@code null})
+     */
+    public PaymentWithReceipt(final BigDecimal amount, final String iban, final String cardNumber, final String voucher, final String email, final String post)
+        throws IllegalArgumentException
+    {
+        // below fields are assigned via super constructor
+        super(amount, iban, cardNumber, voucher);
+        // below fields are assigned with their according parameter
+        this.email = email;
+        this.post = post;
+    }
+
+    /**
+     * Ruft den Wert der email-Eigenschaft ab.
+     * 
+     * @return
+     *     possible object is
+     *     {@link String }
+     *     
+     */
+    public String getEmail() {
+        return email;
+    }
+
+    /**
+     * Legt den Wert der email-Eigenschaft fest.
+     * 
+     * @param value
+     *     allowed object is
+     *     {@link String }
+     *     
+     */
+    public void setEmail(String value) {
+        this.email = value;
+    }
+
+    /**
+     * Ruft den Wert der post-Eigenschaft ab.
+     * 
+     * @return
+     *     possible object is
+     *     {@link String }
+     *     
+     */
+    public String getPost() {
+        return post;
+    }
+
+    /**
+     * Legt den Wert der post-Eigenschaft fest.
+     * 
+     * @param value
+     *     allowed object is
+     *     {@link String }
+     *     
+     */
+    public void setPost(String value) {
+        this.post = value;
+    }
+
+}
+=== FILE catalogue/choices/Poll.java ===
+
+package catalogue.choices;
+
+import javax.xml.bind.annotation.XmlAccessType;
+import javax.xml.bind.annotation.XmlAccessorType;
+import javax.xml.bind.annotation.XmlType;
+
+
+/**
+ * <p>Java-Klasse für Poll complex type.
+ * 
+ * <p>Das folgende Schemafragment gibt den erwarteten Content an, der in dieser Klasse enthalten ist.
+ * 
+ * <pre>
+ * &lt;complexType name="Poll"&gt;
+ *   &lt;complexContent&gt;
+ *     &lt;restriction base="{http://www.w3.org/2001/XMLSchema}anyType"&gt;
+ *       &lt;choice&gt;
+ *         &lt;element name="selection" type="{urn:informaticum:xjc:test:choices}Choice"/&gt;
+ *         &lt;element name="comment" type="{http://www.w3.org/2001/XMLSchema}string"/&gt;
+ *       &lt;/choice&gt;
+ *     &lt;/restriction&gt;
+ *   &lt;/complexContent&gt;
+ * &lt;/complexType&gt;
+ * </pre>
+ * 
+ * 
+ */
+@XmlAccessorType(XmlAccessType.FIELD)
+@XmlType(name = "Poll", propOrder = {
+    "selection",
+    "comment"
+})
+public class Poll {
+
+    protected Choice selection;
+    protected String comment;
+
+    /**
+     * <p>Creates a new instance of this class. In detail, all declared fields are assigned in succession.</p>
+     * 
+     * <ul>
+     * <li>{@link catalogue.choices.Poll#selection selection} will be initialised with {@code null}</li>
+     * <li>{@link catalogue.choices.Poll#comment comment} will be initialised with {@code null}</li>
+     * </ul>
+     * 
+     */
+    public Poll() {
+        // below fields are assigned with their according initial value
+        this.selection = null;
+        this.comment = null;
+    }
+
+    /**
+     * <p>Creates a new instance of this class. In detail, all declared fields are assigned in succession.</p>
+     * 
+     * @param selection
+     *     new value for {@link catalogue.choices.Poll#selection selection} (can be {@code null} because field is optional)
+     * @param comment
+     *     new value for {@link catalogue.choices.Poll#comment comment} (can be {@code null} because field is optional)
+     */
+    public Poll(final Choice selection, final String comment) {
+        // below fields are assigned with their according parameter
+        this.selection = selection;
+        this.comment = comment;
+    }
+
+    /**
+     * Ruft den Wert der selection-Eigenschaft ab.
+     * 
+     * @return
+     *     possible object is
+     *     {@link Choice }
+     *     
+     */
+    public Choice getSelection() {
+        return selection;
+    }
+
+    /**
+     * Legt den Wert der selection-Eigenschaft fest.
+     * 
+     * @param value
+     *     allowed object is
+     *     {@link Choice }
+     *     
+     */
+    public void setSelection(Choice value) {
+        this.selection = value;
+    }
+
+    /**
+     * Ruft den Wert der comment-Eigenschaft ab.
+     * 
+     * @return
+     *     possible object is
+     *     {@link String }
+     *     
+     */
+    public String getComment() {
+        return comment;
+    }
+
+    /**
+     * Legt den Wert der comment-Eigenschaft fest.
+     * 
+     * @param value
+     *     allowed object is
+     *     {@link String }
+     *     
+     */
+    public void setComment(String value) {
+        this.comment = value;
+    }
+
+    /**
+     * <p>Creates a new instance of this class with the alternative {@link catalogue.choices.Poll#selection selection}. All other alternatives are unset.</p>
+     * 
+     * @implNote This method has been generated by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. The current implementation refers to the {@linkplain catalogue.choices.Poll#Poll(catalogue.choices.Choice,java.lang.String) all-values constructor}.
+     * 
+     * @param selection
+     *     the value of {@link catalogue.choices.Poll#selection selection}
+     * @return
+     *     a new instance of this class
+     * @throws IllegalArgumentException
+     *     iff the given value is {@code null}
+     */
+    public static Poll ofSelection(final Choice selection)
+        throws IllegalArgumentException
+    {
+        if (selection == null) {
+            throw new IllegalArgumentException("Alternative 'selection' must not be null!");
+        }
+        return new Poll(selection, null);
+    }
+
+    /**
+     * <p>Creates a new instance of this class with the alternative {@link catalogue.choices.Poll#comment comment}. All other alternatives are unset.</p>
+     * 
+     * @implNote This method has been generated by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. The current implementation refers to the {@linkplain catalogue.choices.Poll#Poll(catalogue.choices.Choice,java.lang.String) all-values constructor}.
+     * 
+     * @param comment
+     *     the value of {@link catalogue.choices.Poll#comment comment}
+     * @return
+     *     a new instance of this class
+     * @throws IllegalArgumentException
+     *     iff the given value is {@code null}
+     */
+    public static Poll ofComment(final String comment)
+        throws IllegalArgumentException
+    {
+        if (comment == null) {
+            throw new IllegalArgumentException("Alternative 'comment' must not be null!");
+        }
+        return new Poll(null, comment);
+    }
+
+}
+=== FILE catalogue/choices/RecordState.java ===
+
+package catalogue.choices;
+
+import javax.xml.bind.annotation.XmlAccessType;
+import javax.xml.bind.annotation.XmlAccessorType;
+import javax.xml.bind.annotation.XmlType;
+import javax.xml.parsers.DocumentBuilderFactory;
+import javax.xml.parsers.ParserConfigurationException;
+import org.w3c.dom.Element;
+
+
+/**
+ * <p>Java-Klasse für RecordState complex type.
+ * 
+ * <p>Das folgende Schemafragment gibt den erwarteten Content an, der in dieser Klasse enthalten ist.
+ * 
+ * <pre>
+ * &lt;complexType name="RecordState"&gt;
+ *   &lt;complexContent&gt;
+ *     &lt;restriction base="{http://www.w3.org/2001/XMLSchema}anyType"&gt;
+ *       &lt;choice&gt;
+ *         &lt;element name="unknown" type="{http://www.w3.org/2001/XMLSchema}anyType"/&gt;
+ *         &lt;element name="activated" type="{http://www.w3.org/2001/XMLSchema}anyType"/&gt;
+ *         &lt;element name="suspended" type="{http://www.w3.org/2001/XMLSchema}anyType"/&gt;
+ *       &lt;/choice&gt;
+ *     &lt;/restriction&gt;
+ *   &lt;/complexContent&gt;
+ * &lt;/complexType&gt;
+ * </pre>
+ * 
+ * 
+ */
+@XmlAccessorType(XmlAccessType.FIELD)
+@XmlType(name = "RecordState", propOrder = {
+    "unknown",
+    "activated",
+    "suspended"
+})
+public class RecordState {
+
+    protected Object unknown;
+    protected Object activated;
+    protected Object suspended;
+
+    /**
+     * <p>Creates a new instance of this class. In detail, all declared fields are assigned in succession.</p>
+     * 
+     * <ul>
+     * <li>{@link catalogue.choices.RecordState#unknown unknown} will be initialised with {@code null}</li>
+     * <li>{@link catalogue.choices.RecordState#activated activated} will be initialised with {@code null}</li>
+     * <li>{@link catalogue.choices.RecordState#suspended suspended} will be initialised with {@code null}</li>
+     * </ul>
+     * 
+     */
+    public RecordState() {
+        // below fields are assigned with their according initial value
+        this.unknown = null;
+        this.activated = null;
+        this.suspended = null;
+    }
+
+    /**
+     * <p>Creates a new instance of this class. In detail, all declared fields are assigned in succession.</p>
+     * 
+     * @param suspended
+     *     new value for {@link catalogue.choices.RecordState#suspended suspended} (can be {@code null} because field is optional)
+     * @param unknown
+     *     new value for {@link catalogue.choices.RecordState#unknown unknown} (can be {@code null} because field is optional)
+     * @param activated
+     *     new value for {@link catalogue.choices.RecordState#activated activated} (can be {@code null} because field is optional)
+     */
+    public RecordState(final Object unknown, final Object activated, final Object suspended) {
+        // below fields are assigned with their according parameter
+        this.unknown = unknown;
+        this.activated = activated;
+        this.suspended = suspended;
+    }
+
+    /**
+     * Ruft den Wert der unknown-Eigenschaft ab.
+     * 
+     * @return
+     *     possible object is
+     *     {@link Object }
+     *     
+     */
+    public Object getUnknown() {
+        return unknown;
+    }
+
+    /**
+     * Legt den Wert der unknown-Eigenschaft fest.
+     * 
+     * @param value
+     *     allowed object is
+     *     {@link Object }
+     *     
+     */
+    public void setUnknown(Object value) {
+        this.unknown = value;
+    }
+
+    /**
+     * Ruft den Wert der activated-Eigenschaft ab.
+     * 
+     * @return
+     *     possible object is
+     *     {@link Object }
+     *     
+     */
+    public Object getActivated() {
+        return activated;
+    }
+
+    /**
+     * Legt den Wert der activated-Eigenschaft fest.
+     * 
+     * @param value
+     *     allowed object is
+     *     {@link Object }
+     *     
+     */
+    public void setActivated(Object value) {
+        this.activated = value;
+    }
+
+    /**
+     * Ruft den Wert der suspended-Eigenschaft ab.
+     * 
+     * @return
+     *     possible object is
+     *     {@link Object }
+     *     
+     */
+    public Object getSuspended() {
+        return suspended;
+    }
+
+    /**
+     * Legt den Wert der suspended-Eigenschaft fest.
+     * 
+     * @param value
+     *     allowed object is
+     *     {@link Object }
+     *     
+     */
+    public void setSuspended(Object value) {
+        this.suspended = value;
+    }
+
+    /**
+     * <p>Creates a new instance of this class with the alternative {@link catalogue.choices.RecordState#unknown unknown}. All other alternatives are unset.</p>
+     * 
+     * @implNote This method has been generated by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. The current implementation refers to the {@linkplain catalogue.choices.RecordState#RecordState(java.lang.Object,java.lang.Object,java.lang.Object) all-values constructor}.
+     * 
+     * @param unknown
+     *     the value of {@link catalogue.choices.RecordState#unknown unknown}
+     * @return
+     *     a new instance of this class
+     * @throws IllegalArgumentException
+     *     iff the given value is {@code null}
+     */
+    public static RecordState ofUnknown(final Object unknown)
+        throws IllegalArgumentException
+    {
+        if (unknown == null) {
+            throw new IllegalArgumentException("Alternative 'unknown' must not be null!");
+        }
+        return new RecordState(unknown, null, null);
+    }
+
+    /**
+     * <p>Creates a new instance of this class with the alternative {@link catalogue.choices.RecordState#unknown unknown}. All other alternatives are unset.</p>
+     * 
+     * @implNote This method has been generated by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. The value is an empty DOM element, since the schema does not specify any type.
+     * 
+     * @return
+     *     a new instance of this class
+     */
+    public static RecordState ofUnknown() {
+        return ofUnknown(emptyElement("urn:informaticum:xjc:test:choices", "unknown"));
+    }
+
+    /**
+     * <p>Creates an empty DOM element.</p>
+     * 
+     * @param localName
+     *     the local name of the element
+     * @param namespaceURI
+     *     the namespace of the element
+     * @return
+     *     a new DOM element
+     */
+    private static Element emptyElement(final String namespaceURI, final String localName) {
+        try {
+            return DocumentBuilderFactory.newInstance().newDocumentBuilder().newDocument().createElementNS(namespaceURI, localName);
+        } catch (ParserConfigurationException unexpected) {
+            throw new IllegalStateException(unexpected);
+        }
+    }
+
+    /**
+     * <p>Creates a new instance of this class with the alternative {@link catalogue.choices.RecordState#activated activated}. All other alternatives are unset.</p>
+     * 
+     * @implNote This method has been generated by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. The current implementation refers to the {@linkplain catalogue.choices.RecordState#RecordState(java.lang.Object,java.lang.Object,java.lang.Object) all-values constructor}.
+     * 
+     * @param activated
+     *     the value of {@link catalogue.choices.RecordState#activated activated}
+     * @return
+     *     a new instance of this class
+     * @throws IllegalArgumentException
+     *     iff the given value is {@code null}
+     */
+    public static RecordState ofActivated(final Object activated)
+        throws IllegalArgumentException
+    {
+        if (activated == null) {
+            throw new IllegalArgumentException("Alternative 'activated' must not be null!");
+        }
+        return new RecordState(null, activated, null);
+    }
+
+    /**
+     * <p>Creates a new instance of this class with the alternative {@link catalogue.choices.RecordState#activated activated}. All other alternatives are unset.</p>
+     * 
+     * @implNote This method has been generated by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. The value is an empty DOM element, since the schema does not specify any type.
+     * 
+     * @return
+     *     a new instance of this class
+     */
+    public static RecordState ofActivated() {
+        return ofActivated(emptyElement("urn:informaticum:xjc:test:choices", "activated"));
+    }
+
+    /**
+     * <p>Creates a new instance of this class with the alternative {@link catalogue.choices.RecordState#suspended suspended}. All other alternatives are unset.</p>
+     * 
+     * @implNote This method has been generated by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. The current implementation refers to the {@linkplain catalogue.choices.RecordState#RecordState(java.lang.Object,java.lang.Object,java.lang.Object) all-values constructor}.
+     * 
+     * @param suspended
+     *     the value of {@link catalogue.choices.RecordState#suspended suspended}
+     * @return
+     *     a new instance of this class
+     * @throws IllegalArgumentException
+     *     iff the given value is {@code null}
+     */
+    public static RecordState ofSuspended(final Object suspended)
+        throws IllegalArgumentException
+    {
+        if (suspended == null) {
+            throw new IllegalArgumentException("Alternative 'suspended' must not be null!");
+        }
+        return new RecordState(null, null, suspended);
+    }
+
+    /**
+     * <p>Creates a new instance of this class with the alternative {@link catalogue.choices.RecordState#suspended suspended}. All other alternatives are unset.</p>
+     * 
+     * @implNote This method has been generated by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. The value is an empty DOM element, since the schema does not specify any type.
+     * 
+     * @return
+     *     a new instance of this class
+     */
+    public static RecordState ofSuspended() {
+        return ofSuspended(emptyElement("urn:informaticum:xjc:test:choices", "suspended"));
+    }
+
+}
+=== FILE catalogue/choices/Renamed.java ===
+
+package catalogue.choices;
+
+import javax.xml.bind.annotation.XmlAccessType;
+import javax.xml.bind.annotation.XmlAccessorType;
+import javax.xml.bind.annotation.XmlElement;
+import javax.xml.bind.annotation.XmlType;
+
+
+/**
+ * <p>Java-Klasse für Renamed complex type.
+ * 
+ * <p>Das folgende Schemafragment gibt den erwarteten Content an, der in dieser Klasse enthalten ist.
+ * 
+ * <pre>
+ * &lt;complexType name="Renamed"&gt;
+ *   &lt;complexContent&gt;
+ *     &lt;restriction base="{http://www.w3.org/2001/XMLSchema}anyType"&gt;
+ *       &lt;sequence&gt;
+ *         &lt;choice&gt;
+ *           &lt;element name="iban" type="{http://www.w3.org/2001/XMLSchema}string"/&gt;
+ *           &lt;element name="voucher" type="{http://www.w3.org/2001/XMLSchema}string"/&gt;
+ *         &lt;/choice&gt;
+ *         &lt;choice&gt;
+ *           &lt;element name="iban" type="{http://www.w3.org/2001/XMLSchema}string"/&gt;
+ *           &lt;element name="voucher" type="{http://www.w3.org/2001/XMLSchema}string"/&gt;
+ *         &lt;/choice&gt;
+ *       &lt;/sequence&gt;
+ *     &lt;/restriction&gt;
+ *   &lt;/complexContent&gt;
+ * &lt;/complexType&gt;
+ * </pre>
+ * 
+ * 
+ */
+@XmlAccessorType(XmlAccessType.FIELD)
+@XmlType(name = "Renamed", propOrder = {
+    "iban",
+    "voucher",
+    "refundIban",
+    "refundVoucher"
+})
+public class Renamed {
+
+    protected String iban;
+    protected String voucher;
+    @XmlElement(name = "iban")
+    protected String refundIban;
+    @XmlElement(name = "voucher")
+    protected String refundVoucher;
+
+    /**
+     * <p>Creates a new instance of this class. In detail, all declared fields are assigned in succession.</p>
+     * 
+     * <ul>
+     * <li>{@link catalogue.choices.Renamed#iban iban} will be initialised with {@code null}</li>
+     * <li>{@link catalogue.choices.Renamed#voucher voucher} will be initialised with {@code null}</li>
+     * <li>{@link catalogue.choices.Renamed#refundIban refundIban} will be initialised with {@code null}</li>
+     * <li>{@link catalogue.choices.Renamed#refundVoucher refundVoucher} will be initialised with {@code null}</li>
+     * </ul>
+     * 
+     */
+    public Renamed() {
+        // below fields are assigned with their according initial value
+        this.iban = null;
+        this.voucher = null;
+        this.refundIban = null;
+        this.refundVoucher = null;
+    }
+
+    /**
+     * <p>Creates a new instance of this class. In detail, all declared fields are assigned in succession.</p>
+     * 
+     * @param refundIban
+     *     new value for {@link catalogue.choices.Renamed#refundIban refundIban} (can be {@code null} because field is optional)
+     * @param voucher
+     *     new value for {@link catalogue.choices.Renamed#voucher voucher} (can be {@code null} because field is optional)
+     * @param iban
+     *     new value for {@link catalogue.choices.Renamed#iban iban} (can be {@code null} because field is optional)
+     * @param refundVoucher
+     *     new value for {@link catalogue.choices.Renamed#refundVoucher refundVoucher} (can be {@code null} because field is optional)
+     */
+    public Renamed(final String iban, final String voucher, final String refundIban, final String refundVoucher) {
+        // below fields are assigned with their according parameter
+        this.iban = iban;
+        this.voucher = voucher;
+        this.refundIban = refundIban;
+        this.refundVoucher = refundVoucher;
+    }
+
+    /**
+     * Ruft den Wert der iban-Eigenschaft ab.
+     * 
+     * @return
+     *     possible object is
+     *     {@link String }
+     *     
+     */
+    public String getIban() {
+        return iban;
+    }
+
+    /**
+     * Legt den Wert der iban-Eigenschaft fest.
+     * 
+     * @param value
+     *     allowed object is
+     *     {@link String }
+     *     
+     */
+    public void setIban(String value) {
+        this.iban = value;
+    }
+
+    /**
+     * Ruft den Wert der voucher-Eigenschaft ab.
+     * 
+     * @return
+     *     possible object is
+     *     {@link String }
+     *     
+     */
+    public String getVoucher() {
+        return voucher;
+    }
+
+    /**
+     * Legt den Wert der voucher-Eigenschaft fest.
+     * 
+     * @param value
+     *     allowed object is
+     *     {@link String }
+     *     
+     */
+    public void setVoucher(String value) {
+        this.voucher = value;
+    }
+
+    /**
+     * Ruft den Wert der refundIban-Eigenschaft ab.
+     * 
+     * @return
+     *     possible object is
+     *     {@link String }
+     *     
+     */
+    public String getRefundIban() {
+        return refundIban;
+    }
+
+    /**
+     * Legt den Wert der refundIban-Eigenschaft fest.
+     * 
+     * @param value
+     *     allowed object is
+     *     {@link String }
+     *     
+     */
+    public void setRefundIban(String value) {
+        this.refundIban = value;
+    }
+
+    /**
+     * Ruft den Wert der refundVoucher-Eigenschaft ab.
+     * 
+     * @return
+     *     possible object is
+     *     {@link String }
+     *     
+     */
+    public String getRefundVoucher() {
+        return refundVoucher;
+    }
+
+    /**
+     * Legt den Wert der refundVoucher-Eigenschaft fest.
+     * 
+     * @param value
+     *     allowed object is
+     *     {@link String }
+     *     
+     */
+    public void setRefundVoucher(String value) {
+        this.refundVoucher = value;
+    }
+
+}
+=== FILE catalogue/choices/SequenceAlternative.java ===
+
+package catalogue.choices;
+
+import javax.xml.bind.annotation.XmlAccessType;
+import javax.xml.bind.annotation.XmlAccessorType;
+import javax.xml.bind.annotation.XmlType;
+
+
+/**
+ * <p>Java-Klasse für SequenceAlternative complex type.
+ * 
+ * <p>Das folgende Schemafragment gibt den erwarteten Content an, der in dieser Klasse enthalten ist.
+ * 
+ * <pre>
+ * &lt;complexType name="SequenceAlternative"&gt;
+ *   &lt;complexContent&gt;
+ *     &lt;restriction base="{http://www.w3.org/2001/XMLSchema}anyType"&gt;
+ *       &lt;choice&gt;
+ *         &lt;element name="complete" type="{http://www.w3.org/2001/XMLSchema}string"/&gt;
+ *         &lt;sequence&gt;
+ *           &lt;element name="part" type="{http://www.w3.org/2001/XMLSchema}string"/&gt;
+ *           &lt;choice&gt;
+ *             &lt;element name="left" type="{http://www.w3.org/2001/XMLSchema}string"/&gt;
+ *             &lt;element name="right" type="{http://www.w3.org/2001/XMLSchema}string"/&gt;
+ *           &lt;/choice&gt;
+ *         &lt;/sequence&gt;
+ *       &lt;/choice&gt;
+ *     &lt;/restriction&gt;
+ *   &lt;/complexContent&gt;
+ * &lt;/complexType&gt;
+ * </pre>
+ * 
+ * 
+ */
+@XmlAccessorType(XmlAccessType.FIELD)
+@XmlType(name = "SequenceAlternative", propOrder = {
+    "complete",
+    "part",
+    "left",
+    "right"
+})
+public class SequenceAlternative {
+
+    protected String complete;
+    protected String part;
+    protected String left;
+    protected String right;
+
+    /**
+     * <p>Creates a new instance of this class. In detail, all declared fields are assigned in succession.</p>
+     * 
+     * <ul>
+     * <li>{@link catalogue.choices.SequenceAlternative#complete complete} will be initialised with {@code null}</li>
+     * <li>{@link catalogue.choices.SequenceAlternative#part part} will be initialised with {@code null}</li>
+     * <li>{@link catalogue.choices.SequenceAlternative#left left} will be initialised with {@code null}</li>
+     * <li>{@link catalogue.choices.SequenceAlternative#right right} will be initialised with {@code null}</li>
+     * </ul>
+     * 
+     */
+    public SequenceAlternative() {
+        // below fields are assigned with their according initial value
+        this.complete = null;
+        this.part = null;
+        this.left = null;
+        this.right = null;
+    }
+
+    /**
+     * <p>Creates a new instance of this class. In detail, all declared fields are assigned in succession.</p>
+     * 
+     * @param left
+     *     new value for {@link catalogue.choices.SequenceAlternative#left left} (can be {@code null} because field is optional)
+     * @param part
+     *     new value for {@link catalogue.choices.SequenceAlternative#part part} (can be {@code null} because field is optional)
+     * @param right
+     *     new value for {@link catalogue.choices.SequenceAlternative#right right} (can be {@code null} because field is optional)
+     * @param complete
+     *     new value for {@link catalogue.choices.SequenceAlternative#complete complete} (can be {@code null} because field is optional)
+     */
+    public SequenceAlternative(final String complete, final String part, final String left, final String right) {
+        // below fields are assigned with their according parameter
+        this.complete = complete;
+        this.part = part;
+        this.left = left;
+        this.right = right;
+    }
+
+    /**
+     * Ruft den Wert der complete-Eigenschaft ab.
+     * 
+     * @return
+     *     possible object is
+     *     {@link String }
+     *     
+     */
+    public String getComplete() {
+        return complete;
+    }
+
+    /**
+     * Legt den Wert der complete-Eigenschaft fest.
+     * 
+     * @param value
+     *     allowed object is
+     *     {@link String }
+     *     
+     */
+    public void setComplete(String value) {
+        this.complete = value;
+    }
+
+    /**
+     * Ruft den Wert der part-Eigenschaft ab.
+     * 
+     * @return
+     *     possible object is
+     *     {@link String }
+     *     
+     */
+    public String getPart() {
+        return part;
+    }
+
+    /**
+     * Legt den Wert der part-Eigenschaft fest.
+     * 
+     * @param value
+     *     allowed object is
+     *     {@link String }
+     *     
+     */
+    public void setPart(String value) {
+        this.part = value;
+    }
+
+    /**
+     * Ruft den Wert der left-Eigenschaft ab.
+     * 
+     * @return
+     *     possible object is
+     *     {@link String }
+     *     
+     */
+    public String getLeft() {
+        return left;
+    }
+
+    /**
+     * Legt den Wert der left-Eigenschaft fest.
+     * 
+     * @param value
+     *     allowed object is
+     *     {@link String }
+     *     
+     */
+    public void setLeft(String value) {
+        this.left = value;
+    }
+
+    /**
+     * Ruft den Wert der right-Eigenschaft ab.
+     * 
+     * @return
+     *     possible object is
+     *     {@link String }
+     *     
+     */
+    public String getRight() {
+        return right;
+    }
+
+    /**
+     * Legt den Wert der right-Eigenschaft fest.
+     * 
+     * @param value
+     *     allowed object is
+     *     {@link String }
+     *     
+     */
+    public void setRight(String value) {
+        this.right = value;
+    }
+
+}
+=== FILE catalogue/choices/Several.java ===
+
+package catalogue.choices;
+
+import javax.xml.bind.annotation.XmlAccessType;
+import javax.xml.bind.annotation.XmlAccessorType;
+import javax.xml.bind.annotation.XmlType;
+
+
+/**
+ * <p>Java-Klasse für Several complex type.
+ * 
+ * <p>Das folgende Schemafragment gibt den erwarteten Content an, der in dieser Klasse enthalten ist.
+ * 
+ * <pre>
+ * &lt;complexType name="Several"&gt;
+ *   &lt;complexContent&gt;
+ *     &lt;restriction base="{http://www.w3.org/2001/XMLSchema}anyType"&gt;
+ *       &lt;sequence&gt;
+ *         &lt;choice&gt;
+ *           &lt;element name="email" type="{http://www.w3.org/2001/XMLSchema}string"/&gt;
+ *           &lt;element name="post" type="{http://www.w3.org/2001/XMLSchema}string"/&gt;
+ *         &lt;/choice&gt;
+ *         &lt;choice minOccurs="0"&gt;
+ *           &lt;element name="spring" type="{http://www.w3.org/2001/XMLSchema}int"/&gt;
+ *           &lt;element name="summer" type="{http://www.w3.org/2001/XMLSchema}int"/&gt;
+ *           &lt;element name="autumn" type="{http://www.w3.org/2001/XMLSchema}int"/&gt;
+ *           &lt;element name="winter" type="{http://www.w3.org/2001/XMLSchema}int"/&gt;
+ *         &lt;/choice&gt;
+ *         &lt;group ref="{urn:informaticum:xjc:test:choices}delivery"/&gt;
+ *       &lt;/sequence&gt;
+ *     &lt;/restriction&gt;
+ *   &lt;/complexContent&gt;
+ * &lt;/complexType&gt;
+ * </pre>
+ * 
+ * 
+ */
+@XmlAccessorType(XmlAccessType.FIELD)
+@XmlType(name = "Several", propOrder = {
+    "email",
+    "post",
+    "spring",
+    "summer",
+    "autumn",
+    "winter",
+    "parcel",
+    "pickup"
+})
+public class Several {
+
+    protected String email;
+    protected String post;
+    protected Integer spring;
+    protected Integer summer;
+    protected Integer autumn;
+    protected Integer winter;
+    protected String parcel;
+    protected Boolean pickup;
+
+    /**
+     * <p>Creates a new instance of this class. In detail, all declared fields are assigned in succession.</p>
+     * 
+     * <ul>
+     * <li>{@link catalogue.choices.Several#email email} will be initialised with {@code null}</li>
+     * <li>{@link catalogue.choices.Several#post post} will be initialised with {@code null}</li>
+     * <li>{@link catalogue.choices.Several#spring spring} will be initialised with {@code null}</li>
+     * <li>{@link catalogue.choices.Several#summer summer} will be initialised with {@code null}</li>
+     * <li>{@link catalogue.choices.Several#autumn autumn} will be initialised with {@code null}</li>
+     * <li>{@link catalogue.choices.Several#winter winter} will be initialised with {@code null}</li>
+     * <li>{@link catalogue.choices.Several#parcel parcel} will be initialised with {@code null}</li>
+     * <li>{@link catalogue.choices.Several#pickup pickup} will be initialised with {@code null}</li>
+     * </ul>
+     * 
+     */
+    public Several() {
+        // below fields are assigned with their according initial value
+        this.email = null;
+        this.post = null;
+        this.spring = null;
+        this.summer = null;
+        this.autumn = null;
+        this.winter = null;
+        this.parcel = null;
+        this.pickup = null;
+    }
+
+    /**
+     * <p>Creates a new instance of this class. In detail, all declared fields are assigned in succession.</p>
+     * 
+     * @param spring
+     *     new value for {@link catalogue.choices.Several#spring spring} (can be {@code null} because field is optional)
+     * @param parcel
+     *     new value for {@link catalogue.choices.Several#parcel parcel} (can be {@code null} because field is optional)
+     * @param post
+     *     new value for {@link catalogue.choices.Several#post post} (can be {@code null} because field is optional)
+     * @param winter
+     *     new value for {@link catalogue.choices.Several#winter winter} (can be {@code null} because field is optional)
+     * @param pickup
+     *     new value for {@link catalogue.choices.Several#pickup pickup} (can be {@code null} because field is optional)
+     * @param autumn
+     *     new value for {@link catalogue.choices.Several#autumn autumn} (can be {@code null} because field is optional)
+     * @param email
+     *     new value for {@link catalogue.choices.Several#email email} (can be {@code null} because field is optional)
+     * @param summer
+     *     new value for {@link catalogue.choices.Several#summer summer} (can be {@code null} because field is optional)
+     */
+    public Several(final String email, final String post, final Integer spring, final Integer summer, final Integer autumn, final Integer winter, final String parcel, final Boolean pickup) {
+        // below fields are assigned with their according parameter
+        this.email = email;
+        this.post = post;
+        this.spring = spring;
+        this.summer = summer;
+        this.autumn = autumn;
+        this.winter = winter;
+        this.parcel = parcel;
+        this.pickup = pickup;
+    }
+
+    /**
+     * Ruft den Wert der email-Eigenschaft ab.
+     * 
+     * @return
+     *     possible object is
+     *     {@link String }
+     *     
+     */
+    public String getEmail() {
+        return email;
+    }
+
+    /**
+     * Legt den Wert der email-Eigenschaft fest.
+     * 
+     * @param value
+     *     allowed object is
+     *     {@link String }
+     *     
+     */
+    public void setEmail(String value) {
+        this.email = value;
+    }
+
+    /**
+     * Ruft den Wert der post-Eigenschaft ab.
+     * 
+     * @return
+     *     possible object is
+     *     {@link String }
+     *     
+     */
+    public String getPost() {
+        return post;
+    }
+
+    /**
+     * Legt den Wert der post-Eigenschaft fest.
+     * 
+     * @param value
+     *     allowed object is
+     *     {@link String }
+     *     
+     */
+    public void setPost(String value) {
+        this.post = value;
+    }
+
+    /**
+     * Ruft den Wert der spring-Eigenschaft ab.
+     * 
+     * @return
+     *     possible object is
+     *     {@link Integer }
+     *     
+     */
+    public Integer getSpring() {
+        return spring;
+    }
+
+    /**
+     * Legt den Wert der spring-Eigenschaft fest.
+     * 
+     * @param value
+     *     allowed object is
+     *     {@link Integer }
+     *     
+     */
+    public void setSpring(Integer value) {
+        this.spring = value;
+    }
+
+    /**
+     * Ruft den Wert der summer-Eigenschaft ab.
+     * 
+     * @return
+     *     possible object is
+     *     {@link Integer }
+     *     
+     */
+    public Integer getSummer() {
+        return summer;
+    }
+
+    /**
+     * Legt den Wert der summer-Eigenschaft fest.
+     * 
+     * @param value
+     *     allowed object is
+     *     {@link Integer }
+     *     
+     */
+    public void setSummer(Integer value) {
+        this.summer = value;
+    }
+
+    /**
+     * Ruft den Wert der autumn-Eigenschaft ab.
+     * 
+     * @return
+     *     possible object is
+     *     {@link Integer }
+     *     
+     */
+    public Integer getAutumn() {
+        return autumn;
+    }
+
+    /**
+     * Legt den Wert der autumn-Eigenschaft fest.
+     * 
+     * @param value
+     *     allowed object is
+     *     {@link Integer }
+     *     
+     */
+    public void setAutumn(Integer value) {
+        this.autumn = value;
+    }
+
+    /**
+     * Ruft den Wert der winter-Eigenschaft ab.
+     * 
+     * @return
+     *     possible object is
+     *     {@link Integer }
+     *     
+     */
+    public Integer getWinter() {
+        return winter;
+    }
+
+    /**
+     * Legt den Wert der winter-Eigenschaft fest.
+     * 
+     * @param value
+     *     allowed object is
+     *     {@link Integer }
+     *     
+     */
+    public void setWinter(Integer value) {
+        this.winter = value;
+    }
+
+    /**
+     * Ruft den Wert der parcel-Eigenschaft ab.
+     * 
+     * @return
+     *     possible object is
+     *     {@link String }
+     *     
+     */
+    public String getParcel() {
+        return parcel;
+    }
+
+    /**
+     * Legt den Wert der parcel-Eigenschaft fest.
+     * 
+     * @param value
+     *     allowed object is
+     *     {@link String }
+     *     
+     */
+    public void setParcel(String value) {
+        this.parcel = value;
+    }
+
+    /**
+     * Ruft den Wert der pickup-Eigenschaft ab.
+     * 
+     * @return
+     *     possible object is
+     *     {@link Boolean }
+     *     
+     */
+    public Boolean isPickup() {
+        return pickup;
+    }
+
+    /**
+     * Legt den Wert der pickup-Eigenschaft fest.
+     * 
+     * @param value
+     *     allowed object is
+     *     {@link Boolean }
+     *     
+     */
+    public void setPickup(Boolean value) {
+        this.pickup = value;
+    }
+
+}
+=== FILE catalogue/choices/Survey.java ===
+
+package catalogue.choices;
+
+import javax.xml.bind.annotation.XmlAccessType;
+import javax.xml.bind.annotation.XmlAccessorType;
+import javax.xml.bind.annotation.XmlRootElement;
+import javax.xml.bind.annotation.XmlType;
+
+
+/**
+ * <p>Java-Klasse für anonymous complex type.
+ * 
+ * <p>Das folgende Schemafragment gibt den erwarteten Content an, der in dieser Klasse enthalten ist.
+ * 
+ * <pre>
+ * &lt;complexType&gt;
+ *   &lt;complexContent&gt;
+ *     &lt;restriction base="{http://www.w3.org/2001/XMLSchema}anyType"&gt;
+ *       &lt;choice&gt;
+ *         &lt;element name="choice"&gt;
+ *           &lt;complexType&gt;
+ *             &lt;complexContent&gt;
+ *               &lt;restriction base="{http://www.w3.org/2001/XMLSchema}anyType"&gt;
+ *                 &lt;choice&gt;
+ *                   &lt;element name="red" type="{http://www.w3.org/2001/XMLSchema}string"/&gt;
+ *                   &lt;element name="green" type="{http://www.w3.org/2001/XMLSchema}string"/&gt;
+ *                 &lt;/choice&gt;
+ *               &lt;/restriction&gt;
+ *             &lt;/complexContent&gt;
+ *           &lt;/complexType&gt;
+ *         &lt;/element&gt;
+ *         &lt;element name="comment" type="{http://www.w3.org/2001/XMLSchema}string"/&gt;
+ *       &lt;/choice&gt;
+ *     &lt;/restriction&gt;
+ *   &lt;/complexContent&gt;
+ * &lt;/complexType&gt;
+ * </pre>
+ * 
+ * 
+ */
+@XmlAccessorType(XmlAccessType.FIELD)
+@XmlType(name = "", propOrder = {
+    "choice",
+    "comment"
+})
+@XmlRootElement(name = "Survey")
+public class Survey {
+
+    protected Survey.Choice choice;
+    protected String comment;
+
+    /**
+     * <p>Creates a new instance of this class. In detail, all declared fields are assigned in succession.</p>
+     * 
+     * <ul>
+     * <li>{@link catalogue.choices.Survey#choice choice} will be initialised with {@code null}</li>
+     * <li>{@link catalogue.choices.Survey#comment comment} will be initialised with {@code null}</li>
+     * </ul>
+     * 
+     */
+    public Survey() {
+        // below fields are assigned with their according initial value
+        this.choice = null;
+        this.comment = null;
+    }
+
+    /**
+     * <p>Creates a new instance of this class. In detail, all declared fields are assigned in succession.</p>
+     * 
+     * @param comment
+     *     new value for {@link catalogue.choices.Survey#comment comment} (can be {@code null} because field is optional)
+     * @param choice
+     *     new value for {@link catalogue.choices.Survey#choice choice} (can be {@code null} because field is optional)
+     */
+    public Survey(final Survey.Choice choice, final String comment) {
+        // below fields are assigned with their according parameter
+        this.choice = choice;
+        this.comment = comment;
+    }
+
+    /**
+     * Ruft den Wert der choice-Eigenschaft ab.
+     * 
+     * @return
+     *     possible object is
+     *     {@link Survey.Choice }
+     *     
+     */
+    public Survey.Choice getChoice() {
+        return choice;
+    }
+
+    /**
+     * Legt den Wert der choice-Eigenschaft fest.
+     * 
+     * @param value
+     *     allowed object is
+     *     {@link Survey.Choice }
+     *     
+     */
+    public void setChoice(Survey.Choice value) {
+        this.choice = value;
+    }
+
+    /**
+     * Ruft den Wert der comment-Eigenschaft ab.
+     * 
+     * @return
+     *     possible object is
+     *     {@link String }
+     *     
+     */
+    public String getComment() {
+        return comment;
+    }
+
+    /**
+     * Legt den Wert der comment-Eigenschaft fest.
+     * 
+     * @param value
+     *     allowed object is
+     *     {@link String }
+     *     
+     */
+    public void setComment(String value) {
+        this.comment = value;
+    }
+
+    /**
+     * <p>Creates a new instance of this class with the alternative {@link catalogue.choices.Survey#choice choice}. All other alternatives are unset.</p>
+     * 
+     * @implNote This method has been generated by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. The current implementation refers to the {@linkplain catalogue.choices.Survey#Survey(catalogue.choices.Survey.Choice,java.lang.String) all-values constructor}.
+     * 
+     * @param choice
+     *     the value of {@link catalogue.choices.Survey#choice choice}
+     * @return
+     *     a new instance of this class
+     * @throws IllegalArgumentException
+     *     iff the given value is {@code null}
+     */
+    public static Survey ofChoice(final Survey.Choice choice)
+        throws IllegalArgumentException
+    {
+        if (choice == null) {
+            throw new IllegalArgumentException("Alternative 'choice' must not be null!");
+        }
+        return new Survey(choice, null);
+    }
+
+    /**
+     * <p>Creates a new instance of this class with the alternative {@link catalogue.choices.Survey#comment comment}. All other alternatives are unset.</p>
+     * 
+     * @implNote This method has been generated by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. The current implementation refers to the {@linkplain catalogue.choices.Survey#Survey(catalogue.choices.Survey.Choice,java.lang.String) all-values constructor}.
+     * 
+     * @param comment
+     *     the value of {@link catalogue.choices.Survey#comment comment}
+     * @return
+     *     a new instance of this class
+     * @throws IllegalArgumentException
+     *     iff the given value is {@code null}
+     */
+    public static Survey ofComment(final String comment)
+        throws IllegalArgumentException
+    {
+        if (comment == null) {
+            throw new IllegalArgumentException("Alternative 'comment' must not be null!");
+        }
+        return new Survey(null, comment);
+    }
+
+
+    /**
+     * <p>Java-Klasse für anonymous complex type.
+     * 
+     * <p>Das folgende Schemafragment gibt den erwarteten Content an, der in dieser Klasse enthalten ist.
+     * 
+     * <pre>
+     * &lt;complexType&gt;
+     *   &lt;complexContent&gt;
+     *     &lt;restriction base="{http://www.w3.org/2001/XMLSchema}anyType"&gt;
+     *       &lt;choice&gt;
+     *         &lt;element name="red" type="{http://www.w3.org/2001/XMLSchema}string"/&gt;
+     *         &lt;element name="green" type="{http://www.w3.org/2001/XMLSchema}string"/&gt;
+     *       &lt;/choice&gt;
+     *     &lt;/restriction&gt;
+     *   &lt;/complexContent&gt;
+     * &lt;/complexType&gt;
+     * </pre>
+     * 
+     * 
+     */
+    @XmlAccessorType(XmlAccessType.FIELD)
+    @XmlType(name = "", propOrder = {
+        "red",
+        "green"
+    })
+    public static class Choice {
+
+        protected String red;
+        protected String green;
+
+        /**
+         * <p>Creates a new instance of this class. In detail, all declared fields are assigned in succession.</p>
+         * 
+         * <ul>
+         * <li>{@link catalogue.choices.Survey.Choice#red red} will be initialised with {@code null}</li>
+         * <li>{@link catalogue.choices.Survey.Choice#green green} will be initialised with {@code null}</li>
+         * </ul>
+         * 
+         */
+        public Choice() {
+            // below fields are assigned with their according initial value
+            this.red = null;
+            this.green = null;
+        }
+
+        /**
+         * <p>Creates a new instance of this class. In detail, all declared fields are assigned in succession.</p>
+         * 
+         * @param red
+         *     new value for {@link catalogue.choices.Survey.Choice#red red} (can be {@code null} because field is optional)
+         * @param green
+         *     new value for {@link catalogue.choices.Survey.Choice#green green} (can be {@code null} because field is optional)
+         */
+        public Choice(final String red, final String green) {
+            // below fields are assigned with their according parameter
+            this.red = red;
+            this.green = green;
+        }
+
+        /**
+         * Ruft den Wert der red-Eigenschaft ab.
+         * 
+         * @return
+         *     possible object is
+         *     {@link String }
+         *     
+         */
+        public String getRed() {
+            return red;
+        }
+
+        /**
+         * Legt den Wert der red-Eigenschaft fest.
+         * 
+         * @param value
+         *     allowed object is
+         *     {@link String }
+         *     
+         */
+        public void setRed(String value) {
+            this.red = value;
+        }
+
+        /**
+         * Ruft den Wert der green-Eigenschaft ab.
+         * 
+         * @return
+         *     possible object is
+         *     {@link String }
+         *     
+         */
+        public String getGreen() {
+            return green;
+        }
+
+        /**
+         * Legt den Wert der green-Eigenschaft fest.
+         * 
+         * @param value
+         *     allowed object is
+         *     {@link String }
+         *     
+         */
+        public void setGreen(String value) {
+            this.green = value;
+        }
+
+        /**
+         * <p>Creates a new instance of this class with the alternative {@link catalogue.choices.Survey.Choice#red red}. All other alternatives are unset.</p>
+         * 
+         * @implNote This method has been generated by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. The current implementation refers to the {@linkplain catalogue.choices.Survey.Choice#Choice(java.lang.String,java.lang.String) all-values constructor}.
+         * 
+         * @param red
+         *     the value of {@link catalogue.choices.Survey.Choice#red red}
+         * @return
+         *     a new instance of this class
+         * @throws IllegalArgumentException
+         *     iff the given value is {@code null}
+         */
+        public static Survey.Choice ofRed(final String red)
+            throws IllegalArgumentException
+        {
+            if (red == null) {
+                throw new IllegalArgumentException("Alternative 'red' must not be null!");
+            }
+            return new Survey.Choice(red, null);
+        }
+
+        /**
+         * <p>Creates a new instance of this class with the alternative {@link catalogue.choices.Survey.Choice#green green}. All other alternatives are unset.</p>
+         * 
+         * @implNote This method has been generated by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. The current implementation refers to the {@linkplain catalogue.choices.Survey.Choice#Choice(java.lang.String,java.lang.String) all-values constructor}.
+         * 
+         * @param green
+         *     the value of {@link catalogue.choices.Survey.Choice#green green}
+         * @return
+         *     a new instance of this class
+         * @throws IllegalArgumentException
+         *     iff the given value is {@code null}
+         */
+        public static Survey.Choice ofGreen(final String green)
+            throws IllegalArgumentException
+        {
+            if (green == null) {
+                throw new IllegalArgumentException("Alternative 'green' must not be null!");
+            }
+            return new Survey.Choice(null, green);
+        }
+
+    }
+
+}
+=== FILE catalogue/choices/Unbounded.java ===
+
+package catalogue.choices;
+
+import java.util.ArrayList;
+import java.util.List;
+import javax.xml.bind.JAXBElement;
+import javax.xml.bind.annotation.XmlAccessType;
+import javax.xml.bind.annotation.XmlAccessorType;
+import javax.xml.bind.annotation.XmlElementRef;
+import javax.xml.bind.annotation.XmlElementRefs;
+import javax.xml.bind.annotation.XmlType;
+
+
+/**
+ * <p>Java-Klasse für Unbounded complex type.
+ * 
+ * <p>Das folgende Schemafragment gibt den erwarteten Content an, der in dieser Klasse enthalten ist.
+ * 
+ * <pre>
+ * &lt;complexType name="Unbounded"&gt;
+ *   &lt;complexContent&gt;
+ *     &lt;restriction base="{http://www.w3.org/2001/XMLSchema}anyType"&gt;
+ *       &lt;choice maxOccurs="unbounded"&gt;
+ *         &lt;element name="iban" type="{http://www.w3.org/2001/XMLSchema}string"/&gt;
+ *         &lt;element name="voucher" type="{http://www.w3.org/2001/XMLSchema}string"/&gt;
+ *       &lt;/choice&gt;
+ *     &lt;/restriction&gt;
+ *   &lt;/complexContent&gt;
+ * &lt;/complexType&gt;
+ * </pre>
+ * 
+ * 
+ */
+@XmlAccessorType(XmlAccessType.FIELD)
+@XmlType(name = "Unbounded", propOrder = {
+    "ibanOrVoucher"
+})
+public class Unbounded {
+
+    @XmlElementRefs({
+        @XmlElementRef(name = "iban", namespace = "urn:informaticum:xjc:test:choices", type = JAXBElement.class, required = false),
+        @XmlElementRef(name = "voucher", namespace = "urn:informaticum:xjc:test:choices", type = JAXBElement.class, required = false)
+    })
+    protected List<JAXBElement<String>> ibanOrVoucher;
+
+    /**
+     * <p>Creates a new instance of this class. In detail, all declared fields are assigned in succession.</p>
+     * 
+     * <ul>
+     * <li>{@link catalogue.choices.Unbounded#ibanOrVoucher ibanOrVoucher} will be initialised with {@code null}</li>
+     * </ul>
+     * 
+     */
+    public Unbounded() {
+        // below fields are assigned with their according initial value
+        this.ibanOrVoucher = null;
+    }
+
+    /**
+     * <p>Creates a new instance of this class. In detail, all declared fields are assigned in succession.</p>
+     * 
+     * @param ibanOrVoucher
+     *     new value for {@link catalogue.choices.Unbounded#ibanOrVoucher ibanOrVoucher} (can be {@code null} because field is optional)
+     */
+    public Unbounded(final List<JAXBElement<String>> ibanOrVoucher) {
+        // below fields are assigned with their according parameter
+        this.ibanOrVoucher = ibanOrVoucher;
+    }
+
+    /**
+     * Gets the value of the ibanOrVoucher property.
+     * 
+     * <p>
+     * This accessor method returns a reference to the live list,
+     * not a snapshot. Therefore any modification you make to the
+     * returned list will be present inside the JAXB object.
+     * This is why there is not a <CODE>set</CODE> method for the ibanOrVoucher property.
+     * 
+     * <p>
+     * For example, to add a new item, do as follows:
+     * <pre>
+     *    getIbanOrVoucher().add(newItem);
+     * </pre>
+     * 
+     * 
+     * <p>
+     * Objects of the following type(s) are allowed in the list
+     * {@link JAXBElement }{@code <}{@link String }{@code >}
+     * {@link JAXBElement }{@code <}{@link String }{@code >}
+     * 
+     * 
+     */
+    public List<JAXBElement<String>> getIbanOrVoucher() {
+        if (ibanOrVoucher == null) {
+            ibanOrVoucher = new ArrayList<JAXBElement<String>>();
+        }
+        return this.ibanOrVoucher;
+    }
+
+}
+=== FILE catalogue/choices/package-info.java ===
+@javax.xml.bind.annotation.XmlSchema(namespace = "urn:informaticum:xjc:test:choices", elementFormDefault = javax.xml.bind.annotation.XmlNsForm.QUALIFIED)
+package catalogue.choices;

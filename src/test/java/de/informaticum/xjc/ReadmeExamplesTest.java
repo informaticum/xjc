@@ -65,6 +65,7 @@ public class ReadmeExamplesTest {
         example("-construction-additional-withers", List.of(CONSTRUCTION, "-construction-builder", "-construction-factory-withers")),
         example("-construction-binary-withers", List.of(CONSTRUCTION, "-construction-builder")),
         example("-construction-choice-checks", List.of(CONSTRUCTION, "-construction-factory-withers")),
+        example("-construction-choice-factories", List.of(CONSTRUCTION)),
         example("-construction-hide-default-factories", List.of(CONSTRUCTION)),
         example("-construction-remove-default-factories", List.of(CONSTRUCTION)),
         example("-properties-private-fields", List.of(PROPERTIES)),
@@ -88,6 +89,8 @@ public class ReadmeExamplesTest {
     private static final Pattern OPTION_SECTION = Pattern.compile("^#### `(-[^`]+)`$", Pattern.MULTILINE);
 
     private static final Pattern JAVA_BLOCK = Pattern.compile("```java\n(.*?)```", Pattern.DOTALL);
+
+    private static final Pattern XML_BLOCK = Pattern.compile("```xml\n(.*?)```", Pattern.DOTALL);
 
     private static final Pattern XJC_ARGUMENT = Pattern.compile("<xjcarg>([^<]+)</xjcarg>");
 
@@ -120,7 +123,7 @@ public class ReadmeExamplesTest {
     }
 
     /**
-     * @return the (stripped) lines of the class {@code example.Payment} generated from the example schema of the choices with the given XJC arguments
+     * @return the (stripped) lines of the classes {@code example.Payment} and {@code example.Contact} generated from the example schema of the choices with the given XJC arguments
      */
     private static Set<String> generatedChoice(final List<String> arguments) {
         return GENERATED_CHOICE.computeIfAbsent(arguments, args -> {
@@ -128,7 +131,7 @@ public class ReadmeExamplesTest {
             all.addAll(args);
             final var result = XjcRunner.forSchema(CHOICE_SCHEMA).args(all.toArray(String[]::new)).run();
             assertThat(result.isSuccessful()).as("XJC run with %s", args).isTrue();
-            return result.source("example/Payment.java").lines().map(String::strip).collect(toCollection(LinkedHashSet::new));
+            return Stream.of(result.source("example/Payment.java"), result.source("example/Contact.java")).flatMap(String::lines).map(String::strip).collect(toCollection(LinkedHashSet::new));
         });
     }
 
@@ -197,9 +200,13 @@ public class ReadmeExamplesTest {
 
     private static void assertChoiceSchema(final String readme, final String heading) {
         final var section = read(readme).split("\n" + Pattern.quote(heading) + "\n", 2)[1].split("\n## ", 2)[0];
-        final var xml = section.substring(section.indexOf("```xml\n") + 7, section.indexOf("```", section.indexOf("```xml\n") + 7));
         final var schema = read("src/test/resources" + CHOICE_SCHEMA).lines().map(String::strip).collect(toList());
-        assertThat(schema).as("%s: example schema of the choices", readme).containsAll(xml.lines().map(String::strip).collect(toList()));
+        final var types = XML_BLOCK.matcher(section);
+        var verified = 0;
+        for (; types.find(); verified++) {
+            assertThat(schema).as("%s: example schema of the choices", readme).containsAll(types.group(1).lines().map(String::strip).collect(toList()));
+        }
+        assertThat(verified).as("%s: verified example types of the choices", readme).isEqualTo(2);
     }
 
     private static void assertResults(final String readme, final String label) {

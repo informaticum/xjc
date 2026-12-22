@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!--
- ! Example schema of the README (README.md and README.de.md) for the options regarding xs:choice: a single class with a
- ! required field and a choice. The README's examples of these options are verified against the code generated from this
+ ! Example schema of the README (README.md and README.de.md) for the options regarding xs:choice: a class with a
+ ! required field and a choice, and a class that consists of a choice only. The README's examples of these options are verified against the code generated from this
  ! schema (see de.informaticum.xjc.ReadmeExamplesTest).
  !-->
 <xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" targetNamespace="urn:example" xmlns="urn:example" elementFormDefault="qualified">
@@ -14,5 +14,12 @@
         <xs:element name="voucher" type="xs:string"/>
       </xs:choice>
     </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="Contact">
+    <xs:choice>
+      <xs:element name="email" type="xs:string"/>
+      <xs:element name="phone" type="xs:string"/>
+      <xs:element name="anonymous"/>
+    </xs:choice>
   </xs:complexType>
 </xs:schema>

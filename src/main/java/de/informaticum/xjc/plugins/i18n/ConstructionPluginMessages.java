@@ -33,6 +33,11 @@ implements ResourceBundleEntry {
      * The description of the XJC option {@code -construction-choice-checks}.
      */
     CHOICE_CHECKS_DESCRIPTION,
+
+    /**
+     * The description of the XJC option {@code -construction-choice-factories}.
+     */
+    CHOICE_FACTORIES_DESCRIPTION,
     HIDDEN_FACTORIES_DESCRIPTION,
     REMOVE_FACTORIES_DESCRIPTION,
 
@@ -147,6 +152,58 @@ implements ResourceBundleEntry {
      * The comment within the {@code @Generated} annotation of the method that checks the alternatives of an {@code xs:choice}.
      */
     CHOICE_CHECK_COMMENT,
+
+    /**
+     * The Javadoc of the factory method for an alternative of an {@code xs:choice}.
+     */
+    CHOICE_FACTORY_JAVADOC,
+    CHOICE_FACTORY_IMPLNOTE,
+    CHOICE_FACTORY_EMPTY_IMPLNOTE,
+
+    /**
+     * The comment within the {@code @Generated} annotation of the factory method for an alternative of an {@code xs:choice}.
+     */
+    CHOICE_FACTORY_COMMENT,
+
+    /**
+     * The {@code @param} text of the value of the alternative.
+     */
+    CHOICE_FACTORY_PARAM,
+
+    /**
+     * The {@code @return} text of the factory method for an alternative of an {@code xs:choice}.
+     */
+    CHOICE_FACTORY_RETURN,
+
+    /**
+     * The {@code @throws} text of the factory method for an alternative of an {@code xs:choice}.
+     */
+    CHOICE_FACTORY_THROWS,
+
+    /**
+     * The Javadoc of the helper method that creates an empty DOM element.
+     */
+    EMPTY_ELEMENT_JAVADOC,
+
+    /**
+     * The comment within the {@code @Generated} annotation of the helper method that creates an empty DOM element.
+     */
+    EMPTY_ELEMENT_COMMENT,
+
+    /**
+     * The {@code @param} text of the namespace of the empty DOM element.
+     */
+    EMPTY_ELEMENT_NAMESPACE,
+
+    /**
+     * The {@code @param} text of the local name of the empty DOM element.
+     */
+    EMPTY_ELEMENT_NAME,
+
+    /**
+     * The {@code @return} text of the helper method that creates an empty DOM element.
+     */
+    EMPTY_ELEMENT_RETURN,
 
     ;
 

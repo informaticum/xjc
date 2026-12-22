@@ -22,6 +22,7 @@ import java.util.Map.Entry;
 import java.util.Optional;
 import java.util.function.Predicate;
 import java.util.regex.Pattern;
+import javax.xml.namespace.QName;
 import com.sun.codemodel.JClass;
 import com.sun.codemodel.JDefinedClass;
 import com.sun.codemodel.JExpression;
@@ -46,6 +47,7 @@ import com.sun.tools.xjc.outline.CustomizableOutline;
 import com.sun.tools.xjc.outline.FieldOutline;
 import com.sun.tools.xjc.outline.Outline;
 import com.sun.tools.xjc.outline.PackageOutline;
+import com.sun.xml.xsom.XSParticle;
 import javax.xml.bind.annotation.W3CDomHandler;
 import org.slf4j.Logger;
 import com.sun.xml.bind.v2.model.core.ID;
@@ -405,6 +407,25 @@ public enum OutlineAnalysis {
         final var $bytes = outlineOf(field).getCodeModel().BYTE.array();
         return field.getRawType().boxify().getTypeParameters().stream().anyMatch($bytes::equals)
             || property.ref().stream().anyMatch(type -> $bytes.equals(type.toType(outlineOf(field), Aspect.EXPOSED)));
+    }
+
+    /**
+     * Returns the name of the element this field is mapped onto if the element has no type (i.e., {@code xs:anyType}) and so may be empty. XJC maps such an element onto a field of
+     * type {@link Object}.
+     *
+     * @param field
+     *            the field to analyse
+     * @return an {@link Optional} holding the name of the untyped element; the {@linkplain Optional#empty() empty Optional} if the field is mapped onto anything else
+     */
+    public static final Optional<QName> untypedElementNameOf(final FieldOutline field) {
+        final var property = field.getPropertyInfo();
+        if (!(property instanceof CElementPropertyInfo) || property.isCollection() || !(property.getSchemaComponent() instanceof XSParticle)) {
+            return Optional.empty();
+        }
+        final var term = ((XSParticle) property.getSchemaComponent()).getTerm();
+        final var types = ((CElementPropertyInfo) property).getTypes();
+        final var untyped = term.isElementDecl() && term.asElementDecl().getType() == term.asElementDecl().getType().getBaseType(); // only xs:anyType is its own base type
+        return untyped && types.size() == 1 && !types.get(0).isNillable() ? Optional.of(types.get(0).getTagName()) : Optional.empty();
     }
 
     /**

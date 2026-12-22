@@ -70,6 +70,14 @@ import static de.informaticum.xjc.plugins.i18n.ConstructionPluginMessages.CHOICE
 import static de.informaticum.xjc.plugins.i18n.ConstructionPluginMessages.CHOICE_CHECK_COMMENT;
 import static de.informaticum.xjc.plugins.i18n.ConstructionPluginMessages.CHOICE_CHECK_JAVADOC;
 import static de.informaticum.xjc.plugins.i18n.ConstructionPluginMessages.CHOICE_CHECK_THROWS;
+import static de.informaticum.xjc.plugins.i18n.ConstructionPluginMessages.CHOICE_FACTORIES_DESCRIPTION;
+import static de.informaticum.xjc.plugins.i18n.ConstructionPluginMessages.CHOICE_FACTORY_COMMENT;
+import static de.informaticum.xjc.plugins.i18n.ConstructionPluginMessages.CHOICE_FACTORY_EMPTY_IMPLNOTE;
+import static de.informaticum.xjc.plugins.i18n.ConstructionPluginMessages.CHOICE_FACTORY_IMPLNOTE;
+import static de.informaticum.xjc.plugins.i18n.ConstructionPluginMessages.CHOICE_FACTORY_JAVADOC;
+import static de.informaticum.xjc.plugins.i18n.ConstructionPluginMessages.CHOICE_FACTORY_PARAM;
+import static de.informaticum.xjc.plugins.i18n.ConstructionPluginMessages.CHOICE_FACTORY_RETURN;
+import static de.informaticum.xjc.plugins.i18n.ConstructionPluginMessages.CHOICE_FACTORY_THROWS;
 import static de.informaticum.xjc.plugins.i18n.ConstructionPluginMessages.CLONE_COMMENT;
 import static de.informaticum.xjc.plugins.i18n.ConstructionPluginMessages.CLONE_DESCRIPTION;
 import static de.informaticum.xjc.plugins.i18n.ConstructionPluginMessages.CLONE_IMPLNOTE;
@@ -82,6 +90,11 @@ import static de.informaticum.xjc.plugins.i18n.ConstructionPluginMessages.CONSTR
 import static de.informaticum.xjc.plugins.i18n.ConstructionPluginMessages.COPY_CONSTRUCTOR_DESCRIPTION;
 import static de.informaticum.xjc.plugins.i18n.ConstructionPluginMessages.COPY_CONSTRUCTOR_COPIES_IMPLNOTE;
 import static de.informaticum.xjc.plugins.i18n.ConstructionPluginMessages.DEFAULT_CONSTRUCTOR_DESCRIPTION;
+import static de.informaticum.xjc.plugins.i18n.ConstructionPluginMessages.EMPTY_ELEMENT_COMMENT;
+import static de.informaticum.xjc.plugins.i18n.ConstructionPluginMessages.EMPTY_ELEMENT_JAVADOC;
+import static de.informaticum.xjc.plugins.i18n.ConstructionPluginMessages.EMPTY_ELEMENT_NAME;
+import static de.informaticum.xjc.plugins.i18n.ConstructionPluginMessages.EMPTY_ELEMENT_NAMESPACE;
+import static de.informaticum.xjc.plugins.i18n.ConstructionPluginMessages.EMPTY_ELEMENT_RETURN;
 import static de.informaticum.xjc.plugins.i18n.ConstructionPluginMessages.FACTORY_WITHER_DESCRIPTION;
 import static de.informaticum.xjc.plugins.i18n.ConstructionPluginMessages.HIDDEN_FACTORIES_DESCRIPTION;
 import static de.informaticum.xjc.plugins.i18n.ConstructionPluginMessages.IMPLEMENTS_IMPLNOTE;
@@ -114,6 +127,7 @@ import static de.informaticum.xjc.util.ChoiceAnalysis.CHOICE;
 import static de.informaticum.xjc.util.ChoiceAnalysis.choiceOf;
 import static de.informaticum.xjc.util.ChoiceAnalysis.choicesOf;
 import static de.informaticum.xjc.util.ChoiceAnalysis.obstaclesOf;
+import static de.informaticum.xjc.util.ChoiceAnalysis.superAndDeclaredChoicesOf;
 import static de.informaticum.xjc.util.CodeModelAnalysis.$null;
 import static de.informaticum.xjc.util.CodeModelAnalysis.allThrows;
 import static de.informaticum.xjc.util.CodeModelAnalysis.$super;
@@ -151,8 +165,10 @@ import static de.informaticum.xjc.util.OutlineAnalysis.guessWitherName;
 import static de.informaticum.xjc.util.OutlineAnalysis.hasSeparateInterface;
 import static de.informaticum.xjc.util.OutlineAnalysis.guessWithoutSpecificName;
 import static de.informaticum.xjc.util.OutlineAnalysis.isIndexed;
+import static de.informaticum.xjc.util.OutlineAnalysis.isOptional;
 import static de.informaticum.xjc.util.OutlineAnalysis.javadocNameOf;
 import static de.informaticum.xjc.util.OutlineAnalysis.superAndGeneratedPropertiesOf;
+import static de.informaticum.xjc.util.OutlineAnalysis.untypedElementNameOf;
 import static java.lang.String.format;
 import static java.util.Arrays.asList;
 import static java.util.function.Predicate.not;
@@ -167,12 +183,15 @@ import java.nio.ByteBuffer;
 import java.util.AbstractMap.SimpleImmutableEntry;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 import java.util.Map.Entry;
 import java.util.Optional;
 import java.util.OptionalInt;
 import java.util.function.Consumer;
 import java.util.function.Function;
 import java.util.function.Predicate;
+import javax.xml.parsers.DocumentBuilderFactory;
+import javax.xml.parsers.ParserConfigurationException;
 import com.sun.codemodel.JBlock;
 import com.sun.codemodel.JClass;
 import com.sun.codemodel.JDefinedClass;
@@ -181,6 +200,7 @@ import com.sun.codemodel.JFieldVar;
 import com.sun.codemodel.JInvocation;
 import com.sun.codemodel.JMethod;
 import com.sun.codemodel.JType;
+import com.sun.tools.xjc.model.CAttributePropertyInfo;
 import com.sun.tools.xjc.outline.ClassOutline;
 import com.sun.tools.xjc.outline.FieldOutline;
 import de.informaticum.xjc.api.CommandLineArgument;
@@ -188,6 +208,7 @@ import de.informaticum.xjc.api.XjcOption;
 import de.informaticum.xjc.util.Choice;
 import de.informaticum.xjc.util.OutlineAnalysis;
 import org.slf4j.Logger;
+import org.w3c.dom.Element;
 
 public final class ConstructionPlugin
 extends AssignmentPlugin {
@@ -212,6 +233,11 @@ extends AssignmentPlugin {
     private static final String USE_IMPLEMENTATION_CLASS = "Builder of [{}] creates an instance of the user-specified implementation class [{}].";
     private static final String GENERATE_CHOICE_CHECK = "Generate check of the choice {} for [{}].";
     private static final String SKIP_CHOICE_CHECK = "Skip check of a choice for [{}] because {}.";
+    private static final String GENERATE_CHOICE_FACTORY = "Generate factory method [{}#{}({})].";
+    private static final String SKIP_CHOICE_FACTORIES = "Skip factory methods for the alternatives of [{}] because {}.";
+    private static final String BECAUSE_CLASS_IS_ABSTRACT = "the class is abstract";
+    private static final String BECAUSE_NOT_A_SINGLE_CHOICE = "its content does not consist of one single choice only";
+    private static final String BECAUSE_METHOD_ALREADY_EXISTS = "such a method (coincidentally?) already exists";
     private static final String defoult = "default";
     private static final String required_values = "required-values";
     private static final String all_values = "all-values";
@@ -239,6 +265,7 @@ extends AssignmentPlugin {
     private static final CommandLineArgument GENERATE_ADDITIONAL_WITHER    = new CommandLineArgument("construction-additional-withers",       ADDITIONAL_WITHER_DESCRIPTION.format(GENERATE_BUILDER, GENERATE_FACTORY_WITHER));
     private static final CommandLineArgument GENERATE_BINARY_WITHER        = new CommandLineArgument("construction-binary-withers",           BINARY_WITHER_DESCRIPTION.format(GENERATE_BUILDER, GENERATE_FACTORY_WITHER));
     private static final CommandLineArgument GENERATE_CHOICE_CHECKS        = new CommandLineArgument("construction-choice-checks",            CHOICE_CHECKS_DESCRIPTION.format(GENERATE_VALUES_CONSTRUCTOR, GENERATE_FACTORY_WITHER));
+    private static final CommandLineArgument GENERATE_CHOICE_FACTORIES     = new CommandLineArgument("construction-choice-factories",         CHOICE_FACTORIES_DESCRIPTION.format(GENERATE_VALUES_CONSTRUCTOR));
     private static final CommandLineArgument HIDE_DEFAULT_FACTORIES        = new CommandLineArgument("construction-hide-default-factories",   HIDDEN_FACTORIES_DESCRIPTION.text());
     private static final CommandLineArgument REMOVE_DEFAULT_FACTORIES      = new CommandLineArgument("construction-remove-default-factories", REMOVE_FACTORIES_DESCRIPTION.format(HIDE_DEFAULT_FACTORIES));
 
@@ -275,7 +302,7 @@ extends AssignmentPlugin {
                                 GENERATE_CLONE,                                                        // clone options
                                 GENERATE_BUILDER, GENERATE_FACTORY_WITHER, GENERATE_ADDITIONAL_WITHER, // builder/factory method options
                                 GENERATE_BINARY_WITHER,                                                // binary builder/factory method options
-                                GENERATE_CHOICE_CHECKS,                                                // choice options
+                                GENERATE_CHOICE_CHECKS, GENERATE_CHOICE_FACTORIES,                     // choice options
                                 HIDE_DEFAULT_FACTORIES, REMOVE_DEFAULT_FACTORIES);                     // ObjectFactory options
         return concat(super.getPluginArguments().stream(), args.stream()).collect(toList());
     }
@@ -290,6 +317,8 @@ extends AssignmentPlugin {
         GENERATE_BINARY_WITHER.activates(GENERATE_BUILDER);
         // The checks of the choices are part of the constructors taking the values of the alternatives.
         GENERATE_CHOICE_CHECKS.activates(GENERATE_VALUES_CONSTRUCTOR);
+        // The factory methods of the alternatives call the all-values constructor.
+        GENERATE_CHOICE_FACTORIES.activates(GENERATE_VALUES_CONSTRUCTOR);
         // Builders refer to the according all-value constructor, so {@link #GENERATE_VALUES_CONSTRUCTOR} must be
         // activated.
         GENERATE_BUILDER.activates(GENERATE_VALUES_CONSTRUCTOR);
@@ -325,6 +354,7 @@ extends AssignmentPlugin {
         final var $valCtor = GENERATE_VALUES_CONSTRUCTOR.doOnActivation((Function<ClassOutline,JMethod>) c -> this.generateConstructor(c, all_values, VALUES_CONSTRUCTOR_PARAMETER_FILTER), clazz);
         GENERATE_COPY_CONSTRUCTOR.doOnActivation(this::generateCopyConstructor, clazz);
         GENERATE_CLONE.doOnActivation(this::generateClone, clazz);
+        GENERATE_CHOICE_FACTORIES.doOnActivation((Consumer<ClassOutline>) c -> $valCtor.ifPresent($vc -> this.generateChoiceFactories(c, $vc)), clazz);
         final var $builder = GENERATE_BUILDER.doOnActivation((Function<ClassOutline,JDefinedClass>) c -> $valCtor.map($vc -> this.generateBuilder(c, $vc)).orElse(null), clazz);
         GENERATE_FACTORY_WITHER.doOnActivation((Consumer<ClassOutline>) c -> $builder.ifPresent($b -> this.generateWithers(c, $b)), clazz);
         PROTECTED_DEFAULT_CONSTRUCTOR.doOnActivation((Consumer<ClassOutline>) c -> $defCtor.ifPresent($dc -> this.hideDefaultConstructor(c, $dc, $reqCtor, $valCtor, $builder)), clazz);
@@ -450,6 +480,102 @@ extends AssignmentPlugin {
             $constructor.body().add($this.invoke($check));
             relayThrows($check, $constructor, CHOICE_CHECK_THROWS.format(choice.isOptional() ? "" : "none or ", choice.fieldNames()));
         }
+    }
+
+    /**
+     * The prefix of the factory methods for the alternatives (followed by the name of the property).
+     */
+    private static final String OF = "of";
+
+    private static final String EMPTY_ELEMENT = "emptyElement";
+
+    /**
+     * Generates a static factory method for each alternative if the content of the class consists of one single {@code xs:choice} only, i.e., apart from optional attributes,
+     * there is no other value to be given. So an invalid number of alternatives is not even possible.
+     */
+    private final void generateChoiceFactories(final ClassOutline clazz, final JMethod $valCtor) {
+        final var choices = superAndDeclaredChoicesOf(clazz);
+        if (choices.isEmpty()) {
+            return;
+        }
+        final var properties = superAndGeneratedPropertiesOf(clazz);
+        final var alternatives = choices.get(0).alternatives();
+        if (choices.size() > 1 || !properties.entrySet().stream().allMatch(p -> alternatives.containsKey(p.getKey()) || isOptionalAttribute(p))) {
+            LOG.info(SKIP_CHOICE_FACTORIES, fullNameOf(clazz), BECAUSE_NOT_A_SINGLE_CHOICE);
+        } else if (clazz.getImplClass().isAbstract()) {
+            LOG.info(SKIP_CHOICE_FACTORIES, fullNameOf(clazz), BECAUSE_CLASS_IS_ABSTRACT);
+        } else {
+            alternatives.keySet().forEach(alternative -> this.generateChoiceFactory(clazz, $valCtor, properties, alternative));
+        }
+    }
+
+    private static final boolean isOptionalAttribute(final Entry<FieldOutline, JFieldVar> property) {
+        return property.getKey().getPropertyInfo() instanceof CAttributePropertyInfo && isOptional(property.getKey()) && !property.getValue().type().isPrimitive();
+    }
+
+    private final void generateChoiceFactory(final ClassOutline clazz, final JMethod $valCtor, final Map<FieldOutline, JFieldVar> properties, final FieldOutline alternative) {
+        final var $ImplClass = clazz.getImplClass();
+        final var $field = properties.get(alternative);
+        final var methodName = OF + alternative.getPropertyInfo().getName(true);
+        final var $type = parameterTypeOf(alternative, $field);
+        if (getMethod(clazz, methodName, $type).isPresent()) {
+            LOG.warn(SKIP_CHOICE_FACTORIES, fullNameOf(clazz), BECAUSE_METHOD_ALREADY_EXISTS);
+            return;
+        }
+        // (A) Factory method with the value of the alternative [XyzClass#ofAbc(AbcType)]
+        LOG.info(GENERATE_CHOICE_FACTORY, fullNameOf(clazz), methodName, $type);
+        final var $IllegalArgumentException = this.reference(IllegalArgumentException.class);
+        final var $factory = $ImplClass.method(PUBLIC | STATIC, $ImplClass, methodName);
+        final var $value = $factory.param(FINAL, $type, $field.name());
+        $factory._throws($IllegalArgumentException);
+        this.hijackGeneratedAnnotation($ImplClass, $factory, ConstructionPlugin.class, CHOICE_FACTORY_COMMENT.text());
+        javadocSection($factory).append(CHOICE_FACTORY_JAVADOC.format(javadocNameOf(alternative.parent()), javadocNameOf($field)));
+        javadocSection($factory).append(CHOICE_FACTORY_IMPLNOTE.format(javadocNameOf(clazz), javadocNameOf($valCtor)));
+        javadocSection($factory.javadoc().addParam($value)).append(CHOICE_FACTORY_PARAM.format(javadocNameOf(alternative.parent()), javadocNameOf($field)));
+        javadocSection($factory.javadoc().addReturn()).append(CHOICE_FACTORY_RETURN.text());
+        final var collection = alternative.getPropertyInfo().isCollection();
+        javadocSection($factory.javadoc().addThrows($IllegalArgumentException)).append(CHOICE_FACTORY_THROWS.format(collection ? " or empty" : ""));
+        $factory.body()._if(Choice.isNotChosen(alternative, $value))._then()
+                       ._throw(_new($IllegalArgumentException).arg(lit("Alternative '" + $field.name() + "' must not be null" + (collection ? " or empty!" : "!"))));
+        $factory.body()._return(properties.keySet().stream().map(f -> f.equals(alternative) ? $value : $null).reduce(_new(clazz.implRef), JInvocation::arg, JInvocation::arg));
+        // (B) Factory method without a value if the element has no type and so may be empty [XyzClass#ofAbc()]
+        untypedElementNameOf(alternative).ifPresent(name -> {
+            LOG.info(GENERATE_CHOICE_FACTORY, fullNameOf(clazz), methodName, "");
+            final var $emptyFactory = $ImplClass.method(PUBLIC | STATIC, $ImplClass, methodName);
+            this.hijackGeneratedAnnotation($ImplClass, $emptyFactory, ConstructionPlugin.class, CHOICE_FACTORY_COMMENT.text());
+            javadocSection($emptyFactory).append(CHOICE_FACTORY_JAVADOC.format(javadocNameOf(alternative.parent()), javadocNameOf($field)));
+            javadocSection($emptyFactory).append(CHOICE_FACTORY_EMPTY_IMPLNOTE.text());
+            javadocSection($emptyFactory.javadoc().addReturn()).append(CHOICE_FACTORY_RETURN.text());
+            final var $element = invoke(this.emptyElementOf(clazz)).arg(lit(name.getNamespaceURI())).arg(lit(name.getLocalPart()));
+            $emptyFactory.body()._return(invoke($factory).arg($element));
+        });
+    }
+
+    /**
+     * Returns the private static helper method of the given class that creates an empty DOM element, and generates that method if it does not exist yet. A DOM element is the only
+     * value that JAXB marshals as an empty element without an {@code xsi:type} for a field of type {@link Object}.
+     */
+    private final JMethod emptyElementOf(final ClassOutline clazz) {
+        final var $ImplClass = clazz.getImplClass();
+        final var $String = this.reference(String.class);
+        final var $existing = $ImplClass.getMethod(EMPTY_ELEMENT, new JType[] { $String, $String });
+        if ($existing != null) {
+            return $existing;
+        }
+        final var $method = $ImplClass.method(PRIVATE | STATIC, Element.class, EMPTY_ELEMENT);
+        final var $namespace = $method.param(FINAL, $String, "namespaceURI");
+        final var $name = $method.param(FINAL, $String, "localName");
+        this.hijackGeneratedAnnotation($ImplClass, $method, ConstructionPlugin.class, EMPTY_ELEMENT_COMMENT.text());
+        javadocSection($method).append(EMPTY_ELEMENT_JAVADOC.text());
+        $method.javadoc().addParam($namespace).append(EMPTY_ELEMENT_NAMESPACE.text());
+        $method.javadoc().addParam($name).append(EMPTY_ELEMENT_NAME.text());
+        $method.javadoc().addReturn().append(EMPTY_ELEMENT_RETURN.text());
+        final var $try = $method.body()._try();
+        $try.body()._return(this.reference(DocumentBuilderFactory.class).staticInvoke("newInstance").invoke("newDocumentBuilder").invoke("newDocument").invoke("createElementNS")
+                                .arg($namespace).arg($name));
+        final var $catch = $try._catch(this.reference(ParserConfigurationException.class));
+        $catch.body()._throw(_new(this.reference(IllegalStateException.class)).arg($catch.param("unexpected")));
+        return $method;
     }
 
     private final void generateCopyConstructor(final ClassOutline clazz) {
