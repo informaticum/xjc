@@ -160,6 +160,13 @@ public enum OutlineAnalysis {
     /*pkg*/ static final String CORE_FIELD = "core";
 
     /**
+     * The name XJC specifies for the field of an attribute wildcard (see {@code com.sun.tools.xjc.generator.bean.BeanGenerator#generateAttributeWildcard}).
+     *
+     * @see #attributeWildcardOf(ClassOutline)
+     */
+    private static final String OTHER_ATTRIBUTES = "otherAttributes";
+
+    /**
      * @see #eagerCollectionClassOf(FieldOutline)
      */
     /*pkg*/ static final String CORE_LIST_FIELD = "coreList";
@@ -805,12 +812,41 @@ public enum OutlineAnalysis {
             }
             properties.put(field, $field);
         }
-        if ((clazz.getImplClass().fields().size() - properties.size()) != 0) {
-            final var $fields = new HashMap<>(clazz.getImplClass().fields());
-            $fields.values().removeAll(properties.values());
+        final var $fields = new HashMap<>(clazz.getImplClass().fields());
+        $fields.values().removeAll(properties.values());
+        attributeWildcardOf(clazz).ifPresent($fields.values()::remove);
+        if (!$fields.isEmpty()) {
             LOG.warn("Java class [{}] contains fields that are not caused by declared outline fields: {}", fullNameOf(clazz), $fields.keySet());
         }
         return properties;
+    }
+
+    /**
+     * Returns the field that holds the attributes of an attribute wildcard ({@code xs:anyAttribute}), i.e., {@code Map<QName, String> otherAttributes}. XJC generates this field
+     * (and its getter method, which hands out the live map) without representing it by a {@linkplain FieldOutline field outline}, and so it is not part of
+     * {@link #generatedPropertiesOf(ClassOutline)}. The map is instantiated at the field's declaration, i.e., it never is {@code null}.
+     *
+     * @param clazz
+     *            the class to analyse
+     * @return an {@link Optional} holding the field if the given class itself declares it; the {@linkplain Optional#empty() empty Optional} if there is no attribute wildcard or
+     *         if a super-class declares it (or if {@code clazz} is {@code null})
+     * @see com.sun.tools.xjc.model.CClassInfo#declaresAttributeWildcard()
+     */
+    public static final Optional<JFieldVar> attributeWildcardOf(final ClassOutline clazz) {
+        return clazz != null && clazz.target.declaresAttributeWildcard() ? Optional.ofNullable(clazz.getImplClass().fields().get(OTHER_ATTRIBUTES)) : Optional.empty();
+    }
+
+    /**
+     * Returns the field that holds the attributes of an attribute wildcard ({@code xs:anyAttribute}), declared by the given class or by any of its super-classes.
+     *
+     * @param clazz
+     *            the class to analyse
+     * @return an {@link Optional} holding the field of the attribute wildcard if the given class or any of its super-classes declares it; the {@linkplain Optional#empty() empty
+     *         Optional} otherwise
+     * @see #attributeWildcardOf(ClassOutline)
+     */
+    public static final Optional<JFieldVar> superOrDeclaredAttributeWildcardOf(final ClassOutline clazz) {
+        return clazz == null ? Optional.empty() : attributeWildcardOf(clazz).or(() -> superOrDeclaredAttributeWildcardOf(clazz.getSuperClass()));
     }
 
     /**

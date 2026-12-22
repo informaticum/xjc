@@ -434,6 +434,8 @@ Erzeugt `#equals(Object)` auf Basis aller Felder. Da `#equals(Object)` und `#has
 `JAXBElement` überschreibt weder `#equals(Object)` noch `#hashCode()` noch `#toString()`. Felder, die `JAXBElement`-Werte enthalten können (Reference-Properties, z. B. ein optionales `nillable` Element, eine Element-Referenz, eine Substitutionsgruppe, eine wiederholte Choice aus Elementen desselben Typs, Mixed Content oder eine Wildcard mit `lax`), werden deshalb über eine zusätzliche private Methode `contentEquals(Object, Object)` (bzw. `contentHashCode(Object)`) verglichen: Zwei `JAXBElement`s sind gleich, wenn Elementname, deklarierter Typ, `nil`-Zustand und Wert gleich sind; der Scope zählt nicht, da er im XML-Dokument nicht vorkommt. Listen werden Element für Element ebenso verglichen. Dasselbe gilt für Listen mit Binärdaten (z. B. `List<byte[]>`), da auch Arrays keine dieser Methoden überschreiben: Binärdaten werden Byte für Byte verglichen. Zwei aus demselben Dokument unmarshallte Instanzen sind damit gleich.
 Ebenso werden DOM-Elemente (`org.w3c.dom.Element`), also der Inhalt einer Wildcard (`xs:any`) und eines Elements ohne Typ (`xs:anyType`, `xs:anySimpleType`), über eine zusätzliche private Methode `domEquals(Element, Element)` im Sinne der XML-Namensräume verglichen (nur in Klassen mit einem solchen Element): nach Namensraum-URI und lokalem Namen (nicht nach Präfix), nach ihren Attributen (unabhängig von deren Reihenfolge und von Namensraum-Deklarationen, da JAXB alle gültigen Namensraum-Deklarationen an das Element kopiert) und nach ihren Kindern (Text einschließlich Whitespace).
 
+Auch die Attribute einer Attribut-Wildcard (`xs:anyAttribute`, d. h. die Map `otherAttributes`) werden verglichen.
+
 Ohne diesen Parameter (`-informaticum-xjc-boilerplate`):
 
 ```java
@@ -988,6 +990,7 @@ public class Person implements Cloneable
 
 Erzeugt einen Builder, d. h. eine verschachtelte Klasse `Builder` mit einer `#withXyz(T)`-Methode je Feld, dazu `#builder()` und `#toBuilder()` (und aktiviert `-construction-values-constructor`, den der Builder verwendet).
 Der Builder kopiert die übergebenen Werte (z. B. Collections und Arrays) unabhängig von `-general-defensive-copies`, da seine Adder seine Collections verändern und sie daher nie mit dem Aufrufer oder mit der Vorlage von `#toBuilder()` teilen dürfen.
+Die Attribute einer Attribut-Wildcard (`xs:anyAttribute`, d. h. die Map `otherAttributes`) sind kein Parameter der Konstruktoren; stattdessen übernimmt der Builder sie mit `#toBuilder()` und ersetzt sie mit `#withOtherAttributes(Map)`.
 Mit `-general-initialise-collections` beginnt der Builder mit leeren Collections statt `null`; mit `-general-defensive-copies` kopiert zusätzlich der Konstruktor, den `#build()` aufruft, sodass sich auch Builder und erzeugte Instanz keine Werte teilen; mit `-general-pecs-parameters` akzeptieren die `#withXyz(T)`-Methoden von Collection-Feldern kovariante Collections (siehe [gemeinsame Parameter](#gemeinsame-parameter-von-construction-plugin-und-properties-plugin)).
 
 Ohne diesen Parameter (`-informaticum-xjc-construction`):

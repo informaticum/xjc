@@ -15,6 +15,13 @@ import static com.sun.codemodel.JOp.not;
 import static de.informaticum.xjc.plugins.BoilerplatePlugin.BECAUSE_METHOD_ALREADY_EXISTS;
 import static de.informaticum.xjc.plugins.BoilerplatePlugin.GENERATE_METHOD;
 import static de.informaticum.xjc.plugins.BoilerplatePlugin.SKIP_METHOD;
+import static de.informaticum.xjc.plugins.i18n.ConstructionPluginMessages.ATTRIBUTES_PARAM;
+import static de.informaticum.xjc.plugins.i18n.ConstructionPluginMessages.BUILDER_ATTRIBUTES_JAVADOC;
+import static de.informaticum.xjc.plugins.i18n.ConstructionPluginMessages.TRANSFER_ATTRIBUTES_COMMENT;
+import static de.informaticum.xjc.plugins.i18n.ConstructionPluginMessages.TRANSFER_ATTRIBUTES_JAVADOC;
+import static de.informaticum.xjc.plugins.i18n.ConstructionPluginMessages.TRANSFER_ATTRIBUTES_PARAM;
+import static de.informaticum.xjc.plugins.i18n.ConstructionPluginMessages.TRANSFER_ATTRIBUTES_RETURN;
+import static de.informaticum.xjc.plugins.i18n.ConstructionPluginMessages.TRANSFER_ATTRIBUTES_TYPE;
 import static de.informaticum.xjc.plugins.i18n.ConstructionPluginMessages.ADDER_ABSTRACT_IMPLNOTE;
 import static de.informaticum.xjc.plugins.i18n.ConstructionPluginMessages.ADDER_ARGUMENT;
 import static de.informaticum.xjc.plugins.i18n.ConstructionPluginMessages.ADDER_COMMENT;
@@ -146,6 +153,7 @@ import static de.informaticum.xjc.util.CodeRetrofit.relayThrows;
 import static de.informaticum.xjc.util.CodeRetrofit.sortJavadocThrows;
 import static de.informaticum.xjc.util.Lenience.LENIENT;
 import static de.informaticum.xjc.util.Lenience.LENIENT_BREAKPOINT_MESSAGE;
+import static de.informaticum.xjc.util.OutlineAnalysis.attributeWildcardOf;
 import static de.informaticum.xjc.util.OutlineAnalysis.declareAtInterface;
 import static de.informaticum.xjc.util.OutlineAnalysis.eagerCollectionClassOf;
 import static de.informaticum.xjc.util.OutlineAnalysis.emptyModifiableCollectionFor;
@@ -168,6 +176,7 @@ import static de.informaticum.xjc.util.OutlineAnalysis.isIndexed;
 import static de.informaticum.xjc.util.OutlineAnalysis.isOptional;
 import static de.informaticum.xjc.util.OutlineAnalysis.javadocNameOf;
 import static de.informaticum.xjc.util.OutlineAnalysis.superAndGeneratedPropertiesOf;
+import static de.informaticum.xjc.util.OutlineAnalysis.superOrDeclaredAttributeWildcardOf;
 import static de.informaticum.xjc.util.OutlineAnalysis.untypedElementNameOf;
 import static java.lang.String.format;
 import static java.util.Arrays.asList;
@@ -182,6 +191,7 @@ import java.io.InputStream;
 import java.nio.ByteBuffer;
 import java.util.AbstractMap.SimpleImmutableEntry;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Map.Entry;
@@ -200,6 +210,7 @@ import com.sun.codemodel.JFieldVar;
 import com.sun.codemodel.JInvocation;
 import com.sun.codemodel.JMethod;
 import com.sun.codemodel.JType;
+import com.sun.codemodel.JVar;
 import com.sun.tools.xjc.model.CAttributePropertyInfo;
 import com.sun.tools.xjc.outline.ClassOutline;
 import com.sun.tools.xjc.outline.FieldOutline;
@@ -620,6 +631,7 @@ extends AssignmentPlugin {
                 accordingAssignment(property, $constructor, $blueprint.ref($field), WITHOUT_DEFAULT_VALUE, $nonNull);
             }
         }
+        attributeWildcardOf(clazz).ifPresent($attributes -> $constructor.body().add($this.ref($attributes).invoke("putAll").arg($blueprint.ref($attributes))));
         // (C) Finally, check the choices (an invalid blueprint instance is rejected, as it is for a missing required value):
         this.callChoiceChecks(clazz, $constructor);
     }
@@ -700,6 +712,7 @@ extends AssignmentPlugin {
                 $body.assign($replica.ref($field), cond($this.ref($field).eq($null), $null, $cloneExpression.get()));
             }
         }
+        attributeWildcardOf(clazz).ifPresent($attributes -> $body.assign($replica.ref($attributes), copyOfAttributes($this.ref($attributes))));
         $body._return($replica);
         // a separate interface (generateValueClass="false") is cloneable and declares the new method, too
         if (hasSeparateInterface(clazz)) {
@@ -787,7 +800,9 @@ extends AssignmentPlugin {
                 LOG.info(USE_IMPLEMENTATION_CLASS, fullNameOf(clazz), clazz.implRef.fullName());
                 javadocSection($build).append(BUILDER_BUILD_IMPLCLASS_IMPLNOTE.format(clazz.implRef.fullName(), javadocNameOf(clazz)));
             }
-            $build.body()._return(superAndGeneratedPropertiesOf(clazz).values().stream().map($p -> $this.ref($p)).reduce(_new(clazz.implRef), JInvocation::arg, JInvocation::arg));
+            final var $instance = superAndGeneratedPropertiesOf(clazz).values().stream().map($p -> $this.ref($p)).reduce(_new(clazz.implRef), JInvocation::arg, JInvocation::arg);
+            // the constructor does not take the attributes of an attribute wildcard, so the builder puts them into the new instance
+            $build.body()._return(superOrDeclaredAttributeWildcardOf(clazz).isPresent() ? $this.invoke(TRANSFER_ATTRIBUTES).arg($instance) : $instance);
             relayThrows($valCtor, $build, BUILDER_BUILD_RELAY_THROWS.text());
 {
             // (B.1++) Generate/Implement static #builder() method [XyzClass#builder()]
@@ -872,7 +887,16 @@ extends AssignmentPlugin {
 }
             }
         }
+        attributeWildcardOf(clazz).ifPresent($attributes -> this.generateBuilderAttributes(clazz, $Builder, $attributes, modifiers, $builderBlueprintConstructor, $blueprintParam));
         // 5/5: Handle inherited fields
+        superOrDeclaredAttributeWildcardOf(superClazz).ifPresent($attributes -> {
+            // Override Builder's "wither"-method for the inherited attributes [XyzClass.Builder#withOtherAttributes(Map)]
+            final var $wither = $Builder.method(modifiers & ~ABSTRACT, $Builder, WITH_ATTRIBUTES);
+            $wither.annotate(Override.class);
+            this.hijackGeneratedAnnotation($ImplClass, $wither, ConstructionPlugin.class, BUILDER_WITHER_COMMENT.text());
+            $wither.body().invoke($super, $wither).arg($wither.param(FINAL, $attributes.type(), $attributes.name()));
+            $wither.body()._return($this);
+        });
         for (final var property : superAndGeneratedPropertiesOf(superClazz).entrySet()) {
             final var field = property.getKey();
             final var $field = property.getValue();
@@ -925,6 +949,80 @@ extends AssignmentPlugin {
             }
         }
         return $Builder;
+    }
+
+    /**
+     * The name of the "wither"-methods for the attributes of an attribute wildcard ({@code xs:anyAttribute}).
+     */
+    private static final String WITH_ATTRIBUTES = "withOtherAttributes";
+
+    /**
+     * The name of the builder's helper method that puts the attributes of an attribute wildcard into the built instance.
+     */
+    private static final String TRANSFER_ATTRIBUTES = "transferOtherAttributes";
+
+    private final JExpression copyOfAttributes(final JExpression $attributes) {
+        return _new(this.reference(HashMap.class).narrow(new JClass[0])).arg($attributes);
+    }
+
+    /**
+     * Generates the members of the embedded builder that keep the attributes of an attribute wildcard ({@code xs:anyAttribute}). XJC generates the according field as a private
+     * one, so only the builder of the declaring class is able to put the attributes into the built instance; the builders of the sub-classes utilise its helper method.
+     */
+    private final void generateBuilderAttributes(final ClassOutline clazz, final JDefinedClass $Builder, final JFieldVar $attributes, final int modifiers,
+                                                 final JMethod $builderBlueprintConstructor, final JVar $blueprint) {
+        final var $ImplClass = clazz.getImplClass();
+        // (A) Field, initialised with a copy of the blueprint's attributes
+        final var $field = $Builder.field(PROTECTED | FINAL, $attributes.type(), $attributes.name(), _new(this.reference(HashMap.class).narrow(new JClass[0])));
+        $builderBlueprintConstructor.body().add($this.ref($field).invoke("putAll").arg($blueprint.ref($attributes)));
+        // (B) "Wither"-method [XyzClass.Builder#withOtherAttributes(Map)]
+        final var $wither = $Builder.method(modifiers & ~ABSTRACT, $Builder, WITH_ATTRIBUTES);
+        this.hijackGeneratedAnnotation($ImplClass, $wither, ConstructionPlugin.class, BUILDER_WITHER_COMMENT.text());
+        final var $param = $wither.param(FINAL, $attributes.type(), $attributes.name());
+        javadocSection($wither).append(BUILDER_ATTRIBUTES_JAVADOC.format(javadocNameOf($ImplClass), $attributes.name()));
+        javadocSection($wither.javadoc().addParam($param)).append(ATTRIBUTES_PARAM.text());
+        javadocSection($wither.javadoc().addReturn()).append(BUILDER_WITHER_RETURN.text());
+        $wither.body().add($this.ref($field).invoke("clear"));
+        $wither.body()._if($param.ne($null))._then().add($this.ref($field).invoke("putAll").arg($param));
+        $wither.body()._return($this);
+        // (C) Helper method to put the attributes into the built instance [XyzClass.Builder#transferOtherAttributes(XyzClass)]
+        final var $transfer = $Builder.method(PROTECTED | FINAL, $ImplClass, TRANSFER_ATTRIBUTES);
+        final var $T = $transfer.generify("T", $ImplClass);
+        $transfer.type($T);
+        this.hijackGeneratedAnnotation($ImplClass, $transfer, ConstructionPlugin.class, TRANSFER_ATTRIBUTES_COMMENT.text());
+        final var $instance = $transfer.param(FINAL, $T, "instance");
+        javadocSection($transfer).append(TRANSFER_ATTRIBUTES_JAVADOC.format(javadocNameOf($ImplClass), $attributes.name()));
+        javadocSection($transfer.javadoc().addParam("<" + $T.name() + ">")).append(TRANSFER_ATTRIBUTES_TYPE.text());
+        javadocSection($transfer.javadoc().addParam($instance)).append(TRANSFER_ATTRIBUTES_PARAM.text());
+        javadocSection($transfer.javadoc().addReturn()).append(TRANSFER_ATTRIBUTES_RETURN.text());
+        final var $target = $transfer.body().decl(FINAL, $ImplClass, "target", $instance); // a private field is not accessible by the type variable
+        $transfer.body().add($target.ref($attributes).invoke("putAll").arg($this.ref($field)));
+        $transfer.body()._return($instance);
+    }
+
+    /**
+     * Generates the "wither" factory method for the attributes of an attribute wildcard ({@code xs:anyAttribute}), which utilises the embedded builder.
+     */
+    private final void generateAttributesWither(final ClassOutline clazz, final JDefinedClass $Builder, final JFieldVar $attributes, final int modifiers) {
+        final var $ImplClass = clazz.getImplClass();
+        final var $wither = $ImplClass.method(modifiers, $ImplClass, WITH_ATTRIBUTES);
+        final var $param = $wither.param(FINAL, $attributes.type(), $attributes.name());
+        declareAtInterface(clazz, $wither, clazz.ref);
+        final var inherited = attributeWildcardOf(clazz).isEmpty();
+        if (inherited) {
+            $wither.annotate(Override.class);
+        } else {
+            javadocSection($wither).append(WITHER_JAVADOC.format(javadocNameOf($ImplClass), $attributes.name()));
+            javadocSection($wither.javadoc().addParam($param)).append(ATTRIBUTES_PARAM.text());
+            javadocSection($wither.javadoc().addReturn()).append(WITHER_RETURN.text());
+        }
+        this.hijackGeneratedAnnotation($ImplClass, $wither, ConstructionPlugin.class, WITHER_COMMENT.text());
+        if ($wither.mods().isAbstract()) {
+            javadocSection($wither).append(WITHER_ABSTRACT_IMPLNOTE.text());
+        } else {
+            javadocSection($wither).append(WITHER_IMPLNOTE.format(javadocNameOf($Builder), String.format("this.%s().%s(%s).%s()", toBuilder, WITH_ATTRIBUTES, $param.name(), build)));
+            $wither.body()._return($this.invoke(toBuilder).invoke(WITH_ATTRIBUTES).arg($param).invoke(build));
+        }
     }
 
     /**
@@ -1046,6 +1144,7 @@ extends AssignmentPlugin {
         final var modifiers = $ImplClass.mods().getValue() & ~STATIC; // exclude "static" modifier (happens for nested types)
         final var $implClassToBuilder = getMethod($ImplClass, toBuilder).get();
         final var inheritedProperties = superAndGeneratedPropertiesOf(clazz.getSuperClass());
+        superOrDeclaredAttributeWildcardOf(clazz).ifPresent($attributes -> this.generateAttributesWither(clazz, $Builder, $attributes, modifiers));
         for (final var property : superAndGeneratedPropertiesOf(clazz).entrySet()) {
             final var field = property.getKey();
             final var $field = property.getValue();

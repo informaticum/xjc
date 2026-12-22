@@ -434,6 +434,8 @@ Generates `#equals(Object)`, based on all fields. Since `#equals(Object)` and `#
 `JAXBElement` overrides none of `#equals(Object)`, `#hashCode()`, and `#toString()`. Therefore, fields that may hold `JAXBElement` values (reference properties, e.g., an optional nillable element, an element reference, a substitution group, a repeated choice of elements of the same type, mixed content, or a lax wildcard) are compared by an additional private method `contentEquals(Object, Object)` (resp. `contentHashCode(Object)`): Two `JAXBElement`s are equal if their element names, declared types, nil states, and values are equal; their scopes are not considered, since a scope does not appear in the XML document. Lists are compared item by item the same way. The same holds for lists of binary data (e.g., `List<byte[]>`), since arrays override none of these methods either: binary data is compared by its bytes. Thus, two instances unmarshalled from the same document are equal.
 Likewise, DOM elements (`org.w3c.dom.Element`), i.e., the content of a wildcard (`xs:any`) and of an element without a type (`xs:anyType`, `xs:anySimpleType`), are compared in terms of XML namespaces by an additional private method `domEquals(Element, Element)` (only in classes with such an element): by namespace URI and local name (not by prefix), by their attributes (regardless of their order and of namespace declarations, since JAXB copies all namespace declarations in scope onto the element), and by their children (text including whitespace).
 
+The attributes of an attribute wildcard (`xs:anyAttribute`, i.e., the map `otherAttributes`) are compared, too.
+
 Without this parameter (`-informaticum-xjc-boilerplate`):
 
 ```java
@@ -988,6 +990,7 @@ public class Person implements Cloneable
 
 Generates a builder, i.e., a nested class `Builder` with a `#withXyz(T)` method for each field, plus `#builder()` and `#toBuilder()` (and activates `-construction-values-constructor`, which the builder uses).
 The builder copies the given values (e.g., collections and arrays) regardless of `-general-defensive-copies`, since its adders modify its collections and so must never share them with the caller or with the blueprint instance of `#toBuilder()`.
+The attributes of an attribute wildcard (`xs:anyAttribute`, i.e., the map `otherAttributes`) are not a parameter of any constructor; instead, the builder keeps them by `#toBuilder()` and replaces them by `#withOtherAttributes(Map)`.
 With `-general-initialise-collections`, the builder starts with empty collections instead of `null`; with `-general-defensive-copies`, the constructor called by `#build()` copies in addition, so the builder and the built instance do not share values either; with `-general-pecs-parameters`, the `#withXyz(T)` methods of collection fields accept covariant collections (see [general parameters](#general-parameters-of-the-construction-and-properties-plugin)).
 
 Without this parameter (`-informaticum-xjc-construction`):

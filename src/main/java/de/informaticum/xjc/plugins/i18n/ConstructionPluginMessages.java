@@ -139,6 +139,41 @@ implements ResourceBundleEntry {
     PRIVATE_FACTORY_IMPLNOTE,
 
     /**
+     * The Javadoc of the builder's method to replace the attributes of an attribute wildcard ({@code xs:anyAttribute}).
+     */
+    BUILDER_ATTRIBUTES_JAVADOC,
+
+    /**
+     * The {@code @param} text of the attributes of an attribute wildcard ({@code xs:anyAttribute}).
+     */
+    ATTRIBUTES_PARAM,
+
+    /**
+     * The Javadoc of the helper method that puts the attributes of an attribute wildcard into the built instance.
+     */
+    TRANSFER_ATTRIBUTES_JAVADOC,
+
+    /**
+     * The {@code @param} text of the type of the built instance.
+     */
+    TRANSFER_ATTRIBUTES_TYPE,
+
+    /**
+     * The {@code @param} text of the built instance.
+     */
+    TRANSFER_ATTRIBUTES_PARAM,
+
+    /**
+     * The {@code @return} text of the helper method that puts the attributes of an attribute wildcard into the built instance.
+     */
+    TRANSFER_ATTRIBUTES_RETURN,
+
+    /**
+     * The comment within the {@code @Generated} annotation of the helper method that puts the attributes of an attribute wildcard into the built instance.
+     */
+    TRANSFER_ATTRIBUTES_COMMENT,
+
+    /**
      * The Javadoc of the method that checks the alternatives of an {@code xs:choice}.
      */
     CHOICE_CHECK_JAVADOC,

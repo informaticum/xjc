@@ -54,6 +54,7 @@ import static de.informaticum.xjc.util.CodeModelAnalysis.$null;
 import static de.informaticum.xjc.util.CodeModelAnalysis.$super;
 import static de.informaticum.xjc.util.CodeModelAnalysis.$this;
 import static de.informaticum.xjc.util.CodeRetrofit.javadocSection;
+import static de.informaticum.xjc.util.OutlineAnalysis.attributeWildcardOf;
 import static de.informaticum.xjc.util.OutlineAnalysis.fullNameOf;
 import static de.informaticum.xjc.util.OutlineAnalysis.generatedPropertiesOf;
 import static de.informaticum.xjc.util.OutlineAnalysis.getMethod;
@@ -197,7 +198,8 @@ extends AdoptAnnotationsPlugin {
             $comparisons.add($super.invoke(equals).arg($other));
         }
         final var properties = generatedPropertiesOf(clazz).entrySet();
-        if (!properties.isEmpty()) {
+        final var $attributes = attributeWildcardOf(clazz);
+        if (!properties.isEmpty() || $attributes.isPresent()) {
             final var $that = $equals.body().decl(FINAL, $ImplClass, "that", cast($ImplClass, $other));
             for (final var property : properties) {
                 final var $field = property.getValue();
@@ -223,6 +225,7 @@ extends AdoptAnnotationsPlugin {
                     $comparisons.add($Objects.staticInvoke("equals").arg($this.ref($field)).arg($that.ref($field)));
                 }
             }
+            $attributes.ifPresent($field -> $comparisons.add($Objects.staticInvoke("equals").arg($this.ref($field)).arg($that.ref($field))));
         }
         $equals.body()._return($comparisons.stream().reduce(JExpression::cand).orElseGet(() -> lit(true)));
     }
@@ -286,6 +289,7 @@ extends AdoptAnnotationsPlugin {
                 $straightHashFields.arg($this.ref($field));
             }
         }
+        attributeWildcardOf(clazz).ifPresent($field -> $straightHashFields.arg($this.ref($field)));
         if ($straightHashFields.listArgs().length == 0) {
             // if there is no non-primitive field, add nothing
         } else if ($straightHashFields.listArgs().length == 1) {
@@ -366,6 +370,10 @@ extends AdoptAnnotationsPlugin {
                 // invoke Objects#toString(Object) in any other case
                 $pieces = $pieces.invoke("add").arg(lit(name + ": ").plus($Objects.staticInvoke("toString").arg($this.ref($field))));
             }
+        }
+        final var $attributes = attributeWildcardOf(clazz);
+        if ($attributes.isPresent()) {
+            $pieces = $pieces.invoke("add").arg(lit("OtherAttributes: ").plus($Objects.staticInvoke("toString").arg($this.ref($attributes.get()))));
         }
         if (clazz.getSuperClass() != null) {
             $pieces = $pieces.invoke("add").arg(lit("Super: ").plus($super.invoke(toString)));

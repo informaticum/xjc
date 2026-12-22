@@ -62,6 +62,11 @@ public final class SnapshotCase {
      */
     public static final List<String> CHOICES = List.of("/xsd/choices.xsd");
 
+    /**
+     * Attribute wildcards ({@code xs:anyAttribute}); kept apart from {@link #CATALOGUE} to not change all other cases.
+     */
+    public static final List<String> ANY_ATTRIBUTE = List.of("/xsd/anyattribute.xsd");
+
     private static final List<String> ROOT_PACKAGE = List.of("/xsd/rootpackage.xsd");
 
     private static final String BOILERPLATE = "-informaticum-xjc-boilerplate";
@@ -206,6 +211,11 @@ public final class SnapshotCase {
                                    "-construction-factory-withers", "-construction-additional-withers", "-construction-binary-withers"));
         cases.add(new SnapshotCase("choices-construction-choice-factories", CHOICES, CONSTRUCTION, "-construction-choice-factories"));
         cases.add(new SnapshotCase("choices-all-plugins", CHOICES, allPluginsAllOptions()));
+        // attribute wildcards
+        cases.add(new SnapshotCase("anyattribute-baseline", ANY_ATTRIBUTE));
+        cases.add(new SnapshotCase("anyattribute-boilerplate-all", ANY_ATTRIBUTE, concat(BOILERPLATE, BOILERPLATE_OPTIONS)));
+        cases.add(new SnapshotCase("anyattribute-construction-copies", ANY_ATTRIBUTE, CONSTRUCTION, "-construction-copy-constructor", "-construction-clone",
+                                   "-construction-factory-withers"));
         // root package (namespace-less schema)
         cases.add(new SnapshotCase("rootpackage-baseline", ROOT_PACKAGE, "-p", ""));
         cases.add(new SnapshotCase("rootpackage-all-plugins", ROOT_PACKAGE, concat("-p", List.of(""), allPluginsAllOptions())));
