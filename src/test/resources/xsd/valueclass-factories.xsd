@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+ ! Catalogue schema: the object factory next to the interfaces of generateValueClass="false", with a nested type (interface Order.Item, class OrderImpl.ItemImpl), an abstract
+ ! type (without any factory method), and a sub-type of it (see HiddenConstructorOfImplementationClassTest).
+ !-->
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+           xmlns:jaxb="http://java.sun.com/xml/ns/jaxb" jaxb:version="2.1"
+           targetNamespace="urn:informaticum:xjc:test:valueclassfactories"
+           xmlns="urn:informaticum:xjc:test:valueclassfactories"
+           elementFormDefault="qualified">
+
+  <xs:annotation>
+    <xs:appinfo>
+      <jaxb:globalBindings generateValueClass="false"/>
+      <jaxb:schemaBindings>
+        <jaxb:package name="catalogue.valueclassfactories"/>
+      </jaxb:schemaBindings>
+    </xs:appinfo>
+  </xs:annotation>
+
+  <xs:element name="order">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element name="id" type="xs:string"/>
+        <xs:element name="item" minOccurs="0">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="number" type="xs:int"/>
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+
+  <xs:complexType name="Payment" abstract="true">
+    <xs:sequence>
+      <xs:element name="amount" type="xs:decimal"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="CardPayment">
+    <xs:complexContent>
+      <xs:extension base="Payment">
+        <xs:sequence>
+          <xs:element name="card" type="xs:string"/>
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+
+</xs:schema>
