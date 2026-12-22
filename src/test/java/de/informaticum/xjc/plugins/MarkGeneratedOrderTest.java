@@ -34,12 +34,12 @@ public class MarkGeneratedOrderTest {
      *            the generated source
      * @param declaration
      *            the beginning of a declaration within the generated source
-     * @return the annotations (and modifiers) between the end of the preceding Javadoc and the given declaration
+     * @return the annotations (and modifiers) between the end of the preceding Javadoc (or the preceding blank line if there is no Javadoc) and the given declaration
      */
     private static String annotationsOf(final String source, final String declaration) {
         final var end = source.indexOf(declaration);
         assertThat(end).isNotNegative();
-        return source.substring(source.lastIndexOf("*/", end), end);
+        return source.substring(Math.max(source.lastIndexOf("*/", end), source.lastIndexOf("\n\n", end)), end);
     }
 
     private static void assertAnnotatedByPlugins(final XjcResult result)

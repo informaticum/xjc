@@ -17,7 +17,11 @@ implements ResourceBundleEntry {
     REUSE_QNAMES_DESCRIPTION,
 
     /* C. Main Javadoc Contents and Javadoc Supply (@param, @throws, etc.) */
-    PUBLIC_QNAMES_IMPLNOTE,
+
+    /**
+     * The note per class that the {@code QName} constants are {@code public} now.
+     */
+    PUBLIC_QNAMES_NOTE,
     PUBLIC_QNAMES_COMMENT,
 
     ;

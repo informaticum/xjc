@@ -2397,6 +2397,24 @@ Alle übrigen Optionen (z. B. `-general-defensive-copies` für die Konstruktoren
 
 ## Generiertes Javadoc
 
+Alle Plugins gemeinsam beschreiben ihre Änderungen in einem einzigen Absatz im Javadoc jeder Klasse, gruppiert nach der Art der Änderung (statt eines Hinweises an jedem Feld und jeder Methode).
+Zum Beispiel (`-informaticum-xjc-properties -properties-private-fields -properties-optional-getters -properties-remove-setters`):
+
+```java
+/**
+ * [...]
+ *
+ * <p><strong>Implementation Note:</strong> This type has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process:<ul>
+ * <li>Fields: they are {@code private} now</li>
+ * <li>Getters: they have been refactored; the ones of optional fields without a default value return an {@link java.util.Optional} now</li>
+ * <li>Setters: they have been removed</li>
+ * </ul>
+ */
+public class Person {
+```
+
+Eingebettete Klassen (z. B. der Builder) und die Object-Factories haben einen eigenen Hinweis.
+Das Javadoc der Member beschreibt nur, was für ihre Aufrufer wichtig ist, z. B. die Parameter, den Rückgabewert und die Ausnahmen.
 Das Javadoc eines umgebauten Getters beginnt mit der ursprünglichen Beschreibung, d. h. mit der Dokumentation des Schemas, soweit `xjc` sie übernimmt (d. h. nur die an einem Verweis, z. B. `<xs:element ref="…">`, nicht die eines direkt deklarierten Elements oder Attributs), sonst mit dem ersten Satz von `xjc` selbst.
 
 ## Generierte Annotationen

@@ -12,8 +12,10 @@ import static com.sun.codemodel.JMod.PUBLIC;
 import static com.sun.codemodel.JMod.STATIC;
 import static com.sun.codemodel.JOp.cond;
 import static com.sun.codemodel.JOp.not;
-import static de.informaticum.xjc.plugins.i18n.BoilerplatePluginMessages.CONTENT_BINARY_IMPLNOTE;
-import static de.informaticum.xjc.plugins.i18n.BoilerplatePluginMessages.CONTENT_DOM_IMPLNOTE;
+import static de.informaticum.xjc.plugins.ClassNotes.note;
+import static de.informaticum.xjc.plugins.i18n.BoilerplatePluginMessages.CONTENT_BINARY_NOTE;
+import static de.informaticum.xjc.plugins.i18n.BoilerplatePluginMessages.CONTENT_DOM_NOTE;
+import static de.informaticum.xjc.plugins.i18n.BoilerplatePluginMessages.CONTENT_ELEMENT_NOTE;
 import static de.informaticum.xjc.plugins.i18n.BoilerplatePluginMessages.CONTENT_EQUALS_DOM_JAVADOC;
 import static de.informaticum.xjc.plugins.i18n.BoilerplatePluginMessages.CONTENT_HASHCODE_DOM_JAVADOC;
 import static de.informaticum.xjc.plugins.i18n.BoilerplatePluginMessages.CONTENT_TOSTRING_DOM_JAVADOC;
@@ -30,30 +32,27 @@ import static de.informaticum.xjc.plugins.i18n.BoilerplatePluginMessages.DOM_EQU
 import static de.informaticum.xjc.plugins.i18n.BoilerplatePluginMessages.CONTENT_EQUALS_COMMENT;
 import static de.informaticum.xjc.plugins.i18n.BoilerplatePluginMessages.CONTENT_EQUALS_JAVADOC;
 import static de.informaticum.xjc.plugins.i18n.BoilerplatePluginMessages.CONTENT_EQUALS_RETURN;
-import static de.informaticum.xjc.plugins.i18n.BoilerplatePluginMessages.CONTENT_GENERATED_IMPLNOTE;
 import static de.informaticum.xjc.plugins.i18n.BoilerplatePluginMessages.CONTENT_HASHCODE_COMMENT;
 import static de.informaticum.xjc.plugins.i18n.BoilerplatePluginMessages.CONTENT_HASHCODE_JAVADOC;
 import static de.informaticum.xjc.plugins.i18n.BoilerplatePluginMessages.CONTENT_HASHCODE_RETURN;
-import static de.informaticum.xjc.plugins.i18n.BoilerplatePluginMessages.CONTENT_IMPLNOTE;
 import static de.informaticum.xjc.plugins.i18n.BoilerplatePluginMessages.CONTENT_TOSTRING_COMMENT;
 import static de.informaticum.xjc.plugins.i18n.BoilerplatePluginMessages.CONTENT_TOSTRING_JAVADOC;
 import static de.informaticum.xjc.plugins.i18n.BoilerplatePluginMessages.CONTENT_TOSTRING_RETURN;
-import static de.informaticum.xjc.plugins.i18n.BoilerplatePluginMessages.CONTENT_UNTYPED_IMPLNOTE;
 import static de.informaticum.xjc.plugins.i18n.BoilerplatePluginMessages.CONTENT_VALUE_PARAM;
 import static de.informaticum.xjc.plugins.i18n.BoilerplatePluginMessages.EQUALS_COMMENT;
-import static de.informaticum.xjc.plugins.i18n.BoilerplatePluginMessages.EQUALS_IMPLNOTE;
+import static de.informaticum.xjc.plugins.i18n.BoilerplatePluginMessages.EQUALS_NOTE;
 import static de.informaticum.xjc.plugins.i18n.BoilerplatePluginMessages.GENERATE_EQUALS_DESCRIPTION;
 import static de.informaticum.xjc.plugins.i18n.BoilerplatePluginMessages.GENERATE_HASHCODE_DESCRIPTION;
 import static de.informaticum.xjc.plugins.i18n.BoilerplatePluginMessages.GENERATE_TOSTRING_DESCRIPTION;
 import static de.informaticum.xjc.plugins.i18n.BoilerplatePluginMessages.HASHCODE_COMMENT;
-import static de.informaticum.xjc.plugins.i18n.BoilerplatePluginMessages.HASHCODE_IMPLNOTE;
+import static de.informaticum.xjc.plugins.i18n.BoilerplatePluginMessages.HASHCODE_NOTE;
 import static de.informaticum.xjc.plugins.i18n.BoilerplatePluginMessages.OPTION_DESCRIPTION;
 import static de.informaticum.xjc.plugins.i18n.BoilerplatePluginMessages.TOSTRING_COMMENT;
-import static de.informaticum.xjc.plugins.i18n.BoilerplatePluginMessages.TOSTRING_IMPLNOTE;
+import static de.informaticum.xjc.plugins.i18n.BoilerplatePluginMessages.TOSTRING_NOTE;
+import static de.informaticum.xjc.plugins.i18n.ClassNotesMessages.OBJECT_METHODS;
 import static de.informaticum.xjc.util.CodeModelAnalysis.$null;
 import static de.informaticum.xjc.util.CodeModelAnalysis.$super;
 import static de.informaticum.xjc.util.CodeModelAnalysis.$this;
-import static de.informaticum.xjc.util.CodeRetrofit.javadocSection;
 import static de.informaticum.xjc.util.OutlineAnalysis.attributeWildcardOf;
 import static de.informaticum.xjc.util.OutlineAnalysis.fullNameOf;
 import static de.informaticum.xjc.util.OutlineAnalysis.generatedPropertiesOf;
@@ -174,19 +173,9 @@ extends AdoptAnnotationsPlugin {
         $equals.annotate(Override.class);
         this.hijackGeneratedAnnotation($ImplClass, $equals, BoilerplatePlugin.class, EQUALS_COMMENT.format($other.name()));
         // 3/4: Document
-        javadocSection($equals).append(EQUALS_IMPLNOTE.format($other.name())); // No further method/@param Javadoc; will be inherited instead
-        if (hasBinaryItems(clazz)) {
-            javadocSection($equals).append(CONTENT_BINARY_IMPLNOTE.format(contentEquals, ", Object"));
-        }
-        if (hasUntypedElements(clazz)) {
-            javadocSection($equals).append(CONTENT_UNTYPED_IMPLNOTE.format(contentEquals, ", Object"));
-        }
-        if (hasReferenceProperties(clazz)) {
-            javadocSection($equals).append(CONTENT_IMPLNOTE.format(contentEquals, ", Object"));
-            if (hasReferencedDomElements(clazz)) {
-                javadocSection($equals).append(CONTENT_DOM_IMPLNOTE.text());
-            }
-        }
+        // (no Javadoc at all, so it will be inherited)
+        note($ImplClass, OBJECT_METHODS, EQUALS_NOTE);
+        noteContentProcessing(clazz);
         // 4/4: Implement
         $equals.body()._if($other.eq($null))._then()._return(lit(false));
         $equals.body()._if($this.eq($other))._then()._return(lit(true));
@@ -246,19 +235,9 @@ extends AdoptAnnotationsPlugin {
         $hashCode.annotate(Override.class);
         this.hijackGeneratedAnnotation($ImplClass, $hashCode, BoilerplatePlugin.class, HASHCODE_COMMENT.text());
         // 3/4: Document
-        javadocSection($hashCode).append(HASHCODE_IMPLNOTE.text()); // No further method Javadoc; will be inherited instead
-        if (hasBinaryItems(clazz)) {
-            javadocSection($hashCode).append(CONTENT_BINARY_IMPLNOTE.format(contentHashCode, ""));
-        }
-        if (hasUntypedElements(clazz)) {
-            javadocSection($hashCode).append(CONTENT_UNTYPED_IMPLNOTE.format(contentHashCode, ""));
-        }
-        if (hasReferenceProperties(clazz)) {
-            javadocSection($hashCode).append(CONTENT_IMPLNOTE.format(contentHashCode, ""));
-            if (hasReferencedDomElements(clazz)) {
-                javadocSection($hashCode).append(CONTENT_DOM_IMPLNOTE.text());
-            }
-        }
+        // (no Javadoc at all, so it will be inherited)
+        note($ImplClass, OBJECT_METHODS, HASHCODE_NOTE);
+        noteContentProcessing(clazz);
         // 4/4: Implement
         final var $int = this.codeModel().INT;
         final var $Object = this.reference(Object.class);
@@ -327,19 +306,9 @@ extends AdoptAnnotationsPlugin {
         $toString.annotate(Override.class);
         this.hijackGeneratedAnnotation($ImplClass, $toString, BoilerplatePlugin.class, TOSTRING_COMMENT.text());
         // 3/4: Document
-        javadocSection($toString).append(TOSTRING_IMPLNOTE.text()); // No further method Javadoc; will be inherited instead
-        if (hasBinaryItems(clazz)) {
-            javadocSection($toString).append(CONTENT_BINARY_IMPLNOTE.format(contentToString, ""));
-        }
-        if (hasUntypedElements(clazz)) {
-            javadocSection($toString).append(CONTENT_UNTYPED_IMPLNOTE.format(contentToString, ""));
-        }
-        if (hasReferenceProperties(clazz)) {
-            javadocSection($toString).append(CONTENT_IMPLNOTE.format(contentToString, ""));
-            if (hasReferencedDomElements(clazz)) {
-                javadocSection($toString).append(CONTENT_DOM_IMPLNOTE.text());
-            }
-        }
+        // (no Javadoc at all, so it will be inherited)
+        note($ImplClass, OBJECT_METHODS, TOSTRING_NOTE);
+        noteContentProcessing(clazz);
         // 4/4: Implement
         final var $Arrays = this.reference(Arrays.class);
         final var $Objects = this.reference(Objects.class);
@@ -389,16 +358,24 @@ extends AdoptAnnotationsPlugin {
         return isReferenceProperty(field) || holdsBinaryItems(field) || holdsUntypedElements(field);
     }
 
+    /**
+     * Notes the kinds of values that do not provide a suitable {@code equals(Object)}, {@code hashCode()}, or {@code toString()} on their own.
+     */
+    private static final void noteContentProcessing(final ClassOutline clazz) {
+        final var $ImplClass = clazz.getImplClass();
+        if (hasReferenceProperties(clazz)) {
+            note($ImplClass, OBJECT_METHODS, CONTENT_ELEMENT_NOTE);
+        }
+        if (hasBinaryItems(clazz)) {
+            note($ImplClass, OBJECT_METHODS, CONTENT_BINARY_NOTE);
+        }
+        if (holdsDomElements(clazz)) {
+            note($ImplClass, OBJECT_METHODS, CONTENT_DOM_NOTE);
+        }
+    }
+
     private static final boolean hasBinaryItems(final ClassOutline clazz) {
         return generatedPropertiesOf(clazz).keySet().stream().anyMatch(f -> !isReferenceProperty(f) && holdsBinaryItems(f));
-    }
-
-    private static final boolean hasUntypedElements(final ClassOutline clazz) {
-        return generatedPropertiesOf(clazz).keySet().stream().anyMatch(f -> !isReferenceProperty(f) && holdsUntypedElements(f));
-    }
-
-    private static final boolean hasReferencedDomElements(final ClassOutline clazz) {
-        return generatedPropertiesOf(clazz).keySet().stream().anyMatch(f -> isReferenceProperty(f) && mayHoldDomElements(f));
     }
 
     private static final boolean hasReferenceProperties(final ClassOutline clazz) {
@@ -425,7 +402,6 @@ extends AdoptAnnotationsPlugin {
         this.hijackGeneratedAnnotation($ImplClass, $method, BoilerplatePlugin.class, comment);
         $method.javadoc().append(javadoc);
         $method.javadoc().addReturn().append(returnJavadoc);
-        javadocSection($method).append(CONTENT_GENERATED_IMPLNOTE.format(signature));
         return $method;
     }
 

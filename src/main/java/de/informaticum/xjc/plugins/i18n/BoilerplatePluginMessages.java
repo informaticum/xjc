@@ -19,17 +19,36 @@ implements ResourceBundleEntry {
     GENERATE_TOSTRING_DESCRIPTION,
 
     /* C. Main Javadoc Contents and Javadoc Supply (@param, @throws, etc.) */
-    EQUALS_IMPLNOTE,
+
+    /**
+     * The note per class that the {@code equals(Object)} method has been added.
+     */
+    EQUALS_NOTE,
     EQUALS_COMMENT,
-    HASHCODE_IMPLNOTE,
+
+    /**
+     * The note per class that the {@code hashCode()} method has been added.
+     */
+    HASHCODE_NOTE,
     HASHCODE_COMMENT,
-    TOSTRING_IMPLNOTE,
+
+    /**
+     * The note per class that the {@code toString()} method has been added.
+     */
+    TOSTRING_NOTE,
     TOSTRING_COMMENT,
 
     /* D. Content Comparison of Reference Properties (JAXBElement values) */
-    CONTENT_IMPLNOTE,
-    CONTENT_BINARY_IMPLNOTE,
-    CONTENT_UNTYPED_IMPLNOTE,
+
+    /**
+     * The note per class that {@code JAXBElement} values are processed by their content.
+     */
+    CONTENT_ELEMENT_NOTE,
+
+    /**
+     * The note per class that binary data within lists are processed by their content.
+     */
+    CONTENT_BINARY_NOTE,
 
     /**
      * The Javadoc of the helper method that compares two values by their content.
@@ -65,7 +84,6 @@ implements ResourceBundleEntry {
      * The {@code @return} text of the helper method that returns the string representation of a value by its content.
      */
     CONTENT_TOSTRING_RETURN,
-    CONTENT_GENERATED_IMPLNOTE,
 
     /**
      * The comment within the {@code @Generated} annotation of the helper method that compares two values by their content.
@@ -83,7 +101,11 @@ implements ResourceBundleEntry {
     CONTENT_TOSTRING_COMMENT,
 
     /* E. Content Comparison of DOM Elements (wildcards, elements without a type) */
-    CONTENT_DOM_IMPLNOTE,
+
+    /**
+     * The note per class that DOM elements are processed by their content.
+     */
+    CONTENT_DOM_NOTE,
 
     /**
      * The addition to the Javadoc of the helper method that compares two values by their content if there are DOM elements.

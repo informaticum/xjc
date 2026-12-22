@@ -297,14 +297,14 @@ import javax.xml.namespace.QName;
  * groups.  Factory methods for each of these are 
  * provided in this class.
  * 
+ * <p><strong>Implementation Note:</strong> This type has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process:<ul>
+ * <li>Constants: the ones of type {@link javax.xml.namespace.QName} are {@code public} now</li>
+ * </ul>
+ * 
  */
 @XmlRegistry
 public class ObjectFactory {
 
-    /**
-     * @implNote In order to widen the use of this specific {@link javax.xml.namespace.QName QName instance}, it has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the access modifier is {@code public} now.
-     * 
-     */
     public final static QName _Collections_QNAME = new QName("urn:informaticum:xjc:test:collections", "collections");
 
     /**
@@ -721,29 +721,17 @@ import javax.xml.namespace.QName;
  * groups.  Factory methods for each of these are 
  * provided in this class.
  * 
+ * <p><strong>Implementation Note:</strong> This type has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process:<ul>
+ * <li>Constants: the ones of type {@link javax.xml.namespace.QName} are {@code public} now</li>
+ * </ul>
+ * 
  */
 @XmlRegistry
 public class ObjectFactory {
 
-    /**
-     * @implNote In order to widen the use of this specific {@link javax.xml.namespace.QName QName instance}, it has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the access modifier is {@code public} now.
-     * 
-     */
     public final static QName _HomeAddress_QNAME = new QName("urn:informaticum:xjc:test:elements", "homeAddress");
-    /**
-     * @implNote In order to widen the use of this specific {@link javax.xml.namespace.QName QName instance}, it has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the access modifier is {@code public} now.
-     * 
-     */
     public final static QName _WorkAddress_QNAME = new QName("urn:informaticum:xjc:test:elements", "workAddress");
-    /**
-     * @implNote In order to widen the use of this specific {@link javax.xml.namespace.QName QName instance}, it has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the access modifier is {@code public} now.
-     * 
-     */
     public final static QName _Comment_QNAME = new QName("urn:informaticum:xjc:test:elements", "comment");
-    /**
-     * @implNote In order to widen the use of this specific {@link javax.xml.namespace.QName QName instance}, it has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the access modifier is {@code public} now.
-     * 
-     */
     public final static QName _CustomerNickname_QNAME = new QName("urn:informaticum:xjc:test:elements", "nickname");
 
     /**
@@ -1353,19 +1341,15 @@ import javax.xml.namespace.QName;
  * groups.  Factory methods for each of these are 
  * provided in this class.
  * 
+ * <p><strong>Implementation Note:</strong> This type has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process:<ul>
+ * <li>Constants: the ones of type {@link javax.xml.namespace.QName} are {@code public} now</li>
+ * </ul>
+ * 
  */
 @XmlRegistry
 public class ObjectFactory {
 
-    /**
-     * @implNote In order to widen the use of this specific {@link javax.xml.namespace.QName QName instance}, it has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the access modifier is {@code public} now.
-     * 
-     */
     public final static QName _Fields_QNAME = new QName("urn:informaticum:xjc:test:fields", "fields");
-    /**
-     * @implNote In order to widen the use of this specific {@link javax.xml.namespace.QName QName instance}, it has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process. In result, the access modifier is {@code public} now.
-     * 
-     */
     public final static QName _FieldsOptionalNillableString_QNAME = new QName("urn:informaticum:xjc:test:fields", "optionalNillableString");
 
     /**

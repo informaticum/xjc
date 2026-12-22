@@ -1,10 +1,11 @@
 package de.informaticum.xjc.plugins;
 
+import static de.informaticum.xjc.plugins.ClassNotes.note;
+import static de.informaticum.xjc.plugins.i18n.ClassNotesMessages.CONSTANTS;
 import static de.informaticum.xjc.plugins.i18n.ReusePluginMessages.OPTION_DESCRIPTION;
 import static de.informaticum.xjc.plugins.i18n.ReusePluginMessages.PUBLIC_QNAMES_COMMENT;
-import static de.informaticum.xjc.plugins.i18n.ReusePluginMessages.PUBLIC_QNAMES_IMPLNOTE;
+import static de.informaticum.xjc.plugins.i18n.ReusePluginMessages.PUBLIC_QNAMES_NOTE;
 import static de.informaticum.xjc.plugins.i18n.ReusePluginMessages.REUSE_QNAMES_DESCRIPTION;
-import static de.informaticum.xjc.util.CodeRetrofit.javadocSection;
 import static java.util.Arrays.asList;
 import static org.slf4j.LoggerFactory.getLogger;
 import java.util.AbstractMap.SimpleImmutableEntry;
@@ -57,7 +58,7 @@ extends AdoptAnnotationsPlugin {
         $qNameFields.forEach($q -> {
             LOG.info(PUBLIC_QNAME, $Factory.fullName(), $q.name());
             this.appendGeneratedAnnotation($Factory, $q, PUBLIC_QNAMES_COMMENT.format(ReusePlugin.class.getName()));
-            javadocSection($q).append(PUBLIC_QNAMES_IMPLNOTE.text());
+            note($Factory, CONSTANTS, PUBLIC_QNAMES_NOTE);
             $q.mods().setPublic();
         });
     }
