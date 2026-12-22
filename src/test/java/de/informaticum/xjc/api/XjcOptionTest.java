@@ -14,7 +14,8 @@ import com.sun.tools.xjc.outline.PackageOutline;
 import de.informaticum.xjc.testing.XjcRunner;
 
 /**
- * Tests all variants of {@link XjcOption#doOnActivation(Runnable)} for both an activated and a deactivated option.
+ * Tests all variants of {@link XjcOption#doOnActivation(Runnable)} and {@link XjcOption#getOnActivation(java.util.function.Supplier)} for both an activated and a deactivated
+ * option. The lambda expressions deliberately declare no parameter types, since none of the variants must be ambiguous.
  */
 public class XjcOptionTest {
 
@@ -47,9 +48,9 @@ public class XjcOptionTest {
         option(true).doOnActivation(() -> calls.add("run"));
         option(false).doOnActivation(() -> calls.add("skipped"));
         assertThat(calls).containsExactly("run");
-        assertThat(option(true).doOnActivation(() -> "result")).contains("result");
-        assertThat(option(true).doOnActivation(() -> null)).isEmpty();
-        assertThat(option(false).doOnActivation(() -> "result")).isEmpty();
+        assertThat(option(true).getOnActivation(() -> "result")).contains("result");
+        assertThat(option(true).getOnActivation(() -> null)).isEmpty();
+        assertThat(option(false).getOnActivation(() -> "result")).isEmpty();
     }
 
     @Test
@@ -58,12 +59,12 @@ public class XjcOptionTest {
         for (final var activated : List.of(true, false)) {
             final var calls = new ArrayList<Object>();
             final var option = option(activated);
-            option.doOnActivation((ClassOutline c) -> { calls.add(c); }, clazz);
-            option.doOnActivation((PackageOutline p) -> { calls.add(p); }, pakkage);
-            option.doOnActivation((JType t) -> { calls.add(t); }, TYPE);
-            option.doOnActivation((ClassOutline c, String p) -> { calls.add(p); }, clazz, "c");
-            option.doOnActivation((PackageOutline c, String p) -> { calls.add(p); }, pakkage, "p");
-            option.doOnActivation((JType c, String p) -> { calls.add(p); }, TYPE, "t");
+            option.doOnActivation(c -> calls.add(c), clazz);
+            option.doOnActivation(p -> calls.add(p), pakkage);
+            option.doOnActivation(t -> calls.add(t), TYPE);
+            option.doOnActivation((c, p) -> calls.add(p), clazz, "c");
+            option.doOnActivation((c, p) -> calls.add(p), pakkage, "p");
+            option.doOnActivation((c, p) -> calls.add(p), TYPE, "t");
             assertThat(calls).isEqualTo(activated ? List.of(clazz, pakkage, TYPE, "c", "p", "t") : List.of());
         }
     }
@@ -73,13 +74,13 @@ public class XjcOptionTest {
     throws Exception {
         for (final var activated : List.of(true, false)) {
             final var option = option(activated);
-            final var results = List.of(option.doOnActivation((ClassOutline c) -> c, clazz),
-                                        option.doOnActivation((PackageOutline p) -> p, pakkage),
-                                        option.doOnActivation((JType t) -> t, TYPE),
-                                        option.doOnActivation((ClassOutline c, String p) -> p, clazz, "c"),
-                                        option.doOnActivation((PackageOutline c, String p) -> p, pakkage, "p"),
-                                        option.doOnActivation((JType c, String p) -> p, TYPE, "t"),
-                                        option.doOnActivation((JType c) -> null, TYPE));
+            final var results = List.of(option.getOnActivation(c -> c, clazz),
+                                        option.getOnActivation(p -> p, pakkage),
+                                        option.getOnActivation(t -> t, TYPE),
+                                        option.getOnActivation((c, p) -> p, clazz, "c"),
+                                        option.getOnActivation((c, p) -> p, pakkage, "p"),
+                                        option.getOnActivation((c, p) -> p, TYPE, "t"),
+                                        option.getOnActivation(c -> null, TYPE));
             if (activated) {
                 assertThat(results).containsExactly(Optional.of(clazz), Optional.of(pakkage), Optional.of(TYPE), Optional.of("c"), Optional.of("p"), Optional.of("t"),
                                                     Optional.empty());

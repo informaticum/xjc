@@ -185,7 +185,7 @@ extends BasePlugin {
         if (this.isMarkGeneratedRunningLater()) {
             return Optional.empty();
         }
-        return this.optionAdoptGenerated.doOnActivation(() -> this.getOrCopyOrAttachAnnotation($template, $target, comment))
+        return this.optionAdoptGenerated.getOnActivation(() -> this.getOrCopyOrAttachAnnotation($template, $target, comment))
                               .map($a -> this.setDateIfMissing($a))
                               .map($a -> appendComment($a, comment));
     }
@@ -211,7 +211,7 @@ extends BasePlugin {
         if (this.isMarkGeneratedRunningLater()) {
             return Optional.empty();
         }
-        return this.optionAdoptGenerated.doOnActivation(() -> this.getOrCopyOrAttachAnnotation($template, $target, comment))
+        return this.optionAdoptGenerated.getOnActivation(() -> this.getOrCopyOrAttachAnnotation($template, $target, comment))
                               .map($a -> setDriver($a, driver))
                               .map($a -> this.setDateIfMissing($a))
                               .map($a -> setComment($a, comment));

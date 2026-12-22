@@ -110,7 +110,7 @@ public abstract interface XjcOption {
      *            the type of the action's result
      * @return the result of the action if {@code this} XJC option is activated, an {@link Optional#empty() empty Optional} otherwise
      */
-    public default <R> Optional<R> doOnActivation(final Supplier<? extends R> execution) {
+    public default <R> Optional<R> getOnActivation(final Supplier<? extends R> execution) {
         if (this.isActivated()) {
             return Optional.ofNullable(execution.get());
         } else {
@@ -169,7 +169,7 @@ public abstract interface XjcOption {
         this.doOnActivation(execution, $type, $type.fullName());
     }
 
-    private <T, R> Optional<R> doOnActivation(final Function<? super T, ? extends R> execution, final T arg, final String name) {
+    private <T, R> Optional<R> getOnActivation(final Function<? super T, ? extends R> execution, final T arg, final String name) {
         if (this.isActivated()) {
             return Optional.ofNullable(execution.apply(arg));
         } else {
@@ -191,8 +191,8 @@ public abstract interface XjcOption {
      *            the type of the action's result
      * @return the result of the action if {@code this} XJC option is activated, an {@link Optional#empty() empty Optional} otherwise
      */
-    public default <CO extends CustomizableOutline, R> Optional<R> doOnActivation(final Function<? super CO, ? extends R> execution, final CO clazz) {
-        return this.doOnActivation(execution, clazz, fullNameOf(clazz));
+    public default <CO extends CustomizableOutline, R> Optional<R> getOnActivation(final Function<? super CO, ? extends R> execution, final CO clazz) {
+        return this.getOnActivation(execution, clazz, fullNameOf(clazz));
     }
 
     /**
@@ -208,8 +208,8 @@ public abstract interface XjcOption {
      *            the type of the action's result
      * @return the result of the action if {@code this} XJC option is activated, an {@link Optional#empty() empty Optional} otherwise
      */
-    public default <PO extends PackageOutline, R> Optional<R> doOnActivation(final Function<? super PO, ? extends R> execution, final PO pakkage) {
-        return this.doOnActivation(execution, pakkage, fullNameOf(pakkage));
+    public default <PO extends PackageOutline, R> Optional<R> getOnActivation(final Function<? super PO, ? extends R> execution, final PO pakkage) {
+        return this.getOnActivation(execution, pakkage, fullNameOf(pakkage));
     }
 
     /**
@@ -225,8 +225,8 @@ public abstract interface XjcOption {
      *            the type of the action's result
      * @return the result of the action if {@code this} XJC option is activated, an {@link Optional#empty() empty Optional} otherwise
      */
-    public default <JT extends JType, R> Optional<R> doOnActivation(final Function<? super JT, ? extends R> execution, final JT $type) {
-        return this.doOnActivation(execution, $type, $type.fullName());
+    public default <JT extends JType, R> Optional<R> getOnActivation(final Function<? super JT, ? extends R> execution, final JT $type) {
+        return this.getOnActivation(execution, $type, $type.fullName());
     }
 
     private <T, P, R> void doOnActivation(final BiConsumer<? super T, ? super P> execution, final T arg0, final P arg1, final String name) {
@@ -291,7 +291,7 @@ public abstract interface XjcOption {
         this.doOnActivation(execution, $type, param, $type.fullName());
     }
 
-    private <T, P, R> Optional<R> doOnActivation(final BiFunction<? super T, ? super P, ? extends R> execution, final T arg0, final P arg1, final String name) {
+    private <T, P, R> Optional<R> getOnActivation(final BiFunction<? super T, ? super P, ? extends R> execution, final T arg0, final P arg1, final String name) {
         if (this.isActivated()) {
             return Optional.ofNullable(execution.apply(arg0, arg1));
         } else {
@@ -317,8 +317,8 @@ public abstract interface XjcOption {
      *            the type of the action's result
      * @return the result of the action if {@code this} XJC option is activated, an {@link Optional#empty() empty Optional} otherwise
      */
-    public default <CO extends CustomizableOutline, P, R> Optional<R> doOnActivation(final BiFunction<? super CO, ? super P, ? extends R> execution, final CO clazz, final P param) {
-        return this.doOnActivation(execution, clazz, param, fullNameOf(clazz));
+    public default <CO extends CustomizableOutline, P, R> Optional<R> getOnActivation(final BiFunction<? super CO, ? super P, ? extends R> execution, final CO clazz, final P param) {
+        return this.getOnActivation(execution, clazz, param, fullNameOf(clazz));
     }
 
     /**
@@ -338,8 +338,8 @@ public abstract interface XjcOption {
      *            the type of the action's result
      * @return the result of the action if {@code this} XJC option is activated, an {@link Optional#empty() empty Optional} otherwise
      */
-    public default <PO extends PackageOutline, P, R> Optional<R> doOnActivation(final BiFunction<? super PO, ? super P, ? extends R> execution, final PO pakkage, final P param) {
-        return this.doOnActivation(execution, pakkage, param, fullNameOf(pakkage));
+    public default <PO extends PackageOutline, P, R> Optional<R> getOnActivation(final BiFunction<? super PO, ? super P, ? extends R> execution, final PO pakkage, final P param) {
+        return this.getOnActivation(execution, pakkage, param, fullNameOf(pakkage));
     }
 
     /**
@@ -359,8 +359,8 @@ public abstract interface XjcOption {
      *            the type of the action's result
      * @return the result of the action if {@code this} XJC option is activated, an {@link Optional#empty() empty Optional} otherwise
      */
-    public default <JT extends JType, P, R> Optional<R> doOnActivation(final BiFunction<? super JT, ? super P, ? extends R> execution, final JT $type, final P param) {
-        return this.doOnActivation(execution, $type, param, $type.fullName());
+    public default <JT extends JType, P, R> Optional<R> getOnActivation(final BiFunction<? super JT, ? super P, ? extends R> execution, final JT $type, final P param) {
+        return this.getOnActivation(execution, $type, param, $type.fullName());
     }
 
 }

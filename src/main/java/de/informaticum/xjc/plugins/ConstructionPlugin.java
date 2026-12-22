@@ -203,7 +203,6 @@ import java.util.Map;
 import java.util.Map.Entry;
 import java.util.Optional;
 import java.util.OptionalInt;
-import java.util.function.Consumer;
 import java.util.function.Function;
 import java.util.function.Predicate;
 import javax.xml.parsers.DocumentBuilderFactory;
@@ -376,15 +375,15 @@ extends AssignmentPlugin {
     @Override
     protected final boolean runClass(final ClassOutline clazz) {
         this.optionGenerateChoiceChecks.doOnActivation(this::generateChoiceChecks, clazz); // before the constructors, since they call the checks
-        final var $defCtor = this.optionGenerateDefaultConstructor.doOnActivation((Function<ClassOutline,JMethod>) c -> this.generateConstructor(c, defoult, DEFAULT_CONSTRUCTOR_PARAMETER_FILTER), clazz);
-        final var $reqCtor = this.optionGenerateBasicConstructor.doOnActivation((Function<ClassOutline,JMethod>) c -> this.generateConstructor(c, required_values, MINIMUM_CONSTRUCTOR_PARAMETER_FILTER), clazz);
-        final var $valCtor = this.optionGenerateValuesConstructor.doOnActivation((Function<ClassOutline,JMethod>) c -> this.generateConstructor(c, all_values, VALUES_CONSTRUCTOR_PARAMETER_FILTER), clazz);
+        final var $defCtor = this.optionGenerateDefaultConstructor.getOnActivation(c -> this.generateConstructor(c, defoult, DEFAULT_CONSTRUCTOR_PARAMETER_FILTER), clazz);
+        final var $reqCtor = this.optionGenerateBasicConstructor.getOnActivation(c -> this.generateConstructor(c, required_values, MINIMUM_CONSTRUCTOR_PARAMETER_FILTER), clazz);
+        final var $valCtor = this.optionGenerateValuesConstructor.getOnActivation(c -> this.generateConstructor(c, all_values, VALUES_CONSTRUCTOR_PARAMETER_FILTER), clazz);
         this.optionGenerateCopyConstructor.doOnActivation(this::generateCopyConstructor, clazz);
         this.optionGenerateClone.doOnActivation(this::generateClone, clazz);
-        this.optionGenerateChoiceFactories.doOnActivation((Consumer<ClassOutline>) c -> $valCtor.ifPresent($vc -> this.generateChoiceFactories(c, $vc)), clazz);
-        final var $builder = this.optionGenerateBuilder.doOnActivation((Function<ClassOutline,JDefinedClass>) c -> $valCtor.map($vc -> this.generateBuilder(c, $vc)).orElse(null), clazz);
-        this.optionGenerateFactoryWither.doOnActivation((Consumer<ClassOutline>) c -> $builder.ifPresent($b -> this.generateWithers(c, $b)), clazz);
-        this.optionProtectedDefaultConstructor.doOnActivation((Consumer<ClassOutline>) c -> $defCtor.ifPresent($dc -> this.hideDefaultConstructor(c, $dc, $reqCtor, $valCtor, $builder)), clazz);
+        this.optionGenerateChoiceFactories.doOnActivation(c -> $valCtor.ifPresent($vc -> this.generateChoiceFactories(c, $vc)), clazz);
+        final var $builder = this.optionGenerateBuilder.getOnActivation(c -> $valCtor.map($vc -> this.generateBuilder(c, $vc)).orElse(null), clazz);
+        this.optionGenerateFactoryWither.doOnActivation(c -> $builder.ifPresent($b -> this.generateWithers(c, $b)), clazz);
+        this.optionProtectedDefaultConstructor.doOnActivation(c -> $defCtor.ifPresent($dc -> this.hideDefaultConstructor(c, $dc, $reqCtor, $valCtor, $builder)), clazz);
         this.optionHideDefaultFactories.doOnActivation(this::hideDefaultFactory, clazz);
         this.optionRemoveDefaultFactories.doOnActivation(this::removeDefaultFactory, clazz);
         return true;
