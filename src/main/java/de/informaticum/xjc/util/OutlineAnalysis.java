@@ -259,6 +259,23 @@ public enum OutlineAnalysis {
     }
 
     /**
+     * Returns the factory method of the object factory next to the {@linkplain #hasSeparateInterface(ClassOutline) separate interface} of the given class, i.e., the one that hands
+     * out the interface (e.g., {@code public Order createOrder() { return new OrderImpl(); }}). XJC generates it in addition to the equally named factory method of the object
+     * factory next to the implementation class ({@link PackageOutline#objectFactory()}). Since both packages differ, it only has access to public constructors.
+     *
+     * @param clazz
+     *            the class to analyse
+     * @return an {@link Optional} holding the factory method; the {@linkplain Optional#empty() empty Optional} if there is no separate interface, if the class is abstract, or if a
+     *         user-specified implementation class is instantiated instead
+     */
+    public static final Optional<JMethod> interfaceFactoryMethodOf(final ClassOutline clazz) {
+        if (!hasSeparateInterface(clazz) || clazz.implRef != clazz.implClass) {
+            return Optional.empty();
+        }
+        return Optional.ofNullable(clazz._package()._package()._getClass(clazz._package().objectFactory().name())).flatMap($f -> CodeModelAnalysis.getMethod($f, guessFactoryName(clazz)));
+    }
+
+    /**
      * Returns {@code true} iff the given type refers to an implementation class that has a {@linkplain #hasSeparateInterface(ClassOutline) separate interface} (e.g.,
      * {@code OrderImpl}, {@code List<? extends OrderImpl>}, or the nested {@code OrderImpl.Builder}). Such a type does not belong to the API of an interface.
      *

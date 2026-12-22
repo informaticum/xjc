@@ -137,6 +137,7 @@ implements ResourceBundleEntry {
     REMOVER_COMMENT,
     REMOVER_ABSTRACT_IMPLNOTE,
     PRIVATE_FACTORY_IMPLNOTE,
+    DELEGATING_FACTORY_IMPLNOTE,
 
     /**
      * The Javadoc of the builder's method to replace the attributes of an attribute wildcard ({@code xs:anyAttribute}).

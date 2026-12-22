@@ -106,6 +106,7 @@ import static de.informaticum.xjc.plugins.i18n.ConstructionPluginMessages.FACTOR
 import static de.informaticum.xjc.plugins.i18n.ConstructionPluginMessages.HIDDEN_FACTORIES_DESCRIPTION;
 import static de.informaticum.xjc.plugins.i18n.ConstructionPluginMessages.IMPLEMENTS_IMPLNOTE;
 import static de.informaticum.xjc.plugins.i18n.ConstructionPluginMessages.OPTION_DESCRIPTION;
+import static de.informaticum.xjc.plugins.i18n.ConstructionPluginMessages.DELEGATING_FACTORY_IMPLNOTE;
 import static de.informaticum.xjc.plugins.i18n.ConstructionPluginMessages.PRIVATE_FACTORY_IMPLNOTE;
 import static de.informaticum.xjc.plugins.i18n.ConstructionPluginMessages.PROTECTED_CONSTRUCTOR_COMMENT;
 import static de.informaticum.xjc.plugins.i18n.ConstructionPluginMessages.PROTECTED_CONSTRUCTOR_IMPLNOTE;
@@ -147,6 +148,7 @@ import static de.informaticum.xjc.util.CodeModelAnalysis.getMethod;
 import static de.informaticum.xjc.util.CodeModelAnalysis.javadocNameOf;
 import static de.informaticum.xjc.util.CodeModelAnalysis.typeParameterOf;
 import static de.informaticum.xjc.util.CodeRetrofit.COPY_JAVADOC;
+import static de.informaticum.xjc.util.CodeRetrofit.eraseBody;
 import static de.informaticum.xjc.util.CodeRetrofit.javadocSection;
 import static de.informaticum.xjc.util.CodeRetrofit.relayParamDoc;
 import static de.informaticum.xjc.util.CodeRetrofit.relayThrows;
@@ -172,6 +174,7 @@ import static de.informaticum.xjc.util.OutlineAnalysis.guessWithAdditionalName;
 import static de.informaticum.xjc.util.OutlineAnalysis.guessWitherName;
 import static de.informaticum.xjc.util.OutlineAnalysis.hasSeparateInterface;
 import static de.informaticum.xjc.util.OutlineAnalysis.guessWithoutSpecificName;
+import static de.informaticum.xjc.util.OutlineAnalysis.interfaceFactoryMethodOf;
 import static de.informaticum.xjc.util.OutlineAnalysis.isIndexed;
 import static de.informaticum.xjc.util.OutlineAnalysis.isOptional;
 import static de.informaticum.xjc.util.OutlineAnalysis.javadocNameOf;
@@ -240,6 +243,7 @@ extends AssignmentPlugin {
     private static final String BECAUSE_NESTED_BUILDER_ALREADY_EXISTS = "such a builder (coincidentally?) already exists";
     private static final String MODIFY_FACTORY = "Set {} of factory method [{}#{}(...)] to [{}].";
     private static final String REMOVE_FACTORY = "Remove factory method [{}#{}(...)].";
+    private static final String DELEGATE_FACTORY = "Factory method [{}.ObjectFactory#{}()] delegates to object factory [{}], which has access to the hidden constructor.";
     private static final String SKIP_FACTORY = "Skip factory method [{}#{}(...)], because it is the only one creating an instance of the user-specified implementation class [{}].";
     private static final String USE_IMPLEMENTATION_CLASS = "Builder of [{}] creates an instance of the user-specified implementation class [{}].";
     private static final String GENERATE_CHOICE_CHECK = "Generate check of the choice {} for [{}].";
@@ -667,7 +671,20 @@ extends AssignmentPlugin {
                 }
             }
             $defCtor.mods().setProtected();
+            interfaceFactoryMethodOf(clazz).ifPresent($factory -> this.delegateFactory(clazz, $factory));
         }
+    }
+
+    /**
+     * The object factory next to the interfaces (global binding customisation {@code generateValueClass="false"}) has no access to a {@code protected} constructor of an
+     * implementation class, but the object factory next to the implementation classes has. Thus, the former delegates to the latter.
+     */
+    private final void delegateFactory(final ClassOutline clazz, final JMethod $factory) {
+        final var $ObjectFactory = clazz._package().objectFactory();
+        assertThat(getMethod($ObjectFactory, $factory.name())).isPresent();
+        LOG.info(DELEGATE_FACTORY, clazz._package()._package().name(), $factory.name(), $ObjectFactory.fullName());
+        eraseBody($factory)._return(_new($ObjectFactory).invoke($factory.name()));
+        javadocSection($factory).append(DELEGATING_FACTORY_IMPLNOTE.format(javadocNameOf($ObjectFactory), $factory.name()));
     }
 
     private final void generateClone(final ClassOutline clazz) {
