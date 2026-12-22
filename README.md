@@ -682,6 +682,7 @@ All examples are based on the [example schema](#example-schema). (Javadoc is omi
 #### `-construction-default-constructor`
 
 Generates an explicit default constructor that assigns the initial value of each field.
+With `-general-initialise-collections`, collection fields are assigned an empty collection instead of `null` (see [general parameters](#general-parameters-of-the-construction-and-properties-plugin)).
 
 Without this parameter (`-informaticum-xjc-construction`):
 
@@ -772,6 +773,7 @@ public class Person {
 #### `-construction-values-constructor`
 
 Generates a constructor with a parameter for each field (and activates `-construction-default-constructor`). Required fields are checked for `null` values.
+With `-general-initialise-collections`, a given `null` for a collection field becomes an empty collection; with `-general-defensive-copies`, the constructor stores copies of the given values (e.g., of collections and arrays); with `-general-pecs-parameters`, it accepts covariant collections (see [general parameters](#general-parameters-of-the-construction-and-properties-plugin)).
 
 Without this parameter (`-informaticum-xjc-construction`):
 
@@ -826,6 +828,7 @@ public class Person {
 #### `-construction-basic-constructor`
 
 Generates a constructor with a parameter for each required field only (and activates `-construction-default-constructor`); all other fields are assigned their initial value.
+With `-general-initialise-collections`, a given `null` for a collection field becomes an empty collection, and the other collection fields are assigned an empty collection instead of `null`, too; with `-general-defensive-copies`, the constructor stores copies of the given values (e.g., of collections and arrays); with `-general-pecs-parameters`, it accepts covariant collections (see [general parameters](#general-parameters-of-the-construction-and-properties-plugin)).
 
 Without this parameter (`-informaticum-xjc-construction`):
 
@@ -979,6 +982,7 @@ public class Person implements Cloneable
 
 Generates a builder, i.e., a nested class `Builder` with a `#withXyz(T)` method for each field, plus `#builder()` and `#toBuilder()` (and activates `-construction-values-constructor`, which the builder uses).
 The builder copies the given values (e.g., collections and arrays) regardless of `-general-defensive-copies`, since its adders modify its collections and so must never share them with the caller or with the blueprint instance of `#toBuilder()`.
+With `-general-initialise-collections`, the builder starts with empty collections instead of `null`; with `-general-defensive-copies`, the constructor called by `#build()` copies in addition, so the builder and the built instance do not share values either; with `-general-pecs-parameters`, the `#withXyz(T)` methods of collection fields accept covariant collections (see [general parameters](#general-parameters-of-the-construction-and-properties-plugin)).
 
 Without this parameter (`-informaticum-xjc-construction`):
 
@@ -1040,6 +1044,7 @@ public class Person {
 #### `-construction-factory-withers`
 
 Generates a `#withXyz(T)` factory method for each field, which returns a new instance with the given value (and activates `-construction-builder`, which these methods use).
+With `-general-pecs-parameters`, the methods of collection fields accept covariant collections (see [general parameters](#general-parameters-of-the-construction-and-properties-plugin)).
 
 Without this parameter (`-informaticum-xjc-construction`):
 
@@ -1486,6 +1491,7 @@ public class Person {
 #### `-properties-adopt-getters`
 
 The collection getters return the field's value immediately, i.e., without assigning a new list to the field in case of a `null` value.
+With `-general-initialise-collections`, the collection getters return an empty collection instead of `null`; with `-general-defensive-copies`, the getters return copies (e.g., of collections and arrays); with `-general-unmodifiable-collections`, the collection getters return unmodifiable views instead (see [general parameters](#general-parameters-of-the-construction-and-properties-plugin)).
 
 Without this parameter (`-informaticum-xjc-properties`):
 
@@ -1526,6 +1532,7 @@ public class Person {
 
 The getters of optional fields (without default value) return an `Optional` (and `-properties-adopt-getters` is activated).
 With `-general-initialise-collections`, the collection getters keep the collection type instead, see the note on optional getters with initialised collections at the end.
+With `-general-defensive-copies`, the `Optional` holds a copy (e.g., of a collection or an array); with `-general-unmodifiable-collections`, it holds an unmodifiable view of a collection instead (see [general parameters](#general-parameters-of-the-construction-and-properties-plugin)).
 
 Without this parameter (`-informaticum-xjc-properties`):
 
@@ -1585,6 +1592,7 @@ public class Person {
 #### `-properties-optional-ordefault`
 
 Generates an additional `#getXxxOrDefault(T)` method for each optional getter and an additional `#getXxxOrEmpty()` method for each optional collection getter (only together with `-properties-optional-getters`, which the examples use in addition).
+With `-general-initialise-collections`, these methods are omitted for collection fields, since their getters then do not return an `Optional`; with `-general-defensive-copies`, `#getXxxOrDefault(T)` returns a copy of the given default value, and with `-general-unmodifiable-collections` an unmodifiable view of a given collection; with `-general-pecs-parameters`, `#getXxxOrDefault(T)` of collection fields accepts covariant collections (see [general parameters](#general-parameters-of-the-construction-and-properties-plugin)).
 
 Without this parameter (`-informaticum-xjc-properties -properties-optional-getters`):
 
@@ -1737,6 +1745,7 @@ public class Person {
 #### `-properties-collection-setters`
 
 Generates a setter for each collection field.
+With `-general-initialise-collections`, a given `null` becomes an empty collection; with `-general-defensive-copies`, the setter stores a copy; with `-general-pecs-parameters`, it accepts covariant collections (see [general parameters](#general-parameters-of-the-construction-and-properties-plugin)).
 
 Without this parameter (`-informaticum-xjc-properties`):
 

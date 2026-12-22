@@ -682,6 +682,7 @@ Alle Beispiele beruhen auf dem [Beispielschema](#beispielschema). (Javadoc ist w
 #### `-construction-default-constructor`
 
 Erzeugt einen expliziten Default-Konstruktor, der jedem Feld seinen Anfangswert zuweist.
+Mit `-general-initialise-collections` erhalten Collection-Felder eine leere Collection statt `null` (siehe [gemeinsame Parameter](#gemeinsame-parameter-von-construction-plugin-und-properties-plugin)).
 
 Ohne diesen Parameter (`-informaticum-xjc-construction`):
 
@@ -772,6 +773,7 @@ public class Person {
 #### `-construction-values-constructor`
 
 Erzeugt einen Konstruktor mit einem Parameter je Feld (und aktiviert `-construction-default-constructor`). Pflichtfelder werden auf `null` geprüft.
+Mit `-general-initialise-collections` wird für ein Collection-Feld aus einem übergebenen `null` eine leere Collection; mit `-general-defensive-copies` speichert der Konstruktor Kopien der übergebenen Werte (z. B. von Collections und Arrays); mit `-general-pecs-parameters` akzeptiert er kovariante Collections (siehe [gemeinsame Parameter](#gemeinsame-parameter-von-construction-plugin-und-properties-plugin)).
 
 Ohne diesen Parameter (`-informaticum-xjc-construction`):
 
@@ -826,6 +828,7 @@ public class Person {
 #### `-construction-basic-constructor`
 
 Erzeugt einen Konstruktor mit je einem Parameter nur für die Pflichtfelder (und aktiviert `-construction-default-constructor`); alle anderen Felder erhalten ihren Anfangswert.
+Mit `-general-initialise-collections` wird für ein Collection-Feld aus einem übergebenen `null` eine leere Collection, und auch die übrigen Collection-Felder erhalten eine leere Collection statt `null`; mit `-general-defensive-copies` speichert der Konstruktor Kopien der übergebenen Werte (z. B. von Collections und Arrays); mit `-general-pecs-parameters` akzeptiert er kovariante Collections (siehe [gemeinsame Parameter](#gemeinsame-parameter-von-construction-plugin-und-properties-plugin)).
 
 Ohne diesen Parameter (`-informaticum-xjc-construction`):
 
@@ -979,6 +982,7 @@ public class Person implements Cloneable
 
 Erzeugt einen Builder, d. h. eine verschachtelte Klasse `Builder` mit einer `#withXyz(T)`-Methode je Feld, dazu `#builder()` und `#toBuilder()` (und aktiviert `-construction-values-constructor`, den der Builder verwendet).
 Der Builder kopiert die übergebenen Werte (z. B. Collections und Arrays) unabhängig von `-general-defensive-copies`, da seine Adder seine Collections verändern und sie daher nie mit dem Aufrufer oder mit der Vorlage von `#toBuilder()` teilen dürfen.
+Mit `-general-initialise-collections` beginnt der Builder mit leeren Collections statt `null`; mit `-general-defensive-copies` kopiert zusätzlich der Konstruktor, den `#build()` aufruft, sodass sich auch Builder und erzeugte Instanz keine Werte teilen; mit `-general-pecs-parameters` akzeptieren die `#withXyz(T)`-Methoden von Collection-Feldern kovariante Collections (siehe [gemeinsame Parameter](#gemeinsame-parameter-von-construction-plugin-und-properties-plugin)).
 
 Ohne diesen Parameter (`-informaticum-xjc-construction`):
 
@@ -1040,6 +1044,7 @@ public class Person {
 #### `-construction-factory-withers`
 
 Erzeugt je Feld eine Factory-Methode `#withXyz(T)`, die eine neue Instanz mit dem übergebenen Wert liefert (und aktiviert `-construction-builder`, den diese Methoden verwenden).
+Mit `-general-pecs-parameters` akzeptieren die Methoden von Collection-Feldern kovariante Collections (siehe [gemeinsame Parameter](#gemeinsame-parameter-von-construction-plugin-und-properties-plugin)).
 
 Ohne diesen Parameter (`-informaticum-xjc-construction`):
 
@@ -1486,6 +1491,7 @@ public class Person {
 #### `-properties-adopt-getters`
 
 Die Collection-Getter liefern den Wert des Feldes unmittelbar, d. h. ohne dem Feld bei `null` zuvor eine neue Liste zuzuweisen.
+Mit `-general-initialise-collections` liefern die Collection-Getter eine leere Collection statt `null`; mit `-general-defensive-copies` liefern die Getter Kopien (z. B. von Collections und Arrays); mit `-general-unmodifiable-collections` liefern die Collection-Getter stattdessen unveränderbare Sichten (siehe [gemeinsame Parameter](#gemeinsame-parameter-von-construction-plugin-und-properties-plugin)).
 
 Ohne diesen Parameter (`-informaticum-xjc-properties`):
 
@@ -1526,6 +1532,7 @@ public class Person {
 
 Die Getter optionaler Felder (ohne Default-Wert) liefern ein `Optional` (und `-properties-adopt-getters` wird aktiviert).
 Mit `-general-initialise-collections` behalten die Collection-Getter stattdessen den Collection-Typ, siehe den Hinweis zu Optional-Gettern mit initialisierten Collections am Ende.
+Mit `-general-defensive-copies` enthält das `Optional` eine Kopie (z. B. einer Collection oder eines Arrays), mit `-general-unmodifiable-collections` bei Collections stattdessen eine unveränderbare Sicht (siehe [gemeinsame Parameter](#gemeinsame-parameter-von-construction-plugin-und-properties-plugin)).
 
 Ohne diesen Parameter (`-informaticum-xjc-properties`):
 
@@ -1585,6 +1592,7 @@ public class Person {
 #### `-properties-optional-ordefault`
 
 Erzeugt zu jedem optionalen Getter eine zusätzliche Methode `#getXxxOrDefault(T)` und zu jedem optionalen Collection-Getter eine zusätzliche Methode `#getXxxOrEmpty()` (nur zusammen mit `-properties-optional-getters`, das die Beispiele zusätzlich verwenden).
+Mit `-general-initialise-collections` entfallen diese Methoden für Collection-Felder, da deren Getter dann kein `Optional` liefern; mit `-general-defensive-copies` liefert `#getXxxOrDefault(T)` eine Kopie des übergebenen Default-Werts, mit `-general-unmodifiable-collections` eine unveränderbare Sicht auf eine übergebene Collection; mit `-general-pecs-parameters` akzeptiert `#getXxxOrDefault(T)` bei Collection-Feldern kovariante Collections (siehe [gemeinsame Parameter](#gemeinsame-parameter-von-construction-plugin-und-properties-plugin)).
 
 Ohne diesen Parameter (`-informaticum-xjc-properties -properties-optional-getters`):
 
@@ -1737,6 +1745,7 @@ public class Person {
 #### `-properties-collection-setters`
 
 Erzeugt einen Setter für jedes Collection-Feld.
+Mit `-general-initialise-collections` wird aus einem übergebenen `null` eine leere Collection; mit `-general-defensive-copies` speichert der Setter eine Kopie; mit `-general-pecs-parameters` akzeptiert er kovariante Collections (siehe [gemeinsame Parameter](#gemeinsame-parameter-von-construction-plugin-und-properties-plugin)).
 
 Ohne diesen Parameter (`-informaticum-xjc-properties`):
 
