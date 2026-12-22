@@ -599,6 +599,8 @@ public enum OutlineAnalysis {
     }
 
     /**
+     * The prefix of the factory methods of the object factories.
+     *
      * @see #guessFactoryName(ClassOutline)
      * @see com.sun.tools.xjc.generator.bean.ObjectFactoryGeneratorImpl#populate(com.sun.tools.xjc.model.CElementInfo, com.sun.tools.xjc.outline.Aspect,
      *      com.sun.tools.xjc.outline.Aspect)
@@ -607,23 +609,31 @@ public enum OutlineAnalysis {
     public static final String CREATE = "create";
 
     /**
+     * The simple name of the embedded builder.
+     *
      * @see #guessBuilderName(ClassOutline)
      */
     public static final String BUILDER = "Builder";
 
     /**
+     * The prefix of the getter methods.
+     *
      * @see #guessGetterName(FieldOutline)
      * @see com.sun.tools.xjc.generator.bean.field.AbstractFieldWithVar#getGetterMethod()
      */
     public static final String GET = "get";
 
     /**
+     * The prefix of the getter methods of {@code boolean} properties.
+     *
      * @see #guessGetterName(FieldOutline)
      * @see com.sun.tools.xjc.generator.bean.field.AbstractFieldWithVar#getGetterMethod()
      */
     public static final String IS = "is";
 
     /**
+     * The prefix of the setter methods.
+     *
      * @see #guessSetterName(FieldOutline)
      * @see com.sun.tools.xjc.generator.bean.field.AbstractFieldWithVar.Accessor#fromRawValue(com.sun.codemodel.JBlock, String, com.sun.codemodel.JExpression)
      */
@@ -638,21 +648,29 @@ public enum OutlineAnalysis {
     public static final String UNSET = "unset";
 
     /**
+     * The prefix of the "wither"-methods.
+     *
      * @see #guessWitherName(FieldOutline)
      */
     public static final String WITH = "with";
 
     /**
+     * The prefix of the "withouter"-methods.
+     *
      * @see #guessWitherName(FieldOutline)
      */
     public static final String WITHOUT = "without";
 
     /**
+     * The prefix of the adder methods.
+     *
      * @see #guessAdderName(FieldOutline)
      */
     public static final String ADD = "add";
 
     /**
+     * The prefix of the remover methods.
+     *
      * @see #guessRemoverName(FieldOutline)
      */
     public static final String REMOVE = "remove";

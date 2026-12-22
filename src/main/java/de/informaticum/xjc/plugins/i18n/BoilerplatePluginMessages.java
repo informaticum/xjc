@@ -11,11 +11,27 @@ public enum BoilerplatePluginMessages
 implements ResourceBundleEntry {
 
     /* A. Description of the XJC Plugin */
+
+    /**
+     * The description of the {@linkplain de.informaticum.xjc.plugins.BoilerplatePlugin boilerplate plug-in}.
+     */
     OPTION_DESCRIPTION,
 
     /* B. Description of the XJC Plugin's Options */
+
+    /**
+     * The description of the XJC option {@code -boilerplate-equals}.
+     */
     GENERATE_EQUALS_DESCRIPTION,
+
+    /**
+     * The description of the XJC option {@code -boilerplate-hashCode}.
+     */
     GENERATE_HASHCODE_DESCRIPTION,
+
+    /**
+     * The description of the XJC option {@code -boilerplate-toString}.
+     */
     GENERATE_TOSTRING_DESCRIPTION,
 
     /* C. Main Javadoc Contents and Javadoc Supply (@param, @throws, etc.) */
@@ -24,18 +40,30 @@ implements ResourceBundleEntry {
      * The note per class that the {@code equals(Object)} method has been added.
      */
     EQUALS_NOTE,
+
+    /**
+     * The comment within the {@code @Generated} annotation of the generated {@code equals(Object)} method.
+     */
     EQUALS_COMMENT,
 
     /**
      * The note per class that the {@code hashCode()} method has been added.
      */
     HASHCODE_NOTE,
+
+    /**
+     * The comment within the {@code @Generated} annotation of the generated {@code hashCode()} method.
+     */
     HASHCODE_COMMENT,
 
     /**
      * The note per class that the {@code toString()} method has been added.
      */
     TOSTRING_NOTE,
+
+    /**
+     * The comment within the {@code @Generated} annotation of the generated {@code toString()} method.
+     */
     TOSTRING_COMMENT,
 
     /* D. Content Comparison of Reference Properties (JAXBElement values) */

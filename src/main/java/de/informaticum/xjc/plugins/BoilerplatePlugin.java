@@ -95,12 +95,28 @@ import org.w3c.dom.Node;
 import org.w3c.dom.NodeList;
 import org.w3c.dom.Text;
 
+/**
+ * Specific {@linkplain com.sun.tools.xjc.Plugin XJC plug-in} to generate common boilerplate code, i.e., the methods {@code equals(Object)}, {@code hashCode()}, and
+ * {@code toString()}.
+ */
 public final class BoilerplatePlugin
 extends AdoptAnnotationsPlugin {
 
     private static final Logger LOG = getLogger(BoilerplatePlugin.class);
+
+    /**
+     * The log message if a method is generated (parameters: the class and the signature of the method).
+     */
     protected static final String GENERATE_METHOD = "Generate method [{}#{}].";
+
+    /**
+     * The log message if a method is not generated (parameters: the class, the signature of the method, and the reason).
+     */
     protected static final String SKIP_METHOD = "Skip creation of method [{}#{}] because {}.";
+
+    /**
+     * The reason for {@link #SKIP_METHOD} if the class already declares such a method.
+     */
     protected static final String BECAUSE_METHOD_ALREADY_EXISTS = "such a method already exists";
 
     private static final String equals = "equals";
@@ -120,6 +136,12 @@ extends AdoptAnnotationsPlugin {
     private final CommandLineArgument optionGenerateEquals   = new CommandLineArgument("boilerplate-equals",   GENERATE_EQUALS_DESCRIPTION  .format(EQUALS_SIGNATURE,   "-boilerplate-hashCode"));
     private final CommandLineArgument optionGenerateHashCode = new CommandLineArgument("boilerplate-hashCode", GENERATE_HASHCODE_DESCRIPTION.format(HASHCODE_SIGNATURE, "-boilerplate-equals"));
     private final CommandLineArgument optionGenerateToString = new CommandLineArgument("boilerplate-toString", GENERATE_TOSTRING_DESCRIPTION.format(TOSTRING_SIGNATURE));
+
+    /**
+     * Creates a new instance of this XJC plug-in.
+     */
+    public BoilerplatePlugin() {
+    }
 
     @Override
     public final Entry<String, String> getOptionEntry() {

@@ -13,23 +13,67 @@ implements ResourceBundleEntry {
     /* A. Description of the XJC Plugin */
 
     /* B. Description of the XJC Plugin's Options */
+
+    /**
+     * The description of the XJC option {@code -general-pecs-parameters}.
+     */
     PECS_PARAMETERS_DESCRIPTION,
+
+    /**
+     * The description of the XJC option {@code -general-initialise-collections}.
+     */
     NOTNULL_COLLECTIONS_DESCRIPTION,
+
+    /**
+     * The description of the XJC option {@code -general-unmodifiable-collections}.
+     */
     UNMODIFIABLE_COLLECTIONS_DESCRIPTION,
+
+    /**
+     * The description of the XJC option {@code -general-defensive-copies}.
+     */
     DEFENSIVE_COPIES_DESCRIPTION,
 
     /* C. Main Javadoc Contents and Javadoc Supply (@param, @throws, etc.) */
+
+    /**
+     * The beginning of the list of all fields that will be initialised.
+     */
     INITIALISATION_BEGIN,
+
+    /**
+     * The list item for a single field that will be initialised with a specific value.
+     */
     FIELD_INITIALISATION,
+
+    /**
+     * The end of the list of all fields that will be initialised.
+     */
     INITIALISATION_END,
 
     /**
      * The {@code @param} text of the new value for a primitive field.
      */
     PRIMITIVE_FIELD,
+
+    /**
+     * The {@code @param} text of the new value for a field with a default value.
+     */
     DEFAULTED_FIELD,
+
+    /**
+     * The {@code @param} text of the new value for an optional field.
+     */
     OPTIONAL_FIELD,
+
+    /**
+     * The {@code @param} text of the new value for a required field.
+     */
     REQUIRED_FIELD,
+
+    /**
+     * The {@code @throws} text of a method or constructor that rejects invalid arguments.
+     */
     ILLEGAL_ARGUMENT,
 
     /**

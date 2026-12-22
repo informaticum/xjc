@@ -38,11 +38,15 @@ public abstract interface ResourceBundleEntry {
     public abstract String name();
 
     /**
+     * Returns the resource bundle that contains this entry.
+     *
      * @return resource bundle to query this entry from
      */
     public abstract ResourceBundle bundle();
 
     /**
+     * Returns the message of this resource bundle entry, formatted with the given arguments.
+     *
      * @implNote Before the message is formatted, the current implementation compresses all space-sequences within the original resource bundle entry's {@link String} value (i.e.,
      *           replaces all {@code "\u0020+"} with {@code "\u0020"}).
      * @param arguments
@@ -55,6 +59,8 @@ public abstract interface ResourceBundleEntry {
     }
 
     /**
+     * Returns the message of this resource bundle entry, formatted without any argument.
+     *
      * @implNote The current implementation refers to {@link #format(Object...)} without specifying an argument.
      * @return the formatted message, based on this resource bundle entry's string value and formatted according to the conventions of {@link MessageFormat}
      */

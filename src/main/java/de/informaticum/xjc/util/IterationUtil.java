@@ -14,6 +14,8 @@ public enum IterationUtil {
     ;
 
     /**
+     * Returns a {@link Stream} of all elements of the given {@link Iterable} instance.
+     *
      * @param <T>
      *            the type of elements contained within the given {@link Iterable} instance
      * @param iterable
@@ -25,6 +27,8 @@ public enum IterationUtil {
     }
 
     /**
+     * Returns a {@link List} of all elements of the given {@link Iterable} instance.
+     *
      * @param <T>
      *            the type of elements contained within the given {@link Iterable} instance
      * @param iterable
@@ -36,6 +40,8 @@ public enum IterationUtil {
     }
 
     /**
+     * Returns an {@link Iterable} of all elements of the given {@link Iterator} instance.
+     *
      * @param <T>
      *            the type of elements contained within the given {@link Iterator} instance
      * @param iterator
@@ -47,6 +53,8 @@ public enum IterationUtil {
     }
 
     /**
+     * Returns a {@link Spliterator} of all elements of the given {@link Iterator} instance.
+     *
      * @param <T>
      *            the type of elements contained within the given {@link Iterator} instance
      * @param iterator
@@ -58,6 +66,8 @@ public enum IterationUtil {
     }
 
     /**
+     * Returns a {@link Stream} of all elements of the given {@link Iterator} instance.
+     *
      * @param <T>
      *            the type of elements contained within the given {@link Iterator} instance
      * @param iterator
@@ -69,6 +79,8 @@ public enum IterationUtil {
     }
 
     /**
+     * Returns a {@link List} of all elements of the given {@link Iterator} instance.
+     *
      * @param <T>
      *            the type of elements contained within the given {@link Iterator} instance
      * @param iterator

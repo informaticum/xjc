@@ -10,6 +10,9 @@ import de.informaticum.xjc.api.ResourceBundleEntry;
 public enum LenienceMessages
 implements ResourceBundleEntry {
 
+    /**
+     * The failure message if an unexpected situation breaks the XJC run.
+     */
     SERIOUS_PROBLEM,
 
     ;

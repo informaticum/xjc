@@ -227,6 +227,9 @@ import de.informaticum.xjc.util.OutlineAnalysis;
 import org.slf4j.Logger;
 import org.w3c.dom.Element;
 
+/**
+ * Specific {@linkplain com.sun.tools.xjc.Plugin XJC plug-in} to generate construction code, i.e., constructors, builders, clones, and factory methods.
+ */
 public final class ConstructionPlugin
 extends AssignmentPlugin {
 
@@ -297,6 +300,12 @@ extends AssignmentPlugin {
      * The suffix of the binary "wither"-methods (e.g., {@code withDocumentFrom(ByteBuffer)}).
      */
     private static final String FROM = "From";
+
+    /**
+     * Creates a new instance of this XJC plug-in.
+     */
+    public ConstructionPlugin() {
+    }
 
     @Override
     public final Entry<String, String> getOptionEntry() {

@@ -116,6 +116,8 @@ implements XjcOption {
     }
 
     /**
+     * Activates the given XJC options, but only if this XJC option {@linkplain #isActivated() is activated itself}.
+     *
      * @param affected
      *            further XJC options to be activated if this XJC option {@link #isActivated() is activated itself}
      */
@@ -124,6 +126,8 @@ implements XjcOption {
     }
 
     /**
+     * Deactivates the given XJC options, but only if this XJC option {@linkplain #isActivated() is activated itself}.
+     *
      * @param affected
      *            further XJC options to be deactivated if this XJC option {@link #isActivated() is activated itself}
      */

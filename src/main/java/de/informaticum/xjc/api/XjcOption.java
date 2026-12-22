@@ -22,6 +22,8 @@ import com.sun.tools.xjc.outline.PackageOutline;
 public abstract interface XjcOption {
 
     /**
+     * Checks whether this XJC option has been activated.
+     *
      * @implSpec Any implementation must return the activation state as identified by {@link #parseArgument(Options, String[], int)}.
      * @return {@code true} iff this XJC option has been activated
      * @see #getParameterValues()
@@ -29,11 +31,15 @@ public abstract interface XjcOption {
     public abstract boolean isActivated();
 
     /**
+     * Returns the argument name of this XJC option.
+     *
      * @return the ID/the argument name of this XJC option (must be unique in the execution context)
      */
     public abstract String getArgument();
 
     /**
+     * Returns the names of the additional parameters of this XJC option (empty list by default).
+     *
      * @return the list of parameters required by this XJC option
      */
     public default List<String> getParameters() {
@@ -41,6 +47,8 @@ public abstract interface XjcOption {
     }
 
     /**
+     * Returns the values of the {@linkplain #getParameters() additional parameters} of this XJC option (empty list by default).
+     *
      * @implSpec Any implementation must return the exact same amount of values as required by {@link #getParameters()}, and all these values have to be identified by
      *           {@link #parseArgument(Options, String[], int)}.
      * @return the list of parameter values iff this XJC option has been activated
@@ -51,6 +59,8 @@ public abstract interface XjcOption {
     }
 
     /**
+     * Returns the description of this XJC option.
+     *
      * @return short explanation of this XJC option
      */
     public abstract String getDescription();
@@ -78,6 +88,8 @@ public abstract interface XjcOption {
     throws BadCommandLineException;
 
     /**
+     * Executes the given action, but only if {@code this} XJC option {@linkplain #isActivated() is activated}.
+     *
      * @param execution
      *            an action to be executed if {@code this} XJC option {@linkplain #isActivated() is activated}
      */
@@ -90,6 +102,8 @@ public abstract interface XjcOption {
     }
 
     /**
+     * Executes the given action and returns its result, but only if {@code this} XJC option {@linkplain #isActivated() is activated}.
+     *
      * @param execution
      *            an action to be executed if {@code this} XJC option {@linkplain #isActivated() is activated}
      * @param <R>
@@ -114,6 +128,8 @@ public abstract interface XjcOption {
     }
 
     /**
+     * Executes the given action for the given class, but only if {@code this} XJC option {@linkplain #isActivated() is activated}.
+     *
      * @param execution
      *            an action to be executed if {@code this} XJC option {@linkplain #isActivated() is activated}
      * @param clazz
@@ -126,6 +142,8 @@ public abstract interface XjcOption {
     }
 
     /**
+     * Executes the given action for the given package, but only if {@code this} XJC option {@linkplain #isActivated() is activated}.
+     *
      * @param execution
      *            an action to be executed if {@code this} XJC option {@linkplain #isActivated() is activated}
      * @param pakkage
@@ -138,6 +156,8 @@ public abstract interface XjcOption {
     }
 
     /**
+     * Executes the given action for the given type, but only if {@code this} XJC option {@linkplain #isActivated() is activated}.
+     *
      * @param execution
      *            an action to be executed if {@code this} XJC option {@linkplain #isActivated() is activated}
      * @param $type
@@ -159,6 +179,8 @@ public abstract interface XjcOption {
     }
 
     /**
+     * Executes the given action for the given class and returns its result, but only if {@code this} XJC option {@linkplain #isActivated() is activated}.
+     *
      * @param execution
      *            an action to be executed if {@code this} XJC option {@linkplain #isActivated() is activated}
      * @param clazz
@@ -174,6 +196,8 @@ public abstract interface XjcOption {
     }
 
     /**
+     * Executes the given action for the given package and returns its result, but only if {@code this} XJC option {@linkplain #isActivated() is activated}.
+     *
      * @param execution
      *            an action to be executed if {@code this} XJC option {@linkplain #isActivated() is activated}
      * @param pakkage
@@ -189,6 +213,8 @@ public abstract interface XjcOption {
     }
 
     /**
+     * Executes the given action for the given type and returns its result, but only if {@code this} XJC option {@linkplain #isActivated() is activated}.
+     *
      * @param execution
      *            an action to be executed if {@code this} XJC option {@linkplain #isActivated() is activated}
      * @param $type
@@ -212,6 +238,8 @@ public abstract interface XjcOption {
     }
 
     /**
+     * Executes the given action for the given class and the given parameter, but only if {@code this} XJC option {@linkplain #isActivated() is activated}.
+     *
      * @param execution
      *            an action to be executed if {@code this} XJC option {@linkplain #isActivated() is activated}
      * @param clazz
@@ -228,6 +256,8 @@ public abstract interface XjcOption {
     }
 
     /**
+     * Executes the given action for the given package and the given parameter, but only if {@code this} XJC option {@linkplain #isActivated() is activated}.
+     *
      * @param execution
      *            an action to be executed if {@code this} XJC option {@linkplain #isActivated() is activated}
      * @param pakkage
@@ -244,6 +274,8 @@ public abstract interface XjcOption {
     }
 
     /**
+     * Executes the given action for the given type and the given parameter, but only if {@code this} XJC option {@linkplain #isActivated() is activated}.
+     *
      * @param execution
      *            an action to be executed if {@code this} XJC option {@linkplain #isActivated() is activated}
      * @param $type
@@ -269,6 +301,8 @@ public abstract interface XjcOption {
     }
 
     /**
+     * Executes the given action for the given class and the given parameter and returns its result, but only if {@code this} XJC option {@linkplain #isActivated() is activated}.
+     *
      * @param execution
      *            an action to be executed if {@code this} XJC option {@linkplain #isActivated() is activated}
      * @param clazz
@@ -288,6 +322,8 @@ public abstract interface XjcOption {
     }
 
     /**
+     * Executes the given action for the given package and the given parameter and returns its result, but only if {@code this} XJC option {@linkplain #isActivated() is activated}.
+     *
      * @param execution
      *            an action to be executed if {@code this} XJC option {@linkplain #isActivated() is activated}
      * @param pakkage
@@ -307,6 +343,8 @@ public abstract interface XjcOption {
     }
 
     /**
+     * Executes the given action for the given type and the given parameter and returns its result, but only if {@code this} XJC option {@linkplain #isActivated() is activated}.
+     *
      * @param execution
      *            an action to be executed if {@code this} XJC option {@linkplain #isActivated() is activated}
      * @param $type

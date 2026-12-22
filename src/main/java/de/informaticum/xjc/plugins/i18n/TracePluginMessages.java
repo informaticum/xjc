@@ -11,6 +11,10 @@ public enum TracePluginMessages
 implements ResourceBundleEntry {
 
     /* A. Description of the XJC Plugin */
+
+    /**
+     * The description of the {@linkplain de.informaticum.xjc.plugins.TracePlugin trace plug-in}.
+     */
     OPTION_DESCRIPTION,
 
     /* B. Description of the XJC Plugin's Options */

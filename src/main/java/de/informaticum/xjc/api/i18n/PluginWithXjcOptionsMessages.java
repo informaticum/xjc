@@ -11,6 +11,9 @@ import de.informaticum.xjc.api.ResourceBundleEntry;
 public enum PluginWithXjcOptionsMessages
 implements ResourceBundleEntry {
 
+    /**
+     * The introduction of the {@linkplain PluginWithXjcOptions#getCadgerArguments() cadger arguments} within the usage information of a plug-in.
+     */
     ADDITIONAL_ARGUMENTS_INTRODUCTION,
 
     ;

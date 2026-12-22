@@ -13,6 +13,8 @@ import de.informaticum.xjc.util.CodeModelAnalysis;
 public abstract interface InitialisedOutline {
 
     /**
+     * Returns the {@link Outline} of the current XJC run.
+     *
      * @return the current {@link Outline} instance
      */
     public default Outline outline() {
@@ -20,6 +22,8 @@ public abstract interface InitialisedOutline {
     }
 
     /**
+     * Returns the model of the current XJC run.
+     *
      * @return the {@link Outline#getModel() model} of the current {@link #outline() Outline}
      */
     public default Model model() {
@@ -27,6 +31,8 @@ public abstract interface InitialisedOutline {
     }
 
     /**
+     * Returns the code model of the current XJC run.
+     *
      * @return the {@link Outline#getCodeModel() code model} of the current {@link #outline() Outline}
      */
     public default JCodeModel codeModel() {

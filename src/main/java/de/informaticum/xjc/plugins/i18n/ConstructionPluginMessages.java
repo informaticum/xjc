@@ -11,17 +11,57 @@ public enum ConstructionPluginMessages
 implements ResourceBundleEntry {
 
     /* A. Description of the XJC Plugin */
+
+    /**
+     * The description of the {@linkplain de.informaticum.xjc.plugins.ConstructionPlugin construction plug-in}.
+     */
     OPTION_DESCRIPTION,
 
     /* B. Description of the XJC Plugin's Options */
+
+    /**
+     * The description of the XJC option {@code -construction-default-constructor}.
+     */
     DEFAULT_CONSTRUCTOR_DESCRIPTION,
+
+    /**
+     * The description of the XJC option {@code -construction-values-constructor}.
+     */
     VALUES_CONSTRUCTOR_DESCRIPTION,
+
+    /**
+     * The description of the XJC option {@code -construction-basic-constructor}.
+     */
     BASIC_CONSTRUCTOR_DESCRIPTION,
+
+    /**
+     * The description of the XJC option {@code -construction-copy-constructor}.
+     */
     COPY_CONSTRUCTOR_DESCRIPTION,
+
+    /**
+     * The description of the XJC option {@code -construction-hide-default-constructor}.
+     */
     PROTECTED_DEFAULT_CONSTRUCTOR_DESCRIPTION,
+
+    /**
+     * The description of the XJC option {@code -construction-clone}.
+     */
     CLONE_DESCRIPTION,
+
+    /**
+     * The description of the XJC option {@code -construction-builder}.
+     */
     BUILDER_DESCRIPTION,
+
+    /**
+     * The description of the XJC option {@code -construction-factory-withers}.
+     */
     FACTORY_WITHER_DESCRIPTION,
+
+    /**
+     * The description of the XJC option {@code -construction-additional-withers}.
+     */
     ADDITIONAL_WITHER_DESCRIPTION,
 
     /**
@@ -38,15 +78,47 @@ implements ResourceBundleEntry {
      * The description of the XJC option {@code -construction-choice-factories}.
      */
     CHOICE_FACTORIES_DESCRIPTION,
+
+    /**
+     * The description of the XJC option {@code -construction-hide-default-factories}.
+     */
     HIDDEN_FACTORIES_DESCRIPTION,
+
+    /**
+     * The description of the XJC option {@code -construction-remove-default-factories}.
+     */
     REMOVE_FACTORIES_DESCRIPTION,
 
     /* C. Main Javadoc Contents and Javadoc Supply (@param, @throws, etc.) */
+
+    /**
+     * The beginning of the Javadoc of a constructor.
+     */
     CONSTRUCTOR_JAVADOC_BEGIN,
+
+    /**
+     * The part of the Javadoc of a constructor that names the called constructor of the super class.
+     */
     CONSTRUCTOR_JAVADOC_SUPER_CLASS,
+
+    /**
+     * The end of the Javadoc of a constructor.
+     */
     CONSTRUCTOR_JAVADOC_END,
+
+    /**
+     * The comment within the {@code @Generated} annotation of a generated constructor.
+     */
     CONSTRUCTOR_COMMENT,
+
+    /**
+     * The {@code @param} text of the blueprint instance of the copy constructor.
+     */
     CONSTRUCTOR_BLUEPRINT_ARGUMENT,
+
+    /**
+     * The {@code @throws} text of the copy constructor.
+     */
     CONSTRUCTOR_ILLEGAL_BLUEPRINT,
 
     /**
@@ -68,6 +140,10 @@ implements ResourceBundleEntry {
      * The note per class that the default constructor is {@code protected} now (if the class has an embedded builder).
      */
     PROTECTED_CONSTRUCTOR_BUILDER_NOTE,
+
+    /**
+     * The comment within the {@code @Generated} annotation of a default constructor that has been set {@code protected}.
+     */
     PROTECTED_CONSTRUCTOR_COMMENT,
 
     /**
@@ -89,31 +165,75 @@ implements ResourceBundleEntry {
      * The note per class that the {@code clone()} method has been added.
      */
     CLONE_NOTE,
+
+    /**
+     * The comment within the {@code @Generated} annotation of the generated {@code clone()} method.
+     */
     CLONE_COMMENT,
+
+    /**
+     * The Javadoc of the embedded builder.
+     */
     BUILDER_JAVADOC,
 
     /**
      * The note per class that the embedded builder has been added.
      */
     BUILDER_NOTE,
+
+    /**
+     * The comment within the {@code @Generated} annotation of the embedded builder.
+     */
     BUILDER_COMMENT,
 
     /**
      * The note per class that the embedded builder of an {@code abstract} class has been added.
      */
     BUILDER_ABSTRACT_NOTE,
+
+    /**
+     * The Javadoc of the builder's default constructor.
+     */
     BUILDER_DEFAULT_CONSTRUCTOR,
+
+    /**
+     * The comment within the {@code @Generated} annotation of the builder's default constructor.
+     */
     BUILDER_DEFAULT_CONSTRUCTOR_COMMENT,
+
+    /**
+     * The Javadoc of the builder's blueprint constructor.
+     */
     BUILDER_BLUEPRINT_CONSTRUCTOR,
 
     /**
      * The note per class that the builder copies the given values.
      */
     BUILDER_COPIES_NOTE,
+
+    /**
+     * The comment within the {@code @Generated} annotation of the builder's blueprint constructor.
+     */
     BUILDER_BLUEPRINT_CONSTRUCTOR_COMMENT,
+
+    /**
+     * The {@code @param} text of the blueprint instance of the builder's blueprint constructor.
+     */
     BUILDER_BLUEPRINT_ARGUMENT,
+
+    /**
+     * The {@code @throws} text of the builder's blueprint constructor.
+     */
     BUILDER_ILLEGAL_BLUEPRINT,
+
+    /**
+     * The Javadoc of a "wither"-method of the builder.
+     */
     BUILDER_WITHER_JAVADOC,
+
+    /**
+     * The comment within the {@code @Generated} annotation of a "wither"-method of the builder.
+     */
     BUILDER_WITHER_COMMENT,
 
     /**
@@ -140,33 +260,125 @@ implements ResourceBundleEntry {
      * The comment within the {@code @Generated} annotation of a binary "wither"-method.
      */
     BUILDER_BINARY_WITHER_COMMENT,
+
+    /**
+     * The {@code @return} text of a "wither"-method of the builder.
+     */
     BUILDER_WITHER_RETURN,
+
+    /**
+     * The Javadoc of an adder method of the builder.
+     */
     BUILDER_ADDER_JAVADOC,
+
+    /**
+     * The comment within the {@code @Generated} annotation of an adder method of the builder.
+     */
     BUILDER_ADDER_COMMENT,
+
+    /**
+     * The {@code @param} text of the element to be added by the builder.
+     */
     BUILDER_ADDER_ARGUMENT,
+
+    /**
+     * The {@code @return} text of an adder method of the builder.
+     */
     BUILDER_ADDER_RETURN,
+
+    /**
+     * The Javadoc of a remover method of the builder.
+     */
     BUILDER_REMOVER_JAVADOC,
+
+    /**
+     * The comment within the {@code @Generated} annotation of a remover method of the builder.
+     */
     BUILDER_REMOVER_COMMENT,
+
+    /**
+     * The {@code @param} text of the element to be removed by the builder.
+     */
     BUILDER_REMOVER_ARGUMENT,
+
+    /**
+     * The {@code @return} text of a remover method of the builder.
+     */
     BUILDER_REMOVER_RETURN,
+
+    /**
+     * The Javadoc of the builder's {@code build()} method.
+     */
     BUILDER_BUILD_JAVADOC,
 
     /**
      * The Javadoc hint that the builder's {@code build()} method creates an instance of the user-specified implementation class.
      */
     BUILDER_BUILD_IMPLCLASS_HINT,
+
+    /**
+     * The comment within the {@code @Generated} annotation of the builder's {@code build()} method.
+     */
     BUILDER_BUILD_COMMENT,
+
+    /**
+     * The {@code @return} text of the builder's {@code build()} method.
+     */
     BUILDER_BUILD_RETURN,
+
+    /**
+     * The {@code @throws} text of a method that relays the exceptions of the original constructor.
+     */
     BUILDER_BUILD_RELAY_THROWS,
+
+    /**
+     * The Javadoc of the {@code builder()} method.
+     */
     BUILDER_METHOD_JAVADOC,
+
+    /**
+     * The comment within the {@code @Generated} annotation of the {@code builder()} method.
+     */
     BUILDER_METHOD_COMMENT,
+
+    /**
+     * The {@code @return} text of the {@code builder()} method.
+     */
     BUILDER_METHOD_RETURN,
+
+    /**
+     * The Javadoc of the {@code toBuilder()} method.
+     */
     TOBUILDER_METHOD_JAVADOC,
+
+    /**
+     * The comment within the {@code @Generated} annotation of the {@code toBuilder()} method.
+     */
     TOBUILDER_METHOD_COMMENT,
+
+    /**
+     * The {@code @return} text of the {@code toBuilder()} method.
+     */
     TOBUILDER_METHOD_RETURN,
+
+    /**
+     * The {@code @throws} text of the {@code toBuilder()} method.
+     */
     TOBUILDER_ILLEGAL_INSTANCE,
+
+    /**
+     * The Javadoc of a "wither"-method.
+     */
     WITHER_JAVADOC,
+
+    /**
+     * The {@code @param} text of the different value of a "wither"-method.
+     */
     WITHER_ARGUMENT,
+
+    /**
+     * The {@code @return} text of a "wither"-method.
+     */
     WITHER_RETURN,
 
     /**
@@ -183,19 +395,55 @@ implements ResourceBundleEntry {
      * The note per class that the {@code withAdditionalXyz(T)} and {@code withoutSpecificXyz(T)} methods have been added.
      */
     ADDITIONAL_WITHER_NOTE,
+
+    /**
+     * The comment within the {@code @Generated} annotation of a "wither"-method.
+     */
     WITHER_COMMENT,
 
     /**
      * The Javadoc hint that a "wither"-method resets all other alternatives of the {@code xs:choice}.
      */
     WITHER_CHOICE_HINT,
+
+    /**
+     * The Javadoc of a {@code withAdditionalXyz(T)} method.
+     */
     ADDER_JAVADOC,
+
+    /**
+     * The {@code @param} text of the element to be added by a {@code withAdditionalXyz(T)} method.
+     */
     ADDER_ARGUMENT,
+
+    /**
+     * The {@code @return} text of a {@code withAdditionalXyz(T)} method.
+     */
     ADDER_RETURN,
+
+    /**
+     * The comment within the {@code @Generated} annotation of a {@code withAdditionalXyz(T)} method.
+     */
     ADDER_COMMENT,
+
+    /**
+     * The Javadoc of a {@code withoutSpecificXyz(T)} method.
+     */
     REMOVER_JAVADOC,
+
+    /**
+     * The {@code @param} text of the element to be removed by a {@code withoutSpecificXyz(T)} method.
+     */
     REMOVER_ARGUMENT,
+
+    /**
+     * The {@code @return} text of a {@code withoutSpecificXyz(T)} method.
+     */
     REMOVER_RETURN,
+
+    /**
+     * The comment within the {@code @Generated} annotation of a {@code withoutSpecificXyz(T)} method.
+     */
     REMOVER_COMMENT,
 
     /**

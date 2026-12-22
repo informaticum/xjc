@@ -164,6 +164,9 @@ import org.slf4j.Logger;
 import org.xml.sax.SAXException;
 import org.xml.sax.SAXParseException;
 
+/**
+ * Specific {@linkplain com.sun.tools.xjc.Plugin XJC plug-in} to add, refactor, and remove the code of the fields and their according getter and setter methods.
+ */
 public final class PropertyPlugin
 extends AssignmentPlugin {
 
@@ -213,6 +216,12 @@ extends AssignmentPlugin {
     private final CommandLineArgument optionPrivateFields = new CommandLineArgument("properties-private-fields", PRIVATE_FIELDS_DESCRIPTION.text());
     private final CommandLineArgument optionFinalFields   = new CommandLineArgument("properties-final-fields",   FINAL_FIELDS_DESCRIPTION.format(this.optionAdoptGetters));
     // TODO: What about unsetter?
+
+    /**
+     * Creates a new instance of this XJC plug-in.
+     */
+    public PropertyPlugin() {
+    }
 
     @Override
     public final Entry<String, String> getOptionEntry() {

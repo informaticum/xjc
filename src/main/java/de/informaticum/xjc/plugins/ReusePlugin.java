@@ -18,6 +18,10 @@ import de.informaticum.xjc.api.CommandLineArgument;
 import de.informaticum.xjc.api.XjcOption;
 import org.slf4j.Logger;
 
+/**
+ * Specific {@linkplain com.sun.tools.xjc.Plugin XJC plug-in} to widen the usage of the generated elements, i.e., to modify the accessibility of the {@code QName} constants to
+ * {@code public}.
+ */
 public final class ReusePlugin
 extends AdoptAnnotationsPlugin {
 
@@ -26,6 +30,12 @@ extends AdoptAnnotationsPlugin {
 
     private static final String OPTION_NAME = "informaticum-xjc-reuse";
     private final CommandLineArgument optionReuseQNames = new CommandLineArgument("reuse-qnames", REUSE_QNAMES_DESCRIPTION.text());
+
+    /**
+     * Creates a new instance of this XJC plug-in.
+     */
+    public ReusePlugin() {
+    }
 
     @Override
     public final Entry<String, String> getOptionEntry() {

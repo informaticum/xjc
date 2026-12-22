@@ -92,6 +92,12 @@ extends BasePlugin {
      */
     private static final String TIMESTAMP = now().withNano(0).format(ISO_OFFSET_DATE_TIME);
 
+    /**
+     * Creates a new instance of this XJC plug-in.
+     */
+    protected AdoptAnnotationsPlugin() {
+    }
+
     @Override
     public List<XjcOption> getCadgerArguments() {
         return asList(this.optionAdoptGenerated, this.optionAdoptGeneratedNoDate, this.optionAdoptGeneratedClass);

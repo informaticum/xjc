@@ -15,6 +15,9 @@ import com.sun.tools.xjc.outline.PackageOutline;
 import de.informaticum.xjc.api.BasePlugin;
 import org.slf4j.Logger;
 
+/**
+ * Specific {@linkplain com.sun.tools.xjc.Plugin XJC plug-in} to log a message (TRACE level) for each considered component, mainly intended to enable debugging purposes.
+ */
 public final class TracePlugin
 extends BasePlugin {
 
@@ -22,6 +25,12 @@ extends BasePlugin {
     private static final String CURRENT_ENTITY = "Current {} is [{}].";
 
     private static final String OPTION_NAME = "informaticum-xjc-trace";
+
+    /**
+     * Creates a new instance of this XJC plug-in.
+     */
+    public TracePlugin() {
+    }
 
     @Override
     public final Entry<String, String> getOptionEntry() {

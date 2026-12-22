@@ -13,6 +13,10 @@ implements ResourceBundleEntry {
     /* A. Description of the XJC Plugin */
 
     /* B. Description of the XJC Plugin's Options */
+
+    /**
+     * The description of the XJC option {@code -mark-generated}.
+     */
     ADOPT_GENERATED_DESCRIPTION,
 
     /**

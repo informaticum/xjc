@@ -46,6 +46,12 @@ implements InitialisedOutline, InitialisedOptions, InitialisedErrorHandler {
 
     private ErrorHandler currentErrorHandler = null;
 
+    /**
+     * Creates a new instance of this XJC plug-in.
+     */
+    protected BasePlugin() {
+    }
+
     @Override
     public final Outline outline() {
         return this.currentOutline != null ? this.currentOutline : InitialisedOutline.super.outline();

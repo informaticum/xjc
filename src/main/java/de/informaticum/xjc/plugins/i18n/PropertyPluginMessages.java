@@ -26,18 +26,42 @@ implements ResourceBundleEntry {
      * The addition to {@link #OPTIONS_SKIP_EXTENDED_CLASS} that the getters are adopted nevertheless.
      */
     KEPT_GETTERS_ADOPTED,
+
+    /**
+     * The description of the {@linkplain de.informaticum.xjc.plugins.PropertyPlugin properties plug-in}.
+     */
     OPTION_DESCRIPTION,
 
     /* B. Description of the XJC Plugin's Options */
+
+    /**
+     * The description of the XJC option {@code -properties-private-fields}.
+     */
     PRIVATE_FIELDS_DESCRIPTION,
+
+    /**
+     * The description of the XJC option {@code -properties-final-fields}.
+     */
     FINAL_FIELDS_DESCRIPTION,
 
     /**
      * The description of the XJC option {@code -properties-adopt-getters}.
      */
     ADOPT_GETTERS_DESCRIPTION,
+
+    /**
+     * The description of the XJC option {@code -properties-optional-getters}.
+     */
     OPTIONAL_GETTERS_DESCRIPTION,
+
+    /**
+     * The description of the XJC option {@code -properties-optional-ordefault}.
+     */
     OPTIONAL_ORDEFAULT_DESCRIPTION,
+
+    /**
+     * The description of the XJC option {@code -properties-final-getters}.
+     */
     FINAL_GETTERS_DESCRIPTION,
 
     /**
@@ -49,18 +73,30 @@ implements ResourceBundleEntry {
      * The description of the XJC option {@code -properties-choice-enums}.
      */
     CHOICE_ENUMS_DESCRIPTION,
+
+    /**
+     * The description of the XJC option {@code -properties-collection-setters}.
+     */
     COLLECTION_SETTERS_DESCRIPTION,
 
     /**
      * The description of the XJC option {@code -properties-adopt-setters}.
      */
     ADOPT_SETTERS_DESCRIPTION,
+
+    /**
+     * The description of the XJC option {@code -properties-remove-setters}.
+     */
     REMOVE_SETTERS_DESCRIPTION,
 
     /**
      * The description of the XJC option {@code -properties-binary-assignments}.
      */
     BINARY_ASSIGNMENTS_DESCRIPTION,
+
+    /**
+     * The description of the XJC option {@code -properties-final-setters}.
+     */
     FINAL_SETTERS_DESCRIPTION,
 
     /* C. Main Javadoc Contents and Javadoc Supply (@param, @throws, etc.) */
@@ -69,13 +105,25 @@ implements ResourceBundleEntry {
      * The note per class that the fields are {@code private} now.
      */
     PRIVATE_FIELD_NOTE,
+
+    /**
+     * The comment within the {@code @Generated} annotation of a field that has been set {@code private}.
+     */
     PRIVATE_FIELD_COMMENT,
 
     /**
      * The note per class that the fields are {@code final} now.
      */
     FINAL_FIELD_NOTE,
+
+    /**
+     * The comment within the {@code @Generated} annotation of a field that has been set {@code final}.
+     */
     FINAL_FIELD_COMMENT,
+
+    /**
+     * The comment within the {@code @Generated} annotation of a getter method that has been set {@code final}.
+     */
     FINAL_GETTER_COMMENT,
 
     /**
@@ -97,37 +145,145 @@ implements ResourceBundleEntry {
      * The note per class that the setter methods are {@code final} now.
      */
     FINAL_SETTER_NOTE,
+
+    /**
+     * The comment within the {@code @Generated} annotation of a setter method that has been set {@code final}.
+     */
     FINAL_SETTER_COMMENT,
 
     /**
      * The note per class that the setter methods have been removed.
      */
     REMOVED_SETTERS_NOTE,
+
+    /**
+     * The comment within the {@code @Generated} annotation of a class whose setter methods have been removed.
+     */
     REMOVED_SETTERS_COMMENT,
+
+    /**
+     * The beginning of the Javadoc of a getter method that returns the value itself.
+     */
     STRAIGHT_GETTER_JAVADOC_BEGIN,
+
+    /**
+     * The beginning of the Javadoc of a getter method that returns an optional container of the value.
+     */
     OPTIONAL_GETTER_JAVADOC_BEGIN,
+
+    /**
+     * The beginning of the Javadoc of a getter method that returns an unmodifiable view of the value.
+     */
     UNMODIFIABLE_GETTER_JAVADOC_BEGIN,
+
+    /**
+     * The beginning of the Javadoc of a getter method that returns an optional container of an unmodifiable view of the value.
+     */
     OPTIONAL_UNMODIFIABLE_GETTER_JAVADOC_BEGIN,
+
+    /**
+     * The Javadoc list item of a getter method: the field represents a required value.
+     */
     NOTE_REQUIRED_VALUE,
+
+    /**
+     * The Javadoc list item of a getter method: the field represents an optional value.
+     */
     NOTE_OPTIONAL_VALUE,
+
+    /**
+     * The Javadoc list item of a getter method: a {@code null} value is returned as it is.
+     */
     NOTE_NULLABLE_VALUE,
+
+    /**
+     * The Javadoc list item of a getter method: if the current value is {@code null}, the default value is returned.
+     */
     NOTE_DEFAULTED_VALUE,
+
+    /**
+     * The Javadoc list item of a getter method: if the current value is {@code null}, an empty collection is returned.
+     */
     NOTE_DEFAULTED_COLLECTION,
+
+    /**
+     * The Javadoc list item of a getter method: if the current value is {@code null}, an unmodifiable empty collection is returned.
+     */
     NOTE_DEFAULTED_UNMODIFIABLE_COLLECTION,
+
+    /**
+     * The Javadoc list item of a getter method: if the current value is {@code null}, an empty optional container is returned.
+     */
     NOTE_EMPTY_CONTAINER,
+
+    /**
+     * The Javadoc list item of a getter method: if the current value is not {@code null}, a live reference is returned.
+     */
     NOTE_LIVE_REFERENCE,
+
+    /**
+     * The Javadoc list item of a getter method: if the current value is not {@code null}, an optional container of a live reference is returned.
+     */
     NOTE_LIVE_REFERENCE_CONTAINER,
+
+    /**
+     * The Javadoc list item of a getter method: if the current value is not {@code null}, a defensive copy is returned.
+     */
     NOTE_DEFENSIVE_COPY_COLLECTION,
+
+    /**
+     * The Javadoc list item of a getter method: if the current value is not {@code null}, an unmodifiable view is returned.
+     */
     NOTE_UNMODIFIABLE_COLLECTION,
+
+    /**
+     * The Javadoc list item of a getter method: if the current value is not {@code null}, an optional container of a defensive copy is returned.
+     */
     NOTE_DEFENSIVE_COPY_COLLECTION_CONTAINER,
+
+    /**
+     * The Javadoc list item of a getter method: if the current value is not {@code null}, an optional container of an unmodifiable view is returned.
+     */
     NOTE_UNMODIFIABLE_COLLECTION_CONTAINER,
+
+    /**
+     * The Javadoc list item of a getter method: the application code must handle {@code null} values or must ensure valid instances.
+     */
     HINT_NULLABLE_VALUE,
+
+    /**
+     * The Javadoc list item of a getter method: the empty collection cannot be utilised to add/remove items.
+     */
     HINT_DEFAULTED_COLLECTION,
+
+    /**
+     * The Javadoc list item of a getter method: the unmodifiable empty collection cannot be utilised to add/remove items.
+     */
     HINT_DEFAULTED_UNMODIFIABLE_COLLECTION,
+
+    /**
+     * The Javadoc list item of a getter method: the empty optional container does not hold a collection to add/remove items.
+     */
     HINT_EMPTY_COLLECTION_CONTAINER,
+
+    /**
+     * The Javadoc list item of a getter method: any modification to the live reference affects the instance.
+     */
     HINT_LIVE_REFERENCE,
+
+    /**
+     * The Javadoc list item of a getter method: the defensive copy cannot be utilised to add/remove items.
+     */
     HINT_DEFENSIVE_COPY_COLLECTION,
+
+    /**
+     * The Javadoc list item of a getter method: the unmodifiable view cannot be utilised to add/remove items.
+     */
     HINT_UNMODIFIABLE_COLLECTION,
+
+    /**
+     * The end of the Javadoc of a getter method.
+     */
     GETTER_JAVADOC_END,
 
     /**
@@ -144,20 +300,40 @@ implements ResourceBundleEntry {
      * The note per class that the getter methods are {@code final} now.
      */
     FINAL_GETTER_NOTE,
+
+    /**
+     * The comment within the {@code @Generated} annotation of a refactored getter method.
+     */
     GETTER_COMMENT,
+
+    /**
+     * The Javadoc of the {@code getXxxOrDefault(T)} method.
+     */
     ORDEFAULT_JAVADOC,
 
     /**
      * The note per class that the {@code getXxxOrDefault(T)} methods have been added.
      */
     ORDEFAULT_NOTE,
+
+    /**
+     * The comment within the {@code @Generated} annotation of the {@code getXxxOrDefault(T)} method.
+     */
     ORDEFAULT_COMMENT,
+
+    /**
+     * The Javadoc of the {@code getXxxOrEmpty()} method.
+     */
     ORBUILTIN_JAVADOC,
 
     /**
      * The note per class that the {@code getXxxOrEmpty()} methods have been added.
      */
     ORBUILTIN_NOTE,
+
+    /**
+     * The comment within the {@code @Generated} annotation of the {@code getXxxOrEmpty()} method.
+     */
     ORBUILTIN_COMMENT,
 
     /**
@@ -319,24 +495,80 @@ implements ResourceBundleEntry {
      * The comment within the {@code @Generated} annotation of a binary assignment method.
      */
     BINARY_ASSIGNMENT_COMMENT,
+
+    /**
+     * The Javadoc of the setter method of a collection field.
+     */
     COLLECTION_SETTER_JAVADOC,
 
     /**
      * The note per class that the setter methods of collection fields have been added.
      */
     COLLECTION_SETTER_NOTE,
+
+    /**
+     * The comment within the {@code @Generated} annotation of the setter method of a collection field.
+     */
     COLLECTION_SETTER_COMMENT,
+
+    /**
+     * The {@code @return} text of a getter method that returns the value.
+     */
     STRAIGHT_VALUE_RETURN,
+
+    /**
+     * The {@code @return} text of a getter method that returns the value or its default value.
+     */
     STRAIGHT_DEFAULTED_VALUE_RETURN,
+
+    /**
+     * The {@code @return} text of a getter method that returns the collection.
+     */
     STRAIGHT_COLLECTION_RETURN,
+
+    /**
+     * The {@code @return} text of a getter method that returns the collection or an empty one.
+     */
     STRAIGHT_COLLECTION_OR_EMPTY_RETURN,
+
+    /**
+     * The {@code @return} text of a getter method that returns an unmodifiable view of the collection.
+     */
     UNMODIFIABLE_COLLECTION_RETURN,
+
+    /**
+     * The {@code @return} text of a getter method that returns an unmodifiable view of the collection or an unmodifiable empty one.
+     */
     UNMODIFIABLE_COLLECTION_OR_EMPTY_RETURN,
+
+    /**
+     * The {@code @return} text of a getter method that returns an optional container of the value.
+     */
     OPTIONAL_VALUE_RETURN,
+
+    /**
+     * The {@code @return} text of a getter method that returns an optional container of the collection.
+     */
     OPTIONAL_COLLECTION_RETURN,
+
+    /**
+     * The {@code @return} text of a getter method that returns an optional container of an unmodifiable view of the collection.
+     */
     OPTIONAL_UNMODIFIABLE_COLLECTION_RETURN,
+
+    /**
+     * The {@code @param} text of the default value of the {@code getXxxOrDefault(T)} method.
+     */
     ORDEFAULT_PARAM,
+
+    /**
+     * The {@code @return} text of the {@code getXxxOrDefault(T)} method.
+     */
     ORDEFAULT_RETURN,
+
+    /**
+     * The {@code @return} text of the {@code getXxxOrEmpty()} method.
+     */
     ORBUILTIN_RETURN,
 
     ;

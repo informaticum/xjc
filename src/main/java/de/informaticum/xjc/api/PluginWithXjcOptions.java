@@ -26,6 +26,12 @@ extends Plugin {
     private final AtomicBoolean cadged = new AtomicBoolean(false);
 
     /**
+     * Creates a new instance of this XJC plug-in.
+     */
+    protected PluginWithXjcOptions() {
+    }
+
+    /**
      * Gets the option name to use for XJC add-on activation; Plus, gets the add-on's description. The strong coupling of both attributes becomes manifest in the usage of the
      * {@link Entry} data structure.
      *
@@ -57,6 +63,8 @@ extends Plugin {
     }
 
     /**
+     * Returns the description of this XJC add-on.
+     *
      * @implNote The current implementation returns the value attribute of {@link #getOptionEntry()}.
      *
      * @return the description of this XJC add-on

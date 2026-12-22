@@ -8,6 +8,8 @@ import com.sun.tools.xjc.Options;
 public abstract interface InitialisedOptions {
 
     /**
+     * Returns the {@link Options} of the current XJC run.
+     *
      * @return the current {@link Options} instance
      */
     public default Options options() {

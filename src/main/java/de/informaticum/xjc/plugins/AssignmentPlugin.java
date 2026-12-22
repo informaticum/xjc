@@ -150,6 +150,12 @@ extends AdoptAnnotationsPlugin {
     private final List<XjcOption> generalArguments = List.of(this.optionPecsParameters, this.optionNotNullCollections, this.optionDefensiveCopies, this.optionUnmodifiableCollections);
 
     /**
+     * Creates a new instance of this XJC plug-in.
+     */
+    protected AssignmentPlugin() {
+    }
+
+    /**
      * @implNote If you extend this {@link AssignmentPlugin} you probably override this method. If you do so, you must
      *           <ul>
      *           <li>include {@link #optionNotNullCollections} if you reuse {@link #defaultExpressionFor(FieldOutline)}, {@link #defaultResultExpressionFor(FieldOutline)},
@@ -281,14 +287,37 @@ extends AdoptAnnotationsPlugin {
         return $method;
     }
 
+    /**
+     * Returns the type of a parameter for a value of the given type: the PECS version of the given type if {@link #optionPecsParameters} is activated; the given type itself
+     * otherwise.
+     *
+     * @param $type
+     *            the type of the value
+     * @return the according parameter type
+     * @see de.informaticum.xjc.util.CodeModelAnalysis#pecsProducerTypeOf(JType)
+     */
     public final JType parameterTypeOf(final JType $type) {
         return this.optionPecsParameters.isActivated() ? pecsProducerTypeOf($type) : $type;
     }
 
+    /**
+     * Returns the type of a parameter for the value of the given variable.
+     *
+     * @param $var
+     *            the variable
+     * @return the {@linkplain #parameterTypeOf(JType) parameter type} of the type of the given variable
+     */
     public final JType parameterTypeOf(final JVar $var) {
         return this.parameterTypeOf($var.type());
     }
 
+    /**
+     * Returns the types of the parameters for the values of the given variables.
+     *
+     * @param $types
+     *            the variables
+     * @return the {@linkplain #parameterTypeOf(JVar) parameter types} of the given variables, in the same order
+     */
     public final JType[] parameterTypesOf(final Collection<? extends JVar> $types) {
         return $types.stream().map(this::parameterTypeOf).toArray(JType[]::new);
     }
