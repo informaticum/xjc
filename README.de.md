@@ -41,40 +41,41 @@ Jede Option wirkt nur, wenn ihr Plugin aktiviert ist (z. B. `-informaticum-xjc-p
 
 Jede Zeile liest sich als: „Ist die Zeilen-Option gesetzt, dann ist die Spalten-Option …“.
 
-| | | `RQ` | `BE` | `BH` | `BT` | `CD` | `CH` | `CV` | `CB` | `CC` | `CL` | `CU` | `CF` | `CA` | `CW` | `CX` | `CR` | `PP` | `PF` | `PG` | `PO` | `PD` | `PI` | `PV` | `PC` | `PS` | `PT` | `PR` | `PA` | `GI` | `GU` | `GD` | `GP` |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| `-reuse-qnames` | `RQ` | ➖ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
-| `-boilerplate-equals` | `BE` | ✅ | ➖ | ⚡ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
-| `-boilerplate-hashCode` | `BH` | ✅ | ⚡ | ➖ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
-| `-boilerplate-toString` | `BT` | ✅ | ✅ | ✅ | ➖ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
-| `-construction-default-constructor` | `CD` | ✅ | ✅ | ✅ | ✅ | ➖ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
-| `-construction-hide-default-constructor` | `CH` | ✅ | ✅ | ✅ | ✅ | ⚡ | ➖ | 🔗 | ⛓️ | ✅ | ✅ | ⛓️ | ⛓️ | ⛓️ | ⛓️ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
-| `-construction-values-constructor` | `CV` | ✅ | ✅ | ✅ | ✅ | ⚡ | ✅ | ➖ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
-| `-construction-basic-constructor` | `CB` | ✅ | ✅ | ✅ | ✅ | ⚡ | ✅ | ✅ | ➖ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
-| `-construction-copy-constructor` | `CC` | ✅ | ✅ | ✅ | ✅ | ⚡ | ✅ | ✅ | ✅ | ➖ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
-| `-construction-clone` | `CL` | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ➖ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ⛔ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
-| `-construction-builder` | `CU` | ✅ | ✅ | ✅ | ✅ | ⚡ | ✅ | ⚡ | ✅ | ✅ | ✅ | ➖ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
-| `-construction-factory-withers` | `CF` | ✅ | ✅ | ✅ | ✅ | ⚡ | ✅ | ⚡ | ✅ | ✅ | ✅ | ⚡ | ➖ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
-| `-construction-additional-withers` | `CA` | ✅ | ✅ | ✅ | ✅ | ⚡ | ✅ | ⚡ | ✅ | ✅ | ✅ | ⚡ | 💪 | ➖ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
-| `-construction-binary-withers` | `CW` | ✅ | ✅ | ✅ | ✅ | ⚡ | ✅ | ⚡ | ✅ | ✅ | ✅ | ⚡ | 💪 | ✅ | ➖ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
-| `-construction-hide-default-factories` | `CX` | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ➖ | 🗑️ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
-| `-construction-remove-default-factories` | `CR` | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | 🗑️ | ➖ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
-| `-properties-private-fields` | `PP` | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ➖ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
-| `-properties-final-fields` | `PF` | ✅ | ✅ | ✅ | ✅ | ⭐ | ✨ | ✨ | ✨ | ✨ | ⛔ | ✨ | ✨ | ✨ | ✨ | ✅ | ✅ | ✅ | ➖ | ⚡ | ✅ | ✅ | ✅ | ✅ | ⛔ | ⛔ | ⛔ | ⭐ | ⛔ | ✅ | ✅ | ✅ | ✅ |
-| `-properties-adopt-getters` | `PG` | ✅ | ✅ | ✅ | ✅ | ⭐¹ | ✨¹ | ✨¹ | ✨¹ | ✨¹ | ✅ | ✨¹ | ✨¹ | ✨¹ | ✨¹ | ✅ | ✅ | ✅ | ✅ | ➖ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
-| `-properties-optional-getters` | `PO` | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ⚡ | ➖ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ⚠️ | ✅ | ✅ | ✅ |
-| `-properties-optional-ordefault` | `PD` | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | 🔗 | ➖ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
-| `-properties-final-getters` | `PI` | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ➖ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
-| `-properties-binary-views` | `PV` | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ➖ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
-| `-properties-collection-setters` | `PC` | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ⛔ | ⭐² | ✨² | ✅ | ✅ | ✅ | ➖ | ✅ | ✅ | 🗑️ | ✅ | ✅ | ✅ | ✅ | ✅ |
-| `-properties-adopt-setters` | `PS` | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ⛔ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ➖ | ✅ | 🗑️ | ✅ | ✅ | ⛓️ | 🔗 | ⛓️ |
-| `-properties-final-setters` | `PT` | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ⛔ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ➖ | 🗑️ | ✅ | ✅ | ✅ | ✅ | ✅ |
-| `-properties-remove-setters` | `PR` | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | 🗑️ | 🗑️ | 🗑️ | ➖ | 🗑️ | ✅ | ✅ | ✅ | ✅ |
-| `-properties-binary-assignments` | `PA` | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ⛔ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | 🗑️ | ➖ | ✅ | ✅ | ✅ | ✅ |
-| `-general-initialise-collections` | `GI` | ✅ | ✅ | ✅ | ✅ | ⭐³ | ✨³ | ✨³ | ✨³ | ✨³ | ✅ | ✨³ | ✨³ | ✨³ | ✨³ | ✅ | ✅ | ✅ | ✅ | ✅ | ⚠️ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ➖ | ✅ | ✅ | ✅ |
-| `-general-unmodifiable-collections` | `GU` | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ⭐ | ✨ | ✅ | ✅ | ✅ | ✅ | ⭐ | ✅ | ✅ | ✅ | ✅ | ➖ | ⚡ | ✅ |
-| `-general-defensive-copies` | `GD` | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ⭐ | ✨ | ✅ | ✅ | ✅ | ✅ | ⭐ | ✅ | ✅ | ✅ | ✅ | ✅ | ➖ | ✅ |
-| `-general-pecs-parameters` | `GP` | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ⭐ | ✨ | ✅ | ✅ | ✅ | ✅ | ⭐ | ✅ | ✅ | ✅ | ✅ | ✅ | ⚡ | ➖ |
+| | | `RQ` | `BE` | `BH` | `BT` | `CD` | `CH` | `CV` | `CB` | `CC` | `CL` | `CU` | `CF` | `CA` | `CW` | `CX` | `CR` | `PP` | `PF` | `PG` | `PO` | `PD` | `PI` | `PV` | `PN` | `PC` | `PS` | `PT` | `PR` | `PA` | `GI` | `GU` | `GD` | `GP` |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| `-reuse-qnames` | `RQ` | ➖ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| `-boilerplate-equals` | `BE` | ✅ | ➖ | ⚡ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| `-boilerplate-hashCode` | `BH` | ✅ | ⚡ | ➖ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| `-boilerplate-toString` | `BT` | ✅ | ✅ | ✅ | ➖ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| `-construction-default-constructor` | `CD` | ✅ | ✅ | ✅ | ✅ | ➖ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| `-construction-hide-default-constructor` | `CH` | ✅ | ✅ | ✅ | ✅ | ⚡ | ➖ | 🔗 | ⛓️ | ✅ | ✅ | ⛓️ | ⛓️ | ⛓️ | ⛓️ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| `-construction-values-constructor` | `CV` | ✅ | ✅ | ✅ | ✅ | ⚡ | ✅ | ➖ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| `-construction-basic-constructor` | `CB` | ✅ | ✅ | ✅ | ✅ | ⚡ | ✅ | ✅ | ➖ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| `-construction-copy-constructor` | `CC` | ✅ | ✅ | ✅ | ✅ | ⚡ | ✅ | ✅ | ✅ | ➖ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| `-construction-clone` | `CL` | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ➖ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ⛔ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| `-construction-builder` | `CU` | ✅ | ✅ | ✅ | ✅ | ⚡ | ✅ | ⚡ | ✅ | ✅ | ✅ | ➖ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| `-construction-factory-withers` | `CF` | ✅ | ✅ | ✅ | ✅ | ⚡ | ✅ | ⚡ | ✅ | ✅ | ✅ | ⚡ | ➖ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| `-construction-additional-withers` | `CA` | ✅ | ✅ | ✅ | ✅ | ⚡ | ✅ | ⚡ | ✅ | ✅ | ✅ | ⚡ | 💪 | ➖ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| `-construction-binary-withers` | `CW` | ✅ | ✅ | ✅ | ✅ | ⚡ | ✅ | ⚡ | ✅ | ✅ | ✅ | ⚡ | 💪 | ✅ | ➖ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| `-construction-hide-default-factories` | `CX` | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ➖ | 🗑️ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| `-construction-remove-default-factories` | `CR` | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | 🗑️ | ➖ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| `-properties-private-fields` | `PP` | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ➖ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| `-properties-final-fields` | `PF` | ✅ | ✅ | ✅ | ✅ | ⭐ | ✨ | ✨ | ✨ | ✨ | ⛔ | ✨ | ✨ | ✨ | ✨ | ✅ | ✅ | ✅ | ➖ | ⚡ | ✅ | ✅ | ✅ | ✅ | ✅ | ⛔ | ⛔ | ⛔ | ⭐ | ⛔ | ✅ | ✅ | ✅ | ✅ |
+| `-properties-adopt-getters` | `PG` | ✅ | ✅ | ✅ | ✅ | ⭐¹ | ✨¹ | ✨¹ | ✨¹ | ✨¹ | ✅ | ✨¹ | ✨¹ | ✨¹ | ✨¹ | ✅ | ✅ | ✅ | ✅ | ➖ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| `-properties-optional-getters` | `PO` | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ⚡ | ➖ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ⚠️ | ✅ | ✅ | ✅ |
+| `-properties-optional-ordefault` | `PD` | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | 🔗 | ➖ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| `-properties-final-getters` | `PI` | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ➖ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| `-properties-binary-views` | `PV` | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ➖ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| `-properties-choice-enums` | `PN` | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ➖ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| `-properties-collection-setters` | `PC` | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ⛔ | ⭐² | ✨² | ✅ | ✅ | ✅ | ✅ | ➖ | ✅ | ✅ | 🗑️ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| `-properties-adopt-setters` | `PS` | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ⛔ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ➖ | ✅ | 🗑️ | ✅ | ✅ | ⛓️ | 🔗 | ⛓️ |
+| `-properties-final-setters` | `PT` | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ⛔ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ➖ | 🗑️ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| `-properties-remove-setters` | `PR` | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | 🗑️ | 🗑️ | 🗑️ | ➖ | 🗑️ | ✅ | ✅ | ✅ | ✅ |
+| `-properties-binary-assignments` | `PA` | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ⛔ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | 🗑️ | ➖ | ✅ | ✅ | ✅ | ✅ |
+| `-general-initialise-collections` | `GI` | ✅ | ✅ | ✅ | ✅ | ⭐³ | ✨³ | ✨³ | ✨³ | ✨³ | ✅ | ✨³ | ✨³ | ✨³ | ✨³ | ✅ | ✅ | ✅ | ✅ | ✅ | ⚠️ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ➖ | ✅ | ✅ | ✅ |
+| `-general-unmodifiable-collections` | `GU` | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ⭐ | ✨ | ✅ | ✅ | ✅ | ✅ | ✅ | ⭐ | ✅ | ✅ | ✅ | ✅ | ➖ | ⚡ | ✅ |
+| `-general-defensive-copies` | `GD` | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ⭐ | ✨ | ✅ | ✅ | ✅ | ✅ | ✅ | ⭐ | ✅ | ✅ | ✅ | ✅ | ✅ | ➖ | ✅ |
+| `-general-pecs-parameters` | `GP` | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ⭐ | ✨ | ✅ | ✅ | ✅ | ✅ | ✅ | ⭐ | ✅ | ✅ | ✅ | ✅ | ✅ | ⚡ | ➖ |
 
 ¹ nur zusammen mit `-general-initialise-collections`  
 ² nur zusammen mit `-general-defensive-copies` (oder einer Option, die sie aktiviert)  
@@ -1314,6 +1315,7 @@ Die Parameter des Plugins sind:
 * `-properties-optional-ordefault`: Erzeugt `#getXxxOrDefault(T)`-Methoden für alle optionalen Getter und außerdem `#getXxxOrEmpty()`-Methoden für alle optionalen Collection-Getter (ohne Wirkung, wenn `-properties-optional-getters` deaktiviert ist). Standard: false
 * `-properties-final-getters`: Macht die Getter-Methoden `final`; nicht angewendet auf eine Klasse, die eine eigene Implementierungsklasse (JAXB-Klassen-Anpassung `implClass`) erweitert, was eine Warnung meldet. Standard: false
 * `-properties-binary-views`: Erzeugt `#viewXxxAsByteBuffer()`- und `#viewXxxAsInputStream()`-Methoden für alle `byte[]`-Felder mit Getter-Methode, die den Wert des Felds herausgeben, ohne ihn zu kopieren; wie beim Array, das der Getter liefert, ändert eine Änderung am `ByteBuffer` die Instanz, sofern nicht die Option `-general-defensive-copies` aktiviert ist, mit der der `ByteBuffer` schreibgeschützt ist und der `InputStream` das interne Array nicht herausgibt; ihre Rückgabetypen folgen dem Getter (z. B. `Optional<ByteBuffer>` für `Optional<byte[]>`), und sie sind `final`, wenn der Getter es ist. Standard: false
+* `-properties-choice-enums`: Erzeugt zu jeder `xs:choice` ein Enum `Choice` mit einer Konstante je Alternative und eine Methode `#which()`, die die gesetzte Alternative nennt (als `Optional`, wenn das Schema auch keine erlaubt) und bei einem ungültigen Zustand eine `IllegalStateException` wirft; eine Klasse mit mehreren Choices erhält für jede ein Enum und eine Methode, die nach den Alternativen heißen (z. B. `EmailOrPostChoice` und `#whichEmailOrPost()`); eine Choice mit einer Alternative aus mehreren Feldern (d. h. einer Sequenz von Elementen) wird nicht berücksichtigt, was eine Log-Meldung anzeigt. Standard: false
 * `-properties-collection-setters`: Erzeugt Setter-Methoden für Collection-Felder (zusammen mit Option `-general-defensive-copies` wird Option `-properties-adopt-getters` dringend empfohlen, da die Getter sonst weiterhin die internen Collections und Arrays herausgeben). Standard: false
 * `-properties-adopt-setters`: Baut die Setter-Methoden von Einzelwert-Feldern so um, dass sie eine defensive Kopie des übergebenen Werts speichern (ohne Wirkung, wenn `-general-defensive-copies` deaktiviert ist). Standard: false
 * `-properties-final-setters`: Macht die Setter-Methoden `final`, einschließlich der Unset-Methoden, die XJC wegen der globalen Binding-Anpassung `generateIsSetMethod` erzeugt; nicht angewendet auf eine Klasse, die eine eigene Implementierungsklasse (JAXB-Klassen-Anpassung `implClass`) erweitert, was eine Warnung meldet. Standard: false
@@ -1737,6 +1739,62 @@ public class Person {
 
         }
         ;
+    }
+
+}
+```
+
+#### `-properties-choice-enums`
+
+Erzeugt zu jeder `xs:choice` ein Enum `Choice` mit einer Konstante je Alternative und eine Methode `#which()`, die die gesetzte Alternative nennt. Die Werte bleiben in den Feldern und werden wie bisher über die Getter gelesen.
+Erlaubt das Schema auch, dass keine Alternative gesetzt ist (z. B. durch `minOccurs="0"`), liefert `#which()` ein `Optional<Choice>`. Ein ungültiger Zustand (z. B. nach dem Lesen eines ungültigen Dokuments) führt zu einer `IllegalStateException`.
+Hat eine Klasse (einschließlich ihrer Oberklassen) mehrere Choices, erhält jede ein Enum und eine Methode, die nach ihren ersten drei Alternativen heißen (z. B. `EmailOrPostChoice` und `#whichEmailOrPost()`) oder nach ihrer `xs:group`. Dasselbe gilt, wenn der Name `Choice` schon vergeben ist.
+Eine Choice mit einer Alternative aus mehreren Feldern (d. h. einer Sequenz von Elementen) wird nicht berücksichtigt, was eine Log-Meldung anzeigt; direkt verschachtelte Choices gelten als eine einzige.
+Eine leere Collection gilt nicht als gesetzt, der Parameter wirkt daher unabhängig von `-general-initialise-collections` (siehe [gemeinsame Parameter](#gemeinsame-parameter-von-construction-plugin-und-properties-plugin)).
+Die Beispiele beruhen auf dem Schema im [Hinweis zu Choices](#hinweis-choices-xschoice), der auch die Verwendung des generierten Codes zeigt.
+
+Ohne diesen Parameter (`-informaticum-xjc-properties`):
+
+```java
+public class Payment {
+
+    protected BigDecimal amount;
+    protected String iban;
+    protected String cardNumber;
+    protected String voucher;
+
+    [...]
+
+}
+```
+
+Mit diesem Parameter (`-informaticum-xjc-properties -properties-choice-enums`):
+
+```java
+public class Payment {
+
+    [...]
+
+    public Payment.Choice which()
+        throws IllegalStateException
+    {
+        final EnumSet<Payment.Choice> chosen = EnumSet.noneOf(Payment.Choice.class);
+        if (this.iban!= null) {
+            chosen.add(Payment.Choice.IBAN);
+        }
+        [...]
+        if (chosen.size()!= 1) {
+            throw new IllegalStateException(((("Exactly one of [iban, cardNumber, voucher] must be set, but found "+ chosen.size())+": ")+ chosen));
+        }
+        return chosen.iterator().next();
+    }
+
+    public enum Choice {
+
+        IBAN,
+        CARD_NUMBER,
+        VOUCHER;
+
     }
 
 }
@@ -2609,3 +2667,77 @@ public class Person {
 
 }
 ```
+
+## Hinweis: Choices (`xs:choice`)
+
+`xjc` erzeugt für jede Alternative einer `xs:choice` ein eigenes Feld, ohne Zusammenhang zwischen ihnen. Eine Zahlung besteht zum Beispiel aus einem Betrag und **genau einer** von drei Zahlungsarten:
+
+```xml
+<xs:complexType name="Payment">
+  <xs:sequence>
+    <xs:element name="amount" type="xs:decimal"/>
+    <xs:choice>
+      <xs:element name="iban" type="xs:string"/>
+      <xs:element name="cardNumber" type="xs:string"/>
+      <xs:element name="voucher" type="xs:string"/>
+    </xs:choice>
+  </xs:sequence>
+</xs:complexType>
+```
+
+### Lesen
+
+Ohne `-properties-choice-enums` muss der Benutzer selbst wissen, dass die drei Felder zusammengehören:
+
+```java
+if (payment.getIban() != null) {
+    transfer(payment.getIban());
+} else if (payment.getCardNumber() != null) {
+    charge(payment.getCardNumber());
+} else {
+    redeem(payment.getVoucher());               // null, wenn gar nichts gesetzt ist
+}
+```
+
+Mit `-properties-choice-enums`, als `switch`-Ausdruck (ab Java 14):
+
+```java
+final var receipt = switch (payment.which()) {
+    case IBAN        -> transfer(payment.getIban());
+    case CARD_NUMBER -> charge(payment.getCardNumber());
+    case VOUCHER     -> redeem(payment.getVoucher());
+};
+```
+
+Mit `-properties-choice-enums`, als klassische `switch`-Anweisung (Java 11):
+
+```java
+final Receipt receipt;
+switch (payment.which()) {
+    case IBAN:
+        receipt = transfer(payment.getIban());
+        break;
+    case CARD_NUMBER:
+        receipt = charge(payment.getCardNumber());
+        break;
+    case VOUCHER:
+        receipt = redeem(payment.getVoucher());
+        break;
+    default:
+        throw new IllegalStateException("Unbekannte Zahlungsart: " + payment.which());
+}
+```
+
+Kommt im Schema eine vierte Zahlungsart hinzu, kompiliert der `switch`-Ausdruck nicht mehr (solange er keinen `default`-Zweig hat, der diese Prüfung abschalten würde). Die `switch`-Anweisung kompiliert weiterhin, und ihr `default`-Zweig wirft erst zur Laufzeit. Die `if`-Kette läuft dagegen still in den falschen Zweig.
+
+Erlaubt das Schema auch, dass keine Alternative gesetzt ist, liefert `#which()` ein `Optional`:
+
+```java
+payment.which().ifPresent(choice -> log.info("Zahlungsart: {}", choice));
+```
+
+### Grenzen
+
+* Die Setter und JAXB selbst prüfen die Choice nicht: Nach `setIban(...)` und `setCardNumber(...)` oder nach dem Lesen eines ungültigen Dokuments fällt der Fehler erst bei `#which()` auf.
+* Eine wiederholte Choice (`maxOccurs="unbounded"`) bildet `xjc` auf eine einzige Liste ab, es gibt also keine Alternativen zu unterscheiden.
+* Kommt dasselbe Element in mehreren Choices einer Klasse vor, verzichtet `xjc` auf getrennte Felder: Der gesamte Inhalt landet in einer einzigen Liste `content` (in einer Unterklasse `rest`), und es gibt gar kein `#which()`. Abhilfe: die zweite Choice in ein eigenes Element legen (z. B. `refund`). Umbenannte Properties (`<jaxb:property name="refundIban"/>`) ergeben zwar ebenfalls getrennte Felder, JAXB kann die gleichnamigen Elemente beim Lesen eines Dokuments aber nicht unterscheiden, sodass Werte verloren gehen.

@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+ ! Catalogue schema: a choice within a class that implements its own interface (global binding customisation generateValueClass="false"), so that the enum of the
+ ! alternatives and the method telling the chosen one must be declared at the interface, too (see ChoiceEnumsTest and ChoiceChecksTest).
+ !-->
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+           xmlns:jaxb="http://java.sun.com/xml/ns/jaxb" jaxb:version="2.1"
+           targetNamespace="urn:informaticum:xjc:test:valueclasschoices"
+           xmlns="urn:informaticum:xjc:test:valueclasschoices"
+           elementFormDefault="qualified">
+
+  <xs:annotation>
+    <xs:appinfo>
+      <jaxb:globalBindings generateValueClass="false"/>
+      <jaxb:schemaBindings>
+        <jaxb:package name="catalogue.valueclasschoices"/>
+      </jaxb:schemaBindings>
+    </xs:appinfo>
+  </xs:annotation>
+
+  <xs:complexType name="Payment">
+    <xs:choice>
+      <xs:element name="iban" type="xs:string"/>
+      <xs:element name="customer" type="Customer"/>
+    </xs:choice>
+  </xs:complexType>
+  <xs:complexType name="Customer">
+    <xs:sequence>
+      <xs:element name="name" type="xs:string"/>
+    </xs:sequence>
+  </xs:complexType>
+
+</xs:schema>

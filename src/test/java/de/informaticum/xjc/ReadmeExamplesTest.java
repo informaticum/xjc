@@ -34,6 +34,8 @@ public class ReadmeExamplesTest {
 
     private static final String SCHEMA = "/xsd/readme-example.xsd";
 
+    private static final String CHOICE_SCHEMA = "/xsd/readme-choice.xsd";
+
     private static final String REUSE = "-informaticum-xjc-reuse";
 
     private static final String BOILERPLATE = "-informaticum-xjc-boilerplate";
@@ -71,6 +73,7 @@ public class ReadmeExamplesTest {
         example("-properties-optional-ordefault", List.of(PROPERTIES, "-properties-optional-getters")),
         example("-properties-final-getters", List.of(PROPERTIES)),
         example("-properties-binary-views", List.of(PROPERTIES)),
+        example("-properties-choice-enums", List.of(PROPERTIES)),
         example("-properties-collection-setters", List.of(PROPERTIES)),
         example("-properties-adopt-setters", List.of(PROPERTIES, "-general-defensive-copies")),
         example("-properties-final-setters", List.of(PROPERTIES)),
@@ -93,6 +96,8 @@ public class ReadmeExamplesTest {
 
     private static final Map<List<String>, Set<String>> GENERATED = new HashMap<>();
 
+    private static final Map<List<String>, Set<String>> GENERATED_CHOICE = new HashMap<>();
+
     private static Map.Entry<String, List<List<String>>> example(final String option, final List<String> without) {
         final var with = new ArrayList<>(without);
         with.add(option);
@@ -111,6 +116,26 @@ public class ReadmeExamplesTest {
             return Stream.of(result.source("example/Person.java"), result.source("example/ObjectFactory.java")).flatMap(String::lines).map(String::strip)
                          .collect(toCollection(LinkedHashSet::new));
         });
+    }
+
+    /**
+     * @return the (stripped) lines of the class {@code example.Payment} generated from the example schema of the choices with the given XJC arguments
+     */
+    private static Set<String> generatedChoice(final List<String> arguments) {
+        return GENERATED_CHOICE.computeIfAbsent(arguments, args -> {
+            final var all = new ArrayList<String>(List.of("-p", "example"));
+            all.addAll(args);
+            final var result = XjcRunner.forSchema(CHOICE_SCHEMA).args(all.toArray(String[]::new)).run();
+            assertThat(result.isSuccessful()).as("XJC run with %s", args).isTrue();
+            return result.source("example/Payment.java").lines().map(String::strip).collect(toCollection(LinkedHashSet::new));
+        });
+    }
+
+    /**
+     * @return the generated lines for the example of the given option, i.e., according to the schema that example is based on
+     */
+    private static Set<String> generatedFor(final String option, final List<String> arguments) {
+        return option.contains("-choice-") ? generatedChoice(arguments) : generated(arguments);
     }
 
     private static List<String> relevantLines(final String code) {
@@ -147,12 +172,12 @@ public class ReadmeExamplesTest {
             // the label names the XJC arguments of the example without the option, e.g., "Without this parameter (`-a`):"
             final var withoutLabel = without.substring(0, without.length() - 1) + " (`" + String.join(" ", args.get(0)) + "`):";
             assertThat(next).as("%s: label of the example of %s without the option", readme, option).contains("\n" + withoutLabel + "\n");
-            assertThat(generated(args.get(0))).as("%s: example of %s without the option", readme, option)
+            assertThat(generatedFor(option, args.get(0))).as("%s: example of %s without the option", readme, option)
                                               .containsAll(relevantLines(javaBlockFrom(next, next.indexOf("\n" + withoutLabel + "\n"), withoutLabel, option)));
             // the label names the XJC arguments of the example with the option, e.g., "With this parameter (`-a -b`):"
             final var withLabel = with.substring(0, with.length() - 1) + " (`" + String.join(" ", args.get(1)) + "`):";
             assertThat(next).as("%s: label of the example of %s with the option", readme, option).contains("\n" + withLabel + "\n");
-            assertThat(generated(args.get(1))).as("%s: example of %s with the option", readme, option)
+            assertThat(generatedFor(option, args.get(1))).as("%s: example of %s with the option", readme, option)
                                               .containsAll(relevantLines(javaBlockFrom(next, next.indexOf("\n" + withLabel + "\n"), withLabel, option)));
         }
         assertThat(found).as("%s: presented options", readme).containsExactlyInAnyOrderElementsOf(EXAMPLES.keySet());
@@ -167,6 +192,13 @@ public class ReadmeExamplesTest {
         final var plain = JAVA_BLOCK.matcher(section);
         assertThat(plain.find()).isTrue();
         assertThat(generated(List.of())).as("%s: plain class", readme).containsAll(relevantLines(plain.group(1)));
+    }
+
+    private static void assertChoiceSchema(final String readme, final String heading) {
+        final var section = read(readme).split("\n" + Pattern.quote(heading) + "\n", 2)[1].split("\n## ", 2)[0];
+        final var xml = section.substring(section.indexOf("```xml\n") + 7, section.indexOf("```", section.indexOf("```xml\n") + 7));
+        final var schema = read("src/test/resources" + CHOICE_SCHEMA).lines().map(String::strip).collect(toList());
+        assertThat(schema).as("%s: example schema of the choices", readme).containsAll(xml.lines().map(String::strip).collect(toList()));
     }
 
     private static void assertResults(final String readme, final String label) {
@@ -219,6 +251,7 @@ public class ReadmeExamplesTest {
     @Test
     public void testEnglishReadme() {
         assertExampleSchema("README.md", "## Example Schema");
+        assertChoiceSchema("README.md", "## Note: Choices (`xs:choice`)");
         assertExamples("README.md", "Without this parameter:", "With this parameter:");
         assertResults("README.md", "In result, you will see Code similar to:");
         assertLabelledExamples("README.md", "## Recommendation: Defensive Copies in Collection Setters Together With Adopted Getters", 3);
@@ -231,6 +264,7 @@ public class ReadmeExamplesTest {
     @Test
     public void testGermanReadme() {
         assertExampleSchema("README.de.md", "## Beispielschema");
+        assertChoiceSchema("README.de.md", "## Hinweis: Choices (`xs:choice`)");
         assertExamples("README.de.md", "Ohne diesen Parameter:", "Mit diesem Parameter:");
         assertResults("README.de.md", "Im Ergebnis sehen Sie Code ähnlich diesem:");
         assertLabelledExamples("README.de.md", "## Empfehlung: Defensive Kopien in den Collection-Settern zusammen mit übernommenen Gettern", 3);

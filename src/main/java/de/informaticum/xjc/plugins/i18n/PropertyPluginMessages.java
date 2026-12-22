@@ -44,6 +44,11 @@ implements ResourceBundleEntry {
      * The description of the XJC option {@code -properties-binary-views}.
      */
     BINARY_VIEWS_DESCRIPTION,
+
+    /**
+     * The description of the XJC option {@code -properties-choice-enums}.
+     */
+    CHOICE_ENUMS_DESCRIPTION,
     COLLECTION_SETTERS_DESCRIPTION,
 
     /**
@@ -161,6 +166,48 @@ implements ResourceBundleEntry {
      * The comment within the {@code @Generated} annotation of a binary view method.
      */
     BINARY_VIEW_COMMENT,
+
+    /**
+     * The Javadoc of the enum that names the alternatives of an {@code xs:choice}.
+     */
+    CHOICE_ENUM_JAVADOC,
+    CHOICE_ENUM_IMPLNOTE,
+
+    /**
+     * The comment within the {@code @Generated} annotation of the enum that names the alternatives of an {@code xs:choice}.
+     */
+    CHOICE_ENUM_COMMENT,
+
+    /**
+     * The Javadoc of an enum constant that names an alternative of an {@code xs:choice}.
+     */
+    CHOICE_CONSTANT_JAVADOC,
+
+    /**
+     * The Javadoc of the {@code which()} method.
+     */
+    WHICH_JAVADOC,
+    WHICH_IMPLNOTE,
+
+    /**
+     * The comment within the {@code @Generated} annotation of the {@code which()} method.
+     */
+    WHICH_COMMENT,
+
+    /**
+     * The {@code @return} text of the {@code which()} method if exactly one alternative is required.
+     */
+    WHICH_RETURN,
+
+    /**
+     * The {@code @return} text of the {@code which()} method if the schema also allows none of the alternatives.
+     */
+    WHICH_OPTIONAL_RETURN,
+
+    /**
+     * The {@code @throws} text of the {@code which()} method.
+     */
+    WHICH_THROWS,
 
     /**
      * The Javadoc of a binary assignment method that reads a {@link java.nio.ByteBuffer}.

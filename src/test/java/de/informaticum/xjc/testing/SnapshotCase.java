@@ -57,6 +57,11 @@ public final class SnapshotCase {
      */
     public static final List<String> SIMPLE = List.of("/xsd/simple.xsd");
 
+    /**
+     * All kinds of {@code xs:choice}; kept apart from {@link #CATALOGUE} to not change all other cases.
+     */
+    public static final List<String> CHOICES = List.of("/xsd/choices.xsd");
+
     private static final List<String> ROOT_PACKAGE = List.of("/xsd/rootpackage.xsd");
 
     private static final String BOILERPLATE = "-informaticum-xjc-boilerplate";
@@ -76,7 +81,8 @@ public final class SnapshotCase {
 
     private static final List<String> PROPERTIES_OPTIONS = List.of("-properties-private-fields", "-properties-final-fields", "-properties-adopt-getters",
                                                                    "-properties-optional-getters", "-properties-optional-ordefault", "-properties-final-getters",
-                                                                   "-properties-binary-views", "-properties-collection-setters", "-properties-adopt-setters", "-properties-final-setters",
+                                                                   "-properties-binary-views", "-properties-choice-enums", "-properties-collection-setters",
+                                                                   "-properties-adopt-setters", "-properties-final-setters",
                                                                    "-properties-binary-assignments", "-properties-remove-setters");
 
     private static final List<String> CONSTRUCTION_OPTIONS = List.of("-construction-default-constructor", "-construction-hide-default-constructor",
@@ -101,6 +107,7 @@ public final class SnapshotCase {
         entry("properties-final-fields",                Set.of("final-collection-fields compiler.err.var.not.initialized.in.default.constructor", "final-collection-fields compiler.err.cant.assign.val.to.var")),
         entry("globalbindings-properties-final-fields", Set.of("final-collection-fields compiler.err.cant.assign.val.to.var")),
         entry("properties-all-but-remove-setters",      Set.of("final-collection-fields compiler.err.cant.assign.val.to.var")),
+        entry("choices-all-plugins",                    Set.of("final-collection-fields/clone-of-final-fields compiler.err.cant.assign.val.to.var")),
         entry("specialcases-all-plugins",               Set.of("clone-of-final-fields compiler.err.cant.assign.val.to.var")));
 
     /**
@@ -191,6 +198,10 @@ public final class SnapshotCase {
         // simple binding mode
         cases.add(new SnapshotCase("simple-baseline", SIMPLE, "-extension"));
         cases.add(new SnapshotCase("simple-all-plugins", SIMPLE, concat("-extension", allPluginsAllOptions())));
+        // choices
+        cases.add(new SnapshotCase("choices-baseline", CHOICES));
+        cases.add(new SnapshotCase("choices-properties-choice-enums", CHOICES, PROPERTIES, "-properties-choice-enums"));
+        cases.add(new SnapshotCase("choices-all-plugins", CHOICES, allPluginsAllOptions()));
         // root package (namespace-less schema)
         cases.add(new SnapshotCase("rootpackage-baseline", ROOT_PACKAGE, "-p", ""));
         cases.add(new SnapshotCase("rootpackage-all-plugins", ROOT_PACKAGE, concat("-p", List.of(""), allPluginsAllOptions())));

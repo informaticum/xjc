@@ -1,0 +1,2422 @@
+# Snapshot of case: choices-baseline
+# Schemas: /xsd/choices.xsd
+# XJC arguments: 
+# Successful: true
+=== FILE catalogue/choices/AbstractIdentifier.java ===
+
+package catalogue.choices;
+
+import javax.xml.bind.annotation.XmlAccessType;
+import javax.xml.bind.annotation.XmlAccessorType;
+import javax.xml.bind.annotation.XmlSeeAlso;
+import javax.xml.bind.annotation.XmlType;
+
+
+/**
+ * <p>Java-Klasse für AbstractIdentifier complex type.
+ * 
+ * <p>Das folgende Schemafragment gibt den erwarteten Content an, der in dieser Klasse enthalten ist.
+ * 
+ * <pre>
+ * &lt;complexType name="AbstractIdentifier"&gt;
+ *   &lt;complexContent&gt;
+ *     &lt;restriction base="{http://www.w3.org/2001/XMLSchema}anyType"&gt;
+ *       &lt;choice&gt;
+ *         &lt;element name="number" type="{http://www.w3.org/2001/XMLSchema}int"/&gt;
+ *         &lt;element name="text" type="{http://www.w3.org/2001/XMLSchema}string"/&gt;
+ *       &lt;/choice&gt;
+ *     &lt;/restriction&gt;
+ *   &lt;/complexContent&gt;
+ * &lt;/complexType&gt;
+ * </pre>
+ * 
+ * 
+ */
+@XmlAccessorType(XmlAccessType.FIELD)
+@XmlType(name = "AbstractIdentifier", propOrder = {
+    "number",
+    "text"
+})
+@XmlSeeAlso({
+    Identifier.class
+})
+public abstract class AbstractIdentifier {
+
+    protected Integer number;
+    protected String text;
+
+    /**
+     * Ruft den Wert der number-Eigenschaft ab.
+     * 
+     * @return
+     *     possible object is
+     *     {@link Integer }
+     *     
+     */
+    public Integer getNumber() {
+        return number;
+    }
+
+    /**
+     * Legt den Wert der number-Eigenschaft fest.
+     * 
+     * @param value
+     *     allowed object is
+     *     {@link Integer }
+     *     
+     */
+    public void setNumber(Integer value) {
+        this.number = value;
+    }
+
+    /**
+     * Ruft den Wert der text-Eigenschaft ab.
+     * 
+     * @return
+     *     possible object is
+     *     {@link String }
+     *     
+     */
+    public String getText() {
+        return text;
+    }
+
+    /**
+     * Legt den Wert der text-Eigenschaft fest.
+     * 
+     * @param value
+     *     allowed object is
+     *     {@link String }
+     *     
+     */
+    public void setText(String value) {
+        this.text = value;
+    }
+
+}
+=== FILE catalogue/choices/Choice.java ===
+
+package catalogue.choices;
+
+import javax.xml.bind.annotation.XmlAccessType;
+import javax.xml.bind.annotation.XmlAccessorType;
+import javax.xml.bind.annotation.XmlType;
+
+
+/**
+ * <p>Java-Klasse für Choice complex type.
+ * 
+ * <p>Das folgende Schemafragment gibt den erwarteten Content an, der in dieser Klasse enthalten ist.
+ * 
+ * <pre>
+ * &lt;complexType name="Choice"&gt;
+ *   &lt;complexContent&gt;
+ *     &lt;restriction base="{http://www.w3.org/2001/XMLSchema}anyType"&gt;
+ *       &lt;choice&gt;
+ *         &lt;element name="yes" type="{http://www.w3.org/2001/XMLSchema}string"/&gt;
+ *         &lt;element name="no" type="{http://www.w3.org/2001/XMLSchema}string"/&gt;
+ *       &lt;/choice&gt;
+ *     &lt;/restriction&gt;
+ *   &lt;/complexContent&gt;
+ * &lt;/complexType&gt;
+ * </pre>
+ * 
+ * 
+ */
+@XmlAccessorType(XmlAccessType.FIELD)
+@XmlType(name = "Choice", propOrder = {
+    "yes",
+    "no"
+})
+public class Choice {
+
+    protected String yes;
+    protected String no;
+
+    /**
+     * Ruft den Wert der yes-Eigenschaft ab.
+     * 
+     * @return
+     *     possible object is
+     *     {@link String }
+     *     
+     */
+    public String getYes() {
+        return yes;
+    }
+
+    /**
+     * Legt den Wert der yes-Eigenschaft fest.
+     * 
+     * @param value
+     *     allowed object is
+     *     {@link String }
+     *     
+     */
+    public void setYes(String value) {
+        this.yes = value;
+    }
+
+    /**
+     * Ruft den Wert der no-Eigenschaft ab.
+     * 
+     * @return
+     *     possible object is
+     *     {@link String }
+     *     
+     */
+    public String getNo() {
+        return no;
+    }
+
+    /**
+     * Legt den Wert der no-Eigenschaft fest.
+     * 
+     * @param value
+     *     allowed object is
+     *     {@link String }
+     *     
+     */
+    public void setNo(String value) {
+        this.no = value;
+    }
+
+}
+=== FILE catalogue/choices/Contact.java ===
+
+package catalogue.choices;
+
+import javax.xml.bind.annotation.XmlAccessType;
+import javax.xml.bind.annotation.XmlAccessorType;
+import javax.xml.bind.annotation.XmlAttribute;
+import javax.xml.bind.annotation.XmlType;
+
+
+/**
+ * <p>Java-Klasse für Contact complex type.
+ * 
+ * <p>Das folgende Schemafragment gibt den erwarteten Content an, der in dieser Klasse enthalten ist.
+ * 
+ * <pre>
+ * &lt;complexType name="Contact"&gt;
+ *   &lt;complexContent&gt;
+ *     &lt;restriction base="{http://www.w3.org/2001/XMLSchema}anyType"&gt;
+ *       &lt;choice minOccurs="0"&gt;
+ *         &lt;element name="email" type="{http://www.w3.org/2001/XMLSchema}string"/&gt;
+ *         &lt;element name="phone" type="{http://www.w3.org/2001/XMLSchema}string"/&gt;
+ *       &lt;/choice&gt;
+ *       &lt;attribute name="language" type="{http://www.w3.org/2001/XMLSchema}string" /&gt;
+ *     &lt;/restriction&gt;
+ *   &lt;/complexContent&gt;
+ * &lt;/complexType&gt;
+ * </pre>
+ * 
+ * 
+ */
+@XmlAccessorType(XmlAccessType.FIELD)
+@XmlType(name = "Contact", propOrder = {
+    "email",
+    "phone"
+})
+public class Contact {
+
+    protected String email;
+    protected String phone;
+    @XmlAttribute(name = "language")
+    protected String language;
+
+    /**
+     * Ruft den Wert der email-Eigenschaft ab.
+     * 
+     * @return
+     *     possible object is
+     *     {@link String }
+     *     
+     */
+    public String getEmail() {
+        return email;
+    }
+
+    /**
+     * Legt den Wert der email-Eigenschaft fest.
+     * 
+     * @param value
+     *     allowed object is
+     *     {@link String }
+     *     
+     */
+    public void setEmail(String value) {
+        this.email = value;
+    }
+
+    /**
+     * Ruft den Wert der phone-Eigenschaft ab.
+     * 
+     * @return
+     *     possible object is
+     *     {@link String }
+     *     
+     */
+    public String getPhone() {
+        return phone;
+    }
+
+    /**
+     * Legt den Wert der phone-Eigenschaft fest.
+     * 
+     * @param value
+     *     allowed object is
+     *     {@link String }
+     *     
+     */
+    public void setPhone(String value) {
+        this.phone = value;
+    }
+
+    /**
+     * Ruft den Wert der language-Eigenschaft ab.
+     * 
+     * @return
+     *     possible object is
+     *     {@link String }
+     *     
+     */
+    public String getLanguage() {
+        return language;
+    }
+
+    /**
+     * Legt den Wert der language-Eigenschaft fest.
+     * 
+     * @param value
+     *     allowed object is
+     *     {@link String }
+     *     
+     */
+    public void setLanguage(String value) {
+        this.language = value;
+    }
+
+}
+=== FILE catalogue/choices/FieldTypes.java ===
+
+package catalogue.choices;
+
+import java.util.ArrayList;
+import java.util.List;
+import javax.xml.bind.JAXBElement;
+import javax.xml.bind.annotation.XmlAccessType;
+import javax.xml.bind.annotation.XmlAccessorType;
+import javax.xml.bind.annotation.XmlAnyElement;
+import javax.xml.bind.annotation.XmlElementRef;
+import javax.xml.bind.annotation.XmlType;
+import org.w3c.dom.Element;
+
+
+/**
+ * <p>Java-Klasse für FieldTypes complex type.
+ * 
+ * <p>Das folgende Schemafragment gibt den erwarteten Content an, der in dieser Klasse enthalten ist.
+ * 
+ * <pre>
+ * &lt;complexType name="FieldTypes"&gt;
+ *   &lt;complexContent&gt;
+ *     &lt;restriction base="{http://www.w3.org/2001/XMLSchema}anyType"&gt;
+ *       &lt;choice&gt;
+ *         &lt;element name="values" type="{http://www.w3.org/2001/XMLSchema}string" maxOccurs="unbounded"/&gt;
+ *         &lt;element name="document" type="{http://www.w3.org/2001/XMLSchema}base64Binary"/&gt;
+ *         &lt;element name="nillable" type="{http://www.w3.org/2001/XMLSchema}string"/&gt;
+ *         &lt;element name="untyped" type="{http://www.w3.org/2001/XMLSchema}anyType"/&gt;
+ *         &lt;any processContents='lax' namespace='##other'/&gt;
+ *       &lt;/choice&gt;
+ *     &lt;/restriction&gt;
+ *   &lt;/complexContent&gt;
+ * &lt;/complexType&gt;
+ * </pre>
+ * 
+ * 
+ */
+@XmlAccessorType(XmlAccessType.FIELD)
+@XmlType(name = "FieldTypes", propOrder = {
+    "values",
+    "document",
+    "nillable",
+    "untyped",
+    "any"
+})
+public class FieldTypes {
+
+    protected List<String> values;
+    protected byte[] document;
+    @XmlElementRef(name = "nillable", namespace = "urn:informaticum:xjc:test:choices", type = JAXBElement.class, required = false)
+    protected JAXBElement<String> nillable;
+    protected Object untyped;
+    @XmlAnyElement(lax = true)
+    protected Object any;
+
+    /**
+     * Gets the value of the values property.
+     * 
+     * <p>
+     * This accessor method returns a reference to the live list,
+     * not a snapshot. Therefore any modification you make to the
+     * returned list will be present inside the JAXB object.
+     * This is why there is not a <CODE>set</CODE> method for the values property.
+     * 
+     * <p>
+     * For example, to add a new item, do as follows:
+     * <pre>
+     *    getValues().add(newItem);
+     * </pre>
+     * 
+     * 
+     * <p>
+     * Objects of the following type(s) are allowed in the list
+     * {@link String }
+     * 
+     * 
+     */
+    public List<String> getValues() {
+        if (values == null) {
+            values = new ArrayList<String>();
+        }
+        return this.values;
+    }
+
+    /**
+     * Ruft den Wert der document-Eigenschaft ab.
+     * 
+     * @return
+     *     possible object is
+     *     byte[]
+     */
+    public byte[] getDocument() {
+        return document;
+    }
+
+    /**
+     * Legt den Wert der document-Eigenschaft fest.
+     * 
+     * @param value
+     *     allowed object is
+     *     byte[]
+     */
+    public void setDocument(byte[] value) {
+        this.document = value;
+    }
+
+    /**
+     * Ruft den Wert der nillable-Eigenschaft ab.
+     * 
+     * @return
+     *     possible object is
+     *     {@link JAXBElement }{@code <}{@link String }{@code >}
+     *     
+     */
+    public JAXBElement<String> getNillable() {
+        return nillable;
+    }
+
+    /**
+     * Legt den Wert der nillable-Eigenschaft fest.
+     * 
+     * @param value
+     *     allowed object is
+     *     {@link JAXBElement }{@code <}{@link String }{@code >}
+     *     
+     */
+    public void setNillable(JAXBElement<String> value) {
+        this.nillable = value;
+    }
+
+    /**
+     * Ruft den Wert der untyped-Eigenschaft ab.
+     * 
+     * @return
+     *     possible object is
+     *     {@link Object }
+     *     
+     */
+    public Object getUntyped() {
+        return untyped;
+    }
+
+    /**
+     * Legt den Wert der untyped-Eigenschaft fest.
+     * 
+     * @param value
+     *     allowed object is
+     *     {@link Object }
+     *     
+     */
+    public void setUntyped(Object value) {
+        this.untyped = value;
+    }
+
+    /**
+     * Ruft den Wert der any-Eigenschaft ab.
+     * 
+     * @return
+     *     possible object is
+     *     {@link Object }
+     *     {@link Element }
+     *     
+     */
+    public Object getAny() {
+        return any;
+    }
+
+    /**
+     * Legt den Wert der any-Eigenschaft fest.
+     * 
+     * @param value
+     *     allowed object is
+     *     {@link Object }
+     *     {@link Element }
+     *     
+     */
+    public void setAny(Object value) {
+        this.any = value;
+    }
+
+}
+=== FILE catalogue/choices/Identifier.java ===
+
+package catalogue.choices;
+
+import javax.xml.bind.annotation.XmlAccessType;
+import javax.xml.bind.annotation.XmlAccessorType;
+import javax.xml.bind.annotation.XmlType;
+
+
+/**
+ * <p>Java-Klasse für Identifier complex type.
+ * 
+ * <p>Das folgende Schemafragment gibt den erwarteten Content an, der in dieser Klasse enthalten ist.
+ * 
+ * <pre>
+ * &lt;complexType name="Identifier"&gt;
+ *   &lt;complexContent&gt;
+ *     &lt;extension base="{urn:informaticum:xjc:test:choices}AbstractIdentifier"&gt;
+ *     &lt;/extension&gt;
+ *   &lt;/complexContent&gt;
+ * &lt;/complexType&gt;
+ * </pre>
+ * 
+ * 
+ */
+@XmlAccessorType(XmlAccessType.FIELD)
+@XmlType(name = "Identifier")
+public class Identifier
+    extends AbstractIdentifier
+{
+
+
+}
+=== FILE catalogue/choices/Nested.java ===
+
+package catalogue.choices;
+
+import javax.xml.bind.annotation.XmlAccessType;
+import javax.xml.bind.annotation.XmlAccessorType;
+import javax.xml.bind.annotation.XmlType;
+
+
+/**
+ * <p>Java-Klasse für Nested complex type.
+ * 
+ * <p>Das folgende Schemafragment gibt den erwarteten Content an, der in dieser Klasse enthalten ist.
+ * 
+ * <pre>
+ * &lt;complexType name="Nested"&gt;
+ *   &lt;complexContent&gt;
+ *     &lt;restriction base="{http://www.w3.org/2001/XMLSchema}anyType"&gt;
+ *       &lt;choice&gt;
+ *         &lt;element name="a" type="{http://www.w3.org/2001/XMLSchema}string"/&gt;
+ *         &lt;choice&gt;
+ *           &lt;element name="b" type="{http://www.w3.org/2001/XMLSchema}string"/&gt;
+ *           &lt;sequence&gt;
+ *             &lt;choice&gt;
+ *               &lt;element name="c" type="{http://www.w3.org/2001/XMLSchema}string"/&gt;
+ *               &lt;element name="d" type="{http://www.w3.org/2001/XMLSchema}string"/&gt;
+ *             &lt;/choice&gt;
+ *           &lt;/sequence&gt;
+ *         &lt;/choice&gt;
+ *       &lt;/choice&gt;
+ *     &lt;/restriction&gt;
+ *   &lt;/complexContent&gt;
+ * &lt;/complexType&gt;
+ * </pre>
+ * 
+ * 
+ */
+@XmlAccessorType(XmlAccessType.FIELD)
+@XmlType(name = "Nested", propOrder = {
+    "a",
+    "b",
+    "c",
+    "d"
+})
+public class Nested {
+
+    protected String a;
+    protected String b;
+    protected String c;
+    protected String d;
+
+    /**
+     * Ruft den Wert der a-Eigenschaft ab.
+     * 
+     * @return
+     *     possible object is
+     *     {@link String }
+     *     
+     */
+    public String getA() {
+        return a;
+    }
+
+    /**
+     * Legt den Wert der a-Eigenschaft fest.
+     * 
+     * @param value
+     *     allowed object is
+     *     {@link String }
+     *     
+     */
+    public void setA(String value) {
+        this.a = value;
+    }
+
+    /**
+     * Ruft den Wert der b-Eigenschaft ab.
+     * 
+     * @return
+     *     possible object is
+     *     {@link String }
+     *     
+     */
+    public String getB() {
+        return b;
+    }
+
+    /**
+     * Legt den Wert der b-Eigenschaft fest.
+     * 
+     * @param value
+     *     allowed object is
+     *     {@link String }
+     *     
+     */
+    public void setB(String value) {
+        this.b = value;
+    }
+
+    /**
+     * Ruft den Wert der c-Eigenschaft ab.
+     * 
+     * @return
+     *     possible object is
+     *     {@link String }
+     *     
+     */
+    public String getC() {
+        return c;
+    }
+
+    /**
+     * Legt den Wert der c-Eigenschaft fest.
+     * 
+     * @param value
+     *     allowed object is
+     *     {@link String }
+     *     
+     */
+    public void setC(String value) {
+        this.c = value;
+    }
+
+    /**
+     * Ruft den Wert der d-Eigenschaft ab.
+     * 
+     * @return
+     *     possible object is
+     *     {@link String }
+     *     
+     */
+    public String getD() {
+        return d;
+    }
+
+    /**
+     * Legt den Wert der d-Eigenschaft fest.
+     * 
+     * @param value
+     *     allowed object is
+     *     {@link String }
+     *     
+     */
+    public void setD(String value) {
+        this.d = value;
+    }
+
+}
+=== FILE catalogue/choices/ObjectFactory.java ===
+
+package catalogue.choices;
+
+import javax.xml.bind.JAXBElement;
+import javax.xml.bind.annotation.XmlElementDecl;
+import javax.xml.bind.annotation.XmlRegistry;
+import javax.xml.namespace.QName;
+
+
+/**
+ * This object contains factory methods for each 
+ * Java content interface and Java element interface 
+ * generated in the catalogue.choices package. 
+ * <p>An ObjectFactory allows you to programatically 
+ * construct new instances of the Java representation 
+ * for XML content. The Java representation of XML 
+ * content can consist of schema derived interfaces 
+ * and classes representing the binding of schema 
+ * type definitions, element declarations and model 
+ * groups.  Factory methods for each of these are 
+ * provided in this class.
+ * 
+ */
+@XmlRegistry
+public class ObjectFactory {
+
+    private final static QName _RecordState_QNAME = new QName("urn:informaticum:xjc:test:choices", "recordState");
+    private final static QName _FieldTypesNillable_QNAME = new QName("urn:informaticum:xjc:test:choices", "nillable");
+    private final static QName _UnboundedIban_QNAME = new QName("urn:informaticum:xjc:test:choices", "iban");
+    private final static QName _UnboundedVoucher_QNAME = new QName("urn:informaticum:xjc:test:choices", "voucher");
+
+    /**
+     * Create a new ObjectFactory that can be used to create new instances of schema derived classes for package: catalogue.choices
+     * 
+     */
+    public ObjectFactory() {
+    }
+
+    /**
+     * Create an instance of {@link Survey }
+     * 
+     */
+    public Survey createSurvey() {
+        return new Survey();
+    }
+
+    /**
+     * Create an instance of {@link RecordState }
+     * 
+     */
+    public RecordState createRecordState() {
+        return new RecordState();
+    }
+
+    /**
+     * Create an instance of {@link Survey.Choice }
+     * 
+     */
+    public Survey.Choice createSurveyChoice() {
+        return new Survey.Choice();
+    }
+
+    /**
+     * Create an instance of {@link Payment }
+     * 
+     */
+    public Payment createPayment() {
+        return new Payment();
+    }
+
+    /**
+     * Create an instance of {@link Contact }
+     * 
+     */
+    public Contact createContact() {
+        return new Contact();
+    }
+
+    /**
+     * Create an instance of {@link OptionalAlternative }
+     * 
+     */
+    public OptionalAlternative createOptionalAlternative() {
+        return new OptionalAlternative();
+    }
+
+    /**
+     * Create an instance of {@link OptionalSequence }
+     * 
+     */
+    public OptionalSequence createOptionalSequence() {
+        return new OptionalSequence();
+    }
+
+    /**
+     * Create an instance of {@link Nested }
+     * 
+     */
+    public Nested createNested() {
+        return new Nested();
+    }
+
+    /**
+     * Create an instance of {@link SequenceAlternative }
+     * 
+     */
+    public SequenceAlternative createSequenceAlternative() {
+        return new SequenceAlternative();
+    }
+
+    /**
+     * Create an instance of {@link Several }
+     * 
+     */
+    public Several createSeveral() {
+        return new Several();
+    }
+
+    /**
+     * Create an instance of {@link Renamed }
+     * 
+     */
+    public Renamed createRenamed() {
+        return new Renamed();
+    }
+
+    /**
+     * Create an instance of {@link Unbounded }
+     * 
+     */
+    public Unbounded createUnbounded() {
+        return new Unbounded();
+    }
+
+    /**
+     * Create an instance of {@link PaymentWithReceipt }
+     * 
+     */
+    public PaymentWithReceipt createPaymentWithReceipt() {
+        return new PaymentWithReceipt();
+    }
+
+    /**
+     * Create an instance of {@link PaymentWithNote }
+     * 
+     */
+    public PaymentWithNote createPaymentWithNote() {
+        return new PaymentWithNote();
+    }
+
+    /**
+     * Create an instance of {@link Identifier }
+     * 
+     */
+    public Identifier createIdentifier() {
+        return new Identifier();
+    }
+
+    /**
+     * Create an instance of {@link FieldTypes }
+     * 
+     */
+    public FieldTypes createFieldTypes() {
+        return new FieldTypes();
+    }
+
+    /**
+     * Create an instance of {@link catalogue.choices.Choice }
+     * 
+     */
+    public catalogue.choices.Choice createChoice() {
+        return new catalogue.choices.Choice();
+    }
+
+    /**
+     * Create an instance of {@link Poll }
+     * 
+     */
+    public Poll createPoll() {
+        return new Poll();
+    }
+
+    /**
+     * Create an instance of {@link JAXBElement }{@code <}{@link RecordState }{@code >}
+     * 
+     * @param value
+     *     Java instance representing xml element's value.
+     * @return
+     *     the new instance of {@link JAXBElement }{@code <}{@link RecordState }{@code >}
+     */
+    @XmlElementDecl(namespace = "urn:informaticum:xjc:test:choices", name = "recordState")
+    public JAXBElement<RecordState> createRecordState(RecordState value) {
+        return new JAXBElement<RecordState>(_RecordState_QNAME, RecordState.class, null, value);
+    }
+
+    /**
+     * Create an instance of {@link JAXBElement }{@code <}{@link String }{@code >}
+     * 
+     * @param value
+     *     Java instance representing xml element's value.
+     * @return
+     *     the new instance of {@link JAXBElement }{@code <}{@link String }{@code >}
+     */
+    @XmlElementDecl(namespace = "urn:informaticum:xjc:test:choices", name = "nillable", scope = FieldTypes.class)
+    public JAXBElement<String> createFieldTypesNillable(String value) {
+        return new JAXBElement<String>(_FieldTypesNillable_QNAME, String.class, FieldTypes.class, value);
+    }
+
+    /**
+     * Create an instance of {@link JAXBElement }{@code <}{@link String }{@code >}
+     * 
+     * @param value
+     *     Java instance representing xml element's value.
+     * @return
+     *     the new instance of {@link JAXBElement }{@code <}{@link String }{@code >}
+     */
+    @XmlElementDecl(namespace = "urn:informaticum:xjc:test:choices", name = "iban", scope = Unbounded.class)
+    public JAXBElement<String> createUnboundedIban(String value) {
+        return new JAXBElement<String>(_UnboundedIban_QNAME, String.class, Unbounded.class, value);
+    }
+
+    /**
+     * Create an instance of {@link JAXBElement }{@code <}{@link String }{@code >}
+     * 
+     * @param value
+     *     Java instance representing xml element's value.
+     * @return
+     *     the new instance of {@link JAXBElement }{@code <}{@link String }{@code >}
+     */
+    @XmlElementDecl(namespace = "urn:informaticum:xjc:test:choices", name = "voucher", scope = Unbounded.class)
+    public JAXBElement<String> createUnboundedVoucher(String value) {
+        return new JAXBElement<String>(_UnboundedVoucher_QNAME, String.class, Unbounded.class, value);
+    }
+
+}
+=== FILE catalogue/choices/OptionalAlternative.java ===
+
+package catalogue.choices;
+
+import javax.xml.bind.annotation.XmlAccessType;
+import javax.xml.bind.annotation.XmlAccessorType;
+import javax.xml.bind.annotation.XmlType;
+
+
+/**
+ * <p>Java-Klasse für OptionalAlternative complex type.
+ * 
+ * <p>Das folgende Schemafragment gibt den erwarteten Content an, der in dieser Klasse enthalten ist.
+ * 
+ * <pre>
+ * &lt;complexType name="OptionalAlternative"&gt;
+ *   &lt;complexContent&gt;
+ *     &lt;restriction base="{http://www.w3.org/2001/XMLSchema}anyType"&gt;
+ *       &lt;choice&gt;
+ *         &lt;element name="first" type="{http://www.w3.org/2001/XMLSchema}string" minOccurs="0"/&gt;
+ *         &lt;element name="second" type="{http://www.w3.org/2001/XMLSchema}string"/&gt;
+ *       &lt;/choice&gt;
+ *     &lt;/restriction&gt;
+ *   &lt;/complexContent&gt;
+ * &lt;/complexType&gt;
+ * </pre>
+ * 
+ * 
+ */
+@XmlAccessorType(XmlAccessType.FIELD)
+@XmlType(name = "OptionalAlternative", propOrder = {
+    "first",
+    "second"
+})
+public class OptionalAlternative {
+
+    protected String first;
+    protected String second;
+
+    /**
+     * Ruft den Wert der first-Eigenschaft ab.
+     * 
+     * @return
+     *     possible object is
+     *     {@link String }
+     *     
+     */
+    public String getFirst() {
+        return first;
+    }
+
+    /**
+     * Legt den Wert der first-Eigenschaft fest.
+     * 
+     * @param value
+     *     allowed object is
+     *     {@link String }
+     *     
+     */
+    public void setFirst(String value) {
+        this.first = value;
+    }
+
+    /**
+     * Ruft den Wert der second-Eigenschaft ab.
+     * 
+     * @return
+     *     possible object is
+     *     {@link String }
+     *     
+     */
+    public String getSecond() {
+        return second;
+    }
+
+    /**
+     * Legt den Wert der second-Eigenschaft fest.
+     * 
+     * @param value
+     *     allowed object is
+     *     {@link String }
+     *     
+     */
+    public void setSecond(String value) {
+        this.second = value;
+    }
+
+}
+=== FILE catalogue/choices/OptionalSequence.java ===
+
+package catalogue.choices;
+
+import javax.xml.bind.annotation.XmlAccessType;
+import javax.xml.bind.annotation.XmlAccessorType;
+import javax.xml.bind.annotation.XmlType;
+
+
+/**
+ * <p>Java-Klasse für OptionalSequence complex type.
+ * 
+ * <p>Das folgende Schemafragment gibt den erwarteten Content an, der in dieser Klasse enthalten ist.
+ * 
+ * <pre>
+ * &lt;complexType name="OptionalSequence"&gt;
+ *   &lt;complexContent&gt;
+ *     &lt;restriction base="{http://www.w3.org/2001/XMLSchema}anyType"&gt;
+ *       &lt;sequence minOccurs="0"&gt;
+ *         &lt;element name="label" type="{http://www.w3.org/2001/XMLSchema}string"/&gt;
+ *         &lt;choice&gt;
+ *           &lt;element name="first" type="{http://www.w3.org/2001/XMLSchema}string"/&gt;
+ *           &lt;element name="second" type="{http://www.w3.org/2001/XMLSchema}string"/&gt;
+ *         &lt;/choice&gt;
+ *       &lt;/sequence&gt;
+ *     &lt;/restriction&gt;
+ *   &lt;/complexContent&gt;
+ * &lt;/complexType&gt;
+ * </pre>
+ * 
+ * 
+ */
+@XmlAccessorType(XmlAccessType.FIELD)
+@XmlType(name = "OptionalSequence", propOrder = {
+    "label",
+    "first",
+    "second"
+})
+public class OptionalSequence {
+
+    protected String label;
+    protected String first;
+    protected String second;
+
+    /**
+     * Ruft den Wert der label-Eigenschaft ab.
+     * 
+     * @return
+     *     possible object is
+     *     {@link String }
+     *     
+     */
+    public String getLabel() {
+        return label;
+    }
+
+    /**
+     * Legt den Wert der label-Eigenschaft fest.
+     * 
+     * @param value
+     *     allowed object is
+     *     {@link String }
+     *     
+     */
+    public void setLabel(String value) {
+        this.label = value;
+    }
+
+    /**
+     * Ruft den Wert der first-Eigenschaft ab.
+     * 
+     * @return
+     *     possible object is
+     *     {@link String }
+     *     
+     */
+    public String getFirst() {
+        return first;
+    }
+
+    /**
+     * Legt den Wert der first-Eigenschaft fest.
+     * 
+     * @param value
+     *     allowed object is
+     *     {@link String }
+     *     
+     */
+    public void setFirst(String value) {
+        this.first = value;
+    }
+
+    /**
+     * Ruft den Wert der second-Eigenschaft ab.
+     * 
+     * @return
+     *     possible object is
+     *     {@link String }
+     *     
+     */
+    public String getSecond() {
+        return second;
+    }
+
+    /**
+     * Legt den Wert der second-Eigenschaft fest.
+     * 
+     * @param value
+     *     allowed object is
+     *     {@link String }
+     *     
+     */
+    public void setSecond(String value) {
+        this.second = value;
+    }
+
+}
+=== FILE catalogue/choices/Payment.java ===
+
+package catalogue.choices;
+
+import java.math.BigDecimal;
+import javax.xml.bind.annotation.XmlAccessType;
+import javax.xml.bind.annotation.XmlAccessorType;
+import javax.xml.bind.annotation.XmlElement;
+import javax.xml.bind.annotation.XmlSeeAlso;
+import javax.xml.bind.annotation.XmlType;
+
+
+/**
+ * <p>Java-Klasse für Payment complex type.
+ * 
+ * <p>Das folgende Schemafragment gibt den erwarteten Content an, der in dieser Klasse enthalten ist.
+ * 
+ * <pre>
+ * &lt;complexType name="Payment"&gt;
+ *   &lt;complexContent&gt;
+ *     &lt;restriction base="{http://www.w3.org/2001/XMLSchema}anyType"&gt;
+ *       &lt;sequence&gt;
+ *         &lt;element name="amount" type="{http://www.w3.org/2001/XMLSchema}decimal"/&gt;
+ *         &lt;choice&gt;
+ *           &lt;element name="iban" type="{http://www.w3.org/2001/XMLSchema}string"/&gt;
+ *           &lt;element name="cardNumber" type="{http://www.w3.org/2001/XMLSchema}string"/&gt;
+ *           &lt;element name="voucher" type="{http://www.w3.org/2001/XMLSchema}string"/&gt;
+ *         &lt;/choice&gt;
+ *       &lt;/sequence&gt;
+ *     &lt;/restriction&gt;
+ *   &lt;/complexContent&gt;
+ * &lt;/complexType&gt;
+ * </pre>
+ * 
+ * 
+ */
+@XmlAccessorType(XmlAccessType.FIELD)
+@XmlType(name = "Payment", propOrder = {
+    "amount",
+    "iban",
+    "cardNumber",
+    "voucher"
+})
+@XmlSeeAlso({
+    PaymentWithReceipt.class,
+    PaymentWithNote.class
+})
+public class Payment {
+
+    @XmlElement(required = true)
+    protected BigDecimal amount;
+    protected String iban;
+    protected String cardNumber;
+    protected String voucher;
+
+    /**
+     * Ruft den Wert der amount-Eigenschaft ab.
+     * 
+     * @return
+     *     possible object is
+     *     {@link BigDecimal }
+     *     
+     */
+    public BigDecimal getAmount() {
+        return amount;
+    }
+
+    /**
+     * Legt den Wert der amount-Eigenschaft fest.
+     * 
+     * @param value
+     *     allowed object is
+     *     {@link BigDecimal }
+     *     
+     */
+    public void setAmount(BigDecimal value) {
+        this.amount = value;
+    }
+
+    /**
+     * Ruft den Wert der iban-Eigenschaft ab.
+     * 
+     * @return
+     *     possible object is
+     *     {@link String }
+     *     
+     */
+    public String getIban() {
+        return iban;
+    }
+
+    /**
+     * Legt den Wert der iban-Eigenschaft fest.
+     * 
+     * @param value
+     *     allowed object is
+     *     {@link String }
+     *     
+     */
+    public void setIban(String value) {
+        this.iban = value;
+    }
+
+    /**
+     * Ruft den Wert der cardNumber-Eigenschaft ab.
+     * 
+     * @return
+     *     possible object is
+     *     {@link String }
+     *     
+     */
+    public String getCardNumber() {
+        return cardNumber;
+    }
+
+    /**
+     * Legt den Wert der cardNumber-Eigenschaft fest.
+     * 
+     * @param value
+     *     allowed object is
+     *     {@link String }
+     *     
+     */
+    public void setCardNumber(String value) {
+        this.cardNumber = value;
+    }
+
+    /**
+     * Ruft den Wert der voucher-Eigenschaft ab.
+     * 
+     * @return
+     *     possible object is
+     *     {@link String }
+     *     
+     */
+    public String getVoucher() {
+        return voucher;
+    }
+
+    /**
+     * Legt den Wert der voucher-Eigenschaft fest.
+     * 
+     * @param value
+     *     allowed object is
+     *     {@link String }
+     *     
+     */
+    public void setVoucher(String value) {
+        this.voucher = value;
+    }
+
+}
+=== FILE catalogue/choices/PaymentWithNote.java ===
+
+package catalogue.choices;
+
+import javax.xml.bind.annotation.XmlAccessType;
+import javax.xml.bind.annotation.XmlAccessorType;
+import javax.xml.bind.annotation.XmlType;
+
+
+/**
+ * <p>Java-Klasse für PaymentWithNote complex type.
+ * 
+ * <p>Das folgende Schemafragment gibt den erwarteten Content an, der in dieser Klasse enthalten ist.
+ * 
+ * <pre>
+ * &lt;complexType name="PaymentWithNote"&gt;
+ *   &lt;complexContent&gt;
+ *     &lt;extension base="{urn:informaticum:xjc:test:choices}Payment"&gt;
+ *       &lt;sequence&gt;
+ *         &lt;element name="note" type="{http://www.w3.org/2001/XMLSchema}string" minOccurs="0"/&gt;
+ *       &lt;/sequence&gt;
+ *     &lt;/extension&gt;
+ *   &lt;/complexContent&gt;
+ * &lt;/complexType&gt;
+ * </pre>
+ * 
+ * 
+ */
+@XmlAccessorType(XmlAccessType.FIELD)
+@XmlType(name = "PaymentWithNote", propOrder = {
+    "note"
+})
+public class PaymentWithNote
+    extends Payment
+{
+
+    protected String note;
+
+    /**
+     * Ruft den Wert der note-Eigenschaft ab.
+     * 
+     * @return
+     *     possible object is
+     *     {@link String }
+     *     
+     */
+    public String getNote() {
+        return note;
+    }
+
+    /**
+     * Legt den Wert der note-Eigenschaft fest.
+     * 
+     * @param value
+     *     allowed object is
+     *     {@link String }
+     *     
+     */
+    public void setNote(String value) {
+        this.note = value;
+    }
+
+}
+=== FILE catalogue/choices/PaymentWithReceipt.java ===
+
+package catalogue.choices;
+
+import javax.xml.bind.annotation.XmlAccessType;
+import javax.xml.bind.annotation.XmlAccessorType;
+import javax.xml.bind.annotation.XmlType;
+
+
+/**
+ * <p>Java-Klasse für PaymentWithReceipt complex type.
+ * 
+ * <p>Das folgende Schemafragment gibt den erwarteten Content an, der in dieser Klasse enthalten ist.
+ * 
+ * <pre>
+ * &lt;complexType name="PaymentWithReceipt"&gt;
+ *   &lt;complexContent&gt;
+ *     &lt;extension base="{urn:informaticum:xjc:test:choices}Payment"&gt;
+ *       &lt;choice minOccurs="0"&gt;
+ *         &lt;element name="email" type="{http://www.w3.org/2001/XMLSchema}string"/&gt;
+ *         &lt;element name="post" type="{http://www.w3.org/2001/XMLSchema}string"/&gt;
+ *       &lt;/choice&gt;
+ *     &lt;/extension&gt;
+ *   &lt;/complexContent&gt;
+ * &lt;/complexType&gt;
+ * </pre>
+ * 
+ * 
+ */
+@XmlAccessorType(XmlAccessType.FIELD)
+@XmlType(name = "PaymentWithReceipt", propOrder = {
+    "email",
+    "post"
+})
+public class PaymentWithReceipt
+    extends Payment
+{
+
+    protected String email;
+    protected String post;
+
+    /**
+     * Ruft den Wert der email-Eigenschaft ab.
+     * 
+     * @return
+     *     possible object is
+     *     {@link String }
+     *     
+     */
+    public String getEmail() {
+        return email;
+    }
+
+    /**
+     * Legt den Wert der email-Eigenschaft fest.
+     * 
+     * @param value
+     *     allowed object is
+     *     {@link String }
+     *     
+     */
+    public void setEmail(String value) {
+        this.email = value;
+    }
+
+    /**
+     * Ruft den Wert der post-Eigenschaft ab.
+     * 
+     * @return
+     *     possible object is
+     *     {@link String }
+     *     
+     */
+    public String getPost() {
+        return post;
+    }
+
+    /**
+     * Legt den Wert der post-Eigenschaft fest.
+     * 
+     * @param value
+     *     allowed object is
+     *     {@link String }
+     *     
+     */
+    public void setPost(String value) {
+        this.post = value;
+    }
+
+}
+=== FILE catalogue/choices/Poll.java ===
+
+package catalogue.choices;
+
+import javax.xml.bind.annotation.XmlAccessType;
+import javax.xml.bind.annotation.XmlAccessorType;
+import javax.xml.bind.annotation.XmlType;
+
+
+/**
+ * <p>Java-Klasse für Poll complex type.
+ * 
+ * <p>Das folgende Schemafragment gibt den erwarteten Content an, der in dieser Klasse enthalten ist.
+ * 
+ * <pre>
+ * &lt;complexType name="Poll"&gt;
+ *   &lt;complexContent&gt;
+ *     &lt;restriction base="{http://www.w3.org/2001/XMLSchema}anyType"&gt;
+ *       &lt;choice&gt;
+ *         &lt;element name="selection" type="{urn:informaticum:xjc:test:choices}Choice"/&gt;
+ *         &lt;element name="comment" type="{http://www.w3.org/2001/XMLSchema}string"/&gt;
+ *       &lt;/choice&gt;
+ *     &lt;/restriction&gt;
+ *   &lt;/complexContent&gt;
+ * &lt;/complexType&gt;
+ * </pre>
+ * 
+ * 
+ */
+@XmlAccessorType(XmlAccessType.FIELD)
+@XmlType(name = "Poll", propOrder = {
+    "selection",
+    "comment"
+})
+public class Poll {
+
+    protected Choice selection;
+    protected String comment;
+
+    /**
+     * Ruft den Wert der selection-Eigenschaft ab.
+     * 
+     * @return
+     *     possible object is
+     *     {@link Choice }
+     *     
+     */
+    public Choice getSelection() {
+        return selection;
+    }
+
+    /**
+     * Legt den Wert der selection-Eigenschaft fest.
+     * 
+     * @param value
+     *     allowed object is
+     *     {@link Choice }
+     *     
+     */
+    public void setSelection(Choice value) {
+        this.selection = value;
+    }
+
+    /**
+     * Ruft den Wert der comment-Eigenschaft ab.
+     * 
+     * @return
+     *     possible object is
+     *     {@link String }
+     *     
+     */
+    public String getComment() {
+        return comment;
+    }
+
+    /**
+     * Legt den Wert der comment-Eigenschaft fest.
+     * 
+     * @param value
+     *     allowed object is
+     *     {@link String }
+     *     
+     */
+    public void setComment(String value) {
+        this.comment = value;
+    }
+
+}
+=== FILE catalogue/choices/RecordState.java ===
+
+package catalogue.choices;
+
+import javax.xml.bind.annotation.XmlAccessType;
+import javax.xml.bind.annotation.XmlAccessorType;
+import javax.xml.bind.annotation.XmlType;
+
+
+/**
+ * <p>Java-Klasse für RecordState complex type.
+ * 
+ * <p>Das folgende Schemafragment gibt den erwarteten Content an, der in dieser Klasse enthalten ist.
+ * 
+ * <pre>
+ * &lt;complexType name="RecordState"&gt;
+ *   &lt;complexContent&gt;
+ *     &lt;restriction base="{http://www.w3.org/2001/XMLSchema}anyType"&gt;
+ *       &lt;choice&gt;
+ *         &lt;element name="unknown" type="{http://www.w3.org/2001/XMLSchema}anyType"/&gt;
+ *         &lt;element name="activated" type="{http://www.w3.org/2001/XMLSchema}anyType"/&gt;
+ *         &lt;element name="suspended" type="{http://www.w3.org/2001/XMLSchema}anyType"/&gt;
+ *       &lt;/choice&gt;
+ *     &lt;/restriction&gt;
+ *   &lt;/complexContent&gt;
+ * &lt;/complexType&gt;
+ * </pre>
+ * 
+ * 
+ */
+@XmlAccessorType(XmlAccessType.FIELD)
+@XmlType(name = "RecordState", propOrder = {
+    "unknown",
+    "activated",
+    "suspended"
+})
+public class RecordState {
+
+    protected Object unknown;
+    protected Object activated;
+    protected Object suspended;
+
+    /**
+     * Ruft den Wert der unknown-Eigenschaft ab.
+     * 
+     * @return
+     *     possible object is
+     *     {@link Object }
+     *     
+     */
+    public Object getUnknown() {
+        return unknown;
+    }
+
+    /**
+     * Legt den Wert der unknown-Eigenschaft fest.
+     * 
+     * @param value
+     *     allowed object is
+     *     {@link Object }
+     *     
+     */
+    public void setUnknown(Object value) {
+        this.unknown = value;
+    }
+
+    /**
+     * Ruft den Wert der activated-Eigenschaft ab.
+     * 
+     * @return
+     *     possible object is
+     *     {@link Object }
+     *     
+     */
+    public Object getActivated() {
+        return activated;
+    }
+
+    /**
+     * Legt den Wert der activated-Eigenschaft fest.
+     * 
+     * @param value
+     *     allowed object is
+     *     {@link Object }
+     *     
+     */
+    public void setActivated(Object value) {
+        this.activated = value;
+    }
+
+    /**
+     * Ruft den Wert der suspended-Eigenschaft ab.
+     * 
+     * @return
+     *     possible object is
+     *     {@link Object }
+     *     
+     */
+    public Object getSuspended() {
+        return suspended;
+    }
+
+    /**
+     * Legt den Wert der suspended-Eigenschaft fest.
+     * 
+     * @param value
+     *     allowed object is
+     *     {@link Object }
+     *     
+     */
+    public void setSuspended(Object value) {
+        this.suspended = value;
+    }
+
+}
+=== FILE catalogue/choices/Renamed.java ===
+
+package catalogue.choices;
+
+import javax.xml.bind.annotation.XmlAccessType;
+import javax.xml.bind.annotation.XmlAccessorType;
+import javax.xml.bind.annotation.XmlElement;
+import javax.xml.bind.annotation.XmlType;
+
+
+/**
+ * <p>Java-Klasse für Renamed complex type.
+ * 
+ * <p>Das folgende Schemafragment gibt den erwarteten Content an, der in dieser Klasse enthalten ist.
+ * 
+ * <pre>
+ * &lt;complexType name="Renamed"&gt;
+ *   &lt;complexContent&gt;
+ *     &lt;restriction base="{http://www.w3.org/2001/XMLSchema}anyType"&gt;
+ *       &lt;sequence&gt;
+ *         &lt;choice&gt;
+ *           &lt;element name="iban" type="{http://www.w3.org/2001/XMLSchema}string"/&gt;
+ *           &lt;element name="voucher" type="{http://www.w3.org/2001/XMLSchema}string"/&gt;
+ *         &lt;/choice&gt;
+ *         &lt;choice&gt;
+ *           &lt;element name="iban" type="{http://www.w3.org/2001/XMLSchema}string"/&gt;
+ *           &lt;element name="voucher" type="{http://www.w3.org/2001/XMLSchema}string"/&gt;
+ *         &lt;/choice&gt;
+ *       &lt;/sequence&gt;
+ *     &lt;/restriction&gt;
+ *   &lt;/complexContent&gt;
+ * &lt;/complexType&gt;
+ * </pre>
+ * 
+ * 
+ */
+@XmlAccessorType(XmlAccessType.FIELD)
+@XmlType(name = "Renamed", propOrder = {
+    "iban",
+    "voucher",
+    "refundIban",
+    "refundVoucher"
+})
+public class Renamed {
+
+    protected String iban;
+    protected String voucher;
+    @XmlElement(name = "iban")
+    protected String refundIban;
+    @XmlElement(name = "voucher")
+    protected String refundVoucher;
+
+    /**
+     * Ruft den Wert der iban-Eigenschaft ab.
+     * 
+     * @return
+     *     possible object is
+     *     {@link String }
+     *     
+     */
+    public String getIban() {
+        return iban;
+    }
+
+    /**
+     * Legt den Wert der iban-Eigenschaft fest.
+     * 
+     * @param value
+     *     allowed object is
+     *     {@link String }
+     *     
+     */
+    public void setIban(String value) {
+        this.iban = value;
+    }
+
+    /**
+     * Ruft den Wert der voucher-Eigenschaft ab.
+     * 
+     * @return
+     *     possible object is
+     *     {@link String }
+     *     
+     */
+    public String getVoucher() {
+        return voucher;
+    }
+
+    /**
+     * Legt den Wert der voucher-Eigenschaft fest.
+     * 
+     * @param value
+     *     allowed object is
+     *     {@link String }
+     *     
+     */
+    public void setVoucher(String value) {
+        this.voucher = value;
+    }
+
+    /**
+     * Ruft den Wert der refundIban-Eigenschaft ab.
+     * 
+     * @return
+     *     possible object is
+     *     {@link String }
+     *     
+     */
+    public String getRefundIban() {
+        return refundIban;
+    }
+
+    /**
+     * Legt den Wert der refundIban-Eigenschaft fest.
+     * 
+     * @param value
+     *     allowed object is
+     *     {@link String }
+     *     
+     */
+    public void setRefundIban(String value) {
+        this.refundIban = value;
+    }
+
+    /**
+     * Ruft den Wert der refundVoucher-Eigenschaft ab.
+     * 
+     * @return
+     *     possible object is
+     *     {@link String }
+     *     
+     */
+    public String getRefundVoucher() {
+        return refundVoucher;
+    }
+
+    /**
+     * Legt den Wert der refundVoucher-Eigenschaft fest.
+     * 
+     * @param value
+     *     allowed object is
+     *     {@link String }
+     *     
+     */
+    public void setRefundVoucher(String value) {
+        this.refundVoucher = value;
+    }
+
+}
+=== FILE catalogue/choices/SequenceAlternative.java ===
+
+package catalogue.choices;
+
+import javax.xml.bind.annotation.XmlAccessType;
+import javax.xml.bind.annotation.XmlAccessorType;
+import javax.xml.bind.annotation.XmlType;
+
+
+/**
+ * <p>Java-Klasse für SequenceAlternative complex type.
+ * 
+ * <p>Das folgende Schemafragment gibt den erwarteten Content an, der in dieser Klasse enthalten ist.
+ * 
+ * <pre>
+ * &lt;complexType name="SequenceAlternative"&gt;
+ *   &lt;complexContent&gt;
+ *     &lt;restriction base="{http://www.w3.org/2001/XMLSchema}anyType"&gt;
+ *       &lt;choice&gt;
+ *         &lt;element name="complete" type="{http://www.w3.org/2001/XMLSchema}string"/&gt;
+ *         &lt;sequence&gt;
+ *           &lt;element name="part" type="{http://www.w3.org/2001/XMLSchema}string"/&gt;
+ *           &lt;choice&gt;
+ *             &lt;element name="left" type="{http://www.w3.org/2001/XMLSchema}string"/&gt;
+ *             &lt;element name="right" type="{http://www.w3.org/2001/XMLSchema}string"/&gt;
+ *           &lt;/choice&gt;
+ *         &lt;/sequence&gt;
+ *       &lt;/choice&gt;
+ *     &lt;/restriction&gt;
+ *   &lt;/complexContent&gt;
+ * &lt;/complexType&gt;
+ * </pre>
+ * 
+ * 
+ */
+@XmlAccessorType(XmlAccessType.FIELD)
+@XmlType(name = "SequenceAlternative", propOrder = {
+    "complete",
+    "part",
+    "left",
+    "right"
+})
+public class SequenceAlternative {
+
+    protected String complete;
+    protected String part;
+    protected String left;
+    protected String right;
+
+    /**
+     * Ruft den Wert der complete-Eigenschaft ab.
+     * 
+     * @return
+     *     possible object is
+     *     {@link String }
+     *     
+     */
+    public String getComplete() {
+        return complete;
+    }
+
+    /**
+     * Legt den Wert der complete-Eigenschaft fest.
+     * 
+     * @param value
+     *     allowed object is
+     *     {@link String }
+     *     
+     */
+    public void setComplete(String value) {
+        this.complete = value;
+    }
+
+    /**
+     * Ruft den Wert der part-Eigenschaft ab.
+     * 
+     * @return
+     *     possible object is
+     *     {@link String }
+     *     
+     */
+    public String getPart() {
+        return part;
+    }
+
+    /**
+     * Legt den Wert der part-Eigenschaft fest.
+     * 
+     * @param value
+     *     allowed object is
+     *     {@link String }
+     *     
+     */
+    public void setPart(String value) {
+        this.part = value;
+    }
+
+    /**
+     * Ruft den Wert der left-Eigenschaft ab.
+     * 
+     * @return
+     *     possible object is
+     *     {@link String }
+     *     
+     */
+    public String getLeft() {
+        return left;
+    }
+
+    /**
+     * Legt den Wert der left-Eigenschaft fest.
+     * 
+     * @param value
+     *     allowed object is
+     *     {@link String }
+     *     
+     */
+    public void setLeft(String value) {
+        this.left = value;
+    }
+
+    /**
+     * Ruft den Wert der right-Eigenschaft ab.
+     * 
+     * @return
+     *     possible object is
+     *     {@link String }
+     *     
+     */
+    public String getRight() {
+        return right;
+    }
+
+    /**
+     * Legt den Wert der right-Eigenschaft fest.
+     * 
+     * @param value
+     *     allowed object is
+     *     {@link String }
+     *     
+     */
+    public void setRight(String value) {
+        this.right = value;
+    }
+
+}
+=== FILE catalogue/choices/Several.java ===
+
+package catalogue.choices;
+
+import javax.xml.bind.annotation.XmlAccessType;
+import javax.xml.bind.annotation.XmlAccessorType;
+import javax.xml.bind.annotation.XmlType;
+
+
+/**
+ * <p>Java-Klasse für Several complex type.
+ * 
+ * <p>Das folgende Schemafragment gibt den erwarteten Content an, der in dieser Klasse enthalten ist.
+ * 
+ * <pre>
+ * &lt;complexType name="Several"&gt;
+ *   &lt;complexContent&gt;
+ *     &lt;restriction base="{http://www.w3.org/2001/XMLSchema}anyType"&gt;
+ *       &lt;sequence&gt;
+ *         &lt;choice&gt;
+ *           &lt;element name="email" type="{http://www.w3.org/2001/XMLSchema}string"/&gt;
+ *           &lt;element name="post" type="{http://www.w3.org/2001/XMLSchema}string"/&gt;
+ *         &lt;/choice&gt;
+ *         &lt;choice minOccurs="0"&gt;
+ *           &lt;element name="spring" type="{http://www.w3.org/2001/XMLSchema}int"/&gt;
+ *           &lt;element name="summer" type="{http://www.w3.org/2001/XMLSchema}int"/&gt;
+ *           &lt;element name="autumn" type="{http://www.w3.org/2001/XMLSchema}int"/&gt;
+ *           &lt;element name="winter" type="{http://www.w3.org/2001/XMLSchema}int"/&gt;
+ *         &lt;/choice&gt;
+ *         &lt;group ref="{urn:informaticum:xjc:test:choices}delivery"/&gt;
+ *       &lt;/sequence&gt;
+ *     &lt;/restriction&gt;
+ *   &lt;/complexContent&gt;
+ * &lt;/complexType&gt;
+ * </pre>
+ * 
+ * 
+ */
+@XmlAccessorType(XmlAccessType.FIELD)
+@XmlType(name = "Several", propOrder = {
+    "email",
+    "post",
+    "spring",
+    "summer",
+    "autumn",
+    "winter",
+    "parcel",
+    "pickup"
+})
+public class Several {
+
+    protected String email;
+    protected String post;
+    protected Integer spring;
+    protected Integer summer;
+    protected Integer autumn;
+    protected Integer winter;
+    protected String parcel;
+    protected Boolean pickup;
+
+    /**
+     * Ruft den Wert der email-Eigenschaft ab.
+     * 
+     * @return
+     *     possible object is
+     *     {@link String }
+     *     
+     */
+    public String getEmail() {
+        return email;
+    }
+
+    /**
+     * Legt den Wert der email-Eigenschaft fest.
+     * 
+     * @param value
+     *     allowed object is
+     *     {@link String }
+     *     
+     */
+    public void setEmail(String value) {
+        this.email = value;
+    }
+
+    /**
+     * Ruft den Wert der post-Eigenschaft ab.
+     * 
+     * @return
+     *     possible object is
+     *     {@link String }
+     *     
+     */
+    public String getPost() {
+        return post;
+    }
+
+    /**
+     * Legt den Wert der post-Eigenschaft fest.
+     * 
+     * @param value
+     *     allowed object is
+     *     {@link String }
+     *     
+     */
+    public void setPost(String value) {
+        this.post = value;
+    }
+
+    /**
+     * Ruft den Wert der spring-Eigenschaft ab.
+     * 
+     * @return
+     *     possible object is
+     *     {@link Integer }
+     *     
+     */
+    public Integer getSpring() {
+        return spring;
+    }
+
+    /**
+     * Legt den Wert der spring-Eigenschaft fest.
+     * 
+     * @param value
+     *     allowed object is
+     *     {@link Integer }
+     *     
+     */
+    public void setSpring(Integer value) {
+        this.spring = value;
+    }
+
+    /**
+     * Ruft den Wert der summer-Eigenschaft ab.
+     * 
+     * @return
+     *     possible object is
+     *     {@link Integer }
+     *     
+     */
+    public Integer getSummer() {
+        return summer;
+    }
+
+    /**
+     * Legt den Wert der summer-Eigenschaft fest.
+     * 
+     * @param value
+     *     allowed object is
+     *     {@link Integer }
+     *     
+     */
+    public void setSummer(Integer value) {
+        this.summer = value;
+    }
+
+    /**
+     * Ruft den Wert der autumn-Eigenschaft ab.
+     * 
+     * @return
+     *     possible object is
+     *     {@link Integer }
+     *     
+     */
+    public Integer getAutumn() {
+        return autumn;
+    }
+
+    /**
+     * Legt den Wert der autumn-Eigenschaft fest.
+     * 
+     * @param value
+     *     allowed object is
+     *     {@link Integer }
+     *     
+     */
+    public void setAutumn(Integer value) {
+        this.autumn = value;
+    }
+
+    /**
+     * Ruft den Wert der winter-Eigenschaft ab.
+     * 
+     * @return
+     *     possible object is
+     *     {@link Integer }
+     *     
+     */
+    public Integer getWinter() {
+        return winter;
+    }
+
+    /**
+     * Legt den Wert der winter-Eigenschaft fest.
+     * 
+     * @param value
+     *     allowed object is
+     *     {@link Integer }
+     *     
+     */
+    public void setWinter(Integer value) {
+        this.winter = value;
+    }
+
+    /**
+     * Ruft den Wert der parcel-Eigenschaft ab.
+     * 
+     * @return
+     *     possible object is
+     *     {@link String }
+     *     
+     */
+    public String getParcel() {
+        return parcel;
+    }
+
+    /**
+     * Legt den Wert der parcel-Eigenschaft fest.
+     * 
+     * @param value
+     *     allowed object is
+     *     {@link String }
+     *     
+     */
+    public void setParcel(String value) {
+        this.parcel = value;
+    }
+
+    /**
+     * Ruft den Wert der pickup-Eigenschaft ab.
+     * 
+     * @return
+     *     possible object is
+     *     {@link Boolean }
+     *     
+     */
+    public Boolean isPickup() {
+        return pickup;
+    }
+
+    /**
+     * Legt den Wert der pickup-Eigenschaft fest.
+     * 
+     * @param value
+     *     allowed object is
+     *     {@link Boolean }
+     *     
+     */
+    public void setPickup(Boolean value) {
+        this.pickup = value;
+    }
+
+}
+=== FILE catalogue/choices/Survey.java ===
+
+package catalogue.choices;
+
+import javax.xml.bind.annotation.XmlAccessType;
+import javax.xml.bind.annotation.XmlAccessorType;
+import javax.xml.bind.annotation.XmlRootElement;
+import javax.xml.bind.annotation.XmlType;
+
+
+/**
+ * <p>Java-Klasse für anonymous complex type.
+ * 
+ * <p>Das folgende Schemafragment gibt den erwarteten Content an, der in dieser Klasse enthalten ist.
+ * 
+ * <pre>
+ * &lt;complexType&gt;
+ *   &lt;complexContent&gt;
+ *     &lt;restriction base="{http://www.w3.org/2001/XMLSchema}anyType"&gt;
+ *       &lt;choice&gt;
+ *         &lt;element name="choice"&gt;
+ *           &lt;complexType&gt;
+ *             &lt;complexContent&gt;
+ *               &lt;restriction base="{http://www.w3.org/2001/XMLSchema}anyType"&gt;
+ *                 &lt;choice&gt;
+ *                   &lt;element name="red" type="{http://www.w3.org/2001/XMLSchema}string"/&gt;
+ *                   &lt;element name="green" type="{http://www.w3.org/2001/XMLSchema}string"/&gt;
+ *                 &lt;/choice&gt;
+ *               &lt;/restriction&gt;
+ *             &lt;/complexContent&gt;
+ *           &lt;/complexType&gt;
+ *         &lt;/element&gt;
+ *         &lt;element name="comment" type="{http://www.w3.org/2001/XMLSchema}string"/&gt;
+ *       &lt;/choice&gt;
+ *     &lt;/restriction&gt;
+ *   &lt;/complexContent&gt;
+ * &lt;/complexType&gt;
+ * </pre>
+ * 
+ * 
+ */
+@XmlAccessorType(XmlAccessType.FIELD)
+@XmlType(name = "", propOrder = {
+    "choice",
+    "comment"
+})
+@XmlRootElement(name = "Survey")
+public class Survey {
+
+    protected Survey.Choice choice;
+    protected String comment;
+
+    /**
+     * Ruft den Wert der choice-Eigenschaft ab.
+     * 
+     * @return
+     *     possible object is
+     *     {@link Survey.Choice }
+     *     
+     */
+    public Survey.Choice getChoice() {
+        return choice;
+    }
+
+    /**
+     * Legt den Wert der choice-Eigenschaft fest.
+     * 
+     * @param value
+     *     allowed object is
+     *     {@link Survey.Choice }
+     *     
+     */
+    public void setChoice(Survey.Choice value) {
+        this.choice = value;
+    }
+
+    /**
+     * Ruft den Wert der comment-Eigenschaft ab.
+     * 
+     * @return
+     *     possible object is
+     *     {@link String }
+     *     
+     */
+    public String getComment() {
+        return comment;
+    }
+
+    /**
+     * Legt den Wert der comment-Eigenschaft fest.
+     * 
+     * @param value
+     *     allowed object is
+     *     {@link String }
+     *     
+     */
+    public void setComment(String value) {
+        this.comment = value;
+    }
+
+
+    /**
+     * <p>Java-Klasse für anonymous complex type.
+     * 
+     * <p>Das folgende Schemafragment gibt den erwarteten Content an, der in dieser Klasse enthalten ist.
+     * 
+     * <pre>
+     * &lt;complexType&gt;
+     *   &lt;complexContent&gt;
+     *     &lt;restriction base="{http://www.w3.org/2001/XMLSchema}anyType"&gt;
+     *       &lt;choice&gt;
+     *         &lt;element name="red" type="{http://www.w3.org/2001/XMLSchema}string"/&gt;
+     *         &lt;element name="green" type="{http://www.w3.org/2001/XMLSchema}string"/&gt;
+     *       &lt;/choice&gt;
+     *     &lt;/restriction&gt;
+     *   &lt;/complexContent&gt;
+     * &lt;/complexType&gt;
+     * </pre>
+     * 
+     * 
+     */
+    @XmlAccessorType(XmlAccessType.FIELD)
+    @XmlType(name = "", propOrder = {
+        "red",
+        "green"
+    })
+    public static class Choice {
+
+        protected String red;
+        protected String green;
+
+        /**
+         * Ruft den Wert der red-Eigenschaft ab.
+         * 
+         * @return
+         *     possible object is
+         *     {@link String }
+         *     
+         */
+        public String getRed() {
+            return red;
+        }
+
+        /**
+         * Legt den Wert der red-Eigenschaft fest.
+         * 
+         * @param value
+         *     allowed object is
+         *     {@link String }
+         *     
+         */
+        public void setRed(String value) {
+            this.red = value;
+        }
+
+        /**
+         * Ruft den Wert der green-Eigenschaft ab.
+         * 
+         * @return
+         *     possible object is
+         *     {@link String }
+         *     
+         */
+        public String getGreen() {
+            return green;
+        }
+
+        /**
+         * Legt den Wert der green-Eigenschaft fest.
+         * 
+         * @param value
+         *     allowed object is
+         *     {@link String }
+         *     
+         */
+        public void setGreen(String value) {
+            this.green = value;
+        }
+
+    }
+
+}
+=== FILE catalogue/choices/Unbounded.java ===
+
+package catalogue.choices;
+
+import java.util.ArrayList;
+import java.util.List;
+import javax.xml.bind.JAXBElement;
+import javax.xml.bind.annotation.XmlAccessType;
+import javax.xml.bind.annotation.XmlAccessorType;
+import javax.xml.bind.annotation.XmlElementRef;
+import javax.xml.bind.annotation.XmlElementRefs;
+import javax.xml.bind.annotation.XmlType;
+
+
+/**
+ * <p>Java-Klasse für Unbounded complex type.
+ * 
+ * <p>Das folgende Schemafragment gibt den erwarteten Content an, der in dieser Klasse enthalten ist.
+ * 
+ * <pre>
+ * &lt;complexType name="Unbounded"&gt;
+ *   &lt;complexContent&gt;
+ *     &lt;restriction base="{http://www.w3.org/2001/XMLSchema}anyType"&gt;
+ *       &lt;choice maxOccurs="unbounded"&gt;
+ *         &lt;element name="iban" type="{http://www.w3.org/2001/XMLSchema}string"/&gt;
+ *         &lt;element name="voucher" type="{http://www.w3.org/2001/XMLSchema}string"/&gt;
+ *       &lt;/choice&gt;
+ *     &lt;/restriction&gt;
+ *   &lt;/complexContent&gt;
+ * &lt;/complexType&gt;
+ * </pre>
+ * 
+ * 
+ */
+@XmlAccessorType(XmlAccessType.FIELD)
+@XmlType(name = "Unbounded", propOrder = {
+    "ibanOrVoucher"
+})
+public class Unbounded {
+
+    @XmlElementRefs({
+        @XmlElementRef(name = "iban", namespace = "urn:informaticum:xjc:test:choices", type = JAXBElement.class, required = false),
+        @XmlElementRef(name = "voucher", namespace = "urn:informaticum:xjc:test:choices", type = JAXBElement.class, required = false)
+    })
+    protected List<JAXBElement<String>> ibanOrVoucher;
+
+    /**
+     * Gets the value of the ibanOrVoucher property.
+     * 
+     * <p>
+     * This accessor method returns a reference to the live list,
+     * not a snapshot. Therefore any modification you make to the
+     * returned list will be present inside the JAXB object.
+     * This is why there is not a <CODE>set</CODE> method for the ibanOrVoucher property.
+     * 
+     * <p>
+     * For example, to add a new item, do as follows:
+     * <pre>
+     *    getIbanOrVoucher().add(newItem);
+     * </pre>
+     * 
+     * 
+     * <p>
+     * Objects of the following type(s) are allowed in the list
+     * {@link JAXBElement }{@code <}{@link String }{@code >}
+     * {@link JAXBElement }{@code <}{@link String }{@code >}
+     * 
+     * 
+     */
+    public List<JAXBElement<String>> getIbanOrVoucher() {
+        if (ibanOrVoucher == null) {
+            ibanOrVoucher = new ArrayList<JAXBElement<String>>();
+        }
+        return this.ibanOrVoucher;
+    }
+
+}
+=== FILE catalogue/choices/package-info.java ===
+@javax.xml.bind.annotation.XmlSchema(namespace = "urn:informaticum:xjc:test:choices", elementFormDefault = javax.xml.bind.annotation.XmlNsForm.QUALIFIED)
+package catalogue.choices;

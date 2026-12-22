@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+ ! Example schema of the README (README.md and README.de.md) for the options regarding xs:choice: a single class with a
+ ! required field and a choice. The README's examples of these options are verified against the code generated from this
+ ! schema (see de.informaticum.xjc.ReadmeExamplesTest).
+ !-->
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" targetNamespace="urn:example" xmlns="urn:example" elementFormDefault="qualified">
+  <xs:complexType name="Payment">
+    <xs:sequence>
+      <xs:element name="amount" type="xs:decimal"/>
+      <xs:choice>
+        <xs:element name="iban" type="xs:string"/>
+        <xs:element name="cardNumber" type="xs:string"/>
+        <xs:element name="voucher" type="xs:string"/>
+      </xs:choice>
+    </xs:sequence>
+  </xs:complexType>
+</xs:schema>

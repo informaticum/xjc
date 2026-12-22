@@ -3,6 +3,7 @@ package de.informaticum.xjc.plugins;
 import static com.sun.codemodel.JExpr._new;
 import static com.sun.codemodel.JExpr.cast;
 import static com.sun.codemodel.JExpr.invoke;
+import static com.sun.codemodel.JExpr.lit;
 import static com.sun.codemodel.JMod.FINAL;
 import static com.sun.codemodel.JMod.PUBLIC;
 import static com.sun.codemodel.JOp.cond;
@@ -69,6 +70,20 @@ import static de.informaticum.xjc.plugins.i18n.PropertyPluginMessages.ADOPT_GETT
 import static de.informaticum.xjc.plugins.i18n.PropertyPluginMessages.ADOPT_SETTERS_DESCRIPTION;
 import static de.informaticum.xjc.plugins.i18n.PropertyPluginMessages.ADOPTED_SETTER_COMMENT;
 import static de.informaticum.xjc.plugins.i18n.PropertyPluginMessages.ADOPTED_SETTER_IMPLNOTE;
+import static de.informaticum.xjc.plugins.i18n.PropertyPluginMessages.CHOICE_CONSTANT_JAVADOC;
+import static de.informaticum.xjc.plugins.i18n.PropertyPluginMessages.CHOICE_ENUMS_DESCRIPTION;
+import static de.informaticum.xjc.plugins.i18n.PropertyPluginMessages.CHOICE_ENUM_COMMENT;
+import static de.informaticum.xjc.plugins.i18n.PropertyPluginMessages.CHOICE_ENUM_IMPLNOTE;
+import static de.informaticum.xjc.plugins.i18n.PropertyPluginMessages.CHOICE_ENUM_JAVADOC;
+import static de.informaticum.xjc.plugins.i18n.PropertyPluginMessages.WHICH_COMMENT;
+import static de.informaticum.xjc.plugins.i18n.PropertyPluginMessages.WHICH_IMPLNOTE;
+import static de.informaticum.xjc.plugins.i18n.PropertyPluginMessages.WHICH_JAVADOC;
+import static de.informaticum.xjc.plugins.i18n.PropertyPluginMessages.WHICH_OPTIONAL_RETURN;
+import static de.informaticum.xjc.plugins.i18n.PropertyPluginMessages.WHICH_RETURN;
+import static de.informaticum.xjc.plugins.i18n.PropertyPluginMessages.WHICH_THROWS;
+import static de.informaticum.xjc.util.ChoiceAnalysis.CHOICE;
+import static de.informaticum.xjc.util.ChoiceAnalysis.choicesOf;
+import static de.informaticum.xjc.util.ChoiceAnalysis.obstaclesOf;
 import static de.informaticum.xjc.util.CodeModelAnalysis.$null;
 import static de.informaticum.xjc.util.CodeModelAnalysis.$this;
 import static de.informaticum.xjc.util.CodeModelAnalysis.deoptionalisedTypeFor;
@@ -93,6 +108,7 @@ import static de.informaticum.xjc.util.OutlineAnalysis.generatedSettersOf;
 import static de.informaticum.xjc.util.OutlineAnalysis.generatedUnsettersOf;
 import static de.informaticum.xjc.util.OutlineAnalysis.getMethod;
 import static de.informaticum.xjc.util.OutlineAnalysis.guessSetterName;
+import static de.informaticum.xjc.util.OutlineAnalysis.hasSeparateInterface;
 import static de.informaticum.xjc.util.OutlineAnalysis.isIndexed;
 import static de.informaticum.xjc.util.OutlineAnalysis.isOptional;
 import static de.informaticum.xjc.util.OutlineAnalysis.removeAtInterface;
@@ -110,6 +126,8 @@ import java.io.InputStream;
 import java.nio.ByteBuffer;
 import java.util.AbstractMap.SimpleImmutableEntry;
 import java.util.ArrayList;
+import java.util.EnumSet;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map.Entry;
 import java.util.Optional;
@@ -117,14 +135,19 @@ import java.util.OptionalInt;
 import java.util.function.Function;
 import java.util.stream.Stream;
 import com.sun.codemodel.JClass;
+import com.sun.codemodel.JClassAlreadyExistsException;
+import com.sun.codemodel.JDefinedClass;
+import com.sun.codemodel.JEnumConstant;
 import com.sun.codemodel.JExpression;
 import com.sun.codemodel.JMethod;
 import com.sun.tools.xjc.AbortException;
 import com.sun.tools.xjc.BadCommandLineException;
 import com.sun.tools.xjc.Options;
 import com.sun.tools.xjc.outline.ClassOutline;
+import com.sun.tools.xjc.outline.FieldOutline;
 import de.informaticum.xjc.api.CommandLineArgument;
 import de.informaticum.xjc.api.XjcOption;
+import de.informaticum.xjc.util.Choice;
 import de.informaticum.xjc.util.CodeModelAnalysis;
 import de.informaticum.xjc.util.OutlineAnalysis;
 import org.slf4j.Logger;
@@ -152,6 +175,9 @@ extends AssignmentPlugin {
     private static final String GENERATE_ASSIGNMENT = "Generate assignment method [{}#{}({})] for property [{}].";
     private static final String SKIP_ASSIGNMENT = "Skip creation of assignment method [{}#{}({})] for property [{}] because {}.";
 
+    private static final String GENERATE_CHOICE = "Generate enum [{}#{}] and method [{}#{}()] for the choice {}.";
+    private static final String SKIP_CHOICE = "Skip creation of an enum for a choice of class [{}] because {}.";
+
     private static final String GENERATE_SETTER = "Generate setter method [{}#{}({})] for property [{}].";
     private static final String SKIP_SETTER = "Skip creation of setter method [{}#{}({})] for property [{}] because {}.";
     private static final String REMOVE_EAGER_INSTANTIATION = "Remove the eager instantiation of final field [{}#{}], because the constructors assign it.";
@@ -164,6 +190,7 @@ extends AssignmentPlugin {
     private static final String OPTION_NAME = "informaticum-xjc-properties";
     private static final CommandLineArgument FINAL_GETTERS      = new CommandLineArgument("properties-final-getters",      FINAL_GETTERS_DESCRIPTION.text());
     private static final CommandLineArgument BINARY_VIEWS       = new CommandLineArgument("properties-binary-views",       BINARY_VIEWS_DESCRIPTION.format(DEFENSIVE_COPIES));
+    private static final CommandLineArgument CHOICE_ENUMS       = new CommandLineArgument("properties-choice-enums",       CHOICE_ENUMS_DESCRIPTION.text());
     private static final CommandLineArgument FINAL_SETTERS      = new CommandLineArgument("properties-final-setters",      FINAL_SETTERS_DESCRIPTION.text());
     private static final CommandLineArgument ADOPT_GETTERS   = new CommandLineArgument("properties-adopt-getters",   ADOPT_GETTERS_DESCRIPTION.text());
     private static final CommandLineArgument OPTIONAL_GETTERS   = new CommandLineArgument("properties-optional-getters",   OPTIONAL_GETTERS_DESCRIPTION.format(ADOPT_GETTERS));
@@ -196,6 +223,7 @@ extends AssignmentPlugin {
         final var args = asList(PRIVATE_FIELDS, FINAL_FIELDS,                                          // field options
                                 ADOPT_GETTERS, OPTIONAL_GETTERS, OPTIONAL_ORDEFAULT, FINAL_GETTERS, // getter options
                                 BINARY_VIEWS,                                                       // view options
+                                CHOICE_ENUMS,                                                       // choice options
                                 COLLECTION_SETTERS, ADOPT_SETTERS, FINAL_SETTERS, REMOVE_SETTERS,   // setter options
                                 BINARY_ASSIGNMENTS);                                                // assignment options
         return concat(super.getPluginArguments().stream(), args.stream()).collect(toList());
@@ -243,6 +271,7 @@ extends AssignmentPlugin {
         }
         OPTIONAL_ORDEFAULT.doOnActivation(this::generateOrDefaultGetters, clazz);
         BINARY_VIEWS.doOnActivation(this::generateBinaryViews, clazz); // after the getters are refactored and finalised (modifiers will be copied)
+        CHOICE_ENUMS.doOnActivation(this::generateChoiceEnums, clazz);
         if (!extensible) {
             REMOVE_SETTERS.doOnActivation(this::removeSetter, clazz);
         }
@@ -612,6 +641,73 @@ extends AssignmentPlugin {
         }
         // a separate interface (generateValueClass="false") declares the new method, too
         declareAtInterface(accessor.clazz, $view, $view.type());
+    }
+
+    /**
+     * The name of the method that tells the chosen alternative (followed by the name of the choice if a class has several ones).
+     */
+    private static final String WHICH = "which";
+
+    /**
+     * Generates an enum with a constant for each alternative, and a method telling the chosen one, for each {@code xs:choice} (see
+     * {@link de.informaticum.xjc.util.ChoiceAnalysis}). The values remain within the fields (JAXB needs them), and they are read by the getters as before.
+     */
+    private final void generateChoiceEnums(final ClassOutline clazz) {
+        obstaclesOf(clazz).forEach(obstacle -> LOG.warn(SKIP_CHOICE, fullNameOf(clazz), obstacle));
+        choicesOf(clazz).forEach(this::generateChoiceEnum);
+    }
+
+    private final void generateChoiceEnum(final Choice choice) {
+        final var clazz = choice.clazz();
+        final var $ImplClass = clazz.getImplClass();
+        final var enumName = choice.name().orElse("") + CHOICE;
+        final var methodName = WHICH + choice.name().orElse("");
+        // 0/4: Skip as necessary
+        if (getMethod(clazz, methodName).isPresent()) {
+            LOG.warn(SKIP_CHOICE, fullNameOf(clazz), BECAUSE_METHOD_ALREADY_EXISTS);
+            return;
+        }
+        // 1/4: Declare (the enum belongs to the API, i.e., to a separate interface if there is one due to generateValueClass="false")
+        LOG.info(GENERATE_CHOICE, fullNameOf(clazz), enumName, fullNameOf(clazz), methodName, choice.fieldNames());
+        final JDefinedClass $Enum;
+        try {
+            $Enum = (hasSeparateInterface(clazz) ? clazz.ref : $ImplClass)._enum(PUBLIC, enumName);
+        } catch (final JClassAlreadyExistsException alreadyExists) {
+            LOG.warn(SKIP_CHOICE, fullNameOf(clazz), alreadyExists.getMessage());
+            return;
+        }
+        final var $constants = new LinkedHashMap<FieldOutline, JEnumConstant>();
+        for (final var alternative : choice.alternatives().entrySet()) {
+            var constantName = clazz.parent().getModel().getNameConverter().toConstantName(alternative.getKey().getPropertyInfo().getName(true));
+            while ($constants.values().stream().map(JEnumConstant::getName).anyMatch(($Enum.fullName() + "." + constantName)::equals)) {
+                constantName += "_";
+            }
+            $constants.put(alternative.getKey(), $Enum.enumConstant(constantName));
+        }
+        final var $which = $ImplClass.method(PUBLIC, choice.isOptional() ? optionalTypeFor($Enum) : $Enum, methodName);
+        $which._throws(IllegalStateException.class);
+        // 2/4: Annotate
+        this.hijackGeneratedAnnotation($ImplClass, $Enum, PropertyPlugin.class, CHOICE_ENUM_COMMENT.text());
+        this.hijackGeneratedAnnotation($ImplClass, $which, PropertyPlugin.class, WHICH_COMMENT.text());
+        // 3/4: Document
+        javadocSection($Enum).append(CHOICE_ENUM_JAVADOC.format(javadocNameOf($ImplClass)));
+        javadocSection($Enum).append(CHOICE_ENUM_IMPLNOTE.text());
+        choice.alternatives().forEach((field, $field) -> javadocSection($constants.get(field).javadoc()).append(CHOICE_CONSTANT_JAVADOC.format(javadocNameOf($ImplClass), $field.name())));
+        final var rule = (choice.isOptional() ? "At most" : "Exactly") + " one of " + choice.fieldNames() + " must be set, but found ";
+        javadocSection($which).append(WHICH_JAVADOC.text());
+        javadocSection($which).append(WHICH_IMPLNOTE.text());
+        javadocSection($which.javadoc().addReturn()).append(choice.isOptional() ? WHICH_OPTIONAL_RETURN.text() : WHICH_RETURN.text());
+        javadocSection($which.javadoc().addThrows(IllegalStateException.class)).append(WHICH_THROWS.format(choice.isOptional() ? "" : "none or "));
+        // 4/4: Implement
+        final var $EnumSet = this.reference(EnumSet.class);
+        final var $chosen = $which.body().decl(FINAL, $EnumSet.narrow($Enum), "chosen", $EnumSet.staticInvoke("noneOf").arg($Enum.dotclass()));
+        choice.alternatives().forEach((field, $field) -> $which.body()._if(Choice.isChosen(field, $this.ref($field)))._then().add($chosen.invoke("add").arg($constants.get(field))));
+        final var $size = $chosen.invoke("size");
+        $which.body()._if(choice.isOptional() ? $size.gt(lit(1)) : $size.ne(lit(1)))._then()
+                     ._throw(_new(this.reference(IllegalStateException.class)).arg(lit(rule).plus($chosen.invoke("size")).plus(lit(": ")).plus($chosen)));
+        $which.body()._return(choice.isOptional() ? $chosen.invoke("stream").invoke("findFirst") : $chosen.invoke("iterator").invoke("next"));
+        // a separate interface (generateValueClass="false") declares the new method, too
+        declareAtInterface(clazz, $which, $which.type());
     }
 
     private final void generateBinaryAssignments(final ClassOutline clazz) {
