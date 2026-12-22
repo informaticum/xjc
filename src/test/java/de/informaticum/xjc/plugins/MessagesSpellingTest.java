@@ -9,6 +9,7 @@ import de.informaticum.xjc.api.i18n.BasePluginMessages;
 import de.informaticum.xjc.api.i18n.PluginWithXjcOptionsMessages;
 import de.informaticum.xjc.plugins.i18n.AssignmentPluginMessages;
 import de.informaticum.xjc.plugins.i18n.BoilerplatePluginMessages;
+import de.informaticum.xjc.plugins.i18n.ClassNotesMessages;
 import de.informaticum.xjc.plugins.i18n.ConstructionPluginMessages;
 import de.informaticum.xjc.plugins.i18n.PropertyPluginMessages;
 
@@ -25,6 +26,7 @@ public class MessagesSpellingTest {
         entries.addAll(List.of(ConstructionPluginMessages.values()));
         entries.addAll(List.of(PropertyPluginMessages.values()));
         entries.addAll(List.of(AssignmentPluginMessages.values()));
+        entries.addAll(List.of(ClassNotesMessages.values()));
         entries.addAll(List.of(PluginWithXjcOptionsMessages.values()));
         entries.addAll(List.of(BasePluginMessages.values()));
         return entries;
