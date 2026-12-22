@@ -59,6 +59,8 @@
     <version.archunit>1.5.1</version.archunit>
     <!-- Dependency Versions -->
     <version.apache-codegen>3.6.14</version.apache-codegen>
+    <!-- not managed by the CXF BOM, must equal its "jaxb-xjc"; see org.apache.cxf:cxf-parent:3.6.14#cxf.jaxb.xjc.version -->
+    <version.jaxb-xjc>2.3.5</version.jaxb-xjc>
   </properties>
 
   <dependencyManagement>
@@ -86,6 +88,27 @@
        !-->
       <groupId>org.glassfish.jaxb</groupId>
       <artifactId>jaxb-xjc</artifactId>
+      <scope>provided</scope>
+    </dependency>
+    <dependency>
+      <!--
+       ! The code model and the schema model are part of the "jaxb-xjc" dependency anyway, but this project directly uses
+       ! them (and the Jakarta XML Binding API), too. For the same reasons, they are "provided" as well.
+       !-->
+      <groupId>org.glassfish.jaxb</groupId>
+      <artifactId>codemodel</artifactId>
+      <version>${version.jaxb-xjc}</version>
+      <scope>provided</scope>
+    </dependency>
+    <dependency>
+      <groupId>org.glassfish.jaxb</groupId>
+      <artifactId>xsom</artifactId>
+      <version>${version.jaxb-xjc}</version>
+      <scope>provided</scope>
+    </dependency>
+    <dependency>
+      <groupId>jakarta.xml.bind</groupId>
+      <artifactId>jakarta.xml.bind-api</artifactId>
       <scope>provided</scope>
     </dependency>
     <dependency>
@@ -298,15 +321,11 @@
           <compilerArgs>
             <compilerArg>-Xlint:all</compilerArg>
           </compilerArgs>
-          <source>${version.java}</source>
-          <target>${version.java}</target>
-          <testSource>${version.java}</testSource>
-          <testTarget>${version.java}</testTarget>
+          <release>${version.java}</release>
           <encoding>${project.build.sourceEncoding}</encoding>
           <failOnError>true</failOnError>
           <showDeprecation>true</showDeprecation>
           <showWarnings>true</showWarnings>
-          <optimize>true</optimize>
         </configuration>
       </plugin>
       <plugin>
@@ -365,7 +384,12 @@
             </goals>
             <configuration>
               <rules>
-                <dependencyConvergence />
+                <dependencyConvergence>
+                  <excludedScopes>
+                    <!-- By default, "provided" is excluded, too; but the versions of "jaxb-xjc" and its parts must not diverge. -->
+                    <scope>test</scope>
+                  </excludedScopes>
+                </dependencyConvergence>
                 <requireJavaVersion>
                   <message>Java version must be at least version ${version.java}!</message>
                   <version>${version.java}</version>
@@ -426,7 +450,6 @@
           <docencoding>${project.reporting.outputEncoding}</docencoding>
           <doclint>all</doclint>
           <failOnError>true</failOnError>
-          <level>protected</level>
           <show>protected</show>
           <serialwarn>true</serialwarn>
           <validateLinks>true</validateLinks>
