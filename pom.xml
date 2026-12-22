@@ -55,6 +55,8 @@
     <version.maven>3.9.0</version.maven>
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
     <project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
+    <!-- Test Tool Versions -->
+    <version.archunit>1.5.1</version.archunit>
     <!-- Dependency Versions -->
     <version.apache-codegen>3.6.14</version.apache-codegen>
   </properties>
@@ -142,6 +144,15 @@
        !-->
       <groupId>jakarta.annotation</groupId>
       <artifactId>jakarta.annotation-api</artifactId>
+      <scope>test</scope>
+    </dependency>
+    <dependency>
+      <!--
+       ! Finds the classes to be tested (e.g., all enums of message keys), instead of listing them by hand.
+       !-->
+      <groupId>com.tngtech.archunit</groupId>
+      <artifactId>archunit</artifactId>
+      <version>${version.archunit}</version>
       <scope>test</scope>
     </dependency>
   </dependencies>
