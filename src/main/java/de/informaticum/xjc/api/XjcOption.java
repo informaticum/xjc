@@ -19,6 +19,7 @@ import com.sun.tools.xjc.outline.PackageOutline;
 /**
  * Abstract definition of an XJC option, mainly with support for various conditional code executions.
  */
+@SuppressWarnings("overloads") // javac 11 only: the methods of the same name are told apart by their second parameter (class, package, or type)
 public abstract interface XjcOption {
 
     /**
