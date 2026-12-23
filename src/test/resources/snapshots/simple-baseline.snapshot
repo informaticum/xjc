@@ -205,6 +205,73 @@ public class Basket {
     }
 
 }
+=== FILE catalogue/simple/Coded.java ===
+
+package catalogue.simple;
+
+import javax.xml.bind.annotation.XmlAccessType;
+import javax.xml.bind.annotation.XmlAccessorType;
+import javax.xml.bind.annotation.XmlElement;
+import javax.xml.bind.annotation.XmlSeeAlso;
+import javax.xml.bind.annotation.XmlType;
+
+
+/**
+ * <p>Java-Klasse für Coded complex type.
+ * 
+ * <p>Das folgende Schemafragment gibt den erwarteten Content an, der in dieser Klasse enthalten ist.
+ * 
+ * <pre>
+ * &lt;complexType name="Coded"&gt;
+ *   &lt;complexContent&gt;
+ *     &lt;restriction base="{http://www.w3.org/2001/XMLSchema}anyType"&gt;
+ *       &lt;sequence&gt;
+ *         &lt;element name="code" type="{http://www.w3.org/2001/XMLSchema}string"/&gt;
+ *       &lt;/sequence&gt;
+ *     &lt;/restriction&gt;
+ *   &lt;/complexContent&gt;
+ * &lt;/complexType&gt;
+ * </pre>
+ * 
+ * 
+ */
+@XmlAccessorType(XmlAccessType.FIELD)
+@XmlType(name = "Coded", propOrder = {
+    "code"
+})
+@XmlSeeAlso({
+    SpecialNames.class
+})
+public class Coded {
+
+    @XmlElement(required = true)
+    protected String code;
+
+    /**
+     * Ruft den Wert der code-Eigenschaft ab.
+     * 
+     * @return
+     *     possible object is
+     *     {@link String }
+     *     
+     */
+    public String getCode() {
+        return code;
+    }
+
+    /**
+     * Legt den Wert der code-Eigenschaft fest.
+     * 
+     * @param value
+     *     allowed object is
+     *     {@link String }
+     *     
+     */
+    public void setCode(String value) {
+        this.code = value;
+    }
+
+}
 === FILE catalogue/simple/Item.java ===
 
 package catalogue.simple;
@@ -295,6 +362,8 @@ import javax.xml.namespace.QName;
 @XmlRegistry
 public class ObjectFactory {
 
+    private final static QName _Remark_QNAME = new QName("urn:informaticum:xjc:test:simple", "remark");
+    private final static QName _Hint_QNAME = new QName("urn:informaticum:xjc:test:simple", "hint");
     private final static QName _InvoiceAddress_QNAME = new QName("urn:informaticum:xjc:test:simple", "invoiceAddress");
     private final static QName _DeliveryAddress_QNAME = new QName("urn:informaticum:xjc:test:simple", "deliveryAddress");
 
@@ -338,11 +407,53 @@ public class ObjectFactory {
     }
 
     /**
+     * Create an instance of {@link Coded }
+     * 
+     */
+    public Coded createCoded() {
+        return new Coded();
+    }
+
+    /**
+     * Create an instance of {@link SpecialNames }
+     * 
+     */
+    public SpecialNames createSpecialNames() {
+        return new SpecialNames();
+    }
+
+    /**
      * Create an instance of {@link ArchiveType }
      * 
      */
     public ArchiveType createArchiveType() {
         return new ArchiveType();
+    }
+
+    /**
+     * Create an instance of {@link JAXBElement }{@code <}{@link Object }{@code >}
+     * 
+     * @param value
+     *     Java instance representing xml element's value.
+     * @return
+     *     the new instance of {@link JAXBElement }{@code <}{@link Object }{@code >}
+     */
+    @XmlElementDecl(namespace = "urn:informaticum:xjc:test:simple", name = "remark")
+    public JAXBElement<Object> createRemark(Object value) {
+        return new JAXBElement<Object>(_Remark_QNAME, Object.class, null, value);
+    }
+
+    /**
+     * Create an instance of {@link JAXBElement }{@code <}{@link String }{@code >}
+     * 
+     * @param value
+     *     Java instance representing xml element's value.
+     * @return
+     *     the new instance of {@link JAXBElement }{@code <}{@link String }{@code >}
+     */
+    @XmlElementDecl(namespace = "urn:informaticum:xjc:test:simple", name = "hint", substitutionHeadNamespace = "urn:informaticum:xjc:test:simple", substitutionHeadName = "remark")
+    public JAXBElement<String> createHint(String value) {
+        return new JAXBElement<String>(_Hint_QNAME, String.class, null, value);
     }
 
     /**
@@ -538,6 +649,248 @@ public class Order {
      */
     public void setInvoiceAddress(AddressType value) {
         this.invoiceAddress = value;
+    }
+
+}
+=== FILE catalogue/simple/SpecialNames.java ===
+
+package catalogue.simple;
+
+import java.util.ArrayList;
+import java.util.List;
+import javax.xml.bind.JAXBElement;
+import javax.xml.bind.annotation.XmlAccessType;
+import javax.xml.bind.annotation.XmlAccessorType;
+import javax.xml.bind.annotation.XmlAttribute;
+import javax.xml.bind.annotation.XmlElement;
+import javax.xml.bind.annotation.XmlElementRef;
+import javax.xml.bind.annotation.XmlSchemaType;
+import javax.xml.bind.annotation.XmlType;
+
+
+/**
+ * <p>Java-Klasse für SpecialNames complex type.
+ * 
+ * <p>Das folgende Schemafragment gibt den erwarteten Content an, der in dieser Klasse enthalten ist.
+ * 
+ * <pre>
+ * &lt;complexType name="SpecialNames"&gt;
+ *   &lt;complexContent&gt;
+ *     &lt;extension base="{urn:informaticum:xjc:test:simple}Coded"&gt;
+ *       &lt;sequence&gt;
+ *         &lt;element name="category" type="{http://www.w3.org/2001/XMLSchema}string" maxOccurs="unbounded"/&gt;
+ *         &lt;element name="child" type="{http://www.w3.org/2001/XMLSchema}string" maxOccurs="unbounded"/&gt;
+ *         &lt;element name="default" type="{http://www.w3.org/2001/XMLSchema}string" maxOccurs="unbounded"/&gt;
+ *         &lt;element name="code" type="{http://www.w3.org/2001/XMLSchema}string" maxOccurs="unbounded"/&gt;
+ *         &lt;element ref="{urn:informaticum:xjc:test:simple}remark" maxOccurs="unbounded"/&gt;
+ *       &lt;/sequence&gt;
+ *       &lt;attribute name="use" type="{http://www.w3.org/2001/XMLSchema}NMTOKENS" /&gt;
+ *     &lt;/extension&gt;
+ *   &lt;/complexContent&gt;
+ * &lt;/complexType&gt;
+ * </pre>
+ * 
+ * 
+ */
+@XmlAccessorType(XmlAccessType.FIELD)
+@XmlType(name = "SpecialNames", propOrder = {
+    "categories",
+    "children",
+    "defaults",
+    "codes",
+    "remarks"
+})
+public class SpecialNames
+    extends Coded
+{
+
+    @XmlElement(name = "category", required = true)
+    protected List<String> categories;
+    @XmlElement(name = "child", required = true)
+    protected List<String> children;
+    @XmlElement(name = "default", required = true)
+    protected List<String> defaults;
+    @XmlElement(name = "code", required = true)
+    protected List<String> codes;
+    @XmlElementRef(name = "remark", namespace = "urn:informaticum:xjc:test:simple", type = JAXBElement.class)
+    protected List<JAXBElement<?>> remarks;
+    @XmlAttribute(name = "use")
+    @XmlSchemaType(name = "NMTOKENS")
+    protected List<String> uses;
+
+    /**
+     * Gets the value of the categories property.
+     * 
+     * <p>
+     * This accessor method returns a reference to the live list,
+     * not a snapshot. Therefore any modification you make to the
+     * returned list will be present inside the JAXB object.
+     * This is why there is not a <CODE>set</CODE> method for the categories property.
+     * 
+     * <p>
+     * For example, to add a new item, do as follows:
+     * <pre>
+     *    getCategories().add(newItem);
+     * </pre>
+     * 
+     * 
+     * <p>
+     * Objects of the following type(s) are allowed in the list
+     * {@link String }
+     * 
+     * 
+     */
+    public List<String> getCategories() {
+        if (categories == null) {
+            categories = new ArrayList<String>();
+        }
+        return this.categories;
+    }
+
+    /**
+     * Gets the value of the children property.
+     * 
+     * <p>
+     * This accessor method returns a reference to the live list,
+     * not a snapshot. Therefore any modification you make to the
+     * returned list will be present inside the JAXB object.
+     * This is why there is not a <CODE>set</CODE> method for the children property.
+     * 
+     * <p>
+     * For example, to add a new item, do as follows:
+     * <pre>
+     *    getchildren().add(newItem);
+     * </pre>
+     * 
+     * 
+     * <p>
+     * Objects of the following type(s) are allowed in the list
+     * {@link String }
+     * 
+     * 
+     */
+    public List<String> getchildren() {
+        if (children == null) {
+            children = new ArrayList<String>();
+        }
+        return this.children;
+    }
+
+    /**
+     * Gets the value of the defaults property.
+     * 
+     * <p>
+     * This accessor method returns a reference to the live list,
+     * not a snapshot. Therefore any modification you make to the
+     * returned list will be present inside the JAXB object.
+     * This is why there is not a <CODE>set</CODE> method for the defaults property.
+     * 
+     * <p>
+     * For example, to add a new item, do as follows:
+     * <pre>
+     *    getDefaults().add(newItem);
+     * </pre>
+     * 
+     * 
+     * <p>
+     * Objects of the following type(s) are allowed in the list
+     * {@link String }
+     * 
+     * 
+     */
+    public List<String> getDefaults() {
+        if (defaults == null) {
+            defaults = new ArrayList<String>();
+        }
+        return this.defaults;
+    }
+
+    /**
+     * Gets the value of the codes property.
+     * 
+     * <p>
+     * This accessor method returns a reference to the live list,
+     * not a snapshot. Therefore any modification you make to the
+     * returned list will be present inside the JAXB object.
+     * This is why there is not a <CODE>set</CODE> method for the codes property.
+     * 
+     * <p>
+     * For example, to add a new item, do as follows:
+     * <pre>
+     *    getCodes().add(newItem);
+     * </pre>
+     * 
+     * 
+     * <p>
+     * Objects of the following type(s) are allowed in the list
+     * {@link String }
+     * 
+     * 
+     */
+    public List<String> getCodes() {
+        if (codes == null) {
+            codes = new ArrayList<String>();
+        }
+        return this.codes;
+    }
+
+    /**
+     * Gets the value of the remarks property.
+     * 
+     * <p>
+     * This accessor method returns a reference to the live list,
+     * not a snapshot. Therefore any modification you make to the
+     * returned list will be present inside the JAXB object.
+     * This is why there is not a <CODE>set</CODE> method for the remarks property.
+     * 
+     * <p>
+     * For example, to add a new item, do as follows:
+     * <pre>
+     *    getRemarks().add(newItem);
+     * </pre>
+     * 
+     * 
+     * <p>
+     * Objects of the following type(s) are allowed in the list
+     * {@link JAXBElement }{@code <}{@link Object }{@code >}
+     * {@link JAXBElement }{@code <}{@link String }{@code >}
+     * 
+     * 
+     */
+    public List<JAXBElement<?>> getRemarks() {
+        if (remarks == null) {
+            remarks = new ArrayList<JAXBElement<?>>();
+        }
+        return this.remarks;
+    }
+
+    /**
+     * Gets the value of the uses property.
+     * 
+     * <p>
+     * This accessor method returns a reference to the live list,
+     * not a snapshot. Therefore any modification you make to the
+     * returned list will be present inside the JAXB object.
+     * This is why there is not a <CODE>set</CODE> method for the uses property.
+     * 
+     * <p>
+     * For example, to add a new item, do as follows:
+     * <pre>
+     *    getUses().add(newItem);
+     * </pre>
+     * 
+     * 
+     * <p>
+     * Objects of the following type(s) are allowed in the list
+     * {@link String }
+     * 
+     * 
+     */
+    public List<String> getUses() {
+        if (uses == null) {
+            uses = new ArrayList<String>();
+        }
+        return this.uses;
     }
 
 }

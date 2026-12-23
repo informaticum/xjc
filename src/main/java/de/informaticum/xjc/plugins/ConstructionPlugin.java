@@ -182,6 +182,7 @@ import static de.informaticum.xjc.util.OutlineAnalysis.getMethod;
 import static de.informaticum.xjc.util.OutlineAnalysis.guessAdderName;
 import static de.informaticum.xjc.util.OutlineAnalysis.guessBuilderName;
 import static de.informaticum.xjc.util.OutlineAnalysis.guessFactoryName;
+import static de.informaticum.xjc.util.OutlineAnalysis.guessItemName;
 import static de.informaticum.xjc.util.OutlineAnalysis.guessRemoverName;
 import static de.informaticum.xjc.util.OutlineAnalysis.guessWithAdditionalName;
 import static de.informaticum.xjc.util.OutlineAnalysis.guessWitherName;
@@ -928,7 +929,7 @@ extends AssignmentPlugin {
                 javadocSection($adder).append(BUILDER_ADDER_JAVADOC.format(javadocNameOf(field.parent().getImplClass()), javadocNameOf($field)));
                 javadocSection($adder.javadoc().addReturn()).append(BUILDER_ADDER_RETURN.text());
                 // TODO: Any parameter check? Null-check? Maximum number of elements? Even throw IllegalArgumentException?
-                final var $adderParam = $adder.param(FINAL, typeParameterOf($field.type().boxify()), $field.name());
+                final var $adderParam = $adder.param(FINAL, typeParameterOf($field.type().boxify()), guessItemName(field, $field));
                 javadocSection($adder.javadoc().addParam($adderParam)).append(BUILDER_ADDER_ARGUMENT.format(javadocNameOf(field.parent().getImplClass()), javadocNameOf($field)));
                 $adder.body()._if($this.ref($field).eq($null))._then().assign($this.ref($field), emptyModifiableCollectionFor(field));
                 $adder.body().add($this.ref($field).invoke("add").arg($adderParam));
@@ -941,7 +942,7 @@ extends AssignmentPlugin {
                 javadocSection($remover).append(BUILDER_REMOVER_JAVADOC.format(javadocNameOf(field.parent().getImplClass()), javadocNameOf($field)));
                 javadocSection($remover.javadoc().addReturn()).append(BUILDER_REMOVER_RETURN.text());
                 // TODO: Any collection check? Minimum number of elements? Even throw IllegalArgumentException?
-                final var $removerParam = $remover.param(FINAL, typeParameterOf($field.type().boxify()), $field.name());
+                final var $removerParam = $remover.param(FINAL, typeParameterOf($field.type().boxify()), guessItemName(field, $field));
                 javadocSection($remover.javadoc().addParam($removerParam)).append(BUILDER_REMOVER_ARGUMENT.format(javadocNameOf(field.parent().getImplClass()), javadocNameOf($field)));
                 $remover.body()._if(not($this.ref($field).eq($null)))._then().add($this.ref($field).invoke("remove").arg($removerParam));
                 $remover.body()._return($this);
@@ -992,7 +993,7 @@ extends AssignmentPlugin {
                 final var $adder = $Builder.method(modifiers & ~ABSTRACT, $Builder, guessAdderName(field));
                 $adder.annotate(Override.class);
                 this.hijackGeneratedAnnotation($ImplClass, $adder, ConstructionPlugin.class, BUILDER_ADDER_COMMENT.text());
-                final var $adderParam = $adder.param(FINAL, typeParameterOf($field.type().boxify()), $field.name());
+                final var $adderParam = $adder.param(FINAL, typeParameterOf($field.type().boxify()), guessItemName(field, $field));
                 $adder.body().invoke($super, $adder).arg($adderParam);
                 $adder.body()._return($this);
                 // TODO: Relay @throws? Currently no exception is thrown.
@@ -1002,7 +1003,7 @@ extends AssignmentPlugin {
                 final var $remover = $Builder.method(modifiers & ~ABSTRACT, $Builder, guessRemoverName(field));
                 $remover.annotate(Override.class);
                 this.hijackGeneratedAnnotation($ImplClass, $remover, ConstructionPlugin.class, BUILDER_REMOVER_COMMENT.text());
-                final var $removerParam = $remover.param(FINAL, typeParameterOf($field.type().boxify()), $field.name());
+                final var $removerParam = $remover.param(FINAL, typeParameterOf($field.type().boxify()), guessItemName(field, $field));
                 $remover.body().invoke($super, $remover).arg($removerParam);
                 $remover.body()._return($this);
                 // TODO: Relay @throws? Currently no exception is thrown.

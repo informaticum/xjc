@@ -2,6 +2,7 @@ package de.informaticum.xjc.util;
 
 import static com.sun.codemodel.JExpr._new;
 import static com.sun.codemodel.JExpr.lit;
+import static com.sun.codemodel.JJavaName.isJavaIdentifier;
 import static de.informaticum.xjc.util.Assertions.assertFalse;
 import static de.informaticum.xjc.util.Assertions.assertPresent;
 import static de.informaticum.xjc.util.Assertions.assertTrue;
@@ -33,6 +34,7 @@ import com.sun.codemodel.JClass;
 import com.sun.codemodel.JDefinedClass;
 import com.sun.codemodel.JExpression;
 import com.sun.codemodel.JFieldVar;
+import com.sun.codemodel.JJavaName;
 import com.sun.codemodel.JMethod;
 import com.sun.codemodel.JMod;
 import com.sun.codemodel.JType;
@@ -781,6 +783,43 @@ public enum OutlineAnalysis {
     }
 
     /**
+     * Returns the name of a single item of the given collection field, i.e., the name of the according element (or of the attribute of a list type), but only if XJC has named
+     * the property after its plural (which it does in the simple binding mode, i.e., due to the global binding customisation {@code <xjc:simple/>}).
+     *
+     * @param field
+     *            the given field
+     * @return the public name of a single item (e.g., {@code Item} for property {@code Items}); empty if the property is not pluralised, if it is made of several elements, or if
+     *         any other property of the same class (including the inherited ones) already has that name
+     */
+    public static final Optional<String> singularOf(final FieldOutline field) {
+        final var property = field.getPropertyInfo();
+        final var component = property.getSchemaComponent();
+        final var names = component instanceof XSParticle ? elementsOf((XSParticle) component).stream().map(e -> e.getTerm().asElementDecl().getName()).distinct().collect(toList())
+                        : component instanceof XSAttributeUse ? List.of(((XSAttributeUse) component).getDecl().getName()) : List.<String>of();
+        if (!property.isCollection() || names.size() != 1) {
+            return Optional.empty();
+        }
+        final var singular = field.parent().parent().getModel().getNameConverter().toClassName(names.get(0));
+        final var isPluralised = !property.getName(true).equals(singular) && property.getName(true).equals(JJavaName.getPluralForm(singular));
+        final var isUnique = superAndGeneratedPropertiesOf(field.parent()).keySet().stream().map(f -> f.getPropertyInfo().getName(true)).noneMatch(singular::equals);
+        return Optional.of(singular).filter(s -> isPluralised && isUnique);
+    }
+
+    /**
+     * Guesses the name of a parameter that takes a single item of the given collection field.
+     *
+     * @param field
+     *            the given field
+     * @param $field
+     *            the according Java field
+     * @return the name of a {@linkplain #singularOf(FieldOutline) single item} if the property is pluralised (prefixed by an underscore if it is a reserved word, e.g.,
+     *         {@code default}, as XJC does it for fields); the name of the Java field otherwise
+     */
+    public static final String guessItemName(final FieldOutline field, final JFieldVar $field) {
+        return singularOf(field).map(field.parent().parent().getModel().getNameConverter()::toVariableName).map(n -> isJavaIdentifier(n) ? n : "_" + n).orElseGet($field::name);
+    }
+
+    /**
      * Guesses the name of the according adder method for a given field. The return value will start with prefix {@value #ADD}.
      *
      * @param field
@@ -788,7 +827,7 @@ public enum OutlineAnalysis {
      * @return the name of the according adder method
      */
     public static final String guessAdderName(final FieldOutline field) {
-        return ADD + field.getPropertyInfo().getName(true);
+        return ADD + singularOf(field).orElse(field.getPropertyInfo().getName(true));
     }
 
     /**
@@ -799,7 +838,7 @@ public enum OutlineAnalysis {
      * @return the name of the according remover method
      */
     public static final String guessRemoverName(final FieldOutline field) {
-        return REMOVE + field.getPropertyInfo().getName(true);
+        return REMOVE + singularOf(field).orElse(field.getPropertyInfo().getName(true));
     }
 
     /**
@@ -810,7 +849,7 @@ public enum OutlineAnalysis {
      * @return the name of the according adder method
      */
     public static final String guessWithAdditionalName(final FieldOutline field) {
-        return WITH_ADDITIONAL + field.getPropertyInfo().getName(true);
+        return WITH_ADDITIONAL + singularOf(field).orElse(field.getPropertyInfo().getName(true));
     }
 
     /**
@@ -821,7 +860,7 @@ public enum OutlineAnalysis {
      * @return the name of the according remover method
      */
     public static final String guessWithoutSpecificName(final FieldOutline field) {
-        return WITHOUT_SPECIFIC + field.getPropertyInfo().getName(true);
+        return WITHOUT_SPECIFIC + singularOf(field).orElse(field.getPropertyInfo().getName(true));
     }
 
     /**

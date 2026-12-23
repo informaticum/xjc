@@ -36,6 +36,29 @@
     </xs:sequence>
   </xs:complexType>
 
+  <!-- irregular plurals, a reserved word of Java, and an element (code) whose singular name is already used by the inherited property -->
+  <xs:element name="remark" type="xs:anyType" abstract="true"/>
+  <xs:element name="hint" type="xs:string" substitutionGroup="remark"/>
+  <xs:complexType name="Coded">
+    <xs:sequence>
+      <xs:element name="code" type="xs:string"/>
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="SpecialNames">
+    <xs:complexContent>
+      <xs:extension base="Coded">
+        <xs:sequence>
+          <xs:element name="category" type="xs:string" maxOccurs="unbounded"/>
+          <xs:element name="child" type="xs:string" maxOccurs="unbounded"/>
+          <xs:element name="default" type="xs:string" maxOccurs="unbounded"/>
+          <xs:element name="code" type="xs:string" maxOccurs="unbounded"/>
+          <xs:element ref="remark" maxOccurs="unbounded"/>
+        </xs:sequence>
+        <xs:attribute name="use" type="xs:NMTOKENS"/>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+
   <!-- named type with exactly one global element, also used by a local element: the class is renamed after the global element -->
   <xs:element name="order" type="OrderType"/>
   <xs:complexType name="OrderType">
