@@ -12,7 +12,8 @@ import de.informaticum.xjc.testing.XjcRunner.XjcResult;
  * Proof of the intended behaviour: With the global binding customisation {@code generateElementClass="true"}, XJC generates an own class for each global element (e.g.,
  * {@code Origin extends JAXBElement<Point>}, and also {@code Label extends JAXBElement<String>} for an element of a simple type), in addition to the class of the element's type
  * (e.g., {@code Point}). Such an element class has no properties; it consists of its {@code QName} constant {@code NAME} and two constructors only. All plug-ins leave it
- * untouched, even with all of their options: they refactor and extend the classes of the types only.
+ * untouched, even with all of their options (except for {@code -reuse-qnames}, see {@link QNamesOfElementClassesReusedTest}): they refactor and extend the
+ * classes of the types only.
  * <p>
  * The section on the global binding customisations of the README must describe exactly this (i.e., not that the plug-ins treat the element classes like all other generated
  * classes).
@@ -30,7 +31,7 @@ public class ElementClassesUntouchedTest {
     }
 
     private static XjcResult runAllPlugins() {
-        return run("-informaticum-xjc-trace", "-informaticum-xjc-reuse", "-reuse-qnames", //
+        return run("-informaticum-xjc-trace", "-informaticum-xjc-reuse", //
                    "-informaticum-xjc-boilerplate", "-boilerplate-equals", "-boilerplate-hashCode", "-boilerplate-toString", //
                    "-informaticum-xjc-properties", "-properties-private-fields", "-properties-adopt-getters", "-properties-optional-getters",
                    "-properties-optional-ordefault", "-properties-final-getters", "-properties-collection-setters", "-properties-adopt-setters",

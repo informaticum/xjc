@@ -14,6 +14,7 @@ import java.util.Map.Entry;
 import java.util.OptionalInt;
 import javax.xml.namespace.QName;
 import com.sun.codemodel.JDefinedClass;
+import com.sun.tools.xjc.outline.ElementOutline;
 import de.informaticum.xjc.api.CommandLineArgument;
 import de.informaticum.xjc.api.XjcOption;
 import org.slf4j.Logger;
@@ -43,7 +44,7 @@ extends AdoptAnnotationsPlugin {
     }
 
     /**
-     * @implNote Runs early, since its order is irrelevant (it only modifies the accessibility of the object factories' constants).
+     * @implNote Runs early, since its order is irrelevant (it only modifies the accessibility of the constants of the object factories and the element classes).
      */
     @Override
     protected final OptionalInt getExecutionPosition() {
@@ -57,18 +58,30 @@ extends AdoptAnnotationsPlugin {
 
     @Override
     protected final boolean runObjectFactory(final JDefinedClass $Factory) {
-        this.optionReuseQNames.doOnActivation(this::setQNamesPublic, $Factory);
+        this.optionReuseQNames.doOnActivation(this::setQNamesPublic, $Factory, true);
         return true;
     }
 
-    private final void setQNamesPublic(final JDefinedClass $Factory) {
+    /**
+     * @implNote With the global binding customisation {@code generateElementClass="true"}, XJC moves the {@link QName} of each global element from the object factory into the
+     *           class of that element. Since XJC's plug-in {@code mark-generated} does not annotate these classes, there is no annotation to extend.
+     */
+    @Override
+    protected final boolean runElement(final ElementOutline element) {
+        this.optionReuseQNames.doOnActivation(this::setQNamesPublic, element.implClass, false);
+        return true;
+    }
+
+    private final void setQNamesPublic(final JDefinedClass $Class, final boolean isAnnotated) {
         final var $QName = this.reference(QName.class);
-        final var $fields = $Factory.fields().values();
+        final var $fields = $Class.fields().values();
         final var $qNameFields = $fields.stream().filter($f -> $QName.isAssignableFrom($f.type().boxify()));
         $qNameFields.forEach($q -> {
-            LOG.info(PUBLIC_QNAME, $Factory.fullName(), $q.name());
-            this.appendGeneratedAnnotation($Factory, $q, PUBLIC_QNAMES_COMMENT.format(ReusePlugin.class.getName()));
-            note($Factory, CONSTANTS, PUBLIC_QNAMES_NOTE);
+            LOG.info(PUBLIC_QNAME, $Class.fullName(), $q.name());
+            if (isAnnotated) {
+                this.appendGeneratedAnnotation($Class, $q, PUBLIC_QNAMES_COMMENT.format(ReusePlugin.class.getName()));
+            }
+            note($Class, CONSTANTS, PUBLIC_QNAMES_NOTE);
             $q.mods().setPublic();
         });
     }

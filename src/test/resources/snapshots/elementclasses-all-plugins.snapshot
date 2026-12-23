@@ -9,11 +9,18 @@ package catalogue.elementclasses;
 import javax.xml.bind.JAXBElement;
 import javax.xml.namespace.QName;
 
+
+/**
+ * <p><strong>Implementation Note:</strong> This type has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process:<ul>
+ * <li>Constants: the ones of type {@link javax.xml.namespace.QName} are {@code public} now</li>
+ * </ul>
+ * 
+ */
 public class Label
     extends JAXBElement<String>
 {
 
-    protected final static QName NAME = new QName("urn:informaticum:xjc:test:elementclasses", "label");
+    public final static QName NAME = new QName("urn:informaticum:xjc:test:elementclasses", "label");
 
     public Label(String value) {
         super(NAME, ((Class) String.class), null, value);
@@ -97,11 +104,18 @@ package catalogue.elementclasses;
 import javax.xml.bind.JAXBElement;
 import javax.xml.namespace.QName;
 
+
+/**
+ * <p><strong>Implementation Note:</strong> This type has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process:<ul>
+ * <li>Constants: the ones of type {@link javax.xml.namespace.QName} are {@code public} now</li>
+ * </ul>
+ * 
+ */
 public class Origin
     extends JAXBElement<Point>
 {
 
-    protected final static QName NAME = new QName("urn:informaticum:xjc:test:elementclasses", "origin");
+    public final static QName NAME = new QName("urn:informaticum:xjc:test:elementclasses", "origin");
 
     public Origin(Point value) {
         super(NAME, ((Class) Point.class), null, value);

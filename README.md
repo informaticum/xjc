@@ -239,7 +239,7 @@ This plugin manipulates the access modifier of such code.
 Just put the plugin into the [`wsdl2java`](https://cxf.apache.org/docs/wsdl-to-java.html)'s classpath and activate it by providing the `xjc` argument `-informaticum-xjc-reuse`.
 The plugin parameter(s) are:
 
-* `-reuse-qnames`: Modifies QName constants' accessibility to `public`. Default: false
+* `-reuse-qnames`: Modifies QName constants' accessibility to `public`, both within the object factories and within the element classes (JAXB global binding customisation `generateElementClass="true"`). Default: false
 
 In case you are using Maven and the CXF plugin, the configuration is:
 
@@ -306,7 +306,7 @@ All examples are based on the [example schema](#example-schema). (Javadoc is omi
 
 #### `-reuse-qnames`
 
-The `QName` constants of the object factories become `public`.
+The `QName` constants of the object factories become `public`. With the global binding customisation `generateElementClass="true"`, the same applies to the constant `NAME` of each element class, since `xjc` moves the `QName` of the global elements there.
 
 Without this parameter (`-informaticum-xjc-reuse`):
 
@@ -2539,7 +2539,7 @@ The following table lists these customisations and how the plugins and their opt
 | `fixedAttributeAsConstantProperty` | `true` | Fixed attributes become constants (e.g., `public final static String VERSION = "1.0";`). The plugins leave them untouched (no constructor parameters, no builder fields, not part of `equals(Object)`/`hashCode()`/`toString()`). |
 | `generateElementProperty` | `true` | Properties become `JAXBElement<T>` (as `xjc` also does for optional and nillable elements). The plugins treat them like other single values; since `JAXBElement` is neither an array nor `Cloneable` nor a collection, it is not copied by `-general-defensive-copies`. `-boilerplate-equals`, `-boilerplate-hashCode`, and `-boilerplate-toString` process them by their content (element name, declared type, nil state, and value), as they do for every `JAXBElement`. |
 | `javaType` (also `xjc:javaType`) | a custom Java type with adapter | Fields get the custom type. The plugins copy only arrays, `Cloneable` types, and collections; values of any other custom type are not copied by `-general-defensive-copies`. |
-| `generateElementClass` | `true` | `xjc` generates an additional element class for each global element (e.g., `Origin extends JAXBElement<Point>`, also `Label extends JAXBElement<String>` for an element of a simple type). The plugins leave these element classes untouched, since they have no properties (only their `QName` constant `NAME` and two constructors); the plugins refactor and extend the classes of the types (e.g., `Point`) as usual. The `QName` of each global element moves from the object factory into its element class (`protected final static QName NAME`); `-reuse-qnames` does not make these constants `public`, since it only concerns the `QName` constants of the object factories. |
+| `generateElementClass` | `true` | `xjc` generates an additional element class for each global element (e.g., `Origin extends JAXBElement<Point>`, also `Label extends JAXBElement<String>` for an element of a simple type). The plugins leave these element classes untouched, since they have no properties (only their `QName` constant `NAME` and two constructors), except for `-reuse-qnames`; the plugins refactor and extend the classes of the types (e.g., `Point`) as usual. The `QName` of each global element moves from the object factory into its element class (`protected final static QName NAME`); `-reuse-qnames` makes these constants `public`, too. |
 
 Besides these global binding customisations, the class customisation `<jaxb:class implClass="…"/>` names a user-written implementation class of a generated type (e.g., `MyCustomerImpl extends Customer`), which `xjc` uses as the only class to instantiate (e.g., `return new MyCustomerImpl();` within the object factory):
 The builder of the construction plugin (and so the instance withers) creates an instance of that class by its all-values constructor, which that class must provide with the very same parameters (e.g., `public MyCustomerImpl(final String name) { super(name); }`; otherwise, the generated code does not compile).

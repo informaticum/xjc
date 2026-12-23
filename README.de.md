@@ -239,7 +239,7 @@ Dieses Plugin ändert den Zugriffsmodifikator solchen Codes.
 Legen Sie das Plugin einfach in den Classpath von [`wsdl2java`](https://cxf.apache.org/docs/wsdl-to-java.html) und aktivieren Sie es über das `xjc`-Argument `-informaticum-xjc-reuse`.
 Die Parameter des Plugins sind:
 
-* `-reuse-qnames`: Ändert die Sichtbarkeit der QName-Konstanten auf `public`. Standard: false
+* `-reuse-qnames`: Ändert die Sichtbarkeit der QName-Konstanten auf `public`, sowohl in den Object-Factories als auch in den Element-Klassen (globale JAXB-Binding-Anpassung `generateElementClass="true"`). Standard: false
 
 Falls Sie Maven und das CXF-Plugin verwenden, lautet die Konfiguration:
 
@@ -306,7 +306,7 @@ Alle Beispiele beruhen auf dem [Beispielschema](#beispielschema). (Javadoc ist w
 
 #### `-reuse-qnames`
 
-Die `QName`-Konstanten der Object-Factories werden `public`.
+Die `QName`-Konstanten der Object-Factories werden `public`. Mit der globalen Binding-Anpassung `generateElementClass="true"` gilt das auch für die Konstante `NAME` jeder Element-Klasse, da `xjc` den `QName` der globalen Elemente dorthin verlegt.
 
 Ohne diesen Parameter (`-informaticum-xjc-reuse`):
 
@@ -2539,7 +2539,7 @@ Die folgende Tabelle nennt diese Anpassungen und wie sich die Plugins und ihre O
 | `fixedAttributeAsConstantProperty` | `true` | Feste Attribute werden zu Konstanten (z. B. `public final static String VERSION = "1.0";`). Die Plugins lassen sie unverändert (keine Konstruktor-Parameter, keine Felder im Builder, nicht Teil von `equals(Object)`/`hashCode()`/`toString()`). |
 | `generateElementProperty` | `true` | Properties werden zu `JAXBElement<T>` (wie es `xjc` auch für optionale `nillable` Elemente tut). Die Plugins behandeln sie wie andere Einzelwerte; da `JAXBElement` weder ein Array noch `Cloneable` noch eine Collection ist, kopiert `-general-defensive-copies` es nicht. `-boilerplate-equals`, `-boilerplate-hashCode` und `-boilerplate-toString` verarbeiten sie nach ihrem Inhalt (Elementname, deklarierter Typ, `nil`-Zustand und Wert), wie jedes `JAXBElement`. |
 | `javaType` (auch `xjc:javaType`) | ein eigener Java-Typ mit Adapter | Felder erhalten den eigenen Typ. Die Plugins kopieren nur Arrays, `Cloneable`-Typen und Collections; Werte jedes anderen eigenen Typs kopiert `-general-defensive-copies` nicht. |
-| `generateElementClass` | `true` | `xjc` erzeugt für jedes globale Element eine zusätzliche Element-Klasse (z. B. `Origin extends JAXBElement<Point>`, auch `Label extends JAXBElement<String>` für ein Element mit einfachem Typ). Die Plugins lassen diese Element-Klassen unberührt, da sie keine Properties haben (nur ihre `QName`-Konstante `NAME` und zwei Konstruktoren); die Klassen der Typen (z. B. `Point`) bauen und erweitern die Plugins wie gewohnt. Der `QName` jedes globalen Elements wandert aus der ObjectFactory in seine Element-Klasse (`protected final static QName NAME`); `-reuse-qnames` macht diese Konstanten nicht `public`, da die Option nur die `QName`-Konstanten der ObjectFactories betrifft. |
+| `generateElementClass` | `true` | `xjc` erzeugt für jedes globale Element eine zusätzliche Element-Klasse (z. B. `Origin extends JAXBElement<Point>`, auch `Label extends JAXBElement<String>` für ein Element mit einfachem Typ). Die Plugins lassen diese Element-Klassen unberührt, da sie keine Properties haben (nur ihre `QName`-Konstante `NAME` und zwei Konstruktoren), mit Ausnahme von `-reuse-qnames`; die Klassen der Typen (z. B. `Point`) bauen und erweitern die Plugins wie gewohnt. Der `QName` jedes globalen Elements wandert aus der ObjectFactory in seine Element-Klasse (`protected final static QName NAME`); `-reuse-qnames` macht auch diese Konstanten `public`. |
 
 Neben diesen globalen Binding-Anpassungen benennt die Klassen-Anpassung `<jaxb:class implClass="…"/>` eine selbst geschriebene Implementierungsklasse eines generierten Typs (z. B. `MyCustomerImpl extends Customer`), die `xjc` als einzige zu instanziierende Klasse verwendet (z. B. `return new MyCustomerImpl();` in der Object-Factory):
 Der Builder des Construction-Plugins (und damit die Instanz-Wither) erzeugt eine Instanz dieser Klasse über deren Werte-Konstruktor, den diese Klasse mit genau denselben Parametern bereitstellen muss (z. B. `public MyCustomerImpl(final String name) { super(name); }`; andernfalls kompiliert der generierte Code nicht).
