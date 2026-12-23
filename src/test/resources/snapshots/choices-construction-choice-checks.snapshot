@@ -486,7 +486,7 @@ public class Choice {
      * @return
      *     a new instance of this class, similar to {@code this} instance but with a single differing field
      * @throws IllegalArgumentException
-     *     if thrown by the original constructor (indicating an insufficient builder preparation)
+     *     iff the resulting instance is invalid (e.g., if {@code this} instance lacks any required value)
      */
     public Choice withYes(final String yes)
         throws IllegalArgumentException
@@ -507,7 +507,7 @@ public class Choice {
      * @return
      *     a new instance of this class, similar to {@code this} instance but with a single differing field
      * @throws IllegalArgumentException
-     *     if thrown by the original constructor (indicating an insufficient builder preparation)
+     *     iff the resulting instance is invalid (e.g., if {@code this} instance lacks any required value)
      */
     public Choice withNo(final String no)
         throws IllegalArgumentException
@@ -837,7 +837,7 @@ public class Contact {
      * @return
      *     a new instance of this class, similar to {@code this} instance but with a single differing field
      * @throws IllegalArgumentException
-     *     if thrown by the original constructor (indicating an insufficient builder preparation)
+     *     iff the resulting instance is invalid (e.g., if {@code this} instance lacks any required value)
      */
     public Contact withEmail(final String email)
         throws IllegalArgumentException
@@ -858,7 +858,7 @@ public class Contact {
      * @return
      *     a new instance of this class, similar to {@code this} instance but with a single differing field
      * @throws IllegalArgumentException
-     *     if thrown by the original constructor (indicating an insufficient builder preparation)
+     *     iff the resulting instance is invalid (e.g., if {@code this} instance lacks any required value)
      */
     public Contact withPhone(final String phone)
         throws IllegalArgumentException
@@ -876,8 +876,12 @@ public class Contact {
      *     new value for {@link catalogue.choices.Contact#language language} (can be {@code null} because field is optional)
      * @return
      *     a new instance of this class, similar to {@code this} instance but with a single differing field
+     * @throws IllegalArgumentException
+     *     iff the resulting instance is invalid (e.g., if {@code this} instance lacks any required value)
      */
-    public Contact withLanguage(final String language) {
+    public Contact withLanguage(final String language)
+        throws IllegalArgumentException
+    {
         return this.toBuilder().withLanguage(language).build();
     }
 
@@ -1317,7 +1321,7 @@ public class FieldTypes {
      * @return
      *     a new instance of this class, similar to {@code this} instance but with a single differing field
      * @throws IllegalArgumentException
-     *     if thrown by the original constructor (indicating an insufficient builder preparation)
+     *     iff the resulting instance is invalid (e.g., if {@code this} instance lacks any required value)
      */
     public FieldTypes withValues(final List<String> values)
         throws IllegalArgumentException
@@ -1338,7 +1342,7 @@ public class FieldTypes {
      * @return
      *     a new instance of this class, similar to {@code this} instance but with a single differing field
      * @throws IllegalArgumentException
-     *     if thrown by the original constructor (indicating an insufficient builder preparation)
+     *     iff the resulting instance is invalid (e.g., if {@code this} instance lacks any required value)
      */
     public FieldTypes withAdditionalValues(final String values)
         throws IllegalArgumentException
@@ -1353,8 +1357,12 @@ public class FieldTypes {
      *     specific value to be removed from {@link catalogue.choices.FieldTypes#values values}
      * @return
      *     a new instance of this class, similar to {@code this} instance but with a single differing field
+     * @throws IllegalArgumentException
+     *     iff the resulting instance is invalid (e.g., if {@code this} instance lacks any required value)
      */
-    public FieldTypes withoutSpecificValues(final String values) {
+    public FieldTypes withoutSpecificValues(final String values)
+        throws IllegalArgumentException
+    {
         return this.toBuilder().removeValues(values).build();
     }
 
@@ -1368,7 +1376,7 @@ public class FieldTypes {
      * @return
      *     a new instance of this class, similar to {@code this} instance but with a single differing field
      * @throws IllegalArgumentException
-     *     if thrown by the original constructor (indicating an insufficient builder preparation)
+     *     iff the resulting instance is invalid (e.g., if {@code this} instance lacks any required value)
      */
     public FieldTypes withDocument(final byte[] document)
         throws IllegalArgumentException
@@ -1389,7 +1397,7 @@ public class FieldTypes {
      * @return
      *     a new instance of this class, similar to {@code this} instance but with a single differing field
      * @throws IllegalArgumentException
-     *     if thrown by the original constructor (indicating an insufficient builder preparation)
+     *     iff the resulting instance is invalid (e.g., if {@code this} instance lacks any required value)
      */
     public FieldTypes withDocumentFrom(final ByteBuffer document)
         throws IllegalArgumentException
@@ -1412,7 +1420,7 @@ public class FieldTypes {
      * @throws IOException
      *     iff reading the given stream fails
      * @throws IllegalArgumentException
-     *     if thrown by the original constructor (indicating an insufficient builder preparation)
+     *     iff the resulting instance is invalid (e.g., if {@code this} instance lacks any required value)
      */
     public FieldTypes withDocumentFrom(final InputStream document)
         throws IOException, IllegalArgumentException
@@ -1433,7 +1441,7 @@ public class FieldTypes {
      * @return
      *     a new instance of this class, similar to {@code this} instance but with a single differing field
      * @throws IllegalArgumentException
-     *     if thrown by the original constructor (indicating an insufficient builder preparation)
+     *     iff the resulting instance is invalid (e.g., if {@code this} instance lacks any required value)
      */
     public FieldTypes withNillable(final JAXBElement<String> nillable)
         throws IllegalArgumentException
@@ -1454,7 +1462,7 @@ public class FieldTypes {
      * @return
      *     a new instance of this class, similar to {@code this} instance but with a single differing field
      * @throws IllegalArgumentException
-     *     if thrown by the original constructor (indicating an insufficient builder preparation)
+     *     iff the resulting instance is invalid (e.g., if {@code this} instance lacks any required value)
      */
     public FieldTypes withUntyped(final Object untyped)
         throws IllegalArgumentException
@@ -1475,7 +1483,7 @@ public class FieldTypes {
      * @return
      *     a new instance of this class, similar to {@code this} instance but with a single differing field
      * @throws IllegalArgumentException
-     *     if thrown by the original constructor (indicating an insufficient builder preparation)
+     *     iff the resulting instance is invalid (e.g., if {@code this} instance lacks any required value)
      */
     public FieldTypes withAny(final Object any)
         throws IllegalArgumentException
@@ -2152,7 +2160,7 @@ public class Nested {
      * @return
      *     a new instance of this class, similar to {@code this} instance but with a single differing field
      * @throws IllegalArgumentException
-     *     if thrown by the original constructor (indicating an insufficient builder preparation)
+     *     iff the resulting instance is invalid (e.g., if {@code this} instance lacks any required value)
      */
     public Nested withA(final String a)
         throws IllegalArgumentException
@@ -2173,7 +2181,7 @@ public class Nested {
      * @return
      *     a new instance of this class, similar to {@code this} instance but with a single differing field
      * @throws IllegalArgumentException
-     *     if thrown by the original constructor (indicating an insufficient builder preparation)
+     *     iff the resulting instance is invalid (e.g., if {@code this} instance lacks any required value)
      */
     public Nested withB(final String b)
         throws IllegalArgumentException
@@ -2194,7 +2202,7 @@ public class Nested {
      * @return
      *     a new instance of this class, similar to {@code this} instance but with a single differing field
      * @throws IllegalArgumentException
-     *     if thrown by the original constructor (indicating an insufficient builder preparation)
+     *     iff the resulting instance is invalid (e.g., if {@code this} instance lacks any required value)
      */
     public Nested withC(final String c)
         throws IllegalArgumentException
@@ -2215,7 +2223,7 @@ public class Nested {
      * @return
      *     a new instance of this class, similar to {@code this} instance but with a single differing field
      * @throws IllegalArgumentException
-     *     if thrown by the original constructor (indicating an insufficient builder preparation)
+     *     iff the resulting instance is invalid (e.g., if {@code this} instance lacks any required value)
      */
     public Nested withD(final String d)
         throws IllegalArgumentException
@@ -2777,7 +2785,7 @@ public class OptionalAlternative {
      * @return
      *     a new instance of this class, similar to {@code this} instance but with a single differing field
      * @throws IllegalArgumentException
-     *     if thrown by the original constructor (indicating an insufficient builder preparation)
+     *     iff the resulting instance is invalid (e.g., if {@code this} instance lacks any required value)
      */
     public OptionalAlternative withFirst(final String first)
         throws IllegalArgumentException
@@ -2798,7 +2806,7 @@ public class OptionalAlternative {
      * @return
      *     a new instance of this class, similar to {@code this} instance but with a single differing field
      * @throws IllegalArgumentException
-     *     if thrown by the original constructor (indicating an insufficient builder preparation)
+     *     iff the resulting instance is invalid (e.g., if {@code this} instance lacks any required value)
      */
     public OptionalAlternative withSecond(final String second)
         throws IllegalArgumentException
@@ -3126,8 +3134,12 @@ public class OptionalSequence {
      *     new value for {@link catalogue.choices.OptionalSequence#label label} (can be {@code null} because field is optional)
      * @return
      *     a new instance of this class, similar to {@code this} instance but with a single differing field
+     * @throws IllegalArgumentException
+     *     iff the resulting instance is invalid (e.g., if {@code this} instance lacks any required value)
      */
-    public OptionalSequence withLabel(final String label) {
+    public OptionalSequence withLabel(final String label)
+        throws IllegalArgumentException
+    {
         return this.toBuilder().withLabel(label).build();
     }
 
@@ -3141,7 +3153,7 @@ public class OptionalSequence {
      * @return
      *     a new instance of this class, similar to {@code this} instance but with a single differing field
      * @throws IllegalArgumentException
-     *     if thrown by the original constructor (indicating an insufficient builder preparation)
+     *     iff the resulting instance is invalid (e.g., if {@code this} instance lacks any required value)
      */
     public OptionalSequence withFirst(final String first)
         throws IllegalArgumentException
@@ -3162,7 +3174,7 @@ public class OptionalSequence {
      * @return
      *     a new instance of this class, similar to {@code this} instance but with a single differing field
      * @throws IllegalArgumentException
-     *     if thrown by the original constructor (indicating an insufficient builder preparation)
+     *     iff the resulting instance is invalid (e.g., if {@code this} instance lacks any required value)
      */
     public OptionalSequence withSecond(final String second)
         throws IllegalArgumentException
@@ -3576,7 +3588,7 @@ public class Payment {
      * @return
      *     a new instance of this class, similar to {@code this} instance but with a single differing field
      * @throws IllegalArgumentException
-     *     if thrown by the original constructor (indicating an insufficient builder preparation)
+     *     iff the resulting instance is invalid (e.g., if {@code this} instance lacks any required value)
      */
     public Payment withIban(final String iban)
         throws IllegalArgumentException
@@ -3597,7 +3609,7 @@ public class Payment {
      * @return
      *     a new instance of this class, similar to {@code this} instance but with a single differing field
      * @throws IllegalArgumentException
-     *     if thrown by the original constructor (indicating an insufficient builder preparation)
+     *     iff the resulting instance is invalid (e.g., if {@code this} instance lacks any required value)
      */
     public Payment withCardNumber(final String cardNumber)
         throws IllegalArgumentException
@@ -3618,7 +3630,7 @@ public class Payment {
      * @return
      *     a new instance of this class, similar to {@code this} instance but with a single differing field
      * @throws IllegalArgumentException
-     *     if thrown by the original constructor (indicating an insufficient builder preparation)
+     *     iff the resulting instance is invalid (e.g., if {@code this} instance lacks any required value)
      */
     public Payment withVoucher(final String voucher)
         throws IllegalArgumentException
@@ -3951,8 +3963,12 @@ public class PaymentWithNote
      *     new value for {@link catalogue.choices.PaymentWithNote#note note} (can be {@code null} because field is optional)
      * @return
      *     a new instance of this class, similar to {@code this} instance but with a single differing field
+     * @throws IllegalArgumentException
+     *     iff the resulting instance is invalid (e.g., if {@code this} instance lacks any required value)
      */
-    public PaymentWithNote withNote(final String note) {
+    public PaymentWithNote withNote(final String note)
+        throws IllegalArgumentException
+    {
         return this.toBuilder().withNote(note).build();
     }
 
@@ -4315,7 +4331,7 @@ public class PaymentWithReceipt
      * @return
      *     a new instance of this class, similar to {@code this} instance but with a single differing field
      * @throws IllegalArgumentException
-     *     if thrown by the original constructor (indicating an insufficient builder preparation)
+     *     iff the resulting instance is invalid (e.g., if {@code this} instance lacks any required value)
      */
     public PaymentWithReceipt withEmail(final String email)
         throws IllegalArgumentException
@@ -4336,7 +4352,7 @@ public class PaymentWithReceipt
      * @return
      *     a new instance of this class, similar to {@code this} instance but with a single differing field
      * @throws IllegalArgumentException
-     *     if thrown by the original constructor (indicating an insufficient builder preparation)
+     *     iff the resulting instance is invalid (e.g., if {@code this} instance lacks any required value)
      */
     public PaymentWithReceipt withPost(final String post)
         throws IllegalArgumentException
@@ -4660,7 +4676,7 @@ public class Poll {
      * @return
      *     a new instance of this class, similar to {@code this} instance but with a single differing field
      * @throws IllegalArgumentException
-     *     if thrown by the original constructor (indicating an insufficient builder preparation)
+     *     iff the resulting instance is invalid (e.g., if {@code this} instance lacks any required value)
      */
     public Poll withSelection(final Choice selection)
         throws IllegalArgumentException
@@ -4681,7 +4697,7 @@ public class Poll {
      * @return
      *     a new instance of this class, similar to {@code this} instance but with a single differing field
      * @throws IllegalArgumentException
-     *     if thrown by the original constructor (indicating an insufficient builder preparation)
+     *     iff the resulting instance is invalid (e.g., if {@code this} instance lacks any required value)
      */
     public Poll withComment(final String comment)
         throws IllegalArgumentException
@@ -5013,7 +5029,7 @@ public class RecordState {
      * @return
      *     a new instance of this class, similar to {@code this} instance but with a single differing field
      * @throws IllegalArgumentException
-     *     if thrown by the original constructor (indicating an insufficient builder preparation)
+     *     iff the resulting instance is invalid (e.g., if {@code this} instance lacks any required value)
      */
     public RecordState withUnknown(final Object unknown)
         throws IllegalArgumentException
@@ -5034,7 +5050,7 @@ public class RecordState {
      * @return
      *     a new instance of this class, similar to {@code this} instance but with a single differing field
      * @throws IllegalArgumentException
-     *     if thrown by the original constructor (indicating an insufficient builder preparation)
+     *     iff the resulting instance is invalid (e.g., if {@code this} instance lacks any required value)
      */
     public RecordState withActivated(final Object activated)
         throws IllegalArgumentException
@@ -5055,7 +5071,7 @@ public class RecordState {
      * @return
      *     a new instance of this class, similar to {@code this} instance but with a single differing field
      * @throws IllegalArgumentException
-     *     if thrown by the original constructor (indicating an insufficient builder preparation)
+     *     iff the resulting instance is invalid (e.g., if {@code this} instance lacks any required value)
      */
     public RecordState withSuspended(final Object suspended)
         throws IllegalArgumentException
@@ -5462,7 +5478,7 @@ public class Renamed {
      * @return
      *     a new instance of this class, similar to {@code this} instance but with a single differing field
      * @throws IllegalArgumentException
-     *     if thrown by the original constructor (indicating an insufficient builder preparation)
+     *     iff the resulting instance is invalid (e.g., if {@code this} instance lacks any required value)
      */
     public Renamed withIban(final String iban)
         throws IllegalArgumentException
@@ -5483,7 +5499,7 @@ public class Renamed {
      * @return
      *     a new instance of this class, similar to {@code this} instance but with a single differing field
      * @throws IllegalArgumentException
-     *     if thrown by the original constructor (indicating an insufficient builder preparation)
+     *     iff the resulting instance is invalid (e.g., if {@code this} instance lacks any required value)
      */
     public Renamed withVoucher(final String voucher)
         throws IllegalArgumentException
@@ -5504,7 +5520,7 @@ public class Renamed {
      * @return
      *     a new instance of this class, similar to {@code this} instance but with a single differing field
      * @throws IllegalArgumentException
-     *     if thrown by the original constructor (indicating an insufficient builder preparation)
+     *     iff the resulting instance is invalid (e.g., if {@code this} instance lacks any required value)
      */
     public Renamed withRefundIban(final String refundIban)
         throws IllegalArgumentException
@@ -5525,7 +5541,7 @@ public class Renamed {
      * @return
      *     a new instance of this class, similar to {@code this} instance but with a single differing field
      * @throws IllegalArgumentException
-     *     if thrown by the original constructor (indicating an insufficient builder preparation)
+     *     iff the resulting instance is invalid (e.g., if {@code this} instance lacks any required value)
      */
     public Renamed withRefundVoucher(final String refundVoucher)
         throws IllegalArgumentException
@@ -5918,8 +5934,12 @@ public class SequenceAlternative {
      *     new value for {@link catalogue.choices.SequenceAlternative#complete complete} (can be {@code null} because field is optional)
      * @return
      *     a new instance of this class, similar to {@code this} instance but with a single differing field
+     * @throws IllegalArgumentException
+     *     iff the resulting instance is invalid (e.g., if {@code this} instance lacks any required value)
      */
-    public SequenceAlternative withComplete(final String complete) {
+    public SequenceAlternative withComplete(final String complete)
+        throws IllegalArgumentException
+    {
         return this.toBuilder().withComplete(complete).build();
     }
 
@@ -5930,8 +5950,12 @@ public class SequenceAlternative {
      *     new value for {@link catalogue.choices.SequenceAlternative#part part} (can be {@code null} because field is optional)
      * @return
      *     a new instance of this class, similar to {@code this} instance but with a single differing field
+     * @throws IllegalArgumentException
+     *     iff the resulting instance is invalid (e.g., if {@code this} instance lacks any required value)
      */
-    public SequenceAlternative withPart(final String part) {
+    public SequenceAlternative withPart(final String part)
+        throws IllegalArgumentException
+    {
         return this.toBuilder().withPart(part).build();
     }
 
@@ -5945,7 +5969,7 @@ public class SequenceAlternative {
      * @return
      *     a new instance of this class, similar to {@code this} instance but with a single differing field
      * @throws IllegalArgumentException
-     *     if thrown by the original constructor (indicating an insufficient builder preparation)
+     *     iff the resulting instance is invalid (e.g., if {@code this} instance lacks any required value)
      */
     public SequenceAlternative withLeft(final String left)
         throws IllegalArgumentException
@@ -5966,7 +5990,7 @@ public class SequenceAlternative {
      * @return
      *     a new instance of this class, similar to {@code this} instance but with a single differing field
      * @throws IllegalArgumentException
-     *     if thrown by the original constructor (indicating an insufficient builder preparation)
+     *     iff the resulting instance is invalid (e.g., if {@code this} instance lacks any required value)
      */
     public SequenceAlternative withRight(final String right)
         throws IllegalArgumentException
@@ -6545,7 +6569,7 @@ public class Several {
      * @return
      *     a new instance of this class, similar to {@code this} instance but with a single differing field
      * @throws IllegalArgumentException
-     *     if thrown by the original constructor (indicating an insufficient builder preparation)
+     *     iff the resulting instance is invalid (e.g., if {@code this} instance lacks any required value)
      */
     public Several withEmail(final String email)
         throws IllegalArgumentException
@@ -6566,7 +6590,7 @@ public class Several {
      * @return
      *     a new instance of this class, similar to {@code this} instance but with a single differing field
      * @throws IllegalArgumentException
-     *     if thrown by the original constructor (indicating an insufficient builder preparation)
+     *     iff the resulting instance is invalid (e.g., if {@code this} instance lacks any required value)
      */
     public Several withPost(final String post)
         throws IllegalArgumentException
@@ -6587,7 +6611,7 @@ public class Several {
      * @return
      *     a new instance of this class, similar to {@code this} instance but with a single differing field
      * @throws IllegalArgumentException
-     *     if thrown by the original constructor (indicating an insufficient builder preparation)
+     *     iff the resulting instance is invalid (e.g., if {@code this} instance lacks any required value)
      */
     public Several withSpring(final Integer spring)
         throws IllegalArgumentException
@@ -6608,7 +6632,7 @@ public class Several {
      * @return
      *     a new instance of this class, similar to {@code this} instance but with a single differing field
      * @throws IllegalArgumentException
-     *     if thrown by the original constructor (indicating an insufficient builder preparation)
+     *     iff the resulting instance is invalid (e.g., if {@code this} instance lacks any required value)
      */
     public Several withSummer(final Integer summer)
         throws IllegalArgumentException
@@ -6629,7 +6653,7 @@ public class Several {
      * @return
      *     a new instance of this class, similar to {@code this} instance but with a single differing field
      * @throws IllegalArgumentException
-     *     if thrown by the original constructor (indicating an insufficient builder preparation)
+     *     iff the resulting instance is invalid (e.g., if {@code this} instance lacks any required value)
      */
     public Several withAutumn(final Integer autumn)
         throws IllegalArgumentException
@@ -6650,7 +6674,7 @@ public class Several {
      * @return
      *     a new instance of this class, similar to {@code this} instance but with a single differing field
      * @throws IllegalArgumentException
-     *     if thrown by the original constructor (indicating an insufficient builder preparation)
+     *     iff the resulting instance is invalid (e.g., if {@code this} instance lacks any required value)
      */
     public Several withWinter(final Integer winter)
         throws IllegalArgumentException
@@ -6671,7 +6695,7 @@ public class Several {
      * @return
      *     a new instance of this class, similar to {@code this} instance but with a single differing field
      * @throws IllegalArgumentException
-     *     if thrown by the original constructor (indicating an insufficient builder preparation)
+     *     iff the resulting instance is invalid (e.g., if {@code this} instance lacks any required value)
      */
     public Several withParcel(final String parcel)
         throws IllegalArgumentException
@@ -6692,7 +6716,7 @@ public class Several {
      * @return
      *     a new instance of this class, similar to {@code this} instance but with a single differing field
      * @throws IllegalArgumentException
-     *     if thrown by the original constructor (indicating an insufficient builder preparation)
+     *     iff the resulting instance is invalid (e.g., if {@code this} instance lacks any required value)
      */
     public Several withPickup(final Boolean pickup)
         throws IllegalArgumentException
@@ -7091,7 +7115,7 @@ public class Survey {
      * @return
      *     a new instance of this class, similar to {@code this} instance but with a single differing field
      * @throws IllegalArgumentException
-     *     if thrown by the original constructor (indicating an insufficient builder preparation)
+     *     iff the resulting instance is invalid (e.g., if {@code this} instance lacks any required value)
      */
     public Survey withChoice(final Survey.Choice choice)
         throws IllegalArgumentException
@@ -7112,7 +7136,7 @@ public class Survey {
      * @return
      *     a new instance of this class, similar to {@code this} instance but with a single differing field
      * @throws IllegalArgumentException
-     *     if thrown by the original constructor (indicating an insufficient builder preparation)
+     *     iff the resulting instance is invalid (e.g., if {@code this} instance lacks any required value)
      */
     public Survey withComment(final String comment)
         throws IllegalArgumentException
@@ -7397,7 +7421,7 @@ public class Survey {
          * @return
          *     a new instance of this class, similar to {@code this} instance but with a single differing field
          * @throws IllegalArgumentException
-         *     if thrown by the original constructor (indicating an insufficient builder preparation)
+         *     iff the resulting instance is invalid (e.g., if {@code this} instance lacks any required value)
          */
         public Survey.Choice withRed(final String red)
             throws IllegalArgumentException
@@ -7418,7 +7442,7 @@ public class Survey {
          * @return
          *     a new instance of this class, similar to {@code this} instance but with a single differing field
          * @throws IllegalArgumentException
-         *     if thrown by the original constructor (indicating an insufficient builder preparation)
+         *     iff the resulting instance is invalid (e.g., if {@code this} instance lacks any required value)
          */
         public Survey.Choice withGreen(final String green)
             throws IllegalArgumentException

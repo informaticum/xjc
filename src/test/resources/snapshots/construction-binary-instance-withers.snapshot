@@ -5353,8 +5353,12 @@ public class Binaries {
      *     new value for {@link catalogue.primitives.Binaries#optionalBase64 optionalBase64} (can be {@code null} because field is optional)
      * @return
      *     a new instance of this class, similar to {@code this} instance but with a single differing field
+     * @throws IllegalArgumentException
+     *     iff the resulting instance is invalid (e.g., if {@code this} instance lacks any required value)
      */
-    public Binaries withOptionalBase64From(final ByteBuffer optionalBase64) {
+    public Binaries withOptionalBase64From(final ByteBuffer optionalBase64)
+        throws IllegalArgumentException
+    {
         return this.toBuilder().withOptionalBase64From(optionalBase64).build();
     }
 
@@ -5367,9 +5371,11 @@ public class Binaries {
      *     a new instance of this class, similar to {@code this} instance but with a single differing field
      * @throws IOException
      *     iff reading the given stream fails
+     * @throws IllegalArgumentException
+     *     iff the resulting instance is invalid (e.g., if {@code this} instance lacks any required value)
      */
     public Binaries withOptionalBase64From(final InputStream optionalBase64)
-        throws IOException
+        throws IOException, IllegalArgumentException
     {
         return this.toBuilder().withOptionalBase64From(optionalBase64).build();
     }

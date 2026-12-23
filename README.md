@@ -1250,11 +1250,15 @@ public class Person {
         return this.toBuilder().withName(name).build();
     }
 
-    public Person withEmail(final String email) {
+    public Person withEmail(final String email)
+        throws IllegalArgumentException
+    {
         return this.toBuilder().withEmail(email).build();
     }
 
-    public Person withNicknames(final List<String> nicknames) {
+    public Person withNicknames(final List<String> nicknames)
+        throws IllegalArgumentException
+    {
         return this.toBuilder().withNicknames(nicknames).build();
     }
 
@@ -1416,11 +1420,15 @@ public class Person {
 
     [...]
 
-    public Person withAdditionalNicknames(final String nicknames) {
+    public Person withAdditionalNicknames(final String nicknames)
+        throws IllegalArgumentException
+    {
         return this.toBuilder().addNicknames(nicknames).build();
     }
 
-    public Person withoutSpecificNicknames(final String nicknames) {
+    public Person withoutSpecificNicknames(final String nicknames)
+        throws IllegalArgumentException
+    {
         return this.toBuilder().removeNicknames(nicknames).build();
     }
 
@@ -1456,12 +1464,14 @@ public class Person {
 
     [...]
 
-    public Person withPhotoFrom(final ByteBuffer photo) {
+    public Person withPhotoFrom(final ByteBuffer photo)
+        throws IllegalArgumentException
+    {
         return this.toBuilder().withPhotoFrom(photo).build();
     }
 
     public Person withPhotoFrom(final InputStream photo)
-        throws IOException
+        throws IOException, IllegalArgumentException
     {
         return this.toBuilder().withPhotoFrom(photo).build();
     }
@@ -1497,7 +1507,9 @@ public class Payment {
         this.voucher = voucher;
     }
 
-    public Payment withCardNumber(final String cardNumber) {
+    public Payment withCardNumber(final String cardNumber)
+        throws IllegalArgumentException
+    {
         return this.toBuilder().withCardNumber(cardNumber).build();
     }
 

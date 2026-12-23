@@ -2256,8 +2256,12 @@ public class Customer implements Cloneable
      *     new value for {@link catalogue.elements.Customer#workAddress workAddress} (can be {@code null} because field is optional)
      * @return
      *     a new instance of this class, similar to {@code this} instance but with a single differing field
+     * @throws IllegalArgumentException
+     *     iff the resulting instance is invalid (e.g., if {@code this} instance lacks any required value)
      */
-    public Customer withWorkAddress(final Address workAddress) {
+    public Customer withWorkAddress(final Address workAddress)
+        throws IllegalArgumentException
+    {
         return this.toBuilder().withWorkAddress(workAddress).build();
     }
 
@@ -2268,8 +2272,12 @@ public class Customer implements Cloneable
      *     new value for {@link catalogue.elements.Customer#comment comment} (can be {@code null} because field is optional)
      * @return
      *     a new instance of this class, similar to {@code this} instance but with a single differing field
+     * @throws IllegalArgumentException
+     *     iff the resulting instance is invalid (e.g., if {@code this} instance lacks any required value)
      */
-    public Customer withComment(final List<? extends String> comment) {
+    public Customer withComment(final List<? extends String> comment)
+        throws IllegalArgumentException
+    {
         return this.toBuilder().withComment(comment).build();
     }
 
@@ -2280,8 +2288,12 @@ public class Customer implements Cloneable
      *     specific value to be added into {@link catalogue.elements.Customer#comment comment}
      * @return
      *     a new instance of this class, similar to {@code this} instance but with a single differing field
+     * @throws IllegalArgumentException
+     *     iff the resulting instance is invalid (e.g., if {@code this} instance lacks any required value)
      */
-    public Customer withAdditionalComment(final String comment) {
+    public Customer withAdditionalComment(final String comment)
+        throws IllegalArgumentException
+    {
         return this.toBuilder().addComment(comment).build();
     }
 
@@ -2292,8 +2304,12 @@ public class Customer implements Cloneable
      *     specific value to be removed from {@link catalogue.elements.Customer#comment comment}
      * @return
      *     a new instance of this class, similar to {@code this} instance but with a single differing field
+     * @throws IllegalArgumentException
+     *     iff the resulting instance is invalid (e.g., if {@code this} instance lacks any required value)
      */
-    public Customer withoutSpecificComment(final String comment) {
+    public Customer withoutSpecificComment(final String comment)
+        throws IllegalArgumentException
+    {
         return this.toBuilder().removeComment(comment).build();
     }
 
@@ -2304,8 +2320,12 @@ public class Customer implements Cloneable
      *     new value for {@link catalogue.elements.Customer#nickname nickname} (can be {@code null} because field is optional)
      * @return
      *     a new instance of this class, similar to {@code this} instance but with a single differing field
+     * @throws IllegalArgumentException
+     *     iff the resulting instance is invalid (e.g., if {@code this} instance lacks any required value)
      */
-    public Customer withNickname(final JAXBElement<String> nickname) {
+    public Customer withNickname(final JAXBElement<String> nickname)
+        throws IllegalArgumentException
+    {
         return this.toBuilder().withNickname(nickname).build();
     }
 
@@ -3553,8 +3573,12 @@ public class Fields implements Cloneable
      *     new value for {@link catalogue.fields.Fields#optionalString optionalString} (can be {@code null} because field is optional)
      * @return
      *     a new instance of this class, similar to {@code this} instance but with a single differing field
+     * @throws IllegalArgumentException
+     *     iff the resulting instance is invalid (e.g., if {@code this} instance lacks any required value)
      */
-    public Fields withOptionalString(final String optionalString) {
+    public Fields withOptionalString(final String optionalString)
+        throws IllegalArgumentException
+    {
         return this.toBuilder().withOptionalString(optionalString).build();
     }
 
@@ -3565,8 +3589,12 @@ public class Fields implements Cloneable
      *     new value for {@link catalogue.fields.Fields#defaultedString defaultedString} (can be {@code null} because field is optional)
      * @return
      *     a new instance of this class, similar to {@code this} instance but with a single differing field
+     * @throws IllegalArgumentException
+     *     iff the resulting instance is invalid (e.g., if {@code this} instance lacks any required value)
      */
-    public Fields withDefaultedString(final String defaultedString) {
+    public Fields withDefaultedString(final String defaultedString)
+        throws IllegalArgumentException
+    {
         return this.toBuilder().withDefaultedString(defaultedString).build();
     }
 
@@ -3577,8 +3605,12 @@ public class Fields implements Cloneable
      *     new value for {@link catalogue.fields.Fields#requiredInt requiredInt}
      * @return
      *     a new instance of this class, similar to {@code this} instance but with a single differing field
+     * @throws IllegalArgumentException
+     *     iff the resulting instance is invalid (e.g., if {@code this} instance lacks any required value)
      */
-    public Fields withRequiredInt(final int requiredInt) {
+    public Fields withRequiredInt(final int requiredInt)
+        throws IllegalArgumentException
+    {
         return this.toBuilder().withRequiredInt(requiredInt).build();
     }
 
@@ -3589,8 +3621,12 @@ public class Fields implements Cloneable
      *     new value for {@link catalogue.fields.Fields#optionalInt optionalInt} (can be {@code null} because field is optional)
      * @return
      *     a new instance of this class, similar to {@code this} instance but with a single differing field
+     * @throws IllegalArgumentException
+     *     iff the resulting instance is invalid (e.g., if {@code this} instance lacks any required value)
      */
-    public Fields withOptionalInt(final Integer optionalInt) {
+    public Fields withOptionalInt(final Integer optionalInt)
+        throws IllegalArgumentException
+    {
         return this.toBuilder().withOptionalInt(optionalInt).build();
     }
 
@@ -3601,8 +3637,12 @@ public class Fields implements Cloneable
      *     new value for {@link catalogue.fields.Fields#defaultedInt defaultedInt} (can be {@code null} because field is optional)
      * @return
      *     a new instance of this class, similar to {@code this} instance but with a single differing field
+     * @throws IllegalArgumentException
+     *     iff the resulting instance is invalid (e.g., if {@code this} instance lacks any required value)
      */
-    public Fields withDefaultedInt(final Integer defaultedInt) {
+    public Fields withDefaultedInt(final Integer defaultedInt)
+        throws IllegalArgumentException
+    {
         return this.toBuilder().withDefaultedInt(defaultedInt).build();
     }
 
@@ -3613,8 +3653,12 @@ public class Fields implements Cloneable
      *     new value for {@link catalogue.fields.Fields#requiredBoolean requiredBoolean}
      * @return
      *     a new instance of this class, similar to {@code this} instance but with a single differing field
+     * @throws IllegalArgumentException
+     *     iff the resulting instance is invalid (e.g., if {@code this} instance lacks any required value)
      */
-    public Fields withRequiredBoolean(final boolean requiredBoolean) {
+    public Fields withRequiredBoolean(final boolean requiredBoolean)
+        throws IllegalArgumentException
+    {
         return this.toBuilder().withRequiredBoolean(requiredBoolean).build();
     }
 
@@ -3625,8 +3669,12 @@ public class Fields implements Cloneable
      *     new value for {@link catalogue.fields.Fields#optionalBoolean optionalBoolean} (can be {@code null} because field is optional)
      * @return
      *     a new instance of this class, similar to {@code this} instance but with a single differing field
+     * @throws IllegalArgumentException
+     *     iff the resulting instance is invalid (e.g., if {@code this} instance lacks any required value)
      */
-    public Fields withOptionalBoolean(final Boolean optionalBoolean) {
+    public Fields withOptionalBoolean(final Boolean optionalBoolean)
+        throws IllegalArgumentException
+    {
         return this.toBuilder().withOptionalBoolean(optionalBoolean).build();
     }
 
@@ -3653,8 +3701,12 @@ public class Fields implements Cloneable
      *     new value for {@link catalogue.fields.Fields#optionalDate optionalDate} (can be {@code null} because field is optional)
      * @return
      *     a new instance of this class, similar to {@code this} instance but with a single differing field
+     * @throws IllegalArgumentException
+     *     iff the resulting instance is invalid (e.g., if {@code this} instance lacks any required value)
      */
-    public Fields withOptionalDate(final XMLGregorianCalendar optionalDate) {
+    public Fields withOptionalDate(final XMLGregorianCalendar optionalDate)
+        throws IllegalArgumentException
+    {
         return this.toBuilder().withOptionalDate(optionalDate).build();
     }
 
@@ -3681,8 +3733,12 @@ public class Fields implements Cloneable
      *     new value for {@link catalogue.fields.Fields#optionalNillableString optionalNillableString} (can be {@code null} because field is optional)
      * @return
      *     a new instance of this class, similar to {@code this} instance but with a single differing field
+     * @throws IllegalArgumentException
+     *     iff the resulting instance is invalid (e.g., if {@code this} instance lacks any required value)
      */
-    public Fields withOptionalNillableString(final JAXBElement<String> optionalNillableString) {
+    public Fields withOptionalNillableString(final JAXBElement<String> optionalNillableString)
+        throws IllegalArgumentException
+    {
         return this.toBuilder().withOptionalNillableString(optionalNillableString).build();
     }
 
@@ -3709,8 +3765,12 @@ public class Fields implements Cloneable
      *     new value for {@link catalogue.fields.Fields#optionalAttribute optionalAttribute} (can be {@code null} because field is optional)
      * @return
      *     a new instance of this class, similar to {@code this} instance but with a single differing field
+     * @throws IllegalArgumentException
+     *     iff the resulting instance is invalid (e.g., if {@code this} instance lacks any required value)
      */
-    public Fields withOptionalAttribute(final String optionalAttribute) {
+    public Fields withOptionalAttribute(final String optionalAttribute)
+        throws IllegalArgumentException
+    {
         return this.toBuilder().withOptionalAttribute(optionalAttribute).build();
     }
 
@@ -3721,8 +3781,12 @@ public class Fields implements Cloneable
      *     new value for {@link catalogue.fields.Fields#defaultedAttribute defaultedAttribute} (can be {@code null} because field is optional)
      * @return
      *     a new instance of this class, similar to {@code this} instance but with a single differing field
+     * @throws IllegalArgumentException
+     *     iff the resulting instance is invalid (e.g., if {@code this} instance lacks any required value)
      */
-    public Fields withDefaultedAttribute(final Long defaultedAttribute) {
+    public Fields withDefaultedAttribute(final Long defaultedAttribute)
+        throws IllegalArgumentException
+    {
         return this.toBuilder().withDefaultedAttribute(defaultedAttribute).build();
     }
 
@@ -4419,8 +4483,12 @@ public class Customised implements Cloneable
      *     new value for {@link catalogue.globalbindings.Customised#optionalCount optionalCount} (can be {@code null} because field is optional)
      * @return
      *     a new instance of this class, similar to {@code this} instance but with a single differing field
+     * @throws IllegalArgumentException
+     *     iff the resulting instance is invalid (e.g., if {@code this} instance lacks any required value)
      */
-    public Customised withOptionalCount(final Integer optionalCount) {
+    public Customised withOptionalCount(final Integer optionalCount)
+        throws IllegalArgumentException
+    {
         return this.toBuilder().withOptionalCount(optionalCount).build();
     }
 
@@ -4431,8 +4499,12 @@ public class Customised implements Cloneable
      *     new value for {@link catalogue.globalbindings.Customised#values values} (can be {@code null} because field is optional)
      * @return
      *     a new instance of this class, similar to {@code this} instance but with a single differing field
+     * @throws IllegalArgumentException
+     *     iff the resulting instance is invalid (e.g., if {@code this} instance lacks any required value)
      */
-    public Customised withValues(final List<? extends String> values) {
+    public Customised withValues(final List<? extends String> values)
+        throws IllegalArgumentException
+    {
         return this.toBuilder().withValues(values).build();
     }
 
@@ -4443,8 +4515,12 @@ public class Customised implements Cloneable
      *     specific value to be added into {@link catalogue.globalbindings.Customised#values values}
      * @return
      *     a new instance of this class, similar to {@code this} instance but with a single differing field
+     * @throws IllegalArgumentException
+     *     iff the resulting instance is invalid (e.g., if {@code this} instance lacks any required value)
      */
-    public Customised withAdditionalValues(final String values) {
+    public Customised withAdditionalValues(final String values)
+        throws IllegalArgumentException
+    {
         return this.toBuilder().addValues(values).build();
     }
 
@@ -4455,8 +4531,12 @@ public class Customised implements Cloneable
      *     specific value to be removed from {@link catalogue.globalbindings.Customised#values values}
      * @return
      *     a new instance of this class, similar to {@code this} instance but with a single differing field
+     * @throws IllegalArgumentException
+     *     iff the resulting instance is invalid (e.g., if {@code this} instance lacks any required value)
      */
-    public Customised withoutSpecificValues(final String values) {
+    public Customised withoutSpecificValues(final String values)
+        throws IllegalArgumentException
+    {
         return this.toBuilder().removeValues(values).build();
     }
 
@@ -5417,7 +5497,9 @@ public class FieldlessDerived
     }
 
     @Override
-    public FieldlessDerived withName(final String name) {
+    public FieldlessDerived withName(final String name)
+        throws IllegalArgumentException
+    {
         return this.toBuilder().withName(name).build();
     }
 
@@ -5723,7 +5805,9 @@ public class Leaf
     }
 
     @Override
-    public Leaf withName(final String name) {
+    public Leaf withName(final String name)
+        throws IllegalArgumentException
+    {
         return this.toBuilder().withName(name).build();
     }
 
@@ -5734,8 +5818,12 @@ public class Leaf
      *     new value for {@link catalogue.inheritance.Leaf#count count}
      * @return
      *     a new instance of this class, similar to {@code this} instance but with a single differing field
+     * @throws IllegalArgumentException
+     *     iff the resulting instance is invalid (e.g., if {@code this} instance lacks any required value)
      */
-    public Leaf withCount(final int count) {
+    public Leaf withCount(final int count)
+        throws IllegalArgumentException
+    {
         return this.toBuilder().withCount(count).build();
     }
 
@@ -5746,8 +5834,12 @@ public class Leaf
      *     new value for {@link catalogue.inheritance.Leaf#tags tags} (can be {@code null} because field is optional)
      * @return
      *     a new instance of this class, similar to {@code this} instance but with a single differing field
+     * @throws IllegalArgumentException
+     *     iff the resulting instance is invalid (e.g., if {@code this} instance lacks any required value)
      */
-    public Leaf withTags(final List<? extends String> tags) {
+    public Leaf withTags(final List<? extends String> tags)
+        throws IllegalArgumentException
+    {
         return this.toBuilder().withTags(tags).build();
     }
 
@@ -5758,8 +5850,12 @@ public class Leaf
      *     specific value to be added into {@link catalogue.inheritance.Leaf#tags tags}
      * @return
      *     a new instance of this class, similar to {@code this} instance but with a single differing field
+     * @throws IllegalArgumentException
+     *     iff the resulting instance is invalid (e.g., if {@code this} instance lacks any required value)
      */
-    public Leaf withAdditionalTags(final String tags) {
+    public Leaf withAdditionalTags(final String tags)
+        throws IllegalArgumentException
+    {
         return this.toBuilder().addTags(tags).build();
     }
 
@@ -5770,8 +5866,12 @@ public class Leaf
      *     specific value to be removed from {@link catalogue.inheritance.Leaf#tags tags}
      * @return
      *     a new instance of this class, similar to {@code this} instance but with a single differing field
+     * @throws IllegalArgumentException
+     *     iff the resulting instance is invalid (e.g., if {@code this} instance lacks any required value)
      */
-    public Leaf withoutSpecificTags(final String tags) {
+    public Leaf withoutSpecificTags(final String tags)
+        throws IllegalArgumentException
+    {
         return this.toBuilder().removeTags(tags).build();
     }
 
@@ -6101,8 +6201,12 @@ public class Middle
      *     new value for {@link catalogue.inheritance.Middle#name name} (can be {@code null} because field is optional)
      * @return
      *     a new instance of this class, similar to {@code this} instance but with a single differing field
+     * @throws IllegalArgumentException
+     *     iff the resulting instance is invalid (e.g., if {@code this} instance lacks any required value)
      */
-    public Middle withName(final String name) {
+    public Middle withName(final String name)
+        throws IllegalArgumentException
+    {
         return this.toBuilder().withName(name).build();
     }
 
@@ -6715,8 +6819,12 @@ public class Outer implements Cloneable
      *     new value for {@link catalogue.nested.Outer#inners inners} (can be {@code null} because field is optional)
      * @return
      *     a new instance of this class, similar to {@code this} instance but with a single differing field
+     * @throws IllegalArgumentException
+     *     iff the resulting instance is invalid (e.g., if {@code this} instance lacks any required value)
      */
-    public Outer withInners(final List<? extends Outer.Inners> inners) {
+    public Outer withInners(final List<? extends Outer.Inners> inners)
+        throws IllegalArgumentException
+    {
         return this.toBuilder().withInners(inners).build();
     }
 
@@ -6727,8 +6835,12 @@ public class Outer implements Cloneable
      *     specific value to be added into {@link catalogue.nested.Outer#inners inners}
      * @return
      *     a new instance of this class, similar to {@code this} instance but with a single differing field
+     * @throws IllegalArgumentException
+     *     iff the resulting instance is invalid (e.g., if {@code this} instance lacks any required value)
      */
-    public Outer withAdditionalInners(final Outer.Inners inners) {
+    public Outer withAdditionalInners(final Outer.Inners inners)
+        throws IllegalArgumentException
+    {
         return this.toBuilder().addInners(inners).build();
     }
 
@@ -6739,8 +6851,12 @@ public class Outer implements Cloneable
      *     specific value to be removed from {@link catalogue.nested.Outer#inners inners}
      * @return
      *     a new instance of this class, similar to {@code this} instance but with a single differing field
+     * @throws IllegalArgumentException
+     *     iff the resulting instance is invalid (e.g., if {@code this} instance lacks any required value)
      */
-    public Outer withoutSpecificInners(final Outer.Inners inners) {
+    public Outer withoutSpecificInners(final Outer.Inners inners)
+        throws IllegalArgumentException
+    {
         return this.toBuilder().removeInners(inners).build();
     }
 
@@ -6751,8 +6867,12 @@ public class Outer implements Cloneable
      *     new value for {@link catalogue.nested.Outer#size size} (can be {@code null} because field is optional)
      * @return
      *     a new instance of this class, similar to {@code this} instance but with a single differing field
+     * @throws IllegalArgumentException
+     *     iff the resulting instance is invalid (e.g., if {@code this} instance lacks any required value)
      */
-    public Outer withSize(final String size) {
+    public Outer withSize(final String size)
+        throws IllegalArgumentException
+    {
         return this.toBuilder().withSize(size).build();
     }
 
@@ -7168,8 +7288,12 @@ public class Outer implements Cloneable
          *     new value for {@link catalogue.nested.Outer.Inner#innermost innermost} (can be {@code null} because field is optional)
          * @return
          *     a new instance of this class, similar to {@code this} instance but with a single differing field
+         * @throws IllegalArgumentException
+         *     iff the resulting instance is invalid (e.g., if {@code this} instance lacks any required value)
          */
-        public Outer.Inner withInnermost(final Outer.Inner.Innermost innermost) {
+        public Outer.Inner withInnermost(final Outer.Inner.Innermost innermost)
+            throws IllegalArgumentException
+        {
             return this.toBuilder().withInnermost(innermost).build();
         }
 
@@ -8162,8 +8286,12 @@ public class Binaries implements Cloneable
      *     new value for {@link catalogue.primitives.Binaries#optionalBase64 optionalBase64} (can be {@code null} because field is optional)
      * @return
      *     a new instance of this class, similar to {@code this} instance but with a single differing field
+     * @throws IllegalArgumentException
+     *     iff the resulting instance is invalid (e.g., if {@code this} instance lacks any required value)
      */
-    public Binaries withOptionalBase64(final byte[] optionalBase64) {
+    public Binaries withOptionalBase64(final byte[] optionalBase64)
+        throws IllegalArgumentException
+    {
         return this.toBuilder().withOptionalBase64(optionalBase64).build();
     }
 
@@ -8174,8 +8302,12 @@ public class Binaries implements Cloneable
      *     new value for {@link catalogue.primitives.Binaries#optionalBase64 optionalBase64} (can be {@code null} because field is optional)
      * @return
      *     a new instance of this class, similar to {@code this} instance but with a single differing field
+     * @throws IllegalArgumentException
+     *     iff the resulting instance is invalid (e.g., if {@code this} instance lacks any required value)
      */
-    public Binaries withOptionalBase64From(final ByteBuffer optionalBase64) {
+    public Binaries withOptionalBase64From(final ByteBuffer optionalBase64)
+        throws IllegalArgumentException
+    {
         return this.toBuilder().withOptionalBase64From(optionalBase64).build();
     }
 
@@ -8188,9 +8320,11 @@ public class Binaries implements Cloneable
      *     a new instance of this class, similar to {@code this} instance but with a single differing field
      * @throws IOException
      *     iff reading the given stream fails
+     * @throws IllegalArgumentException
+     *     iff the resulting instance is invalid (e.g., if {@code this} instance lacks any required value)
      */
     public Binaries withOptionalBase64From(final InputStream optionalBase64)
-        throws IOException
+        throws IOException, IllegalArgumentException
     {
         return this.toBuilder().withOptionalBase64From(optionalBase64).build();
     }
@@ -8252,8 +8386,12 @@ public class Binaries implements Cloneable
      *     new value for {@link catalogue.primitives.Binaries#base64S base64S} (can be {@code null} because field is optional)
      * @return
      *     a new instance of this class, similar to {@code this} instance but with a single differing field
+     * @throws IllegalArgumentException
+     *     iff the resulting instance is invalid (e.g., if {@code this} instance lacks any required value)
      */
-    public Binaries withBase64S(final List<? extends byte[]> base64S) {
+    public Binaries withBase64S(final List<? extends byte[]> base64S)
+        throws IllegalArgumentException
+    {
         return this.toBuilder().withBase64S(base64S).build();
     }
 
@@ -8264,8 +8402,12 @@ public class Binaries implements Cloneable
      *     specific value to be added into {@link catalogue.primitives.Binaries#base64S base64S}
      * @return
      *     a new instance of this class, similar to {@code this} instance but with a single differing field
+     * @throws IllegalArgumentException
+     *     iff the resulting instance is invalid (e.g., if {@code this} instance lacks any required value)
      */
-    public Binaries withAdditionalBase64S(final byte[] base64S) {
+    public Binaries withAdditionalBase64S(final byte[] base64S)
+        throws IllegalArgumentException
+    {
         return this.toBuilder().addBase64S(base64S).build();
     }
 
@@ -8276,8 +8418,12 @@ public class Binaries implements Cloneable
      *     specific value to be removed from {@link catalogue.primitives.Binaries#base64S base64S}
      * @return
      *     a new instance of this class, similar to {@code this} instance but with a single differing field
+     * @throws IllegalArgumentException
+     *     iff the resulting instance is invalid (e.g., if {@code this} instance lacks any required value)
      */
-    public Binaries withoutSpecificBase64S(final byte[] base64S) {
+    public Binaries withoutSpecificBase64S(final byte[] base64S)
+        throws IllegalArgumentException
+    {
         return this.toBuilder().removeBase64S(base64S).build();
     }
 
@@ -8304,8 +8450,12 @@ public class Binaries implements Cloneable
      *     specific value to be added into {@link catalogue.primitives.Binaries#ints ints}
      * @return
      *     a new instance of this class, similar to {@code this} instance but with a single differing field
+     * @throws IllegalArgumentException
+     *     iff the resulting instance is invalid (e.g., if {@code this} instance lacks any required value)
      */
-    public Binaries withAdditionalInts(final Integer ints) {
+    public Binaries withAdditionalInts(final Integer ints)
+        throws IllegalArgumentException
+    {
         return this.toBuilder().addInts(ints).build();
     }
 
@@ -8316,8 +8466,12 @@ public class Binaries implements Cloneable
      *     specific value to be removed from {@link catalogue.primitives.Binaries#ints ints}
      * @return
      *     a new instance of this class, similar to {@code this} instance but with a single differing field
+     * @throws IllegalArgumentException
+     *     iff the resulting instance is invalid (e.g., if {@code this} instance lacks any required value)
      */
-    public Binaries withoutSpecificInts(final Integer ints) {
+    public Binaries withoutSpecificInts(final Integer ints)
+        throws IllegalArgumentException
+    {
         return this.toBuilder().removeInts(ints).build();
     }
 

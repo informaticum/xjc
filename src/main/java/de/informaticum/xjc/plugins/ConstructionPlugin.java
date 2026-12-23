@@ -135,6 +135,7 @@ import static de.informaticum.xjc.plugins.i18n.ConstructionPluginMessages.TOBUIL
 import static de.informaticum.xjc.plugins.i18n.ConstructionPluginMessages.TOBUILDER_METHOD_JAVADOC;
 import static de.informaticum.xjc.plugins.i18n.ConstructionPluginMessages.TOBUILDER_METHOD_RETURN;
 import static de.informaticum.xjc.plugins.i18n.ConstructionPluginMessages.VALUES_CONSTRUCTOR_DESCRIPTION;
+import static de.informaticum.xjc.plugins.i18n.ConstructionPluginMessages.WITHER_ILLEGAL_INSTANCE;
 import static de.informaticum.xjc.plugins.i18n.ConstructionPluginMessages.WITHER_CHOICE_HINT;
 import static de.informaticum.xjc.plugins.i18n.ConstructionPluginMessages.WITHER_COMMENT;
 import static de.informaticum.xjc.plugins.i18n.ConstructionPluginMessages.WITHER_JAVADOC;
@@ -1082,6 +1083,7 @@ extends AssignmentPlugin {
         this.hijackGeneratedAnnotation($ImplClass, $wither, ConstructionPlugin.class, WITHER_COMMENT.text());
         if (!$wither.mods().isAbstract()) {
             $wither.body()._return($this.invoke(toBuilder).invoke(WITH_ATTRIBUTES).arg($param).invoke(build));
+            this.declareInvalidInstance(clazz, $wither, inherited);
         }
     }
 
@@ -1151,7 +1153,7 @@ extends AssignmentPlugin {
             } else {
                 relayThrows($builderWither, $wither, COPY_JAVADOC);
             }
-            this.declareChoiceCheck($builderBuild, $wither, others, inherited);
+            this.declareInvalidInstance(clazz, $wither, inherited);
         }
         // a separate interface (generateValueClass="false") declares the new method, too (returning the interface, and declaring the checked exception)
         declareAtInterface(clazz, $wither, clazz.ref).ifPresent($declaration -> allThrows($wither).forEach($declaration::_throws));
@@ -1183,11 +1185,18 @@ extends AssignmentPlugin {
     }
 
     /**
-     * Declares the exception of the choice check (thrown by {@code build()}) unless there is no such check or the method already declares it.
+     * Declares the exception that each factory method may throw unless the method already declares it: {@code build()} rejects an invalid result, regardless of whether the invalid
+     * value has been given or has been adopted from {@code this} instance (e.g., if it has been unmarshalled from an invalid document).
      */
-    private final void declareChoiceCheck(final JMethod $builderBuild, final JMethod $wither, final List<Entry<FieldOutline, JFieldVar>> alternatives, final boolean inherited) {
-        if (!alternatives.isEmpty() && !doesThrow($wither, this.reference(IllegalArgumentException.class))) {
-            relayThrows($builderBuild, $wither, inherited ? null : BUILDER_BUILD_RELAY_THROWS.text());
+    private final void declareInvalidInstance(final ClassOutline clazz, final JMethod $wither, final boolean inherited) {
+        final var $IllegalArgumentException = this.reference(IllegalArgumentException.class);
+        final var $toBuilder = getMethod(clazz, toBuilder).orElseThrow();
+        final var $build = getMethod($toBuilder.type() instanceof JDefinedClass ? (JDefinedClass) $toBuilder.type() : clazz.getImplClass(), build);
+        if (!doesThrow($wither, $IllegalArgumentException) && $build.filter($b -> doesThrow($b, $IllegalArgumentException)).isPresent()) {
+            $wither._throws($IllegalArgumentException);
+            if (!inherited) {
+                javadocSection($wither.javadoc().addThrows($IllegalArgumentException)).append(WITHER_ILLEGAL_INSTANCE.text());
+            }
         }
     }
 
@@ -1232,12 +1241,10 @@ extends AssignmentPlugin {
                     $wither.body()._return(reset($this.invoke($implClassToBuilder), others).invoke($builderWither).arg($witherParam).invoke($builderBuild));
                     if (inheritedProperties.containsKey(field)) {
                         relayThrows($builderWither, $wither);
-                        // TODO: Relay @throws of $builderBuild? Currently no need, exception of $builderWither is sufficient enough.
                     } else {
                         relayThrows($builderWither, $wither, COPY_JAVADOC);
-                        // TODO: Relay @throws of $builderBuild? Currently no need, exception of $builderWither is sufficient enough.
                     }
-                    this.declareChoiceCheck($builderBuild, $wither, others, inheritedProperties.containsKey(field));
+                    this.declareInvalidInstance(clazz, $wither, inheritedProperties.containsKey(field));
                 }
             }
             if (this.optionGenerateBinaryInstanceWither.isActivated() && this.isBinaryType($field.type())) {
@@ -1271,8 +1278,7 @@ extends AssignmentPlugin {
                     final var others = this.otherAlternativesOf(clazz, field);
                     this.documentReplacedAlternatives($adder, others);
                     $adder.body()._return(reset($this.invoke($implClassToBuilder), others).invoke($builderAdder).arg($adderParam).invoke($builderBuild));
-                    this.declareChoiceCheck($builderBuild, $adder, others, inheritedProperties.containsKey(field));
-                    // TODO: Relay @throws? Currently $builderAdder does not throw exception.
+                    this.declareInvalidInstance(clazz, $adder, inheritedProperties.containsKey(field));
                 }
 }
 {
@@ -1295,7 +1301,7 @@ extends AssignmentPlugin {
                 // C.2/2: Implement "remover" factory method
                 if (!$remover.mods().isAbstract()) {
                     $remover.body()._return($this.invoke($implClassToBuilder).invoke($builderRemover).arg($removerParam).invoke($builderBuild));
-                    // TODO: Relay @throws? Currently $builderRemover does not throw exception.
+                    this.declareInvalidInstance(clazz, $remover, inheritedProperties.containsKey(field));
                 }
 }
             }

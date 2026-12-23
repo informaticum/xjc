@@ -660,7 +660,9 @@ public class SignedToken
     }
 
     @Override
-    public SignedToken withOtherAttributes(final Map<QName, String> otherAttributes) {
+    public SignedToken withOtherAttributes(final Map<QName, String> otherAttributes)
+        throws IllegalArgumentException
+    {
         return this.toBuilder().withOtherAttributes(otherAttributes).build();
     }
 
@@ -672,7 +674,9 @@ public class SignedToken
     }
 
     @Override
-    public SignedToken withId(final String id) {
+    public SignedToken withId(final String id)
+        throws IllegalArgumentException
+    {
         return this.toBuilder().withId(id).build();
     }
 
@@ -1253,8 +1257,12 @@ public class Token implements Cloneable
      *     the attributes, mapping each qualified name to its value (copied; {@code null} for no attributes)
      * @return
      *     a new instance of this class, similar to {@code this} instance but with a single differing field
+     * @throws IllegalArgumentException
+     *     iff the resulting instance is invalid (e.g., if {@code this} instance lacks any required value)
      */
-    public Token withOtherAttributes(final Map<QName, String> otherAttributes) {
+    public Token withOtherAttributes(final Map<QName, String> otherAttributes)
+        throws IllegalArgumentException
+    {
         return this.toBuilder().withOtherAttributes(otherAttributes).build();
     }
 
@@ -1281,8 +1289,12 @@ public class Token implements Cloneable
      *     new value for {@link catalogue.anyattribute.Token#id id} (can be {@code null} because field is optional)
      * @return
      *     a new instance of this class, similar to {@code this} instance but with a single differing field
+     * @throws IllegalArgumentException
+     *     iff the resulting instance is invalid (e.g., if {@code this} instance lacks any required value)
      */
-    public Token withId(final String id) {
+    public Token withId(final String id)
+        throws IllegalArgumentException
+    {
         return this.toBuilder().withId(id).build();
     }
 

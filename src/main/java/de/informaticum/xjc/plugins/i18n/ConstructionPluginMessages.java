@@ -407,6 +407,11 @@ implements ResourceBundleEntry {
     WITHER_ARGUMENT,
 
     /**
+     * The {@code @throws} text of a "wither"-method that rejects an invalid instance.
+     */
+    WITHER_ILLEGAL_INSTANCE,
+
+    /**
      * The {@code @return} text of a "wither"-method.
      */
     WITHER_RETURN,

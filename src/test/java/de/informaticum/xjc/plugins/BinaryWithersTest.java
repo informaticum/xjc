@@ -73,10 +73,10 @@ public class BinaryWithersTest {
         final var result = run("-informaticum-xjc-construction", "-construction-binary-instance-withers");
         assertThat(result.source(BINARIES_JAVA)).contains("public Binaries withDocumentFrom(final ByteBuffer document)",
                                                          "return this.toBuilder().withDocumentFrom(document).build();",
-                                                         "public Binaries withSignatureFrom(final InputStream signature)\n        throws IOException\n    {")
+                                                         "public Binaries withSignatureFrom(final InputStream signature)\n        throws IOException, IllegalArgumentException\n    {")
                                                // the option is independent of the common instance withers
                                                .doesNotContain("public Binaries withDocument(");
-        assertThat(result.source(ARCHIVED_BINARIES_JAVA)).contains("public ArchivedBinaries withChecksumFrom(final ByteBuffer checksum) {");
+        assertThat(result.source(ARCHIVED_BINARIES_JAVA)).contains("public ArchivedBinaries withChecksumFrom(final ByteBuffer checksum)\n        throws IllegalArgumentException\n    {");
     }
 
     @Test
