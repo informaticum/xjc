@@ -128,8 +128,12 @@ extends AdoptAnnotationsPlugin {
         if (!$fields.isEmpty()) {
             final var $that = $equals.body().decl(FINAL, $ImplClass, "that", cast($ImplClass, $other));
             for (final var $field : $fields) {
-                if ($field.type().isPrimitive()) {
-                    // compare primitive fields directly
+                if ($field.type() == $field.type().owner().FLOAT || $field.type() == $field.type().owner().DOUBLE) {
+                    // invoke Primitivewrapper#compare(primitive,primitive) comparison for floating-point fields, in accordance with the calculated hash code; in contrast,
+                    // "==" considers 0.0 and -0.0 to be equal, and NaN to be unequal to itself (see "Effective Java", 3rd edition, Item 10)
+                    $comparisons.add($field.type().boxify().staticInvoke("compare").arg($this.ref($field)).arg($that.ref($field)).eq(lit(0)));
+                } else if ($field.type().isPrimitive()) {
+                    // compare any other primitive fields directly
                     $comparisons.add($this.ref($field).eq($that.ref($field)));
                 } else if ($field.type().isArray() && $field.type().elementType().isPrimitive()) {
                     // invoke Arrays#equals(primitive[],primitive[]) comparison for arrays of primitive types

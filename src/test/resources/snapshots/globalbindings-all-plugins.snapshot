@@ -12319,7 +12319,7 @@ public class Primitives implements Cloneable
             return false;
         }
         final Primitives that = ((Primitives) other);
-        return ((((((((((((((this.aBoolean == that.aBoolean)&&(this.aByte == that.aByte))&&(this.aShort == that.aShort))&&(this.anInt == that.anInt))&&(this.aLong == that.aLong))&&(this.aFloat == that.aFloat))&&(this.aDouble == that.aDouble))&&Objects.equals(this.optionalBoolean, that.optionalBoolean))&&Objects.equals(this.optionalByte, that.optionalByte))&&Objects.equals(this.optionalShort, that.optionalShort))&&Objects.equals(this.optionalInt, that.optionalInt))&&Objects.equals(this.optionalLong, that.optionalLong))&&Objects.equals(this.optionalFloat, that.optionalFloat))&&Objects.equals(this.optionalDouble, that.optionalDouble));
+        return ((((((((((((((this.aBoolean == that.aBoolean)&&(this.aByte == that.aByte))&&(this.aShort == that.aShort))&&(this.anInt == that.anInt))&&(this.aLong == that.aLong))&&(Float.compare(this.aFloat, that.aFloat) == 0))&&(Double.compare(this.aDouble, that.aDouble) == 0))&&Objects.equals(this.optionalBoolean, that.optionalBoolean))&&Objects.equals(this.optionalByte, that.optionalByte))&&Objects.equals(this.optionalShort, that.optionalShort))&&Objects.equals(this.optionalInt, that.optionalInt))&&Objects.equals(this.optionalLong, that.optionalLong))&&Objects.equals(this.optionalFloat, that.optionalFloat))&&Objects.equals(this.optionalDouble, that.optionalDouble));
     }
 
     /**
