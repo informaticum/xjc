@@ -26,13 +26,13 @@ scan: ## Scans for plugin/property updates
 	@mvn --no-transfer-progress --settings "$(MAVEN_SETTINGS)" --update-snapshots versions:display-plugin-updates versions:display-property-updates
 
 build: ## Runs maven build (no install, no deploy)
-	@mvn --no-transfer-progress --settings "$(MAVEN_SETTINGS)" --update-snapshots clean verify
+	@mvn --no-transfer-progress --settings "$(MAVEN_SETTINGS)" clean verify
 
 coverage: ## Runs maven build incl. code coverage report (see target/site/jacoco/) and check
-	@mvn --no-transfer-progress --settings "$(MAVEN_SETTINGS)" --update-snapshots clean verify --define coverage
+	@mvn --no-transfer-progress --settings "$(MAVEN_SETTINGS)" clean verify --define coverage
 
 doc: ## Runs maven build incl. site goal (no install, no deploy)
-	@mvn --no-transfer-progress --settings "$(MAVEN_SETTINGS)" --update-snapshots clean verify site
+	@mvn --no-transfer-progress --settings "$(MAVEN_SETTINGS)" clean verify site
 
 install: ## Runs maven install (into local .m2 folder) (no deploy)
 	@mvn --no-transfer-progress --settings "$(MAVEN_SETTINGS)" clean install
