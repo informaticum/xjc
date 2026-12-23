@@ -93,8 +93,9 @@ public final class SnapshotCase {
     private static final List<String> CONSTRUCTION_OPTIONS = List.of("-construction-default-constructor", "-construction-hide-default-constructor",
                                                                      "-construction-basic-constructor", "-construction-values-constructor",
                                                                      "-construction-copy-constructor", "-construction-clone", "-construction-builder",
-                                                                     "-construction-factory-withers", "-construction-additional-withers",
-                                                                     "-construction-binary-withers", "-construction-choice-checks",
+                                                                     "-construction-instance-withers", "-construction-additional-builder-withers",
+                                                                     "-construction-binary-builder-withers", "-construction-additional-instance-withers",
+                                                                     "-construction-binary-instance-withers", "-construction-choice-checks",
                                                                      "-construction-choice-factories", "-construction-hide-default-factories", "-construction-remove-default-factories");
 
     /**
@@ -156,8 +157,8 @@ public final class SnapshotCase {
         CONSTRUCTION_OPTIONS.forEach(o -> cases.add(new SnapshotCase(name(o), CATALOGUE, CONSTRUCTION, o)));
         GENERAL_OPTIONS.forEach(o -> cases.add(new SnapshotCase("construction" + o, CATALOGUE, CONSTRUCTION, "-construction-values-constructor",
                                                                 "-construction-copy-constructor", "-construction-builder", o)));
-        cases.add(new SnapshotCase("construction-builder-withers", CATALOGUE, CONSTRUCTION, "-construction-builder", "-construction-factory-withers",
-                                   "-construction-additional-withers"));
+        cases.add(new SnapshotCase("construction-builder-withers", CATALOGUE, CONSTRUCTION, "-construction-builder", "-construction-instance-withers",
+                                   "-construction-additional-instance-withers"));
         // hiding of the default constructor/factory, with the different alternatives (according Javadoc)
         cases.add(new SnapshotCase("construction-hide-defaults-with-values-constructor", CATALOGUE, CONSTRUCTION, "-construction-hide-default-constructor",
                                    "-construction-hide-default-factories", "-construction-values-constructor"));
@@ -189,7 +190,7 @@ public final class SnapshotCase {
         // inherited collection properties
         cases.add(new SnapshotCase("inheritedcollections-baseline", INHERITED_COLLECTIONS));
         cases.add(new SnapshotCase("inheritedcollections-construction-builder-withers", INHERITED_COLLECTIONS, CONSTRUCTION, "-construction-builder",
-                                   "-construction-factory-withers", "-construction-additional-withers"));
+                                   "-construction-instance-withers", "-construction-additional-instance-withers"));
         cases.add(new SnapshotCase("inheritedcollections-all-plugins", INHERITED_COLLECTIONS, allPluginsAllOptions()));
         // element classes (element outlines)
         cases.add(new SnapshotCase("elementclasses-baseline", ELEMENT_CLASSES));
@@ -208,14 +209,14 @@ public final class SnapshotCase {
         cases.add(new SnapshotCase("choices-baseline", CHOICES));
         cases.add(new SnapshotCase("choices-properties-choice-enums", CHOICES, PROPERTIES, "-properties-choice-enums"));
         cases.add(new SnapshotCase("choices-construction-choice-checks", CHOICES, CONSTRUCTION, "-construction-choice-checks", "-construction-copy-constructor",
-                                   "-construction-factory-withers", "-construction-additional-withers", "-construction-binary-withers"));
+                                   "-construction-instance-withers", "-construction-additional-instance-withers", "-construction-binary-instance-withers"));
         cases.add(new SnapshotCase("choices-construction-choice-factories", CHOICES, CONSTRUCTION, "-construction-choice-factories"));
         cases.add(new SnapshotCase("choices-all-plugins", CHOICES, allPluginsAllOptions()));
         // attribute wildcards
         cases.add(new SnapshotCase("anyattribute-baseline", ANY_ATTRIBUTE));
         cases.add(new SnapshotCase("anyattribute-boilerplate-all", ANY_ATTRIBUTE, concat(BOILERPLATE, BOILERPLATE_OPTIONS)));
         cases.add(new SnapshotCase("anyattribute-construction-copies", ANY_ATTRIBUTE, CONSTRUCTION, "-construction-copy-constructor", "-construction-clone",
-                                   "-construction-factory-withers"));
+                                   "-construction-instance-withers"));
         // root package (namespace-less schema)
         cases.add(new SnapshotCase("rootpackage-baseline", ROOT_PACKAGE, "-p", ""));
         cases.add(new SnapshotCase("rootpackage-all-plugins", ROOT_PACKAGE, concat("-p", List.of(""), allPluginsAllOptions())));

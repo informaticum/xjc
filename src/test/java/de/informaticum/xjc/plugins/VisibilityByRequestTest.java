@@ -59,9 +59,9 @@ public class VisibilityByRequestTest {
     }
 
     @Test
-    public void testBuilderOnlyActivatedByTheFactoryWithersIsProtectedButTheConstructorRemainsPublic()
+    public void testBuilderOnlyActivatedByTheInstanceWithersIsProtectedButTheConstructorRemainsPublic()
     throws Exception {
-        try (final var classes = compile("/xsd/inheritance.xsd", "-construction-factory-withers")) {
+        try (final var classes = compile("/xsd/inheritance.xsd", "-construction-instance-withers")) {
             assertConstructor(classes.loadClass(LEAF), 4, true);
             assertBuilder(classes.loadClass(LEAF), false);
             assertBuilder(classes.loadClass(BASE), false);
@@ -71,10 +71,21 @@ public class VisibilityByRequestTest {
     @Test
     public void testOptionsExtendingTheBuilderKeepItPublic()
     throws Exception {
-        for (final var option : new String[] { "-construction-additional-withers", "-construction-binary-withers" }) {
-            try (final var classes = compile("/xsd/inheritance.xsd", "-construction-factory-withers", option)) {
+        for (final var option : new String[] { "-construction-additional-builder-withers", "-construction-binary-builder-withers" }) {
+            try (final var classes = compile("/xsd/inheritance.xsd", "-construction-instance-withers", option)) {
                 assertConstructor(classes.loadClass(LEAF), 4, false);
                 assertBuilder(classes.loadClass(LEAF), true);
+            }
+        }
+    }
+
+    @Test
+    public void testFurtherInstanceWithersAloneDoNotPublishTheBuilder()
+    throws Exception {
+        for (final var option : new String[] { "-construction-additional-instance-withers", "-construction-binary-instance-withers" }) {
+            try (final var classes = compile("/xsd/inheritance.xsd", option)) {
+                assertConstructor(classes.loadClass(LEAF), 4, true);
+                assertBuilder(classes.loadClass(LEAF), false);
             }
         }
     }
@@ -108,7 +119,7 @@ public class VisibilityByRequestTest {
     @Test
     public void testHiddenDefaultConstructor()
     throws Exception {
-        for (final var option : new String[] { "-construction-builder", "-construction-factory-withers" }) {
+        for (final var option : new String[] { "-construction-builder", "-construction-instance-withers" }) {
             try (final var classes = compile("/xsd/inheritance.xsd", option, "-construction-hide-default-constructor")) {
                 assertConstructor(classes.loadClass(LEAF), 0, false);
                 assertThat(classes.loadClass("catalogue.inheritance.FieldlessBase").getConstructor()).isNotNull(); // equals the all-values constructor
@@ -119,7 +130,7 @@ public class VisibilityByRequestTest {
     @Test
     public void testProtectedMembersAcrossPackages()
     throws Exception {
-        try (final var classes = compile("/xsd/packages-derived.xsd", "-construction-factory-withers")) {
+        try (final var classes = compile("/xsd/packages-derived.xsd", "-construction-instance-withers")) {
             final var type = classes.loadClass("catalogue.packages.derived.Truck");
             final var truck = type.getConstructor(String.class, int.class).newInstance("ABC", 2);
             final var other = type.getMethod("withPlate", String.class).invoke(type.getMethod("withAxles", int.class).invoke(truck, 3), "XYZ");

@@ -118,7 +118,7 @@ public class DefensiveCopiesOptionTest {
     @Test
     public void testBuilderAddersModifyNeitherCallerNorBlueprint()
     throws Exception {
-        final var result = XjcRunner.forSchema("/xsd/collections.xsd").args("-informaticum-xjc-construction", "-construction-builder", "-construction-additional-withers").run();
+        final var result = XjcRunner.forSchema("/xsd/collections.xsd").args("-informaticum-xjc-construction", "-construction-builder", "-construction-additional-builder-withers").run();
         assertThat(result.isSuccessful()).isTrue();
         try (final var compiled = result.compile()) {
             final var type = compiled.loadClass("catalogue.collections.SingleCollection");

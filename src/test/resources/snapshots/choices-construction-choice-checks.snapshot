@@ -1,6 +1,6 @@
 # Snapshot of case: choices-construction-choice-checks
 # Schemas: /xsd/choices.xsd
-# XJC arguments: -informaticum-xjc-construction -construction-choice-checks -construction-copy-constructor -construction-factory-withers -construction-additional-withers -construction-binary-withers
+# XJC arguments: -informaticum-xjc-construction -construction-choice-checks -construction-copy-constructor -construction-instance-withers -construction-additional-instance-withers -construction-binary-instance-withers
 # Successful: true
 === FILE catalogue/choices/AbstractIdentifier.java ===
 
@@ -34,8 +34,8 @@ import javax.xml.bind.annotation.XmlType;
  * 
  * 
  * <p><strong>Implementation Note:</strong> This type has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process:<ul>
- * <li>Constructors: the copy constructor has been added; the default constructor has been added; the all-values constructor has been added ({@code protected}, since only the generated code itself and the sub-classes need it)</li>
- * <li>Builder: the {@linkplain catalogue.choices.AbstractIdentifier.Builder embedded builder} and the method {@link #toBuilder()} have been added ({@code abstract}, since this class is)</li>
+ * <li>Constructors: the all-values constructor has been added; the copy constructor has been added; the default constructor has been added</li>
+ * <li>Builder: the {@linkplain catalogue.choices.AbstractIdentifier.Builder embedded builder} and the method {@link #toBuilder()} have been added ({@code protected abstract}, since this class is abstract and only the withers of the instance and the sub-classes need them)</li>
  * <li>Withers: the {@code #withXyz(T)} methods have been added, which return a modified copy of {@code this} instance (by the {@linkplain catalogue.choices.AbstractIdentifier.Builder embedded builder})</li>
  * <li>Choices: the constructors reject an invalid number of alternatives</li>
  * </ul>
@@ -79,7 +79,7 @@ public abstract class AbstractIdentifier {
      * @throws IllegalArgumentException
      *     iff none or several alternatives of the choice [number, text] are set
      */
-    protected AbstractIdentifier(final Integer number, final String text)
+    public AbstractIdentifier(final Integer number, final String text)
         throws IllegalArgumentException
     {
         // below fields are assigned with their according parameter
@@ -185,7 +185,7 @@ public abstract class AbstractIdentifier {
      * @return
      *     a new instance of the {@linkplain catalogue.choices.AbstractIdentifier.Builder embedded builder}, initialised with the values of {@code this} instance
      */
-    public abstract AbstractIdentifier.Builder toBuilder();
+    protected abstract AbstractIdentifier.Builder toBuilder();
 
     /**
      * <p>Creates and returns a <strong>copy</strong> of {@code this} instance, but with a different value for {@link catalogue.choices.AbstractIdentifier#number number}.</p>
@@ -216,7 +216,7 @@ public abstract class AbstractIdentifier {
      * </ul>
      * 
      */
-    public static abstract class Builder {
+    protected static abstract class Builder {
 
         protected Integer number = null;
         protected String text = null;
@@ -314,8 +314,8 @@ import javax.xml.bind.annotation.XmlType;
  * 
  * 
  * <p><strong>Implementation Note:</strong> This type has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process:<ul>
- * <li>Constructors: the copy constructor has been added; the default constructor has been added; the all-values constructor has been added ({@code protected}, since only the generated code itself and the sub-classes need it)</li>
- * <li>Builder: the {@linkplain catalogue.choices.Choice.Builder embedded builder} and the methods {@link #builder()} and {@link #toBuilder()} have been added</li>
+ * <li>Constructors: the all-values constructor has been added; the copy constructor has been added; the default constructor has been added</li>
+ * <li>Builder: the {@linkplain catalogue.choices.Choice.Builder embedded builder} and the methods {@link #builder()} and {@link #toBuilder()} have been added ({@code protected}, since only the withers of the instance and the sub-classes need them)</li>
  * <li>Withers: the {@code #withXyz(T)} methods have been added, which return a modified copy of {@code this} instance (by the {@linkplain catalogue.choices.Choice.Builder embedded builder})</li>
  * <li>Choices: the constructors reject an invalid number of alternatives</li>
  * </ul>
@@ -356,7 +356,7 @@ public class Choice {
      * @throws IllegalArgumentException
      *     iff none or several alternatives of the choice [yes, no] are set
      */
-    protected Choice(final String yes, final String no)
+    public Choice(final String yes, final String no)
         throws IllegalArgumentException
     {
         // below fields are assigned with their according parameter
@@ -462,7 +462,7 @@ public class Choice {
      * @return
      *     a new instance of the {@linkplain catalogue.choices.Choice.Builder embedded builder}, initialised with the values of {@code this} instance
      */
-    public Choice.Builder toBuilder() {
+    protected Choice.Builder toBuilder() {
         return new Choice.Builder(this);
     }
 
@@ -472,7 +472,7 @@ public class Choice {
      * @return
      *     a new instance of the {@linkplain catalogue.choices.Choice.Builder embedded builder}, without any properties initialisation
      */
-    public static Choice.Builder builder() {
+    protected static Choice.Builder builder() {
         return new Choice.Builder();
     }
 
@@ -527,7 +527,7 @@ public class Choice {
      * </ul>
      * 
      */
-    public static class Builder {
+    protected static class Builder {
 
         protected String yes = null;
         protected String no = null;
@@ -633,8 +633,8 @@ import javax.xml.bind.annotation.XmlType;
  * 
  * 
  * <p><strong>Implementation Note:</strong> This type has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process:<ul>
- * <li>Constructors: the copy constructor has been added; the default constructor has been added; the all-values constructor has been added ({@code protected}, since only the generated code itself and the sub-classes need it)</li>
- * <li>Builder: the {@linkplain catalogue.choices.Contact.Builder embedded builder} and the methods {@link #builder()} and {@link #toBuilder()} have been added</li>
+ * <li>Constructors: the all-values constructor has been added; the copy constructor has been added; the default constructor has been added</li>
+ * <li>Builder: the {@linkplain catalogue.choices.Contact.Builder embedded builder} and the methods {@link #builder()} and {@link #toBuilder()} have been added ({@code protected}, since only the withers of the instance and the sub-classes need them)</li>
  * <li>Withers: the {@code #withXyz(T)} methods have been added, which return a modified copy of {@code this} instance (by the {@linkplain catalogue.choices.Contact.Builder embedded builder})</li>
  * <li>Choices: the constructors reject an invalid number of alternatives</li>
  * </ul>
@@ -681,7 +681,7 @@ public class Contact {
      * @throws IllegalArgumentException
      *     iff several alternatives of the choice [email, phone] are set
      */
-    protected Contact(final String email, final String phone, final String language)
+    public Contact(final String email, final String phone, final String language)
         throws IllegalArgumentException
     {
         // below fields are assigned with their according parameter
@@ -813,7 +813,7 @@ public class Contact {
      * @return
      *     a new instance of the {@linkplain catalogue.choices.Contact.Builder embedded builder}, initialised with the values of {@code this} instance
      */
-    public Contact.Builder toBuilder() {
+    protected Contact.Builder toBuilder() {
         return new Contact.Builder(this);
     }
 
@@ -823,7 +823,7 @@ public class Contact {
      * @return
      *     a new instance of the {@linkplain catalogue.choices.Contact.Builder embedded builder}, without any properties initialisation
      */
-    public static Contact.Builder builder() {
+    protected static Contact.Builder builder() {
         return new Contact.Builder();
     }
 
@@ -890,7 +890,7 @@ public class Contact {
      * </ul>
      * 
      */
-    public static class Builder {
+    protected static class Builder {
 
         protected String email = null;
         protected String phone = null;
@@ -1019,8 +1019,8 @@ import org.w3c.dom.Element;
  * 
  * 
  * <p><strong>Implementation Note:</strong> This type has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process:<ul>
- * <li>Constructors: the copy constructor has been added; the default constructor has been added; the all-values constructor has been added ({@code protected}, since only the generated code itself and the sub-classes need it)</li>
- * <li>Builder: the {@linkplain catalogue.choices.FieldTypes.Builder embedded builder} and the methods {@link #builder()} and {@link #toBuilder()} have been added</li>
+ * <li>Constructors: the all-values constructor has been added; the copy constructor has been added; the default constructor has been added</li>
+ * <li>Builder: the {@linkplain catalogue.choices.FieldTypes.Builder embedded builder} and the methods {@link #builder()} and {@link #toBuilder()} have been added ({@code protected}, since only the withers of the instance and the sub-classes need them)</li>
  * <li>Withers: the {@code #withXyz(T)} methods have been added, which return a modified copy of {@code this} instance (by the {@linkplain catalogue.choices.FieldTypes.Builder embedded builder}); the {@code #withXyzFrom(ByteBuffer)} and {@code #withXyzFrom(InputStream)} methods have been added; the {@code #withAdditionalXyz(T)} and {@code #withoutSpecificXyz(T)} methods have been added</li>
  * <li>Choices: the constructors reject an invalid number of alternatives</li>
  * </ul>
@@ -1081,7 +1081,7 @@ public class FieldTypes {
      * @throws IllegalArgumentException
      *     iff none or several alternatives of the choice [values, document, nillable, untyped, any] are set
      */
-    protected FieldTypes(final List<String> values, final byte[] document, final JAXBElement<String> nillable, final Object untyped, final Object any)
+    public FieldTypes(final List<String> values, final byte[] document, final JAXBElement<String> nillable, final Object untyped, final Object any)
         throws IllegalArgumentException
     {
         // below fields are assigned with their according parameter
@@ -1279,7 +1279,7 @@ public class FieldTypes {
      * @return
      *     a new instance of the {@linkplain catalogue.choices.FieldTypes.Builder embedded builder}, initialised with the values of {@code this} instance
      */
-    public FieldTypes.Builder toBuilder() {
+    protected FieldTypes.Builder toBuilder() {
         return new FieldTypes.Builder(this);
     }
 
@@ -1289,7 +1289,7 @@ public class FieldTypes {
      * @return
      *     a new instance of the {@linkplain catalogue.choices.FieldTypes.Builder embedded builder}, without any properties initialisation
      */
-    public static FieldTypes.Builder builder() {
+    protected static FieldTypes.Builder builder() {
         return new FieldTypes.Builder();
     }
 
@@ -1495,7 +1495,7 @@ public class FieldTypes {
      * </ul>
      * 
      */
-    public static class Builder {
+    protected static class Builder {
 
         protected List<String> values = null;
         protected byte[] document = null;
@@ -1703,8 +1703,8 @@ import javax.xml.bind.annotation.XmlType;
  * 
  * 
  * <p><strong>Implementation Note:</strong> This type has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process:<ul>
- * <li>Constructors: the copy constructor has been added; the default constructor has been added; the all-values constructor has been added ({@code protected}, since only the generated code itself and the sub-classes need it)</li>
- * <li>Builder: the {@linkplain catalogue.choices.Identifier.Builder embedded builder} and the methods {@link #builder()} and {@link #toBuilder()} have been added</li>
+ * <li>Constructors: the all-values constructor has been added; the copy constructor has been added; the default constructor has been added</li>
+ * <li>Builder: the {@linkplain catalogue.choices.Identifier.Builder embedded builder} and the methods {@link #builder()} and {@link #toBuilder()} have been added ({@code protected}, since only the withers of the instance and the sub-classes need them)</li>
  * <li>Withers: the {@code #withXyz(T)} methods have been added, which return a modified copy of {@code this} instance (by the {@linkplain catalogue.choices.Identifier.Builder embedded builder})</li>
  * </ul>
  * 
@@ -1733,7 +1733,7 @@ public class Identifier
      * @throws IllegalArgumentException
      *     iff none or several alternatives of the choice [number, text] are set
      */
-    protected Identifier(final Integer number, final String text)
+    public Identifier(final Integer number, final String text)
         throws IllegalArgumentException
     {
         // below fields are assigned via super constructor
@@ -1763,7 +1763,7 @@ public class Identifier
      *     a new instance of the {@linkplain catalogue.choices.Identifier.Builder embedded builder}, initialised with the values of {@code this} instance
      */
     @Override
-    public Identifier.Builder toBuilder() {
+    protected Identifier.Builder toBuilder() {
         return new Identifier.Builder(this);
     }
 
@@ -1773,7 +1773,7 @@ public class Identifier
      * @return
      *     a new instance of the {@linkplain catalogue.choices.Identifier.Builder embedded builder}, without any properties initialisation
      */
-    public static Identifier.Builder builder() {
+    protected static Identifier.Builder builder() {
         return new Identifier.Builder();
     }
 
@@ -1814,7 +1814,7 @@ public class Identifier
      * </ul>
      * 
      */
-    public static class Builder
+    protected static class Builder
         extends AbstractIdentifier.Builder
     {
 
@@ -1910,8 +1910,8 @@ import javax.xml.bind.annotation.XmlType;
  * 
  * 
  * <p><strong>Implementation Note:</strong> This type has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process:<ul>
- * <li>Constructors: the copy constructor has been added; the default constructor has been added; the all-values constructor has been added ({@code protected}, since only the generated code itself and the sub-classes need it)</li>
- * <li>Builder: the {@linkplain catalogue.choices.Nested.Builder embedded builder} and the methods {@link #builder()} and {@link #toBuilder()} have been added</li>
+ * <li>Constructors: the all-values constructor has been added; the copy constructor has been added; the default constructor has been added</li>
+ * <li>Builder: the {@linkplain catalogue.choices.Nested.Builder embedded builder} and the methods {@link #builder()} and {@link #toBuilder()} have been added ({@code protected}, since only the withers of the instance and the sub-classes need them)</li>
  * <li>Withers: the {@code #withXyz(T)} methods have been added, which return a modified copy of {@code this} instance (by the {@linkplain catalogue.choices.Nested.Builder embedded builder})</li>
  * <li>Choices: the constructors reject an invalid number of alternatives</li>
  * </ul>
@@ -1964,7 +1964,7 @@ public class Nested {
      * @throws IllegalArgumentException
      *     iff none or several alternatives of the choice [a, b, c, d] are set
      */
-    protected Nested(final String a, final String b, final String c, final String d)
+    public Nested(final String a, final String b, final String c, final String d)
         throws IllegalArgumentException
     {
         // below fields are assigned with their according parameter
@@ -2128,7 +2128,7 @@ public class Nested {
      * @return
      *     a new instance of the {@linkplain catalogue.choices.Nested.Builder embedded builder}, initialised with the values of {@code this} instance
      */
-    public Nested.Builder toBuilder() {
+    protected Nested.Builder toBuilder() {
         return new Nested.Builder(this);
     }
 
@@ -2138,7 +2138,7 @@ public class Nested {
      * @return
      *     a new instance of the {@linkplain catalogue.choices.Nested.Builder embedded builder}, without any properties initialisation
      */
-    public static Nested.Builder builder() {
+    protected static Nested.Builder builder() {
         return new Nested.Builder();
     }
 
@@ -2235,7 +2235,7 @@ public class Nested {
      * </ul>
      * 
      */
-    public static class Builder {
+    protected static class Builder {
 
         protected String a = null;
         protected String b = null;
@@ -2605,8 +2605,8 @@ import javax.xml.bind.annotation.XmlType;
  * 
  * 
  * <p><strong>Implementation Note:</strong> This type has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process:<ul>
- * <li>Constructors: the copy constructor has been added; the default constructor has been added; the all-values constructor has been added ({@code protected}, since only the generated code itself and the sub-classes need it)</li>
- * <li>Builder: the {@linkplain catalogue.choices.OptionalAlternative.Builder embedded builder} and the methods {@link #builder()} and {@link #toBuilder()} have been added</li>
+ * <li>Constructors: the all-values constructor has been added; the copy constructor has been added; the default constructor has been added</li>
+ * <li>Builder: the {@linkplain catalogue.choices.OptionalAlternative.Builder embedded builder} and the methods {@link #builder()} and {@link #toBuilder()} have been added ({@code protected}, since only the withers of the instance and the sub-classes need them)</li>
  * <li>Withers: the {@code #withXyz(T)} methods have been added, which return a modified copy of {@code this} instance (by the {@linkplain catalogue.choices.OptionalAlternative.Builder embedded builder})</li>
  * <li>Choices: the constructors reject an invalid number of alternatives</li>
  * </ul>
@@ -2647,7 +2647,7 @@ public class OptionalAlternative {
      * @throws IllegalArgumentException
      *     iff several alternatives of the choice [first, second] are set
      */
-    protected OptionalAlternative(final String first, final String second)
+    public OptionalAlternative(final String first, final String second)
         throws IllegalArgumentException
     {
         // below fields are assigned with their according parameter
@@ -2753,7 +2753,7 @@ public class OptionalAlternative {
      * @return
      *     a new instance of the {@linkplain catalogue.choices.OptionalAlternative.Builder embedded builder}, initialised with the values of {@code this} instance
      */
-    public OptionalAlternative.Builder toBuilder() {
+    protected OptionalAlternative.Builder toBuilder() {
         return new OptionalAlternative.Builder(this);
     }
 
@@ -2763,7 +2763,7 @@ public class OptionalAlternative {
      * @return
      *     a new instance of the {@linkplain catalogue.choices.OptionalAlternative.Builder embedded builder}, without any properties initialisation
      */
-    public static OptionalAlternative.Builder builder() {
+    protected static OptionalAlternative.Builder builder() {
         return new OptionalAlternative.Builder();
     }
 
@@ -2818,7 +2818,7 @@ public class OptionalAlternative {
      * </ul>
      * 
      */
-    public static class Builder {
+    protected static class Builder {
 
         protected String first = null;
         protected String second = null;
@@ -2925,8 +2925,8 @@ import javax.xml.bind.annotation.XmlType;
  * 
  * 
  * <p><strong>Implementation Note:</strong> This type has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process:<ul>
- * <li>Constructors: the copy constructor has been added; the default constructor has been added; the all-values constructor has been added ({@code protected}, since only the generated code itself and the sub-classes need it)</li>
- * <li>Builder: the {@linkplain catalogue.choices.OptionalSequence.Builder embedded builder} and the methods {@link #builder()} and {@link #toBuilder()} have been added</li>
+ * <li>Constructors: the all-values constructor has been added; the copy constructor has been added; the default constructor has been added</li>
+ * <li>Builder: the {@linkplain catalogue.choices.OptionalSequence.Builder embedded builder} and the methods {@link #builder()} and {@link #toBuilder()} have been added ({@code protected}, since only the withers of the instance and the sub-classes need them)</li>
  * <li>Withers: the {@code #withXyz(T)} methods have been added, which return a modified copy of {@code this} instance (by the {@linkplain catalogue.choices.OptionalSequence.Builder embedded builder})</li>
  * <li>Choices: the constructors reject an invalid number of alternatives</li>
  * </ul>
@@ -2973,7 +2973,7 @@ public class OptionalSequence {
      * @throws IllegalArgumentException
      *     iff several alternatives of the choice [first, second] are set
      */
-    protected OptionalSequence(final String label, final String first, final String second)
+    public OptionalSequence(final String label, final String first, final String second)
         throws IllegalArgumentException
     {
         // below fields are assigned with their according parameter
@@ -3105,7 +3105,7 @@ public class OptionalSequence {
      * @return
      *     a new instance of the {@linkplain catalogue.choices.OptionalSequence.Builder embedded builder}, initialised with the values of {@code this} instance
      */
-    public OptionalSequence.Builder toBuilder() {
+    protected OptionalSequence.Builder toBuilder() {
         return new OptionalSequence.Builder(this);
     }
 
@@ -3115,7 +3115,7 @@ public class OptionalSequence {
      * @return
      *     a new instance of the {@linkplain catalogue.choices.OptionalSequence.Builder embedded builder}, without any properties initialisation
      */
-    public static OptionalSequence.Builder builder() {
+    protected static OptionalSequence.Builder builder() {
         return new OptionalSequence.Builder();
     }
 
@@ -3182,7 +3182,7 @@ public class OptionalSequence {
      * </ul>
      * 
      */
-    public static class Builder {
+    protected static class Builder {
 
         protected String label = null;
         protected String first = null;
@@ -3308,8 +3308,8 @@ import javax.xml.bind.annotation.XmlType;
  * 
  * 
  * <p><strong>Implementation Note:</strong> This type has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process:<ul>
- * <li>Constructors: the copy constructor has been added; the default constructor has been added; the all-values constructor has been added ({@code protected}, since only the generated code itself and the sub-classes need it)</li>
- * <li>Builder: the {@linkplain catalogue.choices.Payment.Builder embedded builder} and the methods {@link #builder()} and {@link #toBuilder()} have been added</li>
+ * <li>Constructors: the all-values constructor has been added; the copy constructor has been added; the default constructor has been added</li>
+ * <li>Builder: the {@linkplain catalogue.choices.Payment.Builder embedded builder} and the methods {@link #builder()} and {@link #toBuilder()} have been added ({@code protected}, since only the withers of the instance and the sub-classes need them)</li>
  * <li>Withers: the {@code #withXyz(T)} methods have been added, which return a modified copy of {@code this} instance (by the {@linkplain catalogue.choices.Payment.Builder embedded builder})</li>
  * <li>Choices: the constructors reject an invalid number of alternatives</li>
  * </ul>
@@ -3367,7 +3367,7 @@ public class Payment {
      * @throws IllegalArgumentException
      *     iff a given argument is invalid (e.g., illegally {@code null}) iff none or several alternatives of the choice [iban, cardNumber, voucher] are set
      */
-    protected Payment(final BigDecimal amount, final String iban, final String cardNumber, final String voucher)
+    public Payment(final BigDecimal amount, final String iban, final String cardNumber, final String voucher)
         throws IllegalArgumentException
     {
         // below fields are assigned with their according parameter
@@ -3538,7 +3538,7 @@ public class Payment {
      * @throws IllegalArgumentException
      *     iff {@code this} instance holds any invalid field and, thus, the {@linkplain catalogue.choices.Payment.Builder embedded builder} rejects it
      */
-    public Payment.Builder toBuilder()
+    protected Payment.Builder toBuilder()
         throws IllegalArgumentException
     {
         return new Payment.Builder(this);
@@ -3550,7 +3550,7 @@ public class Payment {
      * @return
      *     a new instance of the {@linkplain catalogue.choices.Payment.Builder embedded builder}, without any properties initialisation
      */
-    public static Payment.Builder builder() {
+    protected static Payment.Builder builder() {
         return new Payment.Builder();
     }
 
@@ -3642,7 +3642,7 @@ public class Payment {
      * </ul>
      * 
      */
-    public static class Builder {
+    protected static class Builder {
 
         protected BigDecimal amount = null;
         protected String iban = null;
@@ -3786,8 +3786,8 @@ import javax.xml.bind.annotation.XmlType;
  * 
  * 
  * <p><strong>Implementation Note:</strong> This type has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process:<ul>
- * <li>Constructors: the copy constructor has been added; the default constructor has been added; the all-values constructor has been added ({@code protected}, since only the generated code itself and the sub-classes need it)</li>
- * <li>Builder: the {@linkplain catalogue.choices.PaymentWithNote.Builder embedded builder} and the methods {@link #builder()} and {@link #toBuilder()} have been added</li>
+ * <li>Constructors: the all-values constructor has been added; the copy constructor has been added; the default constructor has been added</li>
+ * <li>Builder: the {@linkplain catalogue.choices.PaymentWithNote.Builder embedded builder} and the methods {@link #builder()} and {@link #toBuilder()} have been added ({@code protected}, since only the withers of the instance and the sub-classes need them)</li>
  * <li>Withers: the {@code #withXyz(T)} methods have been added, which return a modified copy of {@code this} instance (by the {@linkplain catalogue.choices.PaymentWithNote.Builder embedded builder})</li>
  * </ul>
  * 
@@ -3831,7 +3831,7 @@ public class PaymentWithNote
      * @throws IllegalArgumentException
      *     iff a given argument is invalid (e.g., illegally {@code null}) iff none or several alternatives of the choice [iban, cardNumber, voucher] are set
      */
-    protected PaymentWithNote(final BigDecimal amount, final String iban, final String cardNumber, final String voucher, final String note)
+    public PaymentWithNote(final BigDecimal amount, final String iban, final String cardNumber, final String voucher, final String note)
         throws IllegalArgumentException
     {
         // below fields are assigned via super constructor
@@ -3891,7 +3891,7 @@ public class PaymentWithNote
      *     iff {@code this} instance holds any invalid field and, thus, the {@linkplain catalogue.choices.PaymentWithNote.Builder embedded builder} rejects it
      */
     @Override
-    public PaymentWithNote.Builder toBuilder()
+    protected PaymentWithNote.Builder toBuilder()
         throws IllegalArgumentException
     {
         return new PaymentWithNote.Builder(this);
@@ -3903,7 +3903,7 @@ public class PaymentWithNote
      * @return
      *     a new instance of the {@linkplain catalogue.choices.PaymentWithNote.Builder embedded builder}, without any properties initialisation
      */
-    public static PaymentWithNote.Builder builder() {
+    protected static PaymentWithNote.Builder builder() {
         return new PaymentWithNote.Builder();
     }
 
@@ -3977,7 +3977,7 @@ public class PaymentWithNote
      * </ul>
      * 
      */
-    public static class Builder
+    protected static class Builder
         extends Payment.Builder
     {
 
@@ -4095,8 +4095,8 @@ import javax.xml.bind.annotation.XmlType;
  * 
  * 
  * <p><strong>Implementation Note:</strong> This type has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process:<ul>
- * <li>Constructors: the copy constructor has been added; the default constructor has been added; the all-values constructor has been added ({@code protected}, since only the generated code itself and the sub-classes need it)</li>
- * <li>Builder: the {@linkplain catalogue.choices.PaymentWithReceipt.Builder embedded builder} and the methods {@link #builder()} and {@link #toBuilder()} have been added</li>
+ * <li>Constructors: the all-values constructor has been added; the copy constructor has been added; the default constructor has been added</li>
+ * <li>Builder: the {@linkplain catalogue.choices.PaymentWithReceipt.Builder embedded builder} and the methods {@link #builder()} and {@link #toBuilder()} have been added ({@code protected}, since only the withers of the instance and the sub-classes need them)</li>
  * <li>Withers: the {@code #withXyz(T)} methods have been added, which return a modified copy of {@code this} instance (by the {@linkplain catalogue.choices.PaymentWithReceipt.Builder embedded builder})</li>
  * <li>Choices: the constructors reject an invalid number of alternatives</li>
  * </ul>
@@ -4147,7 +4147,7 @@ public class PaymentWithReceipt
      * @throws IllegalArgumentException
      *     iff a given argument is invalid (e.g., illegally {@code null}) iff none or several alternatives of the choice [iban, cardNumber, voucher] are set iff several alternatives of the choice [email, post] are set
      */
-    protected PaymentWithReceipt(final BigDecimal amount, final String iban, final String cardNumber, final String voucher, final String email, final String post)
+    public PaymentWithReceipt(final BigDecimal amount, final String iban, final String cardNumber, final String voucher, final String email, final String post)
         throws IllegalArgumentException
     {
         // below fields are assigned via super constructor
@@ -4256,7 +4256,7 @@ public class PaymentWithReceipt
      *     iff {@code this} instance holds any invalid field and, thus, the {@linkplain catalogue.choices.PaymentWithReceipt.Builder embedded builder} rejects it
      */
     @Override
-    public PaymentWithReceipt.Builder toBuilder()
+    protected PaymentWithReceipt.Builder toBuilder()
         throws IllegalArgumentException
     {
         return new PaymentWithReceipt.Builder(this);
@@ -4268,7 +4268,7 @@ public class PaymentWithReceipt
      * @return
      *     a new instance of the {@linkplain catalogue.choices.PaymentWithReceipt.Builder embedded builder}, without any properties initialisation
      */
-    public static PaymentWithReceipt.Builder builder() {
+    protected static PaymentWithReceipt.Builder builder() {
         return new PaymentWithReceipt.Builder();
     }
 
@@ -4372,7 +4372,7 @@ public class PaymentWithReceipt
      * </ul>
      * 
      */
-    public static class Builder
+    protected static class Builder
         extends Payment.Builder
     {
 
@@ -4504,8 +4504,8 @@ import javax.xml.bind.annotation.XmlType;
  * 
  * 
  * <p><strong>Implementation Note:</strong> This type has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process:<ul>
- * <li>Constructors: the copy constructor has been added; the default constructor has been added; the all-values constructor has been added ({@code protected}, since only the generated code itself and the sub-classes need it)</li>
- * <li>Builder: the {@linkplain catalogue.choices.Poll.Builder embedded builder} and the methods {@link #builder()} and {@link #toBuilder()} have been added</li>
+ * <li>Constructors: the all-values constructor has been added; the copy constructor has been added; the default constructor has been added</li>
+ * <li>Builder: the {@linkplain catalogue.choices.Poll.Builder embedded builder} and the methods {@link #builder()} and {@link #toBuilder()} have been added ({@code protected}, since only the withers of the instance and the sub-classes need them)</li>
  * <li>Withers: the {@code #withXyz(T)} methods have been added, which return a modified copy of {@code this} instance (by the {@linkplain catalogue.choices.Poll.Builder embedded builder})</li>
  * <li>Choices: the constructors reject an invalid number of alternatives</li>
  * </ul>
@@ -4546,7 +4546,7 @@ public class Poll {
      * @throws IllegalArgumentException
      *     iff none or several alternatives of the choice [selection, comment] are set
      */
-    protected Poll(final Choice selection, final String comment)
+    public Poll(final Choice selection, final String comment)
         throws IllegalArgumentException
     {
         // below fields are assigned with their according parameter
@@ -4652,7 +4652,7 @@ public class Poll {
      * @return
      *     a new instance of the {@linkplain catalogue.choices.Poll.Builder embedded builder}, initialised with the values of {@code this} instance
      */
-    public Poll.Builder toBuilder() {
+    protected Poll.Builder toBuilder() {
         return new Poll.Builder(this);
     }
 
@@ -4662,7 +4662,7 @@ public class Poll {
      * @return
      *     a new instance of the {@linkplain catalogue.choices.Poll.Builder embedded builder}, without any properties initialisation
      */
-    public static Poll.Builder builder() {
+    protected static Poll.Builder builder() {
         return new Poll.Builder();
     }
 
@@ -4717,7 +4717,7 @@ public class Poll {
      * </ul>
      * 
      */
-    public static class Builder {
+    protected static class Builder {
 
         protected Choice selection = null;
         protected String comment = null;
@@ -4822,8 +4822,8 @@ import javax.xml.bind.annotation.XmlType;
  * 
  * 
  * <p><strong>Implementation Note:</strong> This type has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process:<ul>
- * <li>Constructors: the copy constructor has been added; the default constructor has been added; the all-values constructor has been added ({@code protected}, since only the generated code itself and the sub-classes need it)</li>
- * <li>Builder: the {@linkplain catalogue.choices.RecordState.Builder embedded builder} and the methods {@link #builder()} and {@link #toBuilder()} have been added</li>
+ * <li>Constructors: the all-values constructor has been added; the copy constructor has been added; the default constructor has been added</li>
+ * <li>Builder: the {@linkplain catalogue.choices.RecordState.Builder embedded builder} and the methods {@link #builder()} and {@link #toBuilder()} have been added ({@code protected}, since only the withers of the instance and the sub-classes need them)</li>
  * <li>Withers: the {@code #withXyz(T)} methods have been added, which return a modified copy of {@code this} instance (by the {@linkplain catalogue.choices.RecordState.Builder embedded builder})</li>
  * <li>Choices: the constructors reject an invalid number of alternatives</li>
  * </ul>
@@ -4870,7 +4870,7 @@ public class RecordState {
      * @throws IllegalArgumentException
      *     iff none or several alternatives of the choice [unknown, activated, suspended] are set
      */
-    protected RecordState(final Object unknown, final Object activated, final Object suspended)
+    public RecordState(final Object unknown, final Object activated, final Object suspended)
         throws IllegalArgumentException
     {
         // below fields are assigned with their according parameter
@@ -5005,7 +5005,7 @@ public class RecordState {
      * @return
      *     a new instance of the {@linkplain catalogue.choices.RecordState.Builder embedded builder}, initialised with the values of {@code this} instance
      */
-    public RecordState.Builder toBuilder() {
+    protected RecordState.Builder toBuilder() {
         return new RecordState.Builder(this);
     }
 
@@ -5015,7 +5015,7 @@ public class RecordState {
      * @return
      *     a new instance of the {@linkplain catalogue.choices.RecordState.Builder embedded builder}, without any properties initialisation
      */
-    public static RecordState.Builder builder() {
+    protected static RecordState.Builder builder() {
         return new RecordState.Builder();
     }
 
@@ -5091,7 +5091,7 @@ public class RecordState {
      * </ul>
      * 
      */
-    public static class Builder {
+    protected static class Builder {
 
         protected Object unknown = null;
         protected Object activated = null;
@@ -5217,8 +5217,8 @@ import javax.xml.bind.annotation.XmlType;
  * 
  * 
  * <p><strong>Implementation Note:</strong> This type has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process:<ul>
- * <li>Constructors: the copy constructor has been added; the default constructor has been added; the all-values constructor has been added ({@code protected}, since only the generated code itself and the sub-classes need it)</li>
- * <li>Builder: the {@linkplain catalogue.choices.Renamed.Builder embedded builder} and the methods {@link #builder()} and {@link #toBuilder()} have been added</li>
+ * <li>Constructors: the all-values constructor has been added; the copy constructor has been added; the default constructor has been added</li>
+ * <li>Builder: the {@linkplain catalogue.choices.Renamed.Builder embedded builder} and the methods {@link #builder()} and {@link #toBuilder()} have been added ({@code protected}, since only the withers of the instance and the sub-classes need them)</li>
  * <li>Withers: the {@code #withXyz(T)} methods have been added, which return a modified copy of {@code this} instance (by the {@linkplain catalogue.choices.Renamed.Builder embedded builder})</li>
  * <li>Choices: the constructors reject an invalid number of alternatives</li>
  * </ul>
@@ -5273,7 +5273,7 @@ public class Renamed {
      * @throws IllegalArgumentException
      *     iff none or several alternatives of the choice [iban, voucher] are set iff none or several alternatives of the choice [refundIban, refundVoucher] are set
      */
-    protected Renamed(final String iban, final String voucher, final String refundIban, final String refundVoucher)
+    public Renamed(final String iban, final String voucher, final String refundIban, final String refundVoucher)
         throws IllegalArgumentException
     {
         // below fields are assigned with their according parameter
@@ -5454,7 +5454,7 @@ public class Renamed {
      * @return
      *     a new instance of the {@linkplain catalogue.choices.Renamed.Builder embedded builder}, initialised with the values of {@code this} instance
      */
-    public Renamed.Builder toBuilder() {
+    protected Renamed.Builder toBuilder() {
         return new Renamed.Builder(this);
     }
 
@@ -5464,7 +5464,7 @@ public class Renamed {
      * @return
      *     a new instance of the {@linkplain catalogue.choices.Renamed.Builder embedded builder}, without any properties initialisation
      */
-    public static Renamed.Builder builder() {
+    protected static Renamed.Builder builder() {
         return new Renamed.Builder();
     }
 
@@ -5561,7 +5561,7 @@ public class Renamed {
      * </ul>
      * 
      */
-    public static class Builder {
+    protected static class Builder {
 
         protected String iban = null;
         protected String voucher = null;
@@ -5701,8 +5701,8 @@ import javax.xml.bind.annotation.XmlType;
  * 
  * 
  * <p><strong>Implementation Note:</strong> This type has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process:<ul>
- * <li>Constructors: the copy constructor has been added; the default constructor has been added; the all-values constructor has been added ({@code protected}, since only the generated code itself and the sub-classes need it)</li>
- * <li>Builder: the {@linkplain catalogue.choices.SequenceAlternative.Builder embedded builder} and the methods {@link #builder()} and {@link #toBuilder()} have been added</li>
+ * <li>Constructors: the all-values constructor has been added; the copy constructor has been added; the default constructor has been added</li>
+ * <li>Builder: the {@linkplain catalogue.choices.SequenceAlternative.Builder embedded builder} and the methods {@link #builder()} and {@link #toBuilder()} have been added ({@code protected}, since only the withers of the instance and the sub-classes need them)</li>
  * <li>Withers: the {@code #withXyz(T)} methods have been added, which return a modified copy of {@code this} instance (by the {@linkplain catalogue.choices.SequenceAlternative.Builder embedded builder})</li>
  * <li>Choices: the constructors reject an invalid number of alternatives</li>
  * </ul>
@@ -5755,7 +5755,7 @@ public class SequenceAlternative {
      * @throws IllegalArgumentException
      *     iff several alternatives of the choice [left, right] are set
      */
-    protected SequenceAlternative(final String complete, final String part, final String left, final String right)
+    public SequenceAlternative(final String complete, final String part, final String left, final String right)
         throws IllegalArgumentException
     {
         // below fields are assigned with their according parameter
@@ -5913,7 +5913,7 @@ public class SequenceAlternative {
      * @return
      *     a new instance of the {@linkplain catalogue.choices.SequenceAlternative.Builder embedded builder}, initialised with the values of {@code this} instance
      */
-    public SequenceAlternative.Builder toBuilder() {
+    protected SequenceAlternative.Builder toBuilder() {
         return new SequenceAlternative.Builder(this);
     }
 
@@ -5923,7 +5923,7 @@ public class SequenceAlternative {
      * @return
      *     a new instance of the {@linkplain catalogue.choices.SequenceAlternative.Builder embedded builder}, without any properties initialisation
      */
-    public static SequenceAlternative.Builder builder() {
+    protected static SequenceAlternative.Builder builder() {
         return new SequenceAlternative.Builder();
     }
 
@@ -6002,7 +6002,7 @@ public class SequenceAlternative {
      * </ul>
      * 
      */
-    public static class Builder {
+    protected static class Builder {
 
         protected String complete = null;
         protected String part = null;
@@ -6145,8 +6145,8 @@ import javax.xml.bind.annotation.XmlType;
  * 
  * 
  * <p><strong>Implementation Note:</strong> This type has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process:<ul>
- * <li>Constructors: the copy constructor has been added; the default constructor has been added; the all-values constructor has been added ({@code protected}, since only the generated code itself and the sub-classes need it)</li>
- * <li>Builder: the {@linkplain catalogue.choices.Several.Builder embedded builder} and the methods {@link #builder()} and {@link #toBuilder()} have been added</li>
+ * <li>Constructors: the all-values constructor has been added; the copy constructor has been added; the default constructor has been added</li>
+ * <li>Builder: the {@linkplain catalogue.choices.Several.Builder embedded builder} and the methods {@link #builder()} and {@link #toBuilder()} have been added ({@code protected}, since only the withers of the instance and the sub-classes need them)</li>
  * <li>Withers: the {@code #withXyz(T)} methods have been added, which return a modified copy of {@code this} instance (by the {@linkplain catalogue.choices.Several.Builder embedded builder})</li>
  * <li>Choices: the constructors reject an invalid number of alternatives</li>
  * </ul>
@@ -6223,7 +6223,7 @@ public class Several {
      * @throws IllegalArgumentException
      *     iff none or several alternatives of the choice [email, post] are set iff several alternatives of the choice [spring, summer, autumn, winter] are set iff none or several alternatives of the choice [parcel, pickup] are set
      */
-    protected Several(final String email, final String post, final Integer spring, final Integer summer, final Integer autumn, final Integer winter, final String parcel, final Boolean pickup)
+    public Several(final String email, final String post, final Integer spring, final Integer summer, final Integer autumn, final Integer winter, final String parcel, final Boolean pickup)
         throws IllegalArgumentException
     {
         // below fields are assigned with their according parameter
@@ -6537,7 +6537,7 @@ public class Several {
      * @return
      *     a new instance of the {@linkplain catalogue.choices.Several.Builder embedded builder}, initialised with the values of {@code this} instance
      */
-    public Several.Builder toBuilder() {
+    protected Several.Builder toBuilder() {
         return new Several.Builder(this);
     }
 
@@ -6547,7 +6547,7 @@ public class Several {
      * @return
      *     a new instance of the {@linkplain catalogue.choices.Several.Builder embedded builder}, without any properties initialisation
      */
-    public static Several.Builder builder() {
+    protected static Several.Builder builder() {
         return new Several.Builder();
     }
 
@@ -6728,7 +6728,7 @@ public class Several {
      * </ul>
      * 
      */
-    public static class Builder {
+    protected static class Builder {
 
         protected String email = null;
         protected String post = null;
@@ -6934,8 +6934,8 @@ import javax.xml.bind.annotation.XmlType;
  * 
  * 
  * <p><strong>Implementation Note:</strong> This type has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process:<ul>
- * <li>Constructors: the copy constructor has been added; the default constructor has been added; the all-values constructor has been added ({@code protected}, since only the generated code itself and the sub-classes need it)</li>
- * <li>Builder: the {@linkplain catalogue.choices.Survey.Builder embedded builder} and the methods {@link #builder()} and {@link #toBuilder()} have been added</li>
+ * <li>Constructors: the all-values constructor has been added; the copy constructor has been added; the default constructor has been added</li>
+ * <li>Builder: the {@linkplain catalogue.choices.Survey.Builder embedded builder} and the methods {@link #builder()} and {@link #toBuilder()} have been added ({@code protected}, since only the withers of the instance and the sub-classes need them)</li>
  * <li>Withers: the {@code #withXyz(T)} methods have been added, which return a modified copy of {@code this} instance (by the {@linkplain catalogue.choices.Survey.Builder embedded builder})</li>
  * <li>Choices: the constructors reject an invalid number of alternatives</li>
  * </ul>
@@ -6977,7 +6977,7 @@ public class Survey {
      * @throws IllegalArgumentException
      *     iff none or several alternatives of the choice [choice, comment] are set
      */
-    protected Survey(final Survey.Choice choice, final String comment)
+    public Survey(final Survey.Choice choice, final String comment)
         throws IllegalArgumentException
     {
         // below fields are assigned with their according parameter
@@ -7083,7 +7083,7 @@ public class Survey {
      * @return
      *     a new instance of the {@linkplain catalogue.choices.Survey.Builder embedded builder}, initialised with the values of {@code this} instance
      */
-    public Survey.Builder toBuilder() {
+    protected Survey.Builder toBuilder() {
         return new Survey.Builder(this);
     }
 
@@ -7093,7 +7093,7 @@ public class Survey {
      * @return
      *     a new instance of the {@linkplain catalogue.choices.Survey.Builder embedded builder}, without any properties initialisation
      */
-    public static Survey.Builder builder() {
+    protected static Survey.Builder builder() {
         return new Survey.Builder();
     }
 
@@ -7148,7 +7148,7 @@ public class Survey {
      * </ul>
      * 
      */
-    public static class Builder {
+    protected static class Builder {
 
         protected Survey.Choice choice = null;
         protected String comment = null;
@@ -7241,8 +7241,8 @@ public class Survey {
      * 
      * 
      * <p><strong>Implementation Note:</strong> This type has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process:<ul>
-     * <li>Constructors: the copy constructor has been added; the default constructor has been added; the all-values constructor has been added ({@code protected}, since only the generated code itself and the sub-classes need it)</li>
-     * <li>Builder: the {@linkplain catalogue.choices.Survey.Choice.Builder embedded builder} and the methods {@link #builder()} and {@link #toBuilder()} have been added</li>
+     * <li>Constructors: the all-values constructor has been added; the copy constructor has been added; the default constructor has been added</li>
+     * <li>Builder: the {@linkplain catalogue.choices.Survey.Choice.Builder embedded builder} and the methods {@link #builder()} and {@link #toBuilder()} have been added ({@code protected}, since only the withers of the instance and the sub-classes need them)</li>
      * <li>Withers: the {@code #withXyz(T)} methods have been added, which return a modified copy of {@code this} instance (by the {@linkplain catalogue.choices.Survey.Choice.Builder embedded builder})</li>
      * <li>Choices: the constructors reject an invalid number of alternatives</li>
      * </ul>
@@ -7283,7 +7283,7 @@ public class Survey {
          * @throws IllegalArgumentException
          *     iff none or several alternatives of the choice [red, green] are set
          */
-        protected Choice(final String red, final String green)
+        public Choice(final String red, final String green)
             throws IllegalArgumentException
         {
             // below fields are assigned with their according parameter
@@ -7389,7 +7389,7 @@ public class Survey {
          * @return
          *     a new instance of the {@linkplain catalogue.choices.Survey.Choice.Builder embedded builder}, initialised with the values of {@code this} instance
          */
-        public Survey.Choice.Builder toBuilder() {
+        protected Survey.Choice.Builder toBuilder() {
             return new Survey.Choice.Builder(this);
         }
 
@@ -7399,7 +7399,7 @@ public class Survey {
          * @return
          *     a new instance of the {@linkplain catalogue.choices.Survey.Choice.Builder embedded builder}, without any properties initialisation
          */
-        public static Survey.Choice.Builder builder() {
+        protected static Survey.Choice.Builder builder() {
             return new Survey.Choice.Builder();
         }
 
@@ -7454,7 +7454,7 @@ public class Survey {
          * </ul>
          * 
          */
-        public static class Builder {
+        protected static class Builder {
 
             protected String red = null;
             protected String green = null;
@@ -7563,8 +7563,8 @@ import javax.xml.bind.annotation.XmlType;
  * 
  * 
  * <p><strong>Implementation Note:</strong> This type has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process:<ul>
- * <li>Constructors: the copy constructor has been added; the default constructor has been added; the all-values constructor has been added ({@code protected}, since only the generated code itself and the sub-classes need it)</li>
- * <li>Builder: the {@linkplain catalogue.choices.Unbounded.Builder embedded builder} and the methods {@link #builder()} and {@link #toBuilder()} have been added</li>
+ * <li>Constructors: the all-values constructor has been added; the copy constructor has been added; the default constructor has been added</li>
+ * <li>Builder: the {@linkplain catalogue.choices.Unbounded.Builder embedded builder} and the methods {@link #builder()} and {@link #toBuilder()} have been added ({@code protected}, since only the withers of the instance and the sub-classes need them)</li>
  * <li>Withers: the {@code #withXyz(T)} methods have been added, which return a modified copy of {@code this} instance (by the {@linkplain catalogue.choices.Unbounded.Builder embedded builder}); the {@code #withAdditionalXyz(T)} and {@code #withoutSpecificXyz(T)} methods have been added</li>
  * </ul>
  * 
@@ -7600,7 +7600,7 @@ public class Unbounded {
      * @param ibanOrVoucher
      *     new value for {@link catalogue.choices.Unbounded#ibanOrVoucher ibanOrVoucher} (can be {@code null} because field is optional)
      */
-    protected Unbounded(final List<JAXBElement<String>> ibanOrVoucher) {
+    public Unbounded(final List<JAXBElement<String>> ibanOrVoucher) {
         // below fields are assigned with their according parameter
         this.ibanOrVoucher = ibanOrVoucher;
     }
@@ -7661,7 +7661,7 @@ public class Unbounded {
      * @return
      *     a new instance of the {@linkplain catalogue.choices.Unbounded.Builder embedded builder}, initialised with the values of {@code this} instance
      */
-    public Unbounded.Builder toBuilder() {
+    protected Unbounded.Builder toBuilder() {
         return new Unbounded.Builder(this);
     }
 
@@ -7671,7 +7671,7 @@ public class Unbounded {
      * @return
      *     a new instance of the {@linkplain catalogue.choices.Unbounded.Builder embedded builder}, without any properties initialisation
      */
-    public static Unbounded.Builder builder() {
+    protected static Unbounded.Builder builder() {
         return new Unbounded.Builder();
     }
 
@@ -7720,7 +7720,7 @@ public class Unbounded {
      * </ul>
      * 
      */
-    public static class Builder {
+    protected static class Builder {
 
         protected List<JAXBElement<String>> ibanOrVoucher = null;
 

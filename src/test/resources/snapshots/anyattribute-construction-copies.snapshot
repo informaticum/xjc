@@ -1,6 +1,6 @@
 # Snapshot of case: anyattribute-construction-copies
 # Schemas: /xsd/anyattribute.xsd
-# XJC arguments: -informaticum-xjc-construction -construction-copy-constructor -construction-clone -construction-factory-withers
+# XJC arguments: -informaticum-xjc-construction -construction-copy-constructor -construction-clone -construction-instance-withers
 # Successful: true
 === FILE catalogue/anyattribute/AbstractTicket.java ===
 
@@ -35,7 +35,7 @@ import javax.xml.namespace.QName;
  * <p><strong>Implementation Note:</strong> This type has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process:<ul>
  * <li>Constructors: the copy constructor has been added; the default constructor has been added</li>
  * <li>Cloning: the interface {@link java.lang.Cloneable} has been added; the method {@link #clone()} has been added</li>
- * <li>Builder: the {@linkplain catalogue.anyattribute.AbstractTicket.Builder embedded builder} and the method {@link #toBuilder()} have been added ({@code protected abstract}, since this class is abstract and only the factory methods and the sub-classes need them)</li>
+ * <li>Builder: the {@linkplain catalogue.anyattribute.AbstractTicket.Builder embedded builder} and the method {@link #toBuilder()} have been added ({@code protected abstract}, since this class is abstract and only the withers of the instance and the sub-classes need them)</li>
  * <li>Withers: the {@code #withXyz(T)} methods have been added, which return a modified copy of {@code this} instance (by the {@linkplain catalogue.anyattribute.AbstractTicket.Builder embedded builder})</li>
  * </ul>
  * 
@@ -240,7 +240,7 @@ import javax.xml.namespace.QName;
  * <p><strong>Implementation Note:</strong> This type has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process:<ul>
  * <li>Constructors: the copy constructor has been added; the default constructor has been added</li>
  * <li>Cloning: the interface {@link java.lang.Cloneable} has been added; the method {@link #clone()} has been added</li>
- * <li>Builder: the {@linkplain catalogue.anyattribute.Marker.Builder embedded builder} and the methods {@link #builder()} and {@link #toBuilder()} have been added ({@code protected}, since only the factory methods and the sub-classes need them)</li>
+ * <li>Builder: the {@linkplain catalogue.anyattribute.Marker.Builder embedded builder} and the methods {@link #builder()} and {@link #toBuilder()} have been added ({@code protected}, since only the withers of the instance and the sub-classes need them)</li>
  * <li>Withers: the {@code #withXyz(T)} methods have been added, which return a modified copy of {@code this} instance (by the {@linkplain catalogue.anyattribute.Marker.Builder embedded builder})</li>
  * </ul>
  * 
@@ -525,7 +525,7 @@ import javax.xml.namespace.QName;
  * <p><strong>Implementation Note:</strong> This type has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process:<ul>
  * <li>Constructors: the all-values constructor has been added; the copy constructor has been added; the default constructor has been added</li>
  * <li>Cloning: the method {@link #clone()} has been added</li>
- * <li>Builder: the {@linkplain catalogue.anyattribute.SignedToken.Builder embedded builder} and the methods {@link #builder()} and {@link #toBuilder()} have been added ({@code protected}, since only the factory methods and the sub-classes need them)</li>
+ * <li>Builder: the {@linkplain catalogue.anyattribute.SignedToken.Builder embedded builder} and the methods {@link #builder()} and {@link #toBuilder()} have been added ({@code protected}, since only the withers of the instance and the sub-classes need them)</li>
  * <li>Withers: the {@code #withXyz(T)} methods have been added, which return a modified copy of {@code this} instance (by the {@linkplain catalogue.anyattribute.SignedToken.Builder embedded builder})</li>
  * </ul>
  * 
@@ -830,7 +830,7 @@ import javax.xml.namespace.QName;
  * <p><strong>Implementation Note:</strong> This type has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process:<ul>
  * <li>Constructors: the all-values constructor has been added; the copy constructor has been added; the default constructor has been added</li>
  * <li>Cloning: the method {@link #clone()} has been added</li>
- * <li>Builder: the {@linkplain catalogue.anyattribute.Ticket.Builder embedded builder} and the methods {@link #builder()} and {@link #toBuilder()} have been added ({@code protected}, since only the factory methods and the sub-classes need them)</li>
+ * <li>Builder: the {@linkplain catalogue.anyattribute.Ticket.Builder embedded builder} and the methods {@link #builder()} and {@link #toBuilder()} have been added ({@code protected}, since only the withers of the instance and the sub-classes need them)</li>
  * <li>Withers: the {@code #withXyz(T)} methods have been added, which return a modified copy of {@code this} instance (by the {@linkplain catalogue.anyattribute.Ticket.Builder embedded builder})</li>
  * </ul>
  * 
@@ -1064,7 +1064,7 @@ import javax.xml.namespace.QName;
  * <p><strong>Implementation Note:</strong> This type has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process:<ul>
  * <li>Constructors: the all-values constructor has been added; the copy constructor has been added; the default constructor has been added</li>
  * <li>Cloning: the interface {@link java.lang.Cloneable} has been added; the method {@link #clone()} has been added</li>
- * <li>Builder: the {@linkplain catalogue.anyattribute.Token.Builder embedded builder} and the methods {@link #builder()} and {@link #toBuilder()} have been added ({@code protected}, since only the factory methods and the sub-classes need them)</li>
+ * <li>Builder: the {@linkplain catalogue.anyattribute.Token.Builder embedded builder} and the methods {@link #builder()} and {@link #toBuilder()} have been added ({@code protected}, since only the withers of the instance and the sub-classes need them)</li>
  * <li>Withers: the {@code #withXyz(T)} methods have been added, which return a modified copy of {@code this} instance (by the {@linkplain catalogue.anyattribute.Token.Builder embedded builder})</li>
  * </ul>
  * 

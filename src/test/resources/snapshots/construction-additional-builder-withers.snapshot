@@ -1,6 +1,6 @@
-# Snapshot of case: construction-binary-withers
+# Snapshot of case: construction-additional-builder-withers
 # Schemas: /xsd/fields.xsd /xsd/collections.xsd /xsd/inheritance.xsd /xsd/nested.xsd /xsd/elements.xsd /xsd/primitives.xsd
-# XJC arguments: -informaticum-xjc-construction -construction-binary-withers
+# XJC arguments: -informaticum-xjc-construction -construction-additional-builder-withers
 # Successful: true
 === FILE catalogue/collections/Collections.java ===
 
@@ -376,6 +376,37 @@ public class Collections {
         }
 
         /**
+         * <p>Adds an element into the collection value of {@link catalogue.collections.Collections#optionalStrings optionalStrings}.</p>
+         * 
+         * @param optionalStrings
+         *     additional value to be inserted into {@link catalogue.collections.Collections#optionalStrings optionalStrings}
+         * @return
+         *     {@code this} builder instance for fluent API style
+         */
+        public Collections.Builder addOptionalStrings(final String optionalStrings) {
+            if (this.optionalStrings == null) {
+                this.optionalStrings = new ArrayList<>();
+            }
+            this.optionalStrings.add(optionalStrings);
+            return this;
+        }
+
+        /**
+         * <p>Removes an element from the collection value of {@link catalogue.collections.Collections#optionalStrings optionalStrings}.</p>
+         * 
+         * @param optionalStrings
+         *     specific value to be removed from {@link catalogue.collections.Collections#optionalStrings optionalStrings}
+         * @return
+         *     {@code this} builder instance for fluent API style
+         */
+        public Collections.Builder removeOptionalStrings(final String optionalStrings) {
+            if (!(this.optionalStrings == null)) {
+                this.optionalStrings.remove(optionalStrings);
+            }
+            return this;
+        }
+
+        /**
          * <p>Sets the value of {@link catalogue.collections.Collections#requiredStrings requiredStrings}.</p>
          * 
          * @param requiredStrings
@@ -392,6 +423,37 @@ public class Collections {
                 throw new IllegalArgumentException("Required field 'requiredStrings' cannot be assigned to null!");
             } else {
                 this.requiredStrings = new ArrayList<>(requiredStrings);
+            }
+            return this;
+        }
+
+        /**
+         * <p>Adds an element into the collection value of {@link catalogue.collections.Collections#requiredStrings requiredStrings}.</p>
+         * 
+         * @param requiredStrings
+         *     additional value to be inserted into {@link catalogue.collections.Collections#requiredStrings requiredStrings}
+         * @return
+         *     {@code this} builder instance for fluent API style
+         */
+        public Collections.Builder addRequiredStrings(final String requiredStrings) {
+            if (this.requiredStrings == null) {
+                this.requiredStrings = new ArrayList<>();
+            }
+            this.requiredStrings.add(requiredStrings);
+            return this;
+        }
+
+        /**
+         * <p>Removes an element from the collection value of {@link catalogue.collections.Collections#requiredStrings requiredStrings}.</p>
+         * 
+         * @param requiredStrings
+         *     specific value to be removed from {@link catalogue.collections.Collections#requiredStrings requiredStrings}
+         * @return
+         *     {@code this} builder instance for fluent API style
+         */
+        public Collections.Builder removeRequiredStrings(final String requiredStrings) {
+            if (!(this.requiredStrings == null)) {
+                this.requiredStrings.remove(requiredStrings);
             }
             return this;
         }
@@ -418,6 +480,37 @@ public class Collections {
         }
 
         /**
+         * <p>Adds an element into the collection value of {@link catalogue.collections.Collections#boundedInts boundedInts}.</p>
+         * 
+         * @param boundedInts
+         *     additional value to be inserted into {@link catalogue.collections.Collections#boundedInts boundedInts}
+         * @return
+         *     {@code this} builder instance for fluent API style
+         */
+        public Collections.Builder addBoundedInts(final Integer boundedInts) {
+            if (this.boundedInts == null) {
+                this.boundedInts = new ArrayList<>();
+            }
+            this.boundedInts.add(boundedInts);
+            return this;
+        }
+
+        /**
+         * <p>Removes an element from the collection value of {@link catalogue.collections.Collections#boundedInts boundedInts}.</p>
+         * 
+         * @param boundedInts
+         *     specific value to be removed from {@link catalogue.collections.Collections#boundedInts boundedInts}
+         * @return
+         *     {@code this} builder instance for fluent API style
+         */
+        public Collections.Builder removeBoundedInts(final Integer boundedInts) {
+            if (!(this.boundedInts == null)) {
+                this.boundedInts.remove(boundedInts);
+            }
+            return this;
+        }
+
+        /**
          * <p>Sets the value of {@link catalogue.collections.Collections#items items}.</p>
          * 
          * @param items
@@ -431,6 +524,37 @@ public class Collections {
         }
 
         /**
+         * <p>Adds an element into the collection value of {@link catalogue.collections.Collections#items items}.</p>
+         * 
+         * @param items
+         *     additional value to be inserted into {@link catalogue.collections.Collections#items items}
+         * @return
+         *     {@code this} builder instance for fluent API style
+         */
+        public Collections.Builder addItems(final Item items) {
+            if (this.items == null) {
+                this.items = new ArrayList<>();
+            }
+            this.items.add(items);
+            return this;
+        }
+
+        /**
+         * <p>Removes an element from the collection value of {@link catalogue.collections.Collections#items items}.</p>
+         * 
+         * @param items
+         *     specific value to be removed from {@link catalogue.collections.Collections#items items}
+         * @return
+         *     {@code this} builder instance for fluent API style
+         */
+        public Collections.Builder removeItems(final Item items) {
+            if (!(this.items == null)) {
+                this.items.remove(items);
+            }
+            return this;
+        }
+
+        /**
          * <p>Sets the value of {@link catalogue.collections.Collections#textOrNumber textOrNumber}.</p>
          * 
          * @param textOrNumber
@@ -440,6 +564,37 @@ public class Collections {
          */
         public Collections.Builder withTextOrNumber(final List<Serializable> textOrNumber) {
             this.textOrNumber = ((textOrNumber == null)?null:new ArrayList<>(textOrNumber));
+            return this;
+        }
+
+        /**
+         * <p>Adds an element into the collection value of {@link catalogue.collections.Collections#textOrNumber textOrNumber}.</p>
+         * 
+         * @param textOrNumber
+         *     additional value to be inserted into {@link catalogue.collections.Collections#textOrNumber textOrNumber}
+         * @return
+         *     {@code this} builder instance for fluent API style
+         */
+        public Collections.Builder addTextOrNumber(final Serializable textOrNumber) {
+            if (this.textOrNumber == null) {
+                this.textOrNumber = new ArrayList<>();
+            }
+            this.textOrNumber.add(textOrNumber);
+            return this;
+        }
+
+        /**
+         * <p>Removes an element from the collection value of {@link catalogue.collections.Collections#textOrNumber textOrNumber}.</p>
+         * 
+         * @param textOrNumber
+         *     specific value to be removed from {@link catalogue.collections.Collections#textOrNumber textOrNumber}
+         * @return
+         *     {@code this} builder instance for fluent API style
+         */
+        public Collections.Builder removeTextOrNumber(final Serializable textOrNumber) {
+            if (!(this.textOrNumber == null)) {
+                this.textOrNumber.remove(textOrNumber);
+            }
             return this;
         }
 
@@ -895,6 +1050,37 @@ public class SingleCollection {
          */
         public SingleCollection.Builder withValues(final List<String> values) {
             this.values = ((values == null)?null:new ArrayList<>(values));
+            return this;
+        }
+
+        /**
+         * <p>Adds an element into the collection value of {@link catalogue.collections.SingleCollection#values values}.</p>
+         * 
+         * @param values
+         *     additional value to be inserted into {@link catalogue.collections.SingleCollection#values values}
+         * @return
+         *     {@code this} builder instance for fluent API style
+         */
+        public SingleCollection.Builder addValues(final String values) {
+            if (this.values == null) {
+                this.values = new ArrayList<>();
+            }
+            this.values.add(values);
+            return this;
+        }
+
+        /**
+         * <p>Removes an element from the collection value of {@link catalogue.collections.SingleCollection#values values}.</p>
+         * 
+         * @param values
+         *     specific value to be removed from {@link catalogue.collections.SingleCollection#values values}
+         * @return
+         *     {@code this} builder instance for fluent API style
+         */
+        public SingleCollection.Builder removeValues(final String values) {
+            if (!(this.values == null)) {
+                this.values.remove(values);
+            }
             return this;
         }
 
@@ -1570,6 +1756,37 @@ public class Customer {
          */
         public Customer.Builder withComment(final List<String> comment) {
             this.comment = ((comment == null)?null:new ArrayList<>(comment));
+            return this;
+        }
+
+        /**
+         * <p>Adds an element into the collection value of {@link catalogue.elements.Customer#comment comment}.</p>
+         * 
+         * @param comment
+         *     additional value to be inserted into {@link catalogue.elements.Customer#comment comment}
+         * @return
+         *     {@code this} builder instance for fluent API style
+         */
+        public Customer.Builder addComment(final String comment) {
+            if (this.comment == null) {
+                this.comment = new ArrayList<>();
+            }
+            this.comment.add(comment);
+            return this;
+        }
+
+        /**
+         * <p>Removes an element from the collection value of {@link catalogue.elements.Customer#comment comment}.</p>
+         * 
+         * @param comment
+         *     specific value to be removed from {@link catalogue.elements.Customer#comment comment}
+         * @return
+         *     {@code this} builder instance for fluent API style
+         */
+        public Customer.Builder removeComment(final String comment) {
+            if (!(this.comment == null)) {
+                this.comment.remove(comment);
+            }
             return this;
         }
 
@@ -3751,6 +3968,37 @@ public class Leaf
             return this;
         }
 
+        /**
+         * <p>Adds an element into the collection value of {@link catalogue.inheritance.Leaf#tags tags}.</p>
+         * 
+         * @param tags
+         *     additional value to be inserted into {@link catalogue.inheritance.Leaf#tags tags}
+         * @return
+         *     {@code this} builder instance for fluent API style
+         */
+        public Leaf.Builder addTags(final String tags) {
+            if (this.tags == null) {
+                this.tags = new ArrayList<>();
+            }
+            this.tags.add(tags);
+            return this;
+        }
+
+        /**
+         * <p>Removes an element from the collection value of {@link catalogue.inheritance.Leaf#tags tags}.</p>
+         * 
+         * @param tags
+         *     specific value to be removed from {@link catalogue.inheritance.Leaf#tags tags}
+         * @return
+         *     {@code this} builder instance for fluent API style
+         */
+        public Leaf.Builder removeTags(final String tags) {
+            if (!(this.tags == null)) {
+                this.tags.remove(tags);
+            }
+            return this;
+        }
+
         @Override
         public Leaf.Builder withId(final String id)
             throws IllegalArgumentException
@@ -4547,6 +4795,37 @@ public class Outer {
         }
 
         /**
+         * <p>Adds an element into the collection value of {@link catalogue.nested.Outer#inners inners}.</p>
+         * 
+         * @param inners
+         *     additional value to be inserted into {@link catalogue.nested.Outer#inners inners}
+         * @return
+         *     {@code this} builder instance for fluent API style
+         */
+        public Outer.Builder addInners(final Outer.Inners inners) {
+            if (this.inners == null) {
+                this.inners = new ArrayList<>();
+            }
+            this.inners.add(inners);
+            return this;
+        }
+
+        /**
+         * <p>Removes an element from the collection value of {@link catalogue.nested.Outer#inners inners}.</p>
+         * 
+         * @param inners
+         *     specific value to be removed from {@link catalogue.nested.Outer#inners inners}
+         * @return
+         *     {@code this} builder instance for fluent API style
+         */
+        public Outer.Builder removeInners(final Outer.Inners inners) {
+            if (!(this.inners == null)) {
+                this.inners.remove(inners);
+            }
+            return this;
+        }
+
+        /**
          * <p>Sets the value of {@link catalogue.nested.Outer#size size}.</p>
          * 
          * @param size
@@ -5134,9 +5413,6 @@ package catalogue.nested;
 
 package catalogue.primitives;
 
-import java.io.IOException;
-import java.io.InputStream;
-import java.nio.ByteBuffer;
 import java.util.ArrayList;
 import java.util.List;
 import javax.xml.bind.annotation.XmlAccessType;
@@ -5409,20 +5685,6 @@ public class Binaries {
         return new Binaries.Builder();
     }
 
-    /**
-     * Reads the remaining bytes of the given buffer into a new array. As usual for NIO (e.g., {@link java.nio.ByteBuffer#put(java.nio.ByteBuffer)}), the buffer's position is advanced to its limit.
-     * 
-     * @param buffer
-     *     the buffer to read (must not be {@code null})
-     * @return
-     *     a new array of the remaining bytes of the given buffer
-     */
-    private static byte[] remainingBytesOf(final ByteBuffer buffer) {
-        final byte[] bytes = new byte[buffer.remaining()] ;
-        buffer.get(bytes);
-        return bytes;
-    }
-
 
     /**
      * <p>Builder for {@linkplain catalogue.primitives.Binaries enclosing class}.</p>
@@ -5516,54 +5778,6 @@ public class Binaries {
         }
 
         /**
-         * <p>Sets the value of {@link catalogue.primitives.Binaries#base64 base64} to the remaining bytes of the given buffer; as usual for NIO (e.g., {@link java.nio.ByteBuffer#put(java.nio.ByteBuffer)}), the buffer's position is advanced to its limit.</p>
-         * 
-         * <p>The read bytes are stored without a further copy, since nobody else knows the new array (in comparison, the method {@code #withXyz(byte[])} of this builder copies the given array).</p>
-         * 
-         * @param base64
-         *     new value for {@link catalogue.primitives.Binaries#base64 base64} (cannot be {@code null} because field is required)
-         * @return
-         *     {@code this} builder instance for fluent API style
-         * @throws IllegalArgumentException
-         *     iff a given argument is invalid (e.g., illegally {@code null})
-         */
-        public Binaries.Builder withBase64From(final ByteBuffer base64)
-            throws IllegalArgumentException
-        {
-            if (base64 == null) {
-                throw new IllegalArgumentException("Required field 'base64' cannot be assigned to null!");
-            } else {
-                this.base64 = remainingBytesOf(base64);
-            }
-            return this;
-        }
-
-        /**
-         * <p>Sets the value of {@link catalogue.primitives.Binaries#base64 base64} to the bytes of the given stream; the stream is read to its end, but not closed.</p>
-         * 
-         * <p>The read bytes are stored without a further copy, since nobody else knows the new array (in comparison, the method {@code #withXyz(byte[])} of this builder copies the given array).</p>
-         * 
-         * @param base64
-         *     new value for {@link catalogue.primitives.Binaries#base64 base64} (cannot be {@code null} because field is required)
-         * @return
-         *     {@code this} builder instance for fluent API style
-         * @throws IOException
-         *     iff reading the given stream fails
-         * @throws IllegalArgumentException
-         *     iff a given argument is invalid (e.g., illegally {@code null})
-         */
-        public Binaries.Builder withBase64From(final InputStream base64)
-            throws IOException, IllegalArgumentException
-        {
-            if (base64 == null) {
-                throw new IllegalArgumentException("Required field 'base64' cannot be assigned to null!");
-            } else {
-                this.base64 = base64 .readAllBytes();
-            }
-            return this;
-        }
-
-        /**
          * <p>Sets the value of {@link catalogue.primitives.Binaries#optionalBase64 optionalBase64}.</p>
          * 
          * @param optionalBase64
@@ -5573,40 +5787,6 @@ public class Binaries {
          */
         public Binaries.Builder withOptionalBase64(final byte[] optionalBase64) {
             this.optionalBase64 = ((optionalBase64 == null)?null:((byte[]) optionalBase64 .clone()));
-            return this;
-        }
-
-        /**
-         * <p>Sets the value of {@link catalogue.primitives.Binaries#optionalBase64 optionalBase64} to the remaining bytes of the given buffer; as usual for NIO (e.g., {@link java.nio.ByteBuffer#put(java.nio.ByteBuffer)}), the buffer's position is advanced to its limit.</p>
-         * 
-         * <p>The read bytes are stored without a further copy, since nobody else knows the new array (in comparison, the method {@code #withXyz(byte[])} of this builder copies the given array).</p>
-         * 
-         * @param optionalBase64
-         *     new value for {@link catalogue.primitives.Binaries#optionalBase64 optionalBase64} (can be {@code null} because field is optional)
-         * @return
-         *     {@code this} builder instance for fluent API style
-         */
-        public Binaries.Builder withOptionalBase64From(final ByteBuffer optionalBase64) {
-            this.optionalBase64 = ((optionalBase64 == null)?null:remainingBytesOf(optionalBase64));
-            return this;
-        }
-
-        /**
-         * <p>Sets the value of {@link catalogue.primitives.Binaries#optionalBase64 optionalBase64} to the bytes of the given stream; the stream is read to its end, but not closed.</p>
-         * 
-         * <p>The read bytes are stored without a further copy, since nobody else knows the new array (in comparison, the method {@code #withXyz(byte[])} of this builder copies the given array).</p>
-         * 
-         * @param optionalBase64
-         *     new value for {@link catalogue.primitives.Binaries#optionalBase64 optionalBase64} (can be {@code null} because field is optional)
-         * @return
-         *     {@code this} builder instance for fluent API style
-         * @throws IOException
-         *     iff reading the given stream fails
-         */
-        public Binaries.Builder withOptionalBase64From(final InputStream optionalBase64)
-            throws IOException
-        {
-            this.optionalBase64 = ((optionalBase64 == null)?null:optionalBase64 .readAllBytes());
             return this;
         }
 
@@ -5632,54 +5812,6 @@ public class Binaries {
         }
 
         /**
-         * <p>Sets the value of {@link catalogue.primitives.Binaries#hex hex} to the remaining bytes of the given buffer; as usual for NIO (e.g., {@link java.nio.ByteBuffer#put(java.nio.ByteBuffer)}), the buffer's position is advanced to its limit.</p>
-         * 
-         * <p>The read bytes are stored without a further copy, since nobody else knows the new array (in comparison, the method {@code #withXyz(byte[])} of this builder copies the given array).</p>
-         * 
-         * @param hex
-         *     new value for {@link catalogue.primitives.Binaries#hex hex} (cannot be {@code null} because field is required)
-         * @return
-         *     {@code this} builder instance for fluent API style
-         * @throws IllegalArgumentException
-         *     iff a given argument is invalid (e.g., illegally {@code null})
-         */
-        public Binaries.Builder withHexFrom(final ByteBuffer hex)
-            throws IllegalArgumentException
-        {
-            if (hex == null) {
-                throw new IllegalArgumentException("Required field 'hex' cannot be assigned to null!");
-            } else {
-                this.hex = remainingBytesOf(hex);
-            }
-            return this;
-        }
-
-        /**
-         * <p>Sets the value of {@link catalogue.primitives.Binaries#hex hex} to the bytes of the given stream; the stream is read to its end, but not closed.</p>
-         * 
-         * <p>The read bytes are stored without a further copy, since nobody else knows the new array (in comparison, the method {@code #withXyz(byte[])} of this builder copies the given array).</p>
-         * 
-         * @param hex
-         *     new value for {@link catalogue.primitives.Binaries#hex hex} (cannot be {@code null} because field is required)
-         * @return
-         *     {@code this} builder instance for fluent API style
-         * @throws IOException
-         *     iff reading the given stream fails
-         * @throws IllegalArgumentException
-         *     iff a given argument is invalid (e.g., illegally {@code null})
-         */
-        public Binaries.Builder withHexFrom(final InputStream hex)
-            throws IOException, IllegalArgumentException
-        {
-            if (hex == null) {
-                throw new IllegalArgumentException("Required field 'hex' cannot be assigned to null!");
-            } else {
-                this.hex = hex.readAllBytes();
-            }
-            return this;
-        }
-
-        /**
          * <p>Sets the value of {@link catalogue.primitives.Binaries#base64S base64S}.</p>
          * 
          * @param base64S
@@ -5689,6 +5821,37 @@ public class Binaries {
          */
         public Binaries.Builder withBase64S(final List<byte[]> base64S) {
             this.base64S = ((base64S == null)?null:new ArrayList<>(base64S));
+            return this;
+        }
+
+        /**
+         * <p>Adds an element into the collection value of {@link catalogue.primitives.Binaries#base64S base64S}.</p>
+         * 
+         * @param base64S
+         *     additional value to be inserted into {@link catalogue.primitives.Binaries#base64S base64S}
+         * @return
+         *     {@code this} builder instance for fluent API style
+         */
+        public Binaries.Builder addBase64S(final byte[] base64S) {
+            if (this.base64S == null) {
+                this.base64S = new ArrayList<>();
+            }
+            this.base64S.add(base64S);
+            return this;
+        }
+
+        /**
+         * <p>Removes an element from the collection value of {@link catalogue.primitives.Binaries#base64S base64S}.</p>
+         * 
+         * @param base64S
+         *     specific value to be removed from {@link catalogue.primitives.Binaries#base64S base64S}
+         * @return
+         *     {@code this} builder instance for fluent API style
+         */
+        public Binaries.Builder removeBase64S(final byte[] base64S) {
+            if (!(this.base64S == null)) {
+                this.base64S.remove(base64S);
+            }
             return this;
         }
 
@@ -5709,6 +5872,37 @@ public class Binaries {
                 throw new IllegalArgumentException("Required field 'ints' cannot be assigned to null!");
             } else {
                 this.ints = new ArrayList<>(ints);
+            }
+            return this;
+        }
+
+        /**
+         * <p>Adds an element into the collection value of {@link catalogue.primitives.Binaries#ints ints}.</p>
+         * 
+         * @param ints
+         *     additional value to be inserted into {@link catalogue.primitives.Binaries#ints ints}
+         * @return
+         *     {@code this} builder instance for fluent API style
+         */
+        public Binaries.Builder addInts(final Integer ints) {
+            if (this.ints == null) {
+                this.ints = new ArrayList<>();
+            }
+            this.ints.add(ints);
+            return this;
+        }
+
+        /**
+         * <p>Removes an element from the collection value of {@link catalogue.primitives.Binaries#ints ints}.</p>
+         * 
+         * @param ints
+         *     specific value to be removed from {@link catalogue.primitives.Binaries#ints ints}
+         * @return
+         *     {@code this} builder instance for fluent API style
+         */
+        public Binaries.Builder removeInts(final Integer ints) {
+            if (!(this.ints == null)) {
+                this.ints.remove(ints);
             }
             return this;
         }

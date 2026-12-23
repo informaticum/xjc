@@ -11,7 +11,7 @@ import de.informaticum.xjc.testing.XjcRunner.XjcResult;
 /**
  * Proof of the fix of a known flaw: The plug-ins ignored the class customisation {@code <jaxb:class implClass="…"/>}, by which XJC uses a user-written implementation class (e.g.,
  * {@code MyCustomerImpl}) as the only implementation of a generated type (e.g., {@code Customer}): The object factory creates it, but the builder's {@code build()} (and so the
- * factory withers) created the generated class instead, and the options on the default factories hid resp. removed the only factory method creating the user-written class. Now,
+ * instance withers) created the generated class instead, and the options on the default factories hid resp. removed the only factory method creating the user-written class. Now,
  * the builder creates an instance of the user-written class by its all-values constructor (which that class must provide), and the options on the default factories skip such
  * factory methods.
  */
@@ -51,7 +51,7 @@ public class ImplClassRespectedTest {
     @Test
     public void builderAndWithersCreateUserWrittenClass()
     throws Exception {
-        final var result = run("-informaticum-xjc-construction", "-construction-builder", "-construction-factory-withers");
+        final var result = run("-informaticum-xjc-construction", "-construction-builder", "-construction-instance-withers");
         assertThat(result.source(CUSTOMER)).contains("return new MyCustomerImpl(this.name);").contains("user-specified implementation class");
         try (final var compiled = result.compile(Map.of(USER_WRITTEN_CLASS, WITH_VALUES_CONSTRUCTOR))) {
             final var customerType = compiled.loadClass("catalogue.implclass.Customer");

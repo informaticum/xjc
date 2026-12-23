@@ -55,19 +55,29 @@ implements ResourceBundleEntry {
     BUILDER_DESCRIPTION,
 
     /**
-     * The description of the XJC option {@code -construction-factory-withers}.
+     * The description of the XJC option {@code -construction-instance-withers}.
      */
-    FACTORY_WITHER_DESCRIPTION,
+    INSTANCE_WITHER_DESCRIPTION,
 
     /**
-     * The description of the XJC option {@code -construction-additional-withers}.
+     * The description of the XJC option {@code -construction-additional-builder-withers}.
      */
-    ADDITIONAL_WITHER_DESCRIPTION,
+    ADDITIONAL_BUILDER_WITHER_DESCRIPTION,
 
     /**
-     * The description of the XJC option {@code -construction-binary-withers}.
+     * The description of the XJC option {@code -construction-additional-instance-withers}.
      */
-    BINARY_WITHER_DESCRIPTION,
+    ADDITIONAL_INSTANCE_WITHER_DESCRIPTION,
+
+    /**
+     * The description of the XJC option {@code -construction-binary-builder-withers}.
+     */
+    BINARY_BUILDER_WITHER_DESCRIPTION,
+
+    /**
+     * The description of the XJC option {@code -construction-binary-instance-withers}.
+     */
+    BINARY_INSTANCE_WITHER_DESCRIPTION,
 
     /**
      * The description of the XJC option {@code -construction-choice-checks}.
@@ -197,7 +207,7 @@ implements ResourceBundleEntry {
     BUILDER_NOTE,
 
     /**
-     * The note per class that a {@code protected} embedded builder has been added, i.e., one that only the "wither" factory methods use.
+     * The note per class that a {@code protected} embedded builder has been added, i.e., one that only the "wither"-methods of the instance use.
      */
     BUILDER_INTERNAL_NOTE,
 

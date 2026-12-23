@@ -1,6 +1,6 @@
 # Snapshot of case: construction-builder-withers
 # Schemas: /xsd/fields.xsd /xsd/collections.xsd /xsd/inheritance.xsd /xsd/nested.xsd /xsd/elements.xsd /xsd/primitives.xsd
-# XJC arguments: -informaticum-xjc-construction -construction-builder -construction-factory-withers -construction-additional-withers
+# XJC arguments: -informaticum-xjc-construction -construction-builder -construction-instance-withers -construction-additional-instance-withers
 # Successful: true
 === FILE catalogue/collections/Collections.java ===
 

@@ -63,7 +63,7 @@ public class IndexedPropertiesTest {
 
     @Test
     public void additionalWithersSkipIndexedProperties() {
-        final var result = runIndexedAndCompile("-informaticum-xjc-construction", "-construction-builder", "-construction-additional-withers");
+        final var result = runIndexedAndCompile("-informaticum-xjc-construction", "-construction-builder", "-construction-additional-builder-withers");
         assertThat(result.source(INDEXED)).doesNotContain("addNames(").doesNotContain("withAdditionalNames(");
     }
 

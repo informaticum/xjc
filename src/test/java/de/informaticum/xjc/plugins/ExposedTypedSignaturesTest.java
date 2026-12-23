@@ -59,7 +59,7 @@ public class ExposedTypedSignaturesTest {
     @Test
     public void withersUseExposedTypesAndAreDeclaredByTheInterface() {
         final var result = runAndCompile("/xsd/valueclass-reference.xsd", Map.of("catalogue/valueclassreference/Caller.java", CALLER), "-informaticum-xjc-construction",
-                                         "-construction-builder", "-construction-factory-withers", "-construction-clone");
+                                         "-construction-builder", "-construction-instance-withers", "-construction-clone");
         assertThat(result.source(ORDER_IMPL)).contains("public OrderImpl withParent(final Base parent)").contains("public OrderImpl.Builder withParent(final Base parent)")
                                              .contains("public OrderImpl clone()");
         assertThat(result.source(ORDER)).contains("Order withParent(Base parent);").contains("Order clone();");
@@ -68,7 +68,7 @@ public class ExposedTypedSignaturesTest {
     @Test
     public void implClassWithoutInterfaceKeepsTypeSafeSignatures() {
         final var source = XjcRunner.forSchema("/xsd/implclass.xsd").args("-informaticum-xjc-construction", "-construction-values-constructor", "-construction-builder",
-                                                                           "-construction-factory-withers").run().source("catalogue/implclass/Order.java");
+                                                                           "-construction-instance-withers").run().source("catalogue/implclass/Order.java");
         assertThat(source).contains("public Order(final MyCustomerImpl customer)").contains("public Order withCustomer(final MyCustomerImpl customer)")
                           .contains("public Order.Builder withCustomer(final MyCustomerImpl customer)");
     }

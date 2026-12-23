@@ -54,7 +54,7 @@ public class CopiesKeepCollectionTypeTest {
 
     private static void assertBuilderKeeps(final String schema, final String className, final Class<?> collectionClass)
     throws Exception {
-        try (final var compiled = compile(schema, "-informaticum-xjc-construction", "-construction-builder", "-construction-additional-withers")) {
+        try (final var compiled = compile(schema, "-informaticum-xjc-construction", "-construction-builder", "-construction-additional-builder-withers")) {
             final var type = compiled.loadClass(className);
             final var builderType = compiled.loadClass(className + "$Builder");
             final var given = List.of("a");

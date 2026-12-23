@@ -37,7 +37,7 @@ public class ElementClassesUntouchedTest {
                    "-properties-final-setters", //
                    "-informaticum-xjc-construction", "-construction-default-constructor", "-construction-hide-default-constructor", "-construction-basic-constructor",
                    "-construction-values-constructor", "-construction-copy-constructor", "-construction-clone", "-construction-builder",
-                   "-construction-factory-withers", "-construction-additional-withers", "-construction-remove-default-factories", //
+                   "-construction-instance-withers", "-construction-additional-instance-withers", "-construction-remove-default-factories", //
                    "-general-initialise-collections", "-general-unmodifiable-collections", "-general-defensive-copies", "-general-pecs-parameters");
     }
 

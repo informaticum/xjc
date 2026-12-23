@@ -1,6 +1,6 @@
 # Snapshot of case: inheritedcollections-construction-builder-withers
 # Schemas: /xsd/inheritedcollections.xsd
-# XJC arguments: -informaticum-xjc-construction -construction-builder -construction-factory-withers -construction-additional-withers
+# XJC arguments: -informaticum-xjc-construction -construction-builder -construction-instance-withers -construction-additional-instance-withers
 # Successful: true
 === FILE catalogue/inheritedcollections/AbstractContainer.java ===
 

@@ -1,6 +1,6 @@
 # Snapshot of case: construction-all
 # Schemas: /xsd/fields.xsd /xsd/collections.xsd /xsd/inheritance.xsd /xsd/nested.xsd /xsd/elements.xsd /xsd/primitives.xsd
-# XJC arguments: -informaticum-xjc-construction -construction-default-constructor -construction-hide-default-constructor -construction-basic-constructor -construction-values-constructor -construction-copy-constructor -construction-clone -construction-builder -construction-factory-withers -construction-additional-withers -construction-binary-withers -construction-choice-checks -construction-choice-factories -construction-remove-default-factories -general-initialise-collections -general-unmodifiable-collections -general-defensive-copies -general-pecs-parameters
+# XJC arguments: -informaticum-xjc-construction -construction-default-constructor -construction-hide-default-constructor -construction-basic-constructor -construction-values-constructor -construction-copy-constructor -construction-clone -construction-builder -construction-instance-withers -construction-additional-builder-withers -construction-binary-builder-withers -construction-additional-instance-withers -construction-binary-instance-withers -construction-choice-checks -construction-choice-factories -construction-remove-default-factories -general-initialise-collections -general-unmodifiable-collections -general-defensive-copies -general-pecs-parameters
 # Successful: true
 === FILE catalogue/collections/Collections.java ===
 

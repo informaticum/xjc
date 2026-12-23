@@ -16,7 +16,7 @@ import javax.xml.bind.JAXBContext;
 
 /**
  * Proof of the fix of a known flaw: The attributes of an attribute wildcard ({@code xs:anyAttribute}) are kept by the copy constructor, by {@code clone()}, by the builder created
- * by {@code toBuilder()}, and by the "wither" factory methods, each time as an independent copy; and {@code equals(Object)}, {@code hashCode()}, and {@code toString()} consider
+ * by {@code toBuilder()}, and by the instance withers, each time as an independent copy; and {@code equals(Object)}, {@code hashCode()}, and {@code toString()} consider
  * them. Before, the plug-ins ignored them, since XJC does not represent the according field {@code Map<QName, String> otherAttributes} by a field outline. The constructors still
  * do not take these attributes, but the builder and the class get a method {@code withOtherAttributes(Map)}.
  */
@@ -33,7 +33,7 @@ public class AttributeWildcardKeptTest {
     throws Exception {
         final var result = XjcRunner.forSchema("/xsd/anyattribute.xsd")
                                     .args("-informaticum-xjc-boilerplate", "-boilerplate-equals", "-boilerplate-toString", "-informaticum-xjc-construction",
-                                          "-construction-copy-constructor", "-construction-clone", "-construction-builder", "-construction-factory-withers")
+                                          "-construction-copy-constructor", "-construction-clone", "-construction-builder", "-construction-instance-withers")
                                     .run();
         assertThat(result.isSuccessful()).isTrue();
         classes = result.compile();
@@ -127,7 +127,7 @@ public class AttributeWildcardKeptTest {
     public void testSeparateInterfaceDeclaresTheWither()
     throws Exception {
         final var schemas = new String[] { "/xsd/anyattribute.xsd", "/xsd/valueclass-binaries.xsd" }; // the latter one provides generateValueClass="false"
-        final var result = XjcRunner.forSchemas(schemas).args("-informaticum-xjc-construction", "-construction-factory-withers").run();
+        final var result = XjcRunner.forSchemas(schemas).args("-informaticum-xjc-construction", "-construction-instance-withers").run();
         assertThat(result.isSuccessful()).isTrue();
         assertThat(result.source("catalogue/anyattribute/Token.java")).contains("public interface Token", "Token withOtherAttributes(Map<QName, String> otherAttributes);");
         result.compile().close();

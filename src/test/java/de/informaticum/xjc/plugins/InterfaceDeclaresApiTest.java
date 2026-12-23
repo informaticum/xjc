@@ -55,8 +55,8 @@ public class InterfaceDeclaresApiTest {
 
     @Test
     public void withersAreDeclaredByTheInterfaceButTheBuilderIsNot() {
-        final var result = runAndCompile("/xsd/valueclass.xsd", "-informaticum-xjc-construction", "-construction-builder", "-construction-factory-withers",
-                                         "-construction-additional-withers");
+        final var result = runAndCompile("/xsd/valueclass.xsd", "-informaticum-xjc-construction", "-construction-builder", "-construction-instance-withers",
+                                         "-construction-additional-instance-withers");
         assertThat(result.source("catalogue/valueclass/Order.java")).contains("Order withCount(Integer count);").contains("Order withItems(List<String> items);")
                                                                     .contains("Order withAdditionalItems(String items);");
         final var order = classOutline(result.outline(), "catalogue.valueclass.impl.OrderImpl");
@@ -67,7 +67,7 @@ public class InterfaceDeclaresApiTest {
 
     @Test
     public void methodsWithParametersOfGeneratedTypesAreDeclaredByTheInterface() {
-        final var result = runAndCompile("/xsd/valueclass-reference.xsd", "-informaticum-xjc-construction", "-construction-factory-withers");
+        final var result = runAndCompile("/xsd/valueclass-reference.xsd", "-informaticum-xjc-construction", "-construction-instance-withers");
         assertThat(result.source("catalogue/valueclassreference/Order.java")).contains("Order withCount(Integer count);").contains("Order withParent(Base parent);")
                                                                             .doesNotContain("Builder");
     }

@@ -41,43 +41,45 @@ Each option only takes effect if its plugin is activated (e.g., `-informaticum-x
 
 Read each row as: "Given the row option, the column option is …".
 
-| | | `RQ` | `BE` | `BH` | `BT` | `CD` | `CH` | `CV` | `CB` | `CC` | `CL` | `CU` | `CF` | `CA` | `CW` | `CK` | `CY` | `CX` | `CR` | `PP` | `PF` | `PG` | `PO` | `PD` | `PI` | `PV` | `PN` | `PC` | `PS` | `PT` | `PR` | `PA` | `GI` | `GU` | `GD` | `GP` |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| `-reuse-qnames` | `RQ` | ➖ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
-| `-boilerplate-equals` | `BE` | ✅ | ➖ | ⚡ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
-| `-boilerplate-hashCode` | `BH` | ✅ | ⚡ | ➖ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
-| `-boilerplate-toString` | `BT` | ✅ | ✅ | ✅ | ➖ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
-| `-construction-default-constructor` | `CD` | ✅ | ✅ | ✅ | ✅ | ➖ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
-| `-construction-hide-default-constructor` | `CH` | ✅ | ✅ | ✅ | ✅ | ⚡ | ➖ | 🔗 | ⛓️ | ✅ | ✅ | ⛓️ | ⛓️ | ⛓️ | ⛓️ | ⛓️ | ⛓️ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
-| `-construction-values-constructor` | `CV` | ✅ | ✅ | ✅ | ✅ | ⚡ | ✅ | ➖ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
-| `-construction-basic-constructor` | `CB` | ✅ | ✅ | ✅ | ✅ | ⚡ | ✅ | ✅ | ➖ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
-| `-construction-copy-constructor` | `CC` | ✅ | ✅ | ✅ | ✅ | ⚡ | ✅ | ✅ | ✅ | ➖ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
-| `-construction-clone` | `CL` | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ➖ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ⛔ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
-| `-construction-builder` | `CU` | ✅ | ✅ | ✅ | ✅ | ⚡ | ✅ | ⚡ | ✅ | ✅ | ✅ | ➖ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
-| `-construction-factory-withers` | `CF` | ✅ | ✅ | ✅ | ✅ | ⚡ | ✅ | ⚡ | ✅ | ✅ | ✅ | ⚡ | ➖ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
-| `-construction-additional-withers` | `CA` | ✅ | ✅ | ✅ | ✅ | ⚡ | ✅ | ⚡ | ✅ | ✅ | ✅ | ⚡ | 💪 | ➖ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
-| `-construction-binary-withers` | `CW` | ✅ | ✅ | ✅ | ✅ | ⚡ | ✅ | ⚡ | ✅ | ✅ | ✅ | ⚡ | 💪 | ✅ | ➖ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
-| `-construction-choice-checks` | `CK` | ✅ | ✅ | ✅ | ✅ | ⚡ | ✅ | ⚡ | ✅ | ✅ | ✅ | ✅ | 💪 | ✅ | ✅ | ➖ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
-| `-construction-choice-factories` | `CY` | ✅ | ✅ | ✅ | ✅ | ⚡ | ✅ | ⚡ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ➖ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
-| `-construction-hide-default-factories` | `CX` | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ➖ | 🗑️ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
-| `-construction-remove-default-factories` | `CR` | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | 🗑️ | ➖ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
-| `-properties-private-fields` | `PP` | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ➖ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
-| `-properties-final-fields` | `PF` | ✅ | ✅ | ✅ | ✅ | ⭐ | ✨ | ✨ | ✨ | ✨ | ⛔ | ✨ | ✨ | ✨ | ✨ | ✨ | ✨ | ✅ | ✅ | ✅ | ➖ | ⚡ | ✅ | ✅ | ✅ | ✅ | ✅ | ⛔ | ⛔ | ⛔ | ⭐ | ⛔ | ✅ | ✅ | ✅ | ✅ |
-| `-properties-adopt-getters` | `PG` | ✅ | ✅ | ✅ | ✅ | ⭐¹ | ✨¹ | ✨¹ | ✨¹ | ✨¹ | ✅ | ✨¹ | ✨¹ | ✨¹ | ✨¹ | ✨¹ | ✨¹ | ✅ | ✅ | ✅ | ✅ | ➖ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
-| `-properties-optional-getters` | `PO` | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ⚡ | ➖ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ⚠️ | ✅ | ✅ | ✅ |
-| `-properties-optional-ordefault` | `PD` | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | 🔗 | ➖ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
-| `-properties-final-getters` | `PI` | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ➖ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
-| `-properties-binary-views` | `PV` | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ➖ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
-| `-properties-choice-enums` | `PN` | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ➖ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
-| `-properties-collection-setters` | `PC` | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ⛔ | ⭐² | ✨² | ✅ | ✅ | ✅ | ✅ | ➖ | ✅ | ✅ | 🗑️ | ✅ | ✅ | ✅ | ✅ | ✅ |
-| `-properties-adopt-setters` | `PS` | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ⛔ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ➖ | ✅ | 🗑️ | ✅ | ✅ | ⛓️ | 🔗 | ⛓️ |
-| `-properties-final-setters` | `PT` | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ⛔ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ➖ | 🗑️ | ✅ | ✅ | ✅ | ✅ | ✅ |
-| `-properties-remove-setters` | `PR` | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | 🗑️ | 🗑️ | 🗑️ | ➖ | 🗑️ | ✅ | ✅ | ✅ | ✅ |
-| `-properties-binary-assignments` | `PA` | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ⛔ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | 🗑️ | ➖ | ✅ | ✅ | ✅ | ✅ |
-| `-general-initialise-collections` | `GI` | ✅ | ✅ | ✅ | ✅ | ⭐³ | ✨³ | ✨³ | ✨³ | ✨³ | ✅ | ✨³ | ✨³ | ✨³ | ✨³ | ✨³ | ✨³ | ✅ | ✅ | ✅ | ✅ | ✅ | ⚠️ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ➖ | ✅ | ✅ | ✅ |
-| `-general-unmodifiable-collections` | `GU` | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ⭐ | ✨ | ✅ | ✅ | ✅ | ✅ | ✅ | ⭐ | ✅ | ✅ | ✅ | ✅ | ➖ | ⚡ | ✅ |
-| `-general-defensive-copies` | `GD` | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ⭐ | ✨ | ✅ | ✅ | ✅ | ✅ | ✅ | ⭐ | ✅ | ✅ | ✅ | ✅ | ✅ | ➖ | ✅ |
-| `-general-pecs-parameters` | `GP` | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ⭐ | ✨ | ✅ | ✅ | ✅ | ✅ | ✅ | ⭐ | ✅ | ✅ | ✅ | ✅ | ✅ | ⚡ | ➖ |
+| | | `RQ` | `BE` | `BH` | `BT` | `CD` | `CH` | `CV` | `CB` | `CC` | `CL` | `CU` | `CF` | `CA` | `CW` | `CE` | `CI` | `CK` | `CY` | `CX` | `CR` | `PP` | `PF` | `PG` | `PO` | `PD` | `PI` | `PV` | `PN` | `PC` | `PS` | `PT` | `PR` | `PA` | `GI` | `GU` | `GD` | `GP` |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| `-reuse-qnames` | `RQ` | ➖ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| `-boilerplate-equals` | `BE` | ✅ | ➖ | ⚡ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| `-boilerplate-hashCode` | `BH` | ✅ | ⚡ | ➖ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| `-boilerplate-toString` | `BT` | ✅ | ✅ | ✅ | ➖ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| `-construction-default-constructor` | `CD` | ✅ | ✅ | ✅ | ✅ | ➖ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| `-construction-hide-default-constructor` | `CH` | ✅ | ✅ | ✅ | ✅ | ⚡ | ➖ | 🔗 | ⛓️ | ✅ | ✅ | ⛓️ | ⛓️ | ⛓️ | ⛓️ | ⛓️ | ⛓️ | ⛓️ | ⛓️ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| `-construction-values-constructor` | `CV` | ✅ | ✅ | ✅ | ✅ | ⚡ | ✅ | ➖ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| `-construction-basic-constructor` | `CB` | ✅ | ✅ | ✅ | ✅ | ⚡ | ✅ | ✅ | ➖ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| `-construction-copy-constructor` | `CC` | ✅ | ✅ | ✅ | ✅ | ⚡ | ✅ | ✅ | ✅ | ➖ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| `-construction-clone` | `CL` | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ➖ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ⛔ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| `-construction-builder` | `CU` | ✅ | ✅ | ✅ | ✅ | ⚡ | ✅ | ⚡ | ✅ | ✅ | ✅ | ➖ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| `-construction-instance-withers` | `CF` | ✅ | ✅ | ✅ | ✅ | ⚡ | ✅ | ⚡ | ✅ | ✅ | ✅ | ⚡ | ➖ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| `-construction-additional-builder-withers` | `CA` | ✅ | ✅ | ✅ | ✅ | ⚡ | ✅ | ⚡ | ✅ | ✅ | ✅ | ⚡ | ✅ | ➖ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| `-construction-binary-builder-withers` | `CW` | ✅ | ✅ | ✅ | ✅ | ⚡ | ✅ | ⚡ | ✅ | ✅ | ✅ | ⚡ | ✅ | ✅ | ➖ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| `-construction-additional-instance-withers` | `CE` | ✅ | ✅ | ✅ | ✅ | ⚡ | ✅ | ⚡ | ✅ | ✅ | ✅ | ⚡ | ✅ | ⚡ | ✅ | ➖ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| `-construction-binary-instance-withers` | `CI` | ✅ | ✅ | ✅ | ✅ | ⚡ | ✅ | ⚡ | ✅ | ✅ | ✅ | ⚡ | ✅ | ✅ | ⚡ | ✅ | ➖ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| `-construction-choice-checks` | `CK` | ✅ | ✅ | ✅ | ✅ | ⚡ | ✅ | ⚡ | ✅ | ✅ | ✅ | ✅ | 💪 | ✅ | ✅ | ✅ | ✅ | ➖ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| `-construction-choice-factories` | `CY` | ✅ | ✅ | ✅ | ✅ | ⚡ | ✅ | ⚡ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ➖ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| `-construction-hide-default-factories` | `CX` | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ➖ | 🗑️ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| `-construction-remove-default-factories` | `CR` | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | 🗑️ | ➖ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| `-properties-private-fields` | `PP` | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ➖ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| `-properties-final-fields` | `PF` | ✅ | ✅ | ✅ | ✅ | ⭐ | ✨ | ✨ | ✨ | ✨ | ⛔ | ✨ | ✨ | ✨ | ✨ | ✨ | ✨ | ✨ | ✨ | ✅ | ✅ | ✅ | ➖ | ⚡ | ✅ | ✅ | ✅ | ✅ | ✅ | ⛔ | ⛔ | ⛔ | ⭐ | ⛔ | ✅ | ✅ | ✅ | ✅ |
+| `-properties-adopt-getters` | `PG` | ✅ | ✅ | ✅ | ✅ | ⭐¹ | ✨¹ | ✨¹ | ✨¹ | ✨¹ | ✅ | ✨¹ | ✨¹ | ✨¹ | ✨¹ | ✨¹ | ✨¹ | ✨¹ | ✨¹ | ✅ | ✅ | ✅ | ✅ | ➖ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| `-properties-optional-getters` | `PO` | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ⚡ | ➖ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ⚠️ | ✅ | ✅ | ✅ |
+| `-properties-optional-ordefault` | `PD` | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | 🔗 | ➖ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| `-properties-final-getters` | `PI` | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ➖ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| `-properties-binary-views` | `PV` | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ➖ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| `-properties-choice-enums` | `PN` | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ➖ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| `-properties-collection-setters` | `PC` | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ⛔ | ⭐² | ✨² | ✅ | ✅ | ✅ | ✅ | ➖ | ✅ | ✅ | 🗑️ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| `-properties-adopt-setters` | `PS` | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ⛔ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ➖ | ✅ | 🗑️ | ✅ | ✅ | ⛓️ | 🔗 | ⛓️ |
+| `-properties-final-setters` | `PT` | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ⛔ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ➖ | 🗑️ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| `-properties-remove-setters` | `PR` | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | 🗑️ | 🗑️ | 🗑️ | ➖ | 🗑️ | ✅ | ✅ | ✅ | ✅ |
+| `-properties-binary-assignments` | `PA` | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ⛔ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | 🗑️ | ➖ | ✅ | ✅ | ✅ | ✅ |
+| `-general-initialise-collections` | `GI` | ✅ | ✅ | ✅ | ✅ | ⭐³ | ✨³ | ✨³ | ✨³ | ✨³ | ✅ | ✨³ | ✨³ | ✨³ | ✨³ | ✨³ | ✨³ | ✨³ | ✨³ | ✅ | ✅ | ✅ | ✅ | ✅ | ⚠️ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ➖ | ✅ | ✅ | ✅ |
+| `-general-unmodifiable-collections` | `GU` | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ⭐ | ✨ | ✅ | ✅ | ✅ | ✅ | ✅ | ⭐ | ✅ | ✅ | ✅ | ✅ | ➖ | ⚡ | ✅ |
+| `-general-defensive-copies` | `GD` | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ⭐ | ✨ | ✅ | ✅ | ✅ | ✅ | ✅ | ⭐ | ✅ | ✅ | ✅ | ✅ | ✅ | ➖ | ✅ |
+| `-general-pecs-parameters` | `GP` | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ⭐ | ✨ | ✅ | ✅ | ✅ | ✅ | ✅ | ⭐ | ✅ | ✅ | ✅ | ✅ | ✅ | ⚡ | ➖ |
 
 ¹ only together with `-general-initialise-collections`  
 ² only together with `-general-defensive-copies` (or an option that activates it)  
@@ -96,9 +98,8 @@ Read each row as: "Given the row option, the column option is …".
 - **`-properties-optional-getters` ⚠️ `-general-initialise-collections`**: With initialised collections, the collection getters return the collection type instead of `Optional`, since such a collection is never `null` (intended; adding or removing `-general-initialise-collections` thus changes the return type, see the note on optional getters with initialised collections at the end).
 - **`-properties-optional-ordefault` 🔗 `-properties-optional-getters`**: Without optional getters, there is nothing to derive `#getXxxOrDefault(T)` resp. `#getXxxOrEmpty()` from; the option has no effect.
 - **`-construction-hide-default-constructor` 🔗 `-construction-values-constructor`**: The default constructor is hidden only if there is an alternative to instantiate the class.
-- **`-construction-additional-withers`, `-construction-binary-withers` 💪 `-construction-factory-withers`**: Both options always add methods to the builder; only with factory withers, they add the according factory methods to the class itself, too.
-- **`-construction-choice-checks` 💪 `-construction-factory-withers`**: The option always checks the choices within the constructors; only with factory withers, these methods replace the chosen alternative.
-- **⚡ automatic activations**: `-boilerplate-equals` ↔ `-boilerplate-hashCode`; `-construction-factory-withers`, `-construction-additional-withers`, `-construction-binary-withers` → `-construction-builder` → `-construction-values-constructor` → `-construction-default-constructor`; `-construction-choice-checks`, `-construction-choice-factories` → `-construction-values-constructor` → `-construction-default-constructor`; `-construction-hide-default-constructor`, `-construction-basic-constructor`, `-construction-copy-constructor` → `-construction-default-constructor`; `-properties-final-fields`, `-properties-optional-getters` → `-properties-adopt-getters`; `-general-unmodifiable-collections`, `-general-pecs-parameters` → `-general-defensive-copies`.
+- **`-construction-choice-checks` 💪 `-construction-instance-withers`**: The option always checks the choices within the constructors; only with instance withers, these methods replace the chosen alternative.
+- **⚡ automatic activations**: `-boilerplate-equals` ↔ `-boilerplate-hashCode`; `-construction-additional-instance-withers` → `-construction-additional-builder-withers`; `-construction-binary-instance-withers` → `-construction-binary-builder-withers`; `-construction-instance-withers`, `-construction-additional-builder-withers`, `-construction-binary-builder-withers` → `-construction-builder` → `-construction-values-constructor` → `-construction-default-constructor`; `-construction-choice-checks`, `-construction-choice-factories` → `-construction-values-constructor` → `-construction-default-constructor`; `-construction-hide-default-constructor`, `-construction-basic-constructor`, `-construction-copy-constructor` → `-construction-default-constructor`; `-properties-final-fields`, `-properties-optional-getters` → `-properties-adopt-getters`; `-general-unmodifiable-collections`, `-general-pecs-parameters` → `-general-defensive-copies`.
 
 ## Example Schema
 
@@ -559,10 +560,12 @@ The plugin parameter(s) are:
 * `-construction-copy-constructor`: Generates copy constructor (automatically activates option `-construction-default-constructor`); It copies the values of the blueprint instance (e.g., collections and arrays) regardless of `-general-defensive-copies`, since a copy is meant to be independent of its blueprint. Default: false
 * `-construction-clone`: Generates `#clone()` method. (Before activating this option, think about your idea twice. For example, read Effective Java, 3rd edition, Item 13: Override clone judiciously.) Note, for some fields the current generic clone method may not return a perfect deep clone but a shallow clone; It copies the values (e.g., collections and arrays) regardless of `-general-defensive-copies`, since a clone is meant to be independent of its original. Default: false
 * `-construction-builder`: Generates builder (automatically activates option `-construction-values-constructor`, but the constructor remains `protected` unless that option is given, too); For a type with a user-specified implementation class (JAXB class customisation `implClass`), the builder creates an instance of that class by its all-values constructor, which that class must provide; The builder copies the given values (e.g., collections and arrays) regardless of `-general-defensive-copies`, since its adders modify its collections and so must never share them with the caller or a blueprint instance. Default: false
-* `-construction-factory-withers`: Generates `#withXyz(T)` factory methods (automatically activates option `-construction-builder`, but the builder remains `protected` unless that option is given, too). Default: false
-* `-construction-additional-withers`: Generates additional Builder `#addXyz(T)` and `#removeXyz(T)` methods for collection fields (automatically activates option `-construction-builder`); Further, generates additional `#withAdditionalXyz(T)` and `#withoutSpecificXyz(T)` factory methods (has no effect if `-construction-factory-withers` is deactivated). Default: false
-* `-construction-binary-withers`: Generates Builder `#withXyzFrom(ByteBuffer)` and `#withXyzFrom(InputStream)` methods for `byte[]` fields, which store the read bytes without a further copy (automatically activates option `-construction-builder`); As usual for NIO, the buffer's position is advanced to its limit, and the stream is read to its end but not closed; Further, generates according `#withXyzFrom(...)` factory methods (has no effect if `-construction-factory-withers` is deactivated). Default: false
-* `-construction-choice-checks`: Checks the alternatives of each `xs:choice` within the all-values constructor (automatically activates option `-construction-values-constructor`), within the copy constructor, and so within `#build()` of the builder, too: If the number of set alternatives contradicts the schema, an `IllegalArgumentException` is thrown; Further, the factory methods of option `-construction-factory-withers` then replace the chosen alternative by the given one, i.e., they reset all other alternatives; Not applied to a choice with an alternative of several fields (i.e., a sequence of elements), which is reported by a log message. Default: false
+* `-construction-instance-withers`: Generates `#withXyz(T)` methods of the instance, which return a new instance (automatically activates option `-construction-builder`, but the builder remains `protected` unless that option is given, too). Default: false
+* `-construction-additional-builder-withers`: Generates additional Builder `#addXyz(T)` and `#removeXyz(T)` methods for collection fields (automatically activates option `-construction-builder`). Default: false
+* `-construction-binary-builder-withers`: Generates Builder `#withXyzFrom(ByteBuffer)` and `#withXyzFrom(InputStream)` methods for `byte[]` fields, which store the read bytes without a further copy (automatically activates option `-construction-builder`); As usual for NIO, the buffer's position is advanced to its limit, and the stream is read to its end but not closed. Default: false
+* `-construction-additional-instance-withers`: Generates `#withAdditionalXyz(T)` and `#withoutSpecificXyz(T)` methods of the instance for collection fields, which return a new instance (automatically activates option `-construction-additional-builder-withers`, but the builder remains `protected` unless that option is given, too). Default: false
+* `-construction-binary-instance-withers`: Generates `#withXyzFrom(ByteBuffer)` and `#withXyzFrom(InputStream)` methods of the instance for `byte[]` fields, which return a new instance (automatically activates option `-construction-binary-builder-withers`, but the builder remains `protected` unless that option is given, too). Default: false
+* `-construction-choice-checks`: Checks the alternatives of each `xs:choice` within the all-values constructor (automatically activates option `-construction-values-constructor`), within the copy constructor, and so within `#build()` of the builder, too: If the number of set alternatives contradicts the schema, an `IllegalArgumentException` is thrown; Further, the methods of option `-construction-instance-withers` then replace the chosen alternative by the given one, i.e., they reset all other alternatives; Not applied to a choice with an alternative of several fields (i.e., a sequence of elements), which is reported by a log message. Default: false
 * `-construction-choice-factories`: Generates a static `#ofXyz(T)` factory method for each alternative of a class whose content consists of one single `xs:choice` only, apart from optional attributes (automatically activates option `-construction-values-constructor`); For an element without a type, further generates `#ofXyz()`, which sets an empty element. Default: false
 * `-construction-hide-default-factories`: Hides default factory methods of object factories (except for types with a user-specified implementation class, JAXB class customisation `implClass`, whose factory method is the only one creating an instance of that class; with the JAXB global binding customisation `generateValueClass="false"`, the factory methods next to the interfaces are removed instead, since JAXB does not use them). Default: false
 * `-construction-remove-default-factories`: Removes default factory methods of object factories (except for types with a user-specified implementation class, JAXB class customisation `implClass`, whose factory method is the only one creating an instance of that class; automatically deactivates option `-construction-hide-default-factories`). Default: false
@@ -682,6 +685,30 @@ public class Person {
 
 }
 ```
+
+### Where the Parameters Take Effect
+
+The table shows where each parameter generates or changes code (without the effect of automatically activated parameters).
+A method of the instance leaves that instance unchanged; the withers (`#withXyz(T)` etc.) return a new instance. In contrast, the methods of the builder change the builder itself.
+
+| Parameter | Constructors | Methods of the instance | Static methods of the class | Builder | `ObjectFactory` |
+|---|---|---|---|---|---|
+| `-construction-default-constructor` | default constructor | – | – | – | – |
+| `-construction-hide-default-constructor` | default constructor | – | – | – | only with `generateValueClass="false"` |
+| `-construction-values-constructor` | all-values constructor | – | – | – | – |
+| `-construction-basic-constructor` | required-values constructor | – | – | – | – |
+| `-construction-copy-constructor` | copy constructor | – | – | – | – |
+| `-construction-clone` | – | `#clone()` | – | – | – |
+| `-construction-builder` | – | `#toBuilder()` | `#builder()` | `#withXyz(T)` | – |
+| `-construction-instance-withers` | – | `#withXyz(T)` | – | – | – |
+| `-construction-additional-builder-withers` | – | – | – | `#addXyz(T)`, `#removeXyz(T)` | – |
+| `-construction-binary-builder-withers` | – | – | – | `#withXyzFrom(…)` | – |
+| `-construction-additional-instance-withers` | – | `#withAdditionalXyz(T)`, `#withoutSpecificXyz(T)` | – | – | – |
+| `-construction-binary-instance-withers` | – | `#withXyzFrom(…)` | – | – | – |
+| `-construction-choice-checks` | all-values constructor, copy constructor | withers replace the chosen alternative | – | `#build()` (by the constructor) | – |
+| `-construction-choice-factories` | – | – | `#ofXyz(T)` | – | – |
+| `-construction-hide-default-factories` | – | – | – | – | `#createXyz()` |
+| `-construction-remove-default-factories` | – | – | – | – | `#createXyz()` |
 
 ### Parameters in Detail
 
@@ -1051,9 +1078,9 @@ public class Person {
 }
 ```
 
-#### `-construction-factory-withers`
+#### `-construction-instance-withers`
 
-Generates a `#withXyz(T)` factory method for each field, which returns a new instance with the given value (and activates `-construction-builder`, which these methods use). Unless the builder is requested, too (by `-construction-builder`, `-construction-additional-withers`, or `-construction-binary-withers`), the class `Builder`, `#builder()`, and `#toBuilder()` are `protected`, and the all-values constructor is `public`.
+Generates a `#withXyz(T)` method of the instance for each field, which returns a new instance with the given value (and activates `-construction-builder`, which these methods use). Unless the builder is requested, too (by `-construction-builder`, `-construction-additional-builder-withers`, or `-construction-binary-builder-withers`), the class `Builder`, `#builder()`, and `#toBuilder()` are `protected`, and the all-values constructor is `public`.
 With `-general-pecs-parameters`, the methods of collection fields accept covariant collections (see [general parameters](#general-parameters-of-the-construction-and-properties-plugin)).
 
 Without this parameter (`-informaticum-xjc-construction`):
@@ -1063,12 +1090,12 @@ public class Person {
 
     [...]
 
-    // (no factory withers)
+    // (no instance withers)
 
 }
 ```
 
-With this parameter (`-informaticum-xjc-construction -construction-factory-withers`):
+With this parameter (`-informaticum-xjc-construction -construction-instance-withers`):
 
 ```java
 public class Person {
@@ -1094,20 +1121,16 @@ public class Person {
 }
 ```
 
-#### `-construction-additional-withers`
+#### `-construction-additional-builder-withers`
 
-Generates additional methods to add and remove single elements of collection fields, within the builder (the option activates `-construction-builder`) and, only together with `-construction-factory-withers`, also as factory methods of the class. The examples use both in addition.
+Generates additional methods of the builder to add and remove single elements of collection fields (and activates `-construction-builder`). For according methods of the instance, see `-construction-additional-instance-withers`.
 
-Without this parameter (`-informaticum-xjc-construction -construction-builder -construction-factory-withers`):
+Without this parameter (`-informaticum-xjc-construction -construction-builder`):
 
 ```java
 public class Person {
 
     [...]
-
-    public Person withNicknames(final List<String> nicknames) {
-        return this.toBuilder().withNicknames(nicknames).build();
-    }
 
     public static class Builder {
 
@@ -1125,24 +1148,12 @@ public class Person {
 }
 ```
 
-With this parameter (`-informaticum-xjc-construction -construction-builder -construction-factory-withers -construction-additional-withers`):
+With this parameter (`-informaticum-xjc-construction -construction-builder -construction-additional-builder-withers`):
 
 ```java
 public class Person {
 
     [...]
-
-    public Person withNicknames(final List<String> nicknames) {
-        return this.toBuilder().withNicknames(nicknames).build();
-    }
-
-    public Person withAdditionalNicknames(final String nicknames) {
-        return this.toBuilder().addNicknames(nicknames).build();
-    }
-
-    public Person withoutSpecificNicknames(final String nicknames) {
-        return this.toBuilder().removeNicknames(nicknames).build();
-    }
 
     public static class Builder {
 
@@ -1175,11 +1186,11 @@ public class Person {
 }
 ```
 
-#### `-construction-binary-withers`
+#### `-construction-binary-builder-withers`
 
 Generates two additional methods for each `byte[]` field within the builder (here shown for `#withPhoto(byte[])`), which read the bytes of the given source into a new array and store that array without a further copy -- whereas the builder's `#withPhoto(byte[])` always copies the given array: `#withPhotoFrom(ByteBuffer)` reads the remaining bytes of the buffer, and `#withPhotoFrom(InputStream)` reads the stream to its end (and throws its `IOException`).
 As usual for NIO (e.g., `ByteBuffer#put(ByteBuffer)`), the buffer's position is advanced to its limit; the stream is not closed. As the builder's other methods, they reject `null` for a required field.
-The option activates `-construction-builder`; together with `-construction-factory-withers`, the class gets according factory methods (e.g., `#withPhotoFrom(ByteBuffer)`, which returns a new instance) as well.
+The option activates `-construction-builder`. For according methods of the instance, see `-construction-binary-instance-withers`.
 Fields of other types holding binary data (e.g., `List<byte[]>`, or `JAXBElement<byte[]>` of an optional nillable element) are not considered.
 With `-general-defensive-copies`, these methods do not change; only the constructor called by `#build()` then copies the array once more (see [general parameters](#general-parameters-of-the-construction-and-properties-plugin)).
 
@@ -1204,7 +1215,7 @@ public class Person {
 }
 ```
 
-With this parameter (`-informaticum-xjc-construction -construction-builder -construction-binary-withers`):
+With this parameter (`-informaticum-xjc-construction -construction-builder -construction-binary-builder-withers`):
 
 ```java
 public class Person {
@@ -1238,15 +1249,97 @@ public class Person {
 }
 ```
 
+#### `-construction-additional-instance-withers`
+
+Generates methods of the instance to add and remove single elements of collection fields, which return a new instance (and activates `-construction-additional-builder-withers`, whose methods of the builder they use). The option is independent of `-construction-instance-withers`, but the same rule applies: the builder is `protected` unless it is requested, too.
+
+Without this parameter (`-informaticum-xjc-construction -construction-additional-builder-withers`):
+
+```java
+public class Person {
+
+    [...]
+
+    public static class Builder {
+        [...]
+    }
+
+}
+```
+
+With this parameter (`-informaticum-xjc-construction -construction-additional-builder-withers -construction-additional-instance-withers`):
+
+```java
+public class Person {
+
+    [...]
+
+    public Person withAdditionalNicknames(final String nicknames) {
+        return this.toBuilder().addNicknames(nicknames).build();
+    }
+
+    public Person withoutSpecificNicknames(final String nicknames) {
+        return this.toBuilder().removeNicknames(nicknames).build();
+    }
+
+    public static class Builder {
+        [...]
+    }
+
+}
+```
+
+#### `-construction-binary-instance-withers`
+
+Generates methods of the instance that read the bytes of a `byte[]` field from the given source, and which return a new instance (and activates `-construction-binary-builder-withers`, whose methods of the builder they use). The option is independent of `-construction-instance-withers`, but the same rule applies: the builder is `protected` unless it is requested, too.
+
+Without this parameter (`-informaticum-xjc-construction -construction-binary-builder-withers`):
+
+```java
+public class Person {
+
+    [...]
+
+    public static class Builder {
+        [...]
+    }
+
+}
+```
+
+With this parameter (`-informaticum-xjc-construction -construction-binary-builder-withers -construction-binary-instance-withers`):
+
+```java
+public class Person {
+
+    [...]
+
+    public Person withPhotoFrom(final ByteBuffer photo) {
+        return this.toBuilder().withPhotoFrom(photo).build();
+    }
+
+    public Person withPhotoFrom(final InputStream photo)
+        throws IOException
+    {
+        return this.toBuilder().withPhotoFrom(photo).build();
+    }
+
+    public static class Builder {
+        [...]
+    }
+
+}
+```
+
 #### `-construction-choice-checks`
 
 Checks the alternatives of each `xs:choice` within the all-values constructor (and activates `-construction-values-constructor`), within the copy constructor, and so within `#build()` of the builder, too: If the number of set alternatives contradicts the schema, an `IllegalArgumentException` is thrown. The default constructor and the basic constructor do not take any alternative and so do not check them.
-With `-construction-factory-withers` (which the examples use in addition), the factory methods of an alternative then replace the chosen one, i.e., they reset all other alternatives, unless the given value is `null`. The builder, however, does not replace anything: several alternatives within one call chain most likely are a mistake.
+With `-construction-instance-withers` (which the examples use in addition), the withers of an alternative then replace the chosen one, i.e., they reset all other alternatives, unless the given value is `null`. The builder, however, does not replace anything: several alternatives within one call chain most likely are a mistake.
 Not applied to a choice with an alternative of several fields (i.e., a sequence of elements), which is reported by a log message; directly nested choices are treated as a single one.
 An empty collection does not count as set, so this parameter works independently of `-general-initialise-collections` (see [general parameters](#general-parameters-of-the-construction-and-properties-plugin)).
 The examples are based on the schema of the [note on choices](#note-choices-xschoice), which also shows how to use the generated code.
 
-Without this parameter (`-informaticum-xjc-construction -construction-factory-withers`):
+Without this parameter (`-informaticum-xjc-construction -construction-instance-withers`):
 
 ```java
 public class Payment {
@@ -1271,7 +1364,7 @@ public class Payment {
 }
 ```
 
-With this parameter (`-informaticum-xjc-construction -construction-factory-withers -construction-choice-checks`):
+With this parameter (`-informaticum-xjc-construction -construction-instance-withers -construction-choice-checks`):
 
 ```java
 public class Payment {
@@ -2380,7 +2473,7 @@ The following table lists these customisations and how the plugins and their opt
 | `generateElementClass` | `true` | `xjc` generates an additional element class for each global element (e.g., `Origin extends JAXBElement<Point>`, also `Label extends JAXBElement<String>` for an element of a simple type). The plugins leave these element classes untouched, since they have no properties (only their `QName` constant `NAME` and two constructors); the plugins refactor and extend the classes of the types (e.g., `Point`) as usual. The `QName` of each global element moves from the object factory into its element class (`protected final static QName NAME`); `-reuse-qnames` does not make these constants `public`, since it only concerns the `QName` constants of the object factories. |
 
 Besides these global binding customisations, the class customisation `<jaxb:class implClass="…"/>` names a user-written implementation class of a generated type (e.g., `MyCustomerImpl extends Customer`), which `xjc` uses as the only class to instantiate (e.g., `return new MyCustomerImpl();` within the object factory):
-The builder of the construction plugin (and so the factory withers) creates an instance of that class by its all-values constructor, which that class must provide with the very same parameters (e.g., `public MyCustomerImpl(final String name) { super(name); }`; otherwise, the generated code does not compile).
+The builder of the construction plugin (and so the instance withers) creates an instance of that class by its all-values constructor, which that class must provide with the very same parameters (e.g., `public MyCustomerImpl(final String name) { super(name); }`; otherwise, the generated code does not compile).
 `-construction-hide-default-factories` and `-construction-remove-default-factories` keep the factory method of such a type, since it is the only one creating an instance of that class.
 Since such a class extends the generated class (and its generated super-classes) and often overrides getters and setters or accesses fields, `-properties-private-fields`, `-properties-final-fields`, `-properties-final-getters`, `-properties-final-setters`, and `-properties-remove-setters` skip each class it extends, and a warning names the skipped options; all other classes remain affected as usual.
 Note, the automatic activations and deactivations of these options apply to all classes, also to a skipped one: With `-properties-remove-setters`, the kept setters of such a class remain as generated by `xjc` (since it deactivates `-properties-adopt-setters`, `-properties-collection-setters`, `-properties-final-setters`, and `-properties-binary-assignments`), and with `-properties-final-fields`, its getters are adopted nevertheless (since it activates `-properties-adopt-getters`, which does not hinder the user-written class); the warning says so, too.
@@ -2393,7 +2486,7 @@ The other global binding customisations need no special treatment: The naming cu
 
 If XJC maps repeated elements onto arrays instead of lists (global binding customisation `collectionType="indexed"`), it generates its own indexed getter and setter methods for these properties (e.g., `getNames()`, `getNames(int)`, `getNamesLength()`, `setNames(String[])`, `setNames(int, String)`).
 These methods already copy the array, and the array getter never returns `null`.
-Therefore, all collection-specific refactorings skip indexed properties and keep these methods as they are: `-properties-adopt-getters` and `-properties-optional-getters` do not refactor the getters, `-properties-collection-setters` does not add a setter, `-construction-additional-withers` does not add adder methods, and `-general-initialise-collections` does not initialise the arrays.
+Therefore, all collection-specific refactorings skip indexed properties and keep these methods as they are: `-properties-adopt-getters` and `-properties-optional-getters` do not refactor the getters, `-properties-collection-setters` does not add a setter, `-construction-additional-builder-withers` does not add adder methods, and `-general-initialise-collections` does not initialise the arrays.
 All other options (e.g., `-general-defensive-copies` for the constructors, the builder, and `clone()`) treat these arrays like any other array.
 
 ## Generated Javadoc
@@ -2907,7 +3000,7 @@ final var payment = Payment.builder()
 
 Without `-construction-choice-checks`, this mistake remains undetected until a schema validation or the receiver of the document reveals it. With `-construction-choice-checks`, `#build()` immediately throws an `IllegalArgumentException`: "Exactly one of [iban, cardNumber, voucher] must be set, but found 2: [iban, cardNumber]".
 
-To change the alternative of an existing instance, use the factory methods of `-construction-factory-withers`. With `-construction-choice-checks`, they replace the former alternative:
+To change the alternative of an existing instance, use the methods of `-construction-instance-withers`. With `-construction-choice-checks`, they replace the former alternative:
 
 ```java
 final var paymentByCard = paymentByIban.withCardNumber("4111…");    // the same payment, but by card instead of IBAN

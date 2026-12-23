@@ -25,7 +25,8 @@ import de.informaticum.xjc.testing.XjcRunner.XjcResult;
 public class ChoiceChecksTest {
 
     private static final String[] ALL = { "-informaticum-xjc-construction", "-construction-choice-checks", "-construction-basic-constructor", "-construction-copy-constructor",
-                                          "-construction-factory-withers", "-construction-additional-withers", "-construction-binary-withers" };
+                                          "-construction-builder", "-construction-instance-withers",
+                                          "-construction-additional-instance-withers", "-construction-binary-instance-withers" };
 
     private static XjcResult result;
 
@@ -104,7 +105,7 @@ public class ChoiceChecksTest {
     }
 
     @Test
-    public void factoryWithersReplaceTheAlternative()
+    public void instanceWithersReplaceTheAlternative()
     throws Exception {
         for (final var className : asList("Payment", "PaymentWithNote", "PaymentWithReceipt")) {
             final var byIban = paymentByIban(className);
@@ -125,7 +126,7 @@ public class ChoiceChecksTest {
     }
 
     @Test
-    public void additionalAndBinaryFactoryWithersReplaceTheAlternative()
+    public void additionalAndBinaryInstanceWithersReplaceTheAlternative()
     throws Exception {
         final var byDocument = call(call(builder("FieldTypes"), "withDocument", new byte[] { 1 }), "build");
         final var byValues = call(byDocument, "withAdditionalValues", "a");
@@ -166,7 +167,7 @@ public class ChoiceChecksTest {
         assertThat(checks.source("catalogue/choices/Contact.java")).contains("public Contact(final String email, final String phone, final String language)", "this.checkChoice();")
                                                                    .doesNotContain("class Builder");
         // without the option, everything remains as before
-        final var plain = XjcRunner.forSchema("/xsd/choices.xsd").args("-informaticum-xjc-construction", "-construction-factory-withers").run();
+        final var plain = XjcRunner.forSchema("/xsd/choices.xsd").args("-informaticum-xjc-construction", "-construction-instance-withers").run();
         assertThat(plain.source("catalogue/choices/Payment.java")).contains("return this.toBuilder().withCardNumber(cardNumber).build();").doesNotContain("checkChoice", "withIban(null)");
     }
 

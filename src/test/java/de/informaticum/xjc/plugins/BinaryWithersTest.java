@@ -12,11 +12,11 @@ import de.informaticum.xjc.testing.XjcRunner;
 import de.informaticum.xjc.testing.XjcRunner.XjcResult;
 
 /**
- * Proof of the intended behaviour of {@code -construction-binary-withers}: For each {@code byte[]} field, the embedded builder gets the methods
+ * Proof of the intended behaviour of {@code -construction-binary-builder-withers}: For each {@code byte[]} field, the embedded builder gets the methods
  * {@code withXxxFrom(ByteBuffer)} and {@code withXxxFrom(InputStream)}, which read the bytes into a new array and store that array without a further copy (as usual for NIO,
  * the buffer's position is advanced to its limit; the stream is read to its end, but not closed). As the builder's other "wither"-methods, they reject {@code null} for a
- * required field. The option activates the builder, and only together with {@code -construction-factory-withers}, the class gets according factory methods. Further,
- * a separate interface (global binding customisation {@code generateValueClass="false"}) declares these factory methods, too, including their checked exception.
+ * required field. The option activates the builder, and only with {@code -construction-binary-instance-withers}, the instance gets according methods. Further,
+ * a separate interface (global binding customisation {@code generateValueClass="false"}) declares these methods, too, including their checked exception.
  */
 public class BinaryWithersTest {
 
@@ -53,7 +53,7 @@ public class BinaryWithersTest {
 
     @Test
     public void binaryWithersActivateTheBuilderAndAreGeneratedForByteArrayFieldsOnly() {
-        final var result = run("-informaticum-xjc-construction", "-construction-binary-withers");
+        final var result = run("-informaticum-xjc-construction", "-construction-binary-builder-withers");
         assertThat(result.isSuccessful()).isTrue();
         final var source = result.source(BINARIES_JAVA);
         assertThat(source).contains("public static class Builder", "public Binaries.Builder withDocumentFrom(final ByteBuffer document)",
@@ -61,7 +61,7 @@ public class BinaryWithersTest {
                                     "public Binaries.Builder withOptionalDocumentFrom(final ByteBuffer optionalDocument) {",
                                     "public Binaries.Builder withChecksumFrom(final InputStream checksum)", "private static byte[] remainingBytesOf(final ByteBuffer buffer) {")
                           .doesNotContain("withNillableDocumentFrom", "withAttachmentFrom")
-                          // without factory withers, the class itself gets no binary withers
+                          // without its own option, the class itself gets no binary withers
                           .doesNotContain("public Binaries withDocumentFrom(");
         assertThat(result.source(ARCHIVED_BINARIES_JAVA)).contains("public ArchivedBinaries.Builder withDocumentFrom(final ByteBuffer document)",
                                                                   "public ArchivedBinaries.Builder withOptionalDocumentFrom(final InputStream optionalDocument)",
@@ -69,18 +69,20 @@ public class BinaryWithersTest {
     }
 
     @Test
-    public void factoryBinaryWithersComeWithFactoryWithers() {
-        final var result = run("-informaticum-xjc-construction", "-construction-binary-withers", "-construction-factory-withers");
+    public void instanceBinaryWithersComeWithTheirOwnOption() {
+        final var result = run("-informaticum-xjc-construction", "-construction-binary-instance-withers");
         assertThat(result.source(BINARIES_JAVA)).contains("public Binaries withDocumentFrom(final ByteBuffer document)",
                                                          "return this.toBuilder().withDocumentFrom(document).build();",
-                                                         "public Binaries withSignatureFrom(final InputStream signature)\n        throws IOException\n    {");
+                                                         "public Binaries withSignatureFrom(final InputStream signature)\n        throws IOException\n    {")
+                                               // the option is independent of the common instance withers
+                                               .doesNotContain("public Binaries withDocument(");
         assertThat(result.source(ARCHIVED_BINARIES_JAVA)).contains("public ArchivedBinaries withChecksumFrom(final ByteBuffer checksum) {");
     }
 
     @Test
     public void builderStoresTheReadBytes()
     throws Exception {
-        final var result = run("-informaticum-xjc-construction", "-construction-binary-withers", "-construction-factory-withers");
+        final var result = run("-informaticum-xjc-construction", "-construction-binary-builder-withers", "-construction-binary-instance-withers");
         try (final var compiled = result.compile()) {
             final var type = compiled.loadClass("catalogue.binaries.Binaries");
             final var builder = type.getMethod("builder").invoke(null);
@@ -101,7 +103,7 @@ public class BinaryWithersTest {
             final var binaries = invoke(builder, "build");
             assertThat(field(binaries, "document")).containsExactly(1, 2, 3);
             assertThat(field(binaries, "optionalDocument")).containsExactly(4, 5);
-            // the factory method returns a new instance with the read bytes
+            // the method of the instance returns a new instance with the read bytes
             final var other = invoke(binaries, "withSignatureFrom", ByteBuffer.class, ByteBuffer.wrap(new byte[] { 6 }));
             assertThat(field(other, "signature")).containsExactly(6);
             // the original instance keeps its value (here the default value the builder starts with)
@@ -122,10 +124,10 @@ public class BinaryWithersTest {
     }
 
     @Test
-    public void separateInterfaceDeclaresTheFactoryBinaryWithers()
+    public void separateInterfaceDeclaresTheInstanceBinaryWithers()
     throws Exception {
         final var result = XjcRunner.forSchema("/xsd/valueclass-binaries.xsd")
-                                    .args("-informaticum-xjc-construction", "-construction-binary-withers", "-construction-factory-withers").run();
+                                    .args("-informaticum-xjc-construction", "-construction-binary-instance-withers").run();
         assertThat(result.isSuccessful()).isTrue();
         assertThat(result.source("catalogue/valueclassbinaries/Payload.java")).contains("Payload withContentFrom(ByteBuffer content)",
                                                                                        "Payload withContentFrom(InputStream content)\n        throws IOException, IllegalArgumentException\n    ;");

@@ -1,6 +1,6 @@
-# Snapshot of case: construction-additional-withers
+# Snapshot of case: construction-additional-instance-withers
 # Schemas: /xsd/fields.xsd /xsd/collections.xsd /xsd/inheritance.xsd /xsd/nested.xsd /xsd/elements.xsd /xsd/primitives.xsd
-# XJC arguments: -informaticum-xjc-construction -construction-additional-withers
+# XJC arguments: -informaticum-xjc-construction -construction-additional-instance-withers
 # Successful: true
 === FILE catalogue/collections/Collections.java ===
 
@@ -42,8 +42,9 @@ import javax.xml.bind.annotation.XmlType;
  * 
  * 
  * <p><strong>Implementation Note:</strong> This type has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process:<ul>
- * <li>Constructors: the default constructor has been added; the all-values constructor has been added ({@code protected}, since only the generated code itself and the sub-classes need it)</li>
- * <li>Builder: the {@linkplain catalogue.collections.Collections.Builder embedded builder} and the methods {@link #builder()} and {@link #toBuilder()} have been added</li>
+ * <li>Constructors: the all-values constructor has been added; the default constructor has been added</li>
+ * <li>Builder: the {@linkplain catalogue.collections.Collections.Builder embedded builder} and the methods {@link #builder()} and {@link #toBuilder()} have been added ({@code protected}, since only the withers of the instance and the sub-classes need them)</li>
+ * <li>Withers: the {@code #withAdditionalXyz(T)} and {@code #withoutSpecificXyz(T)} methods have been added</li>
  * </ul>
  * 
  */
@@ -106,7 +107,7 @@ public class Collections {
      * @throws IllegalArgumentException
      *     iff a given argument is invalid (e.g., illegally {@code null})
      */
-    protected Collections(final List<String> optionalStrings, final List<String> requiredStrings, final List<Integer> boundedInts, final List<Item> items, final List<Serializable> textOrNumber)
+    public Collections(final List<String> optionalStrings, final List<String> requiredStrings, final List<Integer> boundedInts, final List<Item> items, final List<Serializable> textOrNumber)
         throws IllegalArgumentException
     {
         // below fields are assigned with their according parameter
@@ -279,7 +280,7 @@ public class Collections {
      * @throws IllegalArgumentException
      *     iff {@code this} instance holds any invalid field and, thus, the {@linkplain catalogue.collections.Collections.Builder embedded builder} rejects it
      */
-    public Collections.Builder toBuilder()
+    protected Collections.Builder toBuilder()
         throws IllegalArgumentException
     {
         return new Collections.Builder(this);
@@ -291,8 +292,128 @@ public class Collections {
      * @return
      *     a new instance of the {@linkplain catalogue.collections.Collections.Builder embedded builder}, without any properties initialisation
      */
-    public static Collections.Builder builder() {
+    protected static Collections.Builder builder() {
         return new Collections.Builder();
+    }
+
+    /**
+     * <p>Creates and returns a <strong>copy</strong> of {@code this} instance, but with an updated value for {@link catalogue.collections.Collections#optionalStrings optionalStrings} (i.e., containing an additional element).</p>
+     * 
+     * @param optionalStrings
+     *     specific value to be added into {@link catalogue.collections.Collections#optionalStrings optionalStrings}
+     * @return
+     *     a new instance of this class, similar to {@code this} instance but with a single differing field
+     */
+    public Collections withAdditionalOptionalStrings(final String optionalStrings) {
+        return this.toBuilder().addOptionalStrings(optionalStrings).build();
+    }
+
+    /**
+     * <p>Creates and returns a <strong>copy</strong> of {@code this} instance, but with an updated value for {@link catalogue.collections.Collections#optionalStrings optionalStrings} (i.e., missing a specific element).</p>
+     * 
+     * @param optionalStrings
+     *     specific value to be removed from {@link catalogue.collections.Collections#optionalStrings optionalStrings}
+     * @return
+     *     a new instance of this class, similar to {@code this} instance but with a single differing field
+     */
+    public Collections withoutSpecificOptionalStrings(final String optionalStrings) {
+        return this.toBuilder().removeOptionalStrings(optionalStrings).build();
+    }
+
+    /**
+     * <p>Creates and returns a <strong>copy</strong> of {@code this} instance, but with an updated value for {@link catalogue.collections.Collections#requiredStrings requiredStrings} (i.e., containing an additional element).</p>
+     * 
+     * @param requiredStrings
+     *     specific value to be added into {@link catalogue.collections.Collections#requiredStrings requiredStrings}
+     * @return
+     *     a new instance of this class, similar to {@code this} instance but with a single differing field
+     */
+    public Collections withAdditionalRequiredStrings(final String requiredStrings) {
+        return this.toBuilder().addRequiredStrings(requiredStrings).build();
+    }
+
+    /**
+     * <p>Creates and returns a <strong>copy</strong> of {@code this} instance, but with an updated value for {@link catalogue.collections.Collections#requiredStrings requiredStrings} (i.e., missing a specific element).</p>
+     * 
+     * @param requiredStrings
+     *     specific value to be removed from {@link catalogue.collections.Collections#requiredStrings requiredStrings}
+     * @return
+     *     a new instance of this class, similar to {@code this} instance but with a single differing field
+     */
+    public Collections withoutSpecificRequiredStrings(final String requiredStrings) {
+        return this.toBuilder().removeRequiredStrings(requiredStrings).build();
+    }
+
+    /**
+     * <p>Creates and returns a <strong>copy</strong> of {@code this} instance, but with an updated value for {@link catalogue.collections.Collections#boundedInts boundedInts} (i.e., containing an additional element).</p>
+     * 
+     * @param boundedInts
+     *     specific value to be added into {@link catalogue.collections.Collections#boundedInts boundedInts}
+     * @return
+     *     a new instance of this class, similar to {@code this} instance but with a single differing field
+     */
+    public Collections withAdditionalBoundedInts(final Integer boundedInts) {
+        return this.toBuilder().addBoundedInts(boundedInts).build();
+    }
+
+    /**
+     * <p>Creates and returns a <strong>copy</strong> of {@code this} instance, but with an updated value for {@link catalogue.collections.Collections#boundedInts boundedInts} (i.e., missing a specific element).</p>
+     * 
+     * @param boundedInts
+     *     specific value to be removed from {@link catalogue.collections.Collections#boundedInts boundedInts}
+     * @return
+     *     a new instance of this class, similar to {@code this} instance but with a single differing field
+     */
+    public Collections withoutSpecificBoundedInts(final Integer boundedInts) {
+        return this.toBuilder().removeBoundedInts(boundedInts).build();
+    }
+
+    /**
+     * <p>Creates and returns a <strong>copy</strong> of {@code this} instance, but with an updated value for {@link catalogue.collections.Collections#items items} (i.e., containing an additional element).</p>
+     * 
+     * @param items
+     *     specific value to be added into {@link catalogue.collections.Collections#items items}
+     * @return
+     *     a new instance of this class, similar to {@code this} instance but with a single differing field
+     */
+    public Collections withAdditionalItems(final Item items) {
+        return this.toBuilder().addItems(items).build();
+    }
+
+    /**
+     * <p>Creates and returns a <strong>copy</strong> of {@code this} instance, but with an updated value for {@link catalogue.collections.Collections#items items} (i.e., missing a specific element).</p>
+     * 
+     * @param items
+     *     specific value to be removed from {@link catalogue.collections.Collections#items items}
+     * @return
+     *     a new instance of this class, similar to {@code this} instance but with a single differing field
+     */
+    public Collections withoutSpecificItems(final Item items) {
+        return this.toBuilder().removeItems(items).build();
+    }
+
+    /**
+     * <p>Creates and returns a <strong>copy</strong> of {@code this} instance, but with an updated value for {@link catalogue.collections.Collections#textOrNumber textOrNumber} (i.e., containing an additional element).</p>
+     * 
+     * @param textOrNumber
+     *     specific value to be added into {@link catalogue.collections.Collections#textOrNumber textOrNumber}
+     * @return
+     *     a new instance of this class, similar to {@code this} instance but with a single differing field
+     */
+    public Collections withAdditionalTextOrNumber(final Serializable textOrNumber) {
+        return this.toBuilder().addTextOrNumber(textOrNumber).build();
+    }
+
+    /**
+     * <p>Creates and returns a <strong>copy</strong> of {@code this} instance, but with an updated value for {@link catalogue.collections.Collections#textOrNumber textOrNumber} (i.e., missing a specific element).</p>
+     * 
+     * @param textOrNumber
+     *     specific value to be removed from {@link catalogue.collections.Collections#textOrNumber textOrNumber}
+     * @return
+     *     a new instance of this class, similar to {@code this} instance but with a single differing field
+     */
+    public Collections withoutSpecificTextOrNumber(final Serializable textOrNumber) {
+        return this.toBuilder().removeTextOrNumber(textOrNumber).build();
     }
 
 
@@ -304,7 +425,7 @@ public class Collections {
      * </ul>
      * 
      */
-    public static class Builder {
+    protected static class Builder {
 
         protected List<String> optionalStrings = null;
         protected List<String> requiredStrings = null;
@@ -630,8 +751,8 @@ import javax.xml.bind.annotation.XmlType;
  * 
  * 
  * <p><strong>Implementation Note:</strong> This type has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process:<ul>
- * <li>Constructors: the default constructor has been added; the all-values constructor has been added ({@code protected}, since only the generated code itself and the sub-classes need it)</li>
- * <li>Builder: the {@linkplain catalogue.collections.Item.Builder embedded builder} and the methods {@link #builder()} and {@link #toBuilder()} have been added</li>
+ * <li>Constructors: the all-values constructor has been added; the default constructor has been added</li>
+ * <li>Builder: the {@linkplain catalogue.collections.Item.Builder embedded builder} and the methods {@link #builder()} and {@link #toBuilder()} have been added ({@code protected}, since only the withers of the instance and the sub-classes need them)</li>
  * </ul>
  * 
  */
@@ -665,7 +786,7 @@ public class Item {
      * @throws IllegalArgumentException
      *     iff a given argument is invalid (e.g., illegally {@code null})
      */
-    protected Item(final String label)
+    public Item(final String label)
         throws IllegalArgumentException
     {
         // below fields are assigned with their according parameter
@@ -708,7 +829,7 @@ public class Item {
      * @throws IllegalArgumentException
      *     iff {@code this} instance holds any invalid field and, thus, the {@linkplain catalogue.collections.Item.Builder embedded builder} rejects it
      */
-    public Item.Builder toBuilder()
+    protected Item.Builder toBuilder()
         throws IllegalArgumentException
     {
         return new Item.Builder(this);
@@ -720,7 +841,7 @@ public class Item {
      * @return
      *     a new instance of the {@linkplain catalogue.collections.Item.Builder embedded builder}, without any properties initialisation
      */
-    public static Item.Builder builder() {
+    protected static Item.Builder builder() {
         return new Item.Builder();
     }
 
@@ -733,7 +854,7 @@ public class Item {
      * </ul>
      * 
      */
-    public static class Builder {
+    protected static class Builder {
 
         protected String label = null;
 
@@ -907,8 +1028,9 @@ import javax.xml.bind.annotation.XmlType;
  * 
  * 
  * <p><strong>Implementation Note:</strong> This type has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process:<ul>
- * <li>Constructors: the default constructor has been added; the all-values constructor has been added ({@code protected}, since only the generated code itself and the sub-classes need it)</li>
- * <li>Builder: the {@linkplain catalogue.collections.SingleCollection.Builder embedded builder} and the methods {@link #builder()} and {@link #toBuilder()} have been added</li>
+ * <li>Constructors: the all-values constructor has been added; the default constructor has been added</li>
+ * <li>Builder: the {@linkplain catalogue.collections.SingleCollection.Builder embedded builder} and the methods {@link #builder()} and {@link #toBuilder()} have been added ({@code protected}, since only the withers of the instance and the sub-classes need them)</li>
+ * <li>Withers: the {@code #withAdditionalXyz(T)} and {@code #withoutSpecificXyz(T)} methods have been added</li>
  * </ul>
  * 
  */
@@ -939,7 +1061,7 @@ public class SingleCollection {
      * @param values
      *     new value for {@link catalogue.collections.SingleCollection#values values} (can be {@code null} because field is optional)
      */
-    protected SingleCollection(final List<String> values) {
+    public SingleCollection(final List<String> values) {
         // below fields are assigned with their according parameter
         this.values = values;
     }
@@ -979,7 +1101,7 @@ public class SingleCollection {
      * @return
      *     a new instance of the {@linkplain catalogue.collections.SingleCollection.Builder embedded builder}, initialised with the values of {@code this} instance
      */
-    public SingleCollection.Builder toBuilder() {
+    protected SingleCollection.Builder toBuilder() {
         return new SingleCollection.Builder(this);
     }
 
@@ -989,8 +1111,32 @@ public class SingleCollection {
      * @return
      *     a new instance of the {@linkplain catalogue.collections.SingleCollection.Builder embedded builder}, without any properties initialisation
      */
-    public static SingleCollection.Builder builder() {
+    protected static SingleCollection.Builder builder() {
         return new SingleCollection.Builder();
+    }
+
+    /**
+     * <p>Creates and returns a <strong>copy</strong> of {@code this} instance, but with an updated value for {@link catalogue.collections.SingleCollection#values values} (i.e., containing an additional element).</p>
+     * 
+     * @param values
+     *     specific value to be added into {@link catalogue.collections.SingleCollection#values values}
+     * @return
+     *     a new instance of this class, similar to {@code this} instance but with a single differing field
+     */
+    public SingleCollection withAdditionalValues(final String values) {
+        return this.toBuilder().addValues(values).build();
+    }
+
+    /**
+     * <p>Creates and returns a <strong>copy</strong> of {@code this} instance, but with an updated value for {@link catalogue.collections.SingleCollection#values values} (i.e., missing a specific element).</p>
+     * 
+     * @param values
+     *     specific value to be removed from {@link catalogue.collections.SingleCollection#values values}
+     * @return
+     *     a new instance of this class, similar to {@code this} instance but with a single differing field
+     */
+    public SingleCollection withoutSpecificValues(final String values) {
+        return this.toBuilder().removeValues(values).build();
     }
 
 
@@ -1002,7 +1148,7 @@ public class SingleCollection {
      * </ul>
      * 
      */
-    public static class Builder {
+    protected static class Builder {
 
         protected List<String> values = null;
 
@@ -1120,8 +1266,8 @@ import javax.xml.bind.annotation.XmlType;
  * 
  * 
  * <p><strong>Implementation Note:</strong> This type has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process:<ul>
- * <li>Constructors: the default constructor has been added; the all-values constructor has been added ({@code protected}, since only the generated code itself and the sub-classes need it)</li>
- * <li>Builder: the {@linkplain catalogue.elements.Address.Builder embedded builder} and the methods {@link #builder()} and {@link #toBuilder()} have been added</li>
+ * <li>Constructors: the all-values constructor has been added; the default constructor has been added</li>
+ * <li>Builder: the {@linkplain catalogue.elements.Address.Builder embedded builder} and the methods {@link #builder()} and {@link #toBuilder()} have been added ({@code protected}, since only the withers of the instance and the sub-classes need them)</li>
  * </ul>
  * 
  */
@@ -1162,7 +1308,7 @@ public class Address {
      * @throws IllegalArgumentException
      *     iff a given argument is invalid (e.g., illegally {@code null})
      */
-    protected Address(final String street, final String city)
+    public Address(final String street, final String city)
         throws IllegalArgumentException
     {
         // below fields are assigned with their according parameter
@@ -1234,7 +1380,7 @@ public class Address {
      * @throws IllegalArgumentException
      *     iff {@code this} instance holds any invalid field and, thus, the {@linkplain catalogue.elements.Address.Builder embedded builder} rejects it
      */
-    public Address.Builder toBuilder()
+    protected Address.Builder toBuilder()
         throws IllegalArgumentException
     {
         return new Address.Builder(this);
@@ -1246,7 +1392,7 @@ public class Address {
      * @return
      *     a new instance of the {@linkplain catalogue.elements.Address.Builder embedded builder}, without any properties initialisation
      */
-    public static Address.Builder builder() {
+    protected static Address.Builder builder() {
         return new Address.Builder();
     }
 
@@ -1259,7 +1405,7 @@ public class Address {
      * </ul>
      * 
      */
-    public static class Builder {
+    protected static class Builder {
 
         protected String street = null;
         protected String city = null;
@@ -1394,8 +1540,9 @@ import javax.xml.bind.annotation.XmlType;
  * 
  * 
  * <p><strong>Implementation Note:</strong> This type has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process:<ul>
- * <li>Constructors: the default constructor has been added; the all-values constructor has been added ({@code protected}, since only the generated code itself and the sub-classes need it)</li>
- * <li>Builder: the {@linkplain catalogue.elements.Customer.Builder embedded builder} and the methods {@link #builder()} and {@link #toBuilder()} have been added</li>
+ * <li>Constructors: the all-values constructor has been added; the default constructor has been added</li>
+ * <li>Builder: the {@linkplain catalogue.elements.Customer.Builder embedded builder} and the methods {@link #builder()} and {@link #toBuilder()} have been added ({@code protected}, since only the withers of the instance and the sub-classes need them)</li>
+ * <li>Withers: the {@code #withAdditionalXyz(T)} and {@code #withoutSpecificXyz(T)} methods have been added</li>
  * </ul>
  * 
  */
@@ -1456,7 +1603,7 @@ public class Customer {
      * @throws IllegalArgumentException
      *     iff a given argument is invalid (e.g., illegally {@code null})
      */
-    protected Customer(final String name, final Address homeAddress, final Address workAddress, final List<String> comment, final JAXBElement<String> nickname)
+    public Customer(final String name, final Address homeAddress, final Address workAddress, final List<String> comment, final JAXBElement<String> nickname)
         throws IllegalArgumentException
     {
         // below fields are assigned with their according parameter
@@ -1608,7 +1755,7 @@ public class Customer {
      * @throws IllegalArgumentException
      *     iff {@code this} instance holds any invalid field and, thus, the {@linkplain catalogue.elements.Customer.Builder embedded builder} rejects it
      */
-    public Customer.Builder toBuilder()
+    protected Customer.Builder toBuilder()
         throws IllegalArgumentException
     {
         return new Customer.Builder(this);
@@ -1620,8 +1767,32 @@ public class Customer {
      * @return
      *     a new instance of the {@linkplain catalogue.elements.Customer.Builder embedded builder}, without any properties initialisation
      */
-    public static Customer.Builder builder() {
+    protected static Customer.Builder builder() {
         return new Customer.Builder();
+    }
+
+    /**
+     * <p>Creates and returns a <strong>copy</strong> of {@code this} instance, but with an updated value for {@link catalogue.elements.Customer#comment comment} (i.e., containing an additional element).</p>
+     * 
+     * @param comment
+     *     specific value to be added into {@link catalogue.elements.Customer#comment comment}
+     * @return
+     *     a new instance of this class, similar to {@code this} instance but with a single differing field
+     */
+    public Customer withAdditionalComment(final String comment) {
+        return this.toBuilder().addComment(comment).build();
+    }
+
+    /**
+     * <p>Creates and returns a <strong>copy</strong> of {@code this} instance, but with an updated value for {@link catalogue.elements.Customer#comment comment} (i.e., missing a specific element).</p>
+     * 
+     * @param comment
+     *     specific value to be removed from {@link catalogue.elements.Customer#comment comment}
+     * @return
+     *     a new instance of this class, similar to {@code this} instance but with a single differing field
+     */
+    public Customer withoutSpecificComment(final String comment) {
+        return this.toBuilder().removeComment(comment).build();
     }
 
 
@@ -1633,7 +1804,7 @@ public class Customer {
      * </ul>
      * 
      */
-    public static class Builder {
+    protected static class Builder {
 
         protected String name = null;
         protected Address homeAddress = null;
@@ -1945,7 +2116,7 @@ import javax.xml.bind.annotation.XmlType;
  * 
  * <p><strong>Implementation Note:</strong> This type has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process:<ul>
  * <li>Constructors: the default constructor has been added</li>
- * <li>Builder: the {@linkplain catalogue.fields.EmptyType.Builder embedded builder} and the methods {@link #builder()} and {@link #toBuilder()} have been added</li>
+ * <li>Builder: the {@linkplain catalogue.fields.EmptyType.Builder embedded builder} and the methods {@link #builder()} and {@link #toBuilder()} have been added ({@code protected}, since only the withers of the instance and the sub-classes need them)</li>
  * </ul>
  * 
  */
@@ -1967,7 +2138,7 @@ public class EmptyType {
      * @return
      *     a new instance of the {@linkplain catalogue.fields.EmptyType.Builder embedded builder}, initialised with the values of {@code this} instance
      */
-    public EmptyType.Builder toBuilder() {
+    protected EmptyType.Builder toBuilder() {
         return new EmptyType.Builder(this);
     }
 
@@ -1977,7 +2148,7 @@ public class EmptyType {
      * @return
      *     a new instance of the {@linkplain catalogue.fields.EmptyType.Builder embedded builder}, without any properties initialisation
      */
-    public static EmptyType.Builder builder() {
+    protected static EmptyType.Builder builder() {
         return new EmptyType.Builder();
     }
 
@@ -1988,7 +2159,7 @@ public class EmptyType {
      * <p><strong>Implementation Note:</strong> This type has been generated by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process.
      * 
      */
-    public static class Builder {
+    protected static class Builder {
 
 
         /**
@@ -2077,8 +2248,8 @@ import javax.xml.datatype.XMLGregorianCalendar;
  * 
  * 
  * <p><strong>Implementation Note:</strong> This type has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process:<ul>
- * <li>Constructors: the default constructor has been added; the all-values constructor has been added ({@code protected}, since only the generated code itself and the sub-classes need it)</li>
- * <li>Builder: the {@linkplain catalogue.fields.Fields.Builder embedded builder} and the methods {@link #builder()} and {@link #toBuilder()} have been added</li>
+ * <li>Constructors: the all-values constructor has been added; the default constructor has been added</li>
+ * <li>Builder: the {@linkplain catalogue.fields.Fields.Builder embedded builder} and the methods {@link #builder()} and {@link #toBuilder()} have been added ({@code protected}, since only the withers of the instance and the sub-classes need them)</li>
  * </ul>
  * 
  */
@@ -2208,7 +2379,7 @@ public class Fields {
      * @throws IllegalArgumentException
      *     iff a given argument is invalid (e.g., illegally {@code null})
      */
-    protected Fields(final String requiredString, final String optionalString, final String defaultedString, final int requiredInt, final Integer optionalInt, final Integer defaultedInt, final boolean requiredBoolean, final Boolean optionalBoolean, final BigDecimal requiredDecimal, final XMLGregorianCalendar optionalDate, final String nillableString, final JAXBElement<String> optionalNillableString, final String requiredAttribute, final String optionalAttribute, final Long defaultedAttribute, final String fixedAttribute)
+    public Fields(final String requiredString, final String optionalString, final String defaultedString, final int requiredInt, final Integer optionalInt, final Integer defaultedInt, final boolean requiredBoolean, final Boolean optionalBoolean, final BigDecimal requiredDecimal, final XMLGregorianCalendar optionalDate, final String nillableString, final JAXBElement<String> optionalNillableString, final String requiredAttribute, final String optionalAttribute, final Long defaultedAttribute, final String fixedAttribute)
         throws IllegalArgumentException
     {
         // below fields are assigned with their according parameter
@@ -2630,7 +2801,7 @@ public class Fields {
      * @throws IllegalArgumentException
      *     iff {@code this} instance holds any invalid field and, thus, the {@linkplain catalogue.fields.Fields.Builder embedded builder} rejects it
      */
-    public Fields.Builder toBuilder()
+    protected Fields.Builder toBuilder()
         throws IllegalArgumentException
     {
         return new Fields.Builder(this);
@@ -2642,7 +2813,7 @@ public class Fields {
      * @return
      *     a new instance of the {@linkplain catalogue.fields.Fields.Builder embedded builder}, without any properties initialisation
      */
-    public static Fields.Builder builder() {
+    protected static Fields.Builder builder() {
         return new Fields.Builder();
     }
 
@@ -2655,7 +2826,7 @@ public class Fields {
      * </ul>
      * 
      */
-    public static class Builder {
+    protected static class Builder {
 
         protected String requiredString = null;
         protected String optionalString = null;
@@ -3099,8 +3270,8 @@ import javax.xml.bind.annotation.XmlType;
  * 
  * 
  * <p><strong>Implementation Note:</strong> This type has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process:<ul>
- * <li>Constructors: the default constructor has been added; the all-values constructor has been added ({@code protected}, since only the generated code itself and the sub-classes need it)</li>
- * <li>Builder: the {@linkplain catalogue.inheritance.AbstractBase.Builder embedded builder} and the method {@link #toBuilder()} have been added ({@code abstract}, since this class is)</li>
+ * <li>Constructors: the all-values constructor has been added; the default constructor has been added</li>
+ * <li>Builder: the {@linkplain catalogue.inheritance.AbstractBase.Builder embedded builder} and the method {@link #toBuilder()} have been added ({@code protected abstract}, since this class is abstract and only the withers of the instance and the sub-classes need them)</li>
  * </ul>
  * 
  */
@@ -3137,7 +3308,7 @@ public abstract class AbstractBase {
      * @throws IllegalArgumentException
      *     iff a given argument is invalid (e.g., illegally {@code null})
      */
-    protected AbstractBase(final String id)
+    public AbstractBase(final String id)
         throws IllegalArgumentException
     {
         // below fields are assigned with their according parameter
@@ -3178,7 +3349,7 @@ public abstract class AbstractBase {
      * @return
      *     a new instance of the {@linkplain catalogue.inheritance.AbstractBase.Builder embedded builder}, initialised with the values of {@code this} instance
      */
-    public abstract AbstractBase.Builder toBuilder();
+    protected abstract AbstractBase.Builder toBuilder();
 
 
     /**
@@ -3189,7 +3360,7 @@ public abstract class AbstractBase {
      * </ul>
      * 
      */
-    public static abstract class Builder {
+    protected static abstract class Builder {
 
         protected String id = null;
 
@@ -3282,8 +3453,8 @@ import javax.xml.bind.annotation.XmlType;
  * 
  * 
  * <p><strong>Implementation Note:</strong> This type has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process:<ul>
- * <li>Constructors: the default constructor has been added; the all-values constructor has been added ({@code protected}, since only the generated code itself and the sub-classes need it)</li>
- * <li>Builder: the {@linkplain catalogue.inheritance.DerivedFromFieldless.Builder embedded builder} and the methods {@link #builder()} and {@link #toBuilder()} have been added</li>
+ * <li>Constructors: the all-values constructor has been added; the default constructor has been added</li>
+ * <li>Builder: the {@linkplain catalogue.inheritance.DerivedFromFieldless.Builder embedded builder} and the methods {@link #builder()} and {@link #toBuilder()} have been added ({@code protected}, since only the withers of the instance and the sub-classes need them)</li>
  * </ul>
  * 
  */
@@ -3319,7 +3490,7 @@ public class DerivedFromFieldless
      * @throws IllegalArgumentException
      *     iff a given argument is invalid (e.g., illegally {@code null})
      */
-    protected DerivedFromFieldless(final String value)
+    public DerivedFromFieldless(final String value)
         throws IllegalArgumentException
     {
         // below fields are assigned with their according parameter
@@ -3363,7 +3534,7 @@ public class DerivedFromFieldless
      *     iff {@code this} instance holds any invalid field and, thus, the {@linkplain catalogue.inheritance.DerivedFromFieldless.Builder embedded builder} rejects it
      */
     @Override
-    public DerivedFromFieldless.Builder toBuilder()
+    protected DerivedFromFieldless.Builder toBuilder()
         throws IllegalArgumentException
     {
         return new DerivedFromFieldless.Builder(this);
@@ -3375,7 +3546,7 @@ public class DerivedFromFieldless
      * @return
      *     a new instance of the {@linkplain catalogue.inheritance.DerivedFromFieldless.Builder embedded builder}, without any properties initialisation
      */
-    public static DerivedFromFieldless.Builder builder() {
+    protected static DerivedFromFieldless.Builder builder() {
         return new DerivedFromFieldless.Builder();
     }
 
@@ -3388,7 +3559,7 @@ public class DerivedFromFieldless
      * </ul>
      * 
      */
-    public static class Builder
+    protected static class Builder
         extends FieldlessBase.Builder
     {
 
@@ -3489,7 +3660,7 @@ import javax.xml.bind.annotation.XmlType;
  * 
  * <p><strong>Implementation Note:</strong> This type has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process:<ul>
  * <li>Constructors: the default constructor has been added</li>
- * <li>Builder: the {@linkplain catalogue.inheritance.FieldlessBase.Builder embedded builder} and the methods {@link #builder()} and {@link #toBuilder()} have been added</li>
+ * <li>Builder: the {@linkplain catalogue.inheritance.FieldlessBase.Builder embedded builder} and the methods {@link #builder()} and {@link #toBuilder()} have been added ({@code protected}, since only the withers of the instance and the sub-classes need them)</li>
  * </ul>
  * 
  */
@@ -3514,7 +3685,7 @@ public class FieldlessBase {
      * @return
      *     a new instance of the {@linkplain catalogue.inheritance.FieldlessBase.Builder embedded builder}, initialised with the values of {@code this} instance
      */
-    public FieldlessBase.Builder toBuilder() {
+    protected FieldlessBase.Builder toBuilder() {
         return new FieldlessBase.Builder(this);
     }
 
@@ -3524,7 +3695,7 @@ public class FieldlessBase {
      * @return
      *     a new instance of the {@linkplain catalogue.inheritance.FieldlessBase.Builder embedded builder}, without any properties initialisation
      */
-    public static FieldlessBase.Builder builder() {
+    protected static FieldlessBase.Builder builder() {
         return new FieldlessBase.Builder();
     }
 
@@ -3535,7 +3706,7 @@ public class FieldlessBase {
      * <p><strong>Implementation Note:</strong> This type has been generated by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process.
      * 
      */
-    public static class Builder {
+    protected static class Builder {
 
 
         /**
@@ -3601,8 +3772,8 @@ import javax.xml.bind.annotation.XmlType;
  * 
  * 
  * <p><strong>Implementation Note:</strong> This type has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process:<ul>
- * <li>Constructors: the default constructor has been added; the all-values constructor has been added ({@code protected}, since only the generated code itself and the sub-classes need it)</li>
- * <li>Builder: the {@linkplain catalogue.inheritance.FieldlessDerived.Builder embedded builder} and the methods {@link #builder()} and {@link #toBuilder()} have been added</li>
+ * <li>Constructors: the all-values constructor has been added; the default constructor has been added</li>
+ * <li>Builder: the {@linkplain catalogue.inheritance.FieldlessDerived.Builder embedded builder} and the methods {@link #builder()} and {@link #toBuilder()} have been added ({@code protected}, since only the withers of the instance and the sub-classes need them)</li>
  * </ul>
  * 
  */
@@ -3630,7 +3801,7 @@ public class FieldlessDerived
      * @throws IllegalArgumentException
      *     iff a given argument is invalid (e.g., illegally {@code null})
      */
-    protected FieldlessDerived(final String id, final String name)
+    public FieldlessDerived(final String id, final String name)
         throws IllegalArgumentException
     {
         // below fields are assigned via super constructor
@@ -3646,7 +3817,7 @@ public class FieldlessDerived
      *     iff {@code this} instance holds any invalid field and, thus, the {@linkplain catalogue.inheritance.FieldlessDerived.Builder embedded builder} rejects it
      */
     @Override
-    public FieldlessDerived.Builder toBuilder()
+    protected FieldlessDerived.Builder toBuilder()
         throws IllegalArgumentException
     {
         return new FieldlessDerived.Builder(this);
@@ -3658,7 +3829,7 @@ public class FieldlessDerived
      * @return
      *     a new instance of the {@linkplain catalogue.inheritance.FieldlessDerived.Builder embedded builder}, without any properties initialisation
      */
-    public static FieldlessDerived.Builder builder() {
+    protected static FieldlessDerived.Builder builder() {
         return new FieldlessDerived.Builder();
     }
 
@@ -3671,7 +3842,7 @@ public class FieldlessDerived
      * </ul>
      * 
      */
-    public static class Builder
+    protected static class Builder
         extends Middle.Builder
     {
 
@@ -3761,8 +3932,9 @@ import javax.xml.bind.annotation.XmlType;
  * 
  * 
  * <p><strong>Implementation Note:</strong> This type has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process:<ul>
- * <li>Constructors: the default constructor has been added; the all-values constructor has been added ({@code protected}, since only the generated code itself and the sub-classes need it)</li>
- * <li>Builder: the {@linkplain catalogue.inheritance.Leaf.Builder embedded builder} and the methods {@link #builder()} and {@link #toBuilder()} have been added</li>
+ * <li>Constructors: the all-values constructor has been added; the default constructor has been added</li>
+ * <li>Builder: the {@linkplain catalogue.inheritance.Leaf.Builder embedded builder} and the methods {@link #builder()} and {@link #toBuilder()} have been added ({@code protected}, since only the withers of the instance and the sub-classes need them)</li>
+ * <li>Withers: the {@code #withAdditionalXyz(T)} and {@code #withoutSpecificXyz(T)} methods have been added</li>
  * </ul>
  * 
  */
@@ -3807,7 +3979,7 @@ public class Leaf
      * @throws IllegalArgumentException
      *     iff a given argument is invalid (e.g., illegally {@code null})
      */
-    protected Leaf(final String id, final String name, final int count, final List<String> tags)
+    public Leaf(final String id, final String name, final int count, final List<String> tags)
         throws IllegalArgumentException
     {
         // below fields are assigned via super constructor
@@ -3871,7 +4043,7 @@ public class Leaf
      *     iff {@code this} instance holds any invalid field and, thus, the {@linkplain catalogue.inheritance.Leaf.Builder embedded builder} rejects it
      */
     @Override
-    public Leaf.Builder toBuilder()
+    protected Leaf.Builder toBuilder()
         throws IllegalArgumentException
     {
         return new Leaf.Builder(this);
@@ -3883,8 +4055,32 @@ public class Leaf
      * @return
      *     a new instance of the {@linkplain catalogue.inheritance.Leaf.Builder embedded builder}, without any properties initialisation
      */
-    public static Leaf.Builder builder() {
+    protected static Leaf.Builder builder() {
         return new Leaf.Builder();
+    }
+
+    /**
+     * <p>Creates and returns a <strong>copy</strong> of {@code this} instance, but with an updated value for {@link catalogue.inheritance.Leaf#tags tags} (i.e., containing an additional element).</p>
+     * 
+     * @param tags
+     *     specific value to be added into {@link catalogue.inheritance.Leaf#tags tags}
+     * @return
+     *     a new instance of this class, similar to {@code this} instance but with a single differing field
+     */
+    public Leaf withAdditionalTags(final String tags) {
+        return this.toBuilder().addTags(tags).build();
+    }
+
+    /**
+     * <p>Creates and returns a <strong>copy</strong> of {@code this} instance, but with an updated value for {@link catalogue.inheritance.Leaf#tags tags} (i.e., missing a specific element).</p>
+     * 
+     * @param tags
+     *     specific value to be removed from {@link catalogue.inheritance.Leaf#tags tags}
+     * @return
+     *     a new instance of this class, similar to {@code this} instance but with a single differing field
+     */
+    public Leaf withoutSpecificTags(final String tags) {
+        return this.toBuilder().removeTags(tags).build();
     }
 
 
@@ -3896,7 +4092,7 @@ public class Leaf
      * </ul>
      * 
      */
-    public static class Builder
+    protected static class Builder
         extends Middle.Builder
     {
 
@@ -4045,8 +4241,8 @@ import javax.xml.bind.annotation.XmlType;
  * 
  * 
  * <p><strong>Implementation Note:</strong> This type has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process:<ul>
- * <li>Constructors: the default constructor has been added; the all-values constructor has been added ({@code protected}, since only the generated code itself and the sub-classes need it)</li>
- * <li>Builder: the {@linkplain catalogue.inheritance.Middle.Builder embedded builder} and the methods {@link #builder()} and {@link #toBuilder()} have been added</li>
+ * <li>Constructors: the all-values constructor has been added; the default constructor has been added</li>
+ * <li>Builder: the {@linkplain catalogue.inheritance.Middle.Builder embedded builder} and the methods {@link #builder()} and {@link #toBuilder()} have been added ({@code protected}, since only the withers of the instance and the sub-classes need them)</li>
  * </ul>
  * 
  */
@@ -4087,7 +4283,7 @@ public class Middle
      * @throws IllegalArgumentException
      *     iff a given argument is invalid (e.g., illegally {@code null})
      */
-    protected Middle(final String id, final String name)
+    public Middle(final String id, final String name)
         throws IllegalArgumentException
     {
         // below fields are assigned via super constructor
@@ -4129,7 +4325,7 @@ public class Middle
      *     iff {@code this} instance holds any invalid field and, thus, the {@linkplain catalogue.inheritance.Middle.Builder embedded builder} rejects it
      */
     @Override
-    public Middle.Builder toBuilder()
+    protected Middle.Builder toBuilder()
         throws IllegalArgumentException
     {
         return new Middle.Builder(this);
@@ -4141,7 +4337,7 @@ public class Middle
      * @return
      *     a new instance of the {@linkplain catalogue.inheritance.Middle.Builder embedded builder}, without any properties initialisation
      */
-    public static Middle.Builder builder() {
+    protected static Middle.Builder builder() {
         return new Middle.Builder();
     }
 
@@ -4154,7 +4350,7 @@ public class Middle
      * </ul>
      * 
      */
-    public static class Builder
+    protected static class Builder
         extends AbstractBase.Builder
     {
 
@@ -4476,8 +4672,9 @@ import javax.xml.bind.annotation.XmlType;
  * 
  * 
  * <p><strong>Implementation Note:</strong> This type has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process:<ul>
- * <li>Constructors: the default constructor has been added; the all-values constructor has been added ({@code protected}, since only the generated code itself and the sub-classes need it)</li>
- * <li>Builder: the {@linkplain catalogue.nested.Outer.Builder embedded builder} and the methods {@link #builder()} and {@link #toBuilder()} have been added</li>
+ * <li>Constructors: the all-values constructor has been added; the default constructor has been added</li>
+ * <li>Builder: the {@linkplain catalogue.nested.Outer.Builder embedded builder} and the methods {@link #builder()} and {@link #toBuilder()} have been added ({@code protected}, since only the withers of the instance and the sub-classes need them)</li>
+ * <li>Withers: the {@code #withAdditionalXyz(T)} and {@code #withoutSpecificXyz(T)} methods have been added</li>
  * </ul>
  * 
  */
@@ -4531,7 +4728,7 @@ public class Outer {
      * @throws IllegalArgumentException
      *     iff a given argument is invalid (e.g., illegally {@code null})
      */
-    protected Outer(final Colour colour, final Outer.Inner inner, final List<Outer.Inners> inners, final String size)
+    public Outer(final Colour colour, final Outer.Inner inner, final List<Outer.Inners> inners, final String size)
         throws IllegalArgumentException
     {
         // below fields are assigned with their according parameter
@@ -4658,7 +4855,7 @@ public class Outer {
      * @throws IllegalArgumentException
      *     iff {@code this} instance holds any invalid field and, thus, the {@linkplain catalogue.nested.Outer.Builder embedded builder} rejects it
      */
-    public Outer.Builder toBuilder()
+    protected Outer.Builder toBuilder()
         throws IllegalArgumentException
     {
         return new Outer.Builder(this);
@@ -4670,8 +4867,32 @@ public class Outer {
      * @return
      *     a new instance of the {@linkplain catalogue.nested.Outer.Builder embedded builder}, without any properties initialisation
      */
-    public static Outer.Builder builder() {
+    protected static Outer.Builder builder() {
         return new Outer.Builder();
+    }
+
+    /**
+     * <p>Creates and returns a <strong>copy</strong> of {@code this} instance, but with an updated value for {@link catalogue.nested.Outer#inners inners} (i.e., containing an additional element).</p>
+     * 
+     * @param inners
+     *     specific value to be added into {@link catalogue.nested.Outer#inners inners}
+     * @return
+     *     a new instance of this class, similar to {@code this} instance but with a single differing field
+     */
+    public Outer withAdditionalInners(final Outer.Inners inners) {
+        return this.toBuilder().addInners(inners).build();
+    }
+
+    /**
+     * <p>Creates and returns a <strong>copy</strong> of {@code this} instance, but with an updated value for {@link catalogue.nested.Outer#inners inners} (i.e., missing a specific element).</p>
+     * 
+     * @param inners
+     *     specific value to be removed from {@link catalogue.nested.Outer#inners inners}
+     * @return
+     *     a new instance of this class, similar to {@code this} instance but with a single differing field
+     */
+    public Outer withoutSpecificInners(final Outer.Inners inners) {
+        return this.toBuilder().removeInners(inners).build();
     }
 
 
@@ -4683,7 +4904,7 @@ public class Outer {
      * </ul>
      * 
      */
-    public static class Builder {
+    protected static class Builder {
 
         protected Colour colour = null;
         protected Outer.Inner inner = null;
@@ -4871,8 +5092,8 @@ public class Outer {
      * 
      * 
      * <p><strong>Implementation Note:</strong> This type has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process:<ul>
-     * <li>Constructors: the default constructor has been added; the all-values constructor has been added ({@code protected}, since only the generated code itself and the sub-classes need it)</li>
-     * <li>Builder: the {@linkplain catalogue.nested.Outer.Inner.Builder embedded builder} and the methods {@link #builder()} and {@link #toBuilder()} have been added</li>
+     * <li>Constructors: the all-values constructor has been added; the default constructor has been added</li>
+     * <li>Builder: the {@linkplain catalogue.nested.Outer.Inner.Builder embedded builder} and the methods {@link #builder()} and {@link #toBuilder()} have been added ({@code protected}, since only the withers of the instance and the sub-classes need them)</li>
      * </ul>
      * 
      */
@@ -4912,7 +5133,7 @@ public class Outer {
          * @throws IllegalArgumentException
          *     iff a given argument is invalid (e.g., illegally {@code null})
          */
-        protected Inner(final String text, final Outer.Inner.Innermost innermost)
+        public Inner(final String text, final Outer.Inner.Innermost innermost)
             throws IllegalArgumentException
         {
             // below fields are assigned with their according parameter
@@ -4980,7 +5201,7 @@ public class Outer {
          * @throws IllegalArgumentException
          *     iff {@code this} instance holds any invalid field and, thus, the {@linkplain catalogue.nested.Outer.Inner.Builder embedded builder} rejects it
          */
-        public Outer.Inner.Builder toBuilder()
+        protected Outer.Inner.Builder toBuilder()
             throws IllegalArgumentException
         {
             return new Outer.Inner.Builder(this);
@@ -4992,7 +5213,7 @@ public class Outer {
          * @return
          *     a new instance of the {@linkplain catalogue.nested.Outer.Inner.Builder embedded builder}, without any properties initialisation
          */
-        public static Outer.Inner.Builder builder() {
+        protected static Outer.Inner.Builder builder() {
             return new Outer.Inner.Builder();
         }
 
@@ -5005,7 +5226,7 @@ public class Outer {
          * </ul>
          * 
          */
-        public static class Builder {
+        protected static class Builder {
 
             protected String text = null;
             protected Outer.Inner.Innermost innermost = null;
@@ -5109,8 +5330,8 @@ public class Outer {
          * 
          * 
          * <p><strong>Implementation Note:</strong> This type has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process:<ul>
-         * <li>Constructors: the default constructor has been added; the all-values constructor has been added ({@code protected}, since only the generated code itself and the sub-classes need it)</li>
-         * <li>Builder: the {@linkplain catalogue.nested.Outer.Inner.Innermost.Builder embedded builder} and the methods {@link #builder()} and {@link #toBuilder()} have been added</li>
+         * <li>Constructors: the all-values constructor has been added; the default constructor has been added</li>
+         * <li>Builder: the {@linkplain catalogue.nested.Outer.Inner.Innermost.Builder embedded builder} and the methods {@link #builder()} and {@link #toBuilder()} have been added ({@code protected}, since only the withers of the instance and the sub-classes need them)</li>
          * </ul>
          * 
          */
@@ -5141,7 +5362,7 @@ public class Outer {
              * @param flag
              *     new value for {@link catalogue.nested.Outer.Inner.Innermost#flag flag}
              */
-            protected Innermost(final boolean flag) {
+            public Innermost(final boolean flag) {
                 // below fields are assigned with their according parameter
                 this.flag = flag;
             }
@@ -5168,7 +5389,7 @@ public class Outer {
              * @return
              *     a new instance of the {@linkplain catalogue.nested.Outer.Inner.Innermost.Builder embedded builder}, initialised with the values of {@code this} instance
              */
-            public Outer.Inner.Innermost.Builder toBuilder() {
+            protected Outer.Inner.Innermost.Builder toBuilder() {
                 return new Outer.Inner.Innermost.Builder(this);
             }
 
@@ -5178,7 +5399,7 @@ public class Outer {
              * @return
              *     a new instance of the {@linkplain catalogue.nested.Outer.Inner.Innermost.Builder embedded builder}, without any properties initialisation
              */
-            public static Outer.Inner.Innermost.Builder builder() {
+            protected static Outer.Inner.Innermost.Builder builder() {
                 return new Outer.Inner.Innermost.Builder();
             }
 
@@ -5191,7 +5412,7 @@ public class Outer {
              * </ul>
              * 
              */
-            public static class Builder {
+            protected static class Builder {
 
                 protected boolean flag = false;
 
@@ -5268,8 +5489,8 @@ public class Outer {
      * 
      * 
      * <p><strong>Implementation Note:</strong> This type has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process:<ul>
-     * <li>Constructors: the default constructor has been added; the all-values constructor has been added ({@code protected}, since only the generated code itself and the sub-classes need it)</li>
-     * <li>Builder: the {@linkplain catalogue.nested.Outer.Inners.Builder embedded builder} and the methods {@link #builder()} and {@link #toBuilder()} have been added</li>
+     * <li>Constructors: the all-values constructor has been added; the default constructor has been added</li>
+     * <li>Builder: the {@linkplain catalogue.nested.Outer.Inners.Builder embedded builder} and the methods {@link #builder()} and {@link #toBuilder()} have been added ({@code protected}, since only the withers of the instance and the sub-classes need them)</li>
      * </ul>
      * 
      */
@@ -5300,7 +5521,7 @@ public class Outer {
          * @param number
          *     new value for {@link catalogue.nested.Outer.Inners#number number}
          */
-        protected Inners(final int number) {
+        public Inners(final int number) {
             // below fields are assigned with their according parameter
             this.number = number;
         }
@@ -5327,7 +5548,7 @@ public class Outer {
          * @return
          *     a new instance of the {@linkplain catalogue.nested.Outer.Inners.Builder embedded builder}, initialised with the values of {@code this} instance
          */
-        public Outer.Inners.Builder toBuilder() {
+        protected Outer.Inners.Builder toBuilder() {
             return new Outer.Inners.Builder(this);
         }
 
@@ -5337,7 +5558,7 @@ public class Outer {
          * @return
          *     a new instance of the {@linkplain catalogue.nested.Outer.Inners.Builder embedded builder}, without any properties initialisation
          */
-        public static Outer.Inners.Builder builder() {
+        protected static Outer.Inners.Builder builder() {
             return new Outer.Inners.Builder();
         }
 
@@ -5350,7 +5571,7 @@ public class Outer {
          * </ul>
          * 
          */
-        public static class Builder {
+        protected static class Builder {
 
             protected int number = 0;
 
@@ -5448,8 +5669,9 @@ import javax.xml.bind.annotation.adapters.XmlJavaTypeAdapter;
  * 
  * 
  * <p><strong>Implementation Note:</strong> This type has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process:<ul>
- * <li>Constructors: the default constructor has been added; the all-values constructor has been added ({@code protected}, since only the generated code itself and the sub-classes need it)</li>
- * <li>Builder: the {@linkplain catalogue.primitives.Binaries.Builder embedded builder} and the methods {@link #builder()} and {@link #toBuilder()} have been added</li>
+ * <li>Constructors: the all-values constructor has been added; the default constructor has been added</li>
+ * <li>Builder: the {@linkplain catalogue.primitives.Binaries.Builder embedded builder} and the methods {@link #builder()} and {@link #toBuilder()} have been added ({@code protected}, since only the withers of the instance and the sub-classes need them)</li>
+ * <li>Withers: the {@code #withAdditionalXyz(T)} and {@code #withoutSpecificXyz(T)} methods have been added</li>
  * </ul>
  * 
  */
@@ -5513,7 +5735,7 @@ public class Binaries {
      * @throws IllegalArgumentException
      *     iff a given argument is invalid (e.g., illegally {@code null})
      */
-    protected Binaries(final byte[] base64, final byte[] optionalBase64, final byte[] hex, final List<byte[]> base64S, final List<Integer> ints)
+    public Binaries(final byte[] base64, final byte[] optionalBase64, final byte[] hex, final List<byte[]> base64S, final List<Integer> ints)
         throws IllegalArgumentException
     {
         // below fields are assigned with their according parameter
@@ -5669,7 +5891,7 @@ public class Binaries {
      * @throws IllegalArgumentException
      *     iff {@code this} instance holds any invalid field and, thus, the {@linkplain catalogue.primitives.Binaries.Builder embedded builder} rejects it
      */
-    public Binaries.Builder toBuilder()
+    protected Binaries.Builder toBuilder()
         throws IllegalArgumentException
     {
         return new Binaries.Builder(this);
@@ -5681,8 +5903,56 @@ public class Binaries {
      * @return
      *     a new instance of the {@linkplain catalogue.primitives.Binaries.Builder embedded builder}, without any properties initialisation
      */
-    public static Binaries.Builder builder() {
+    protected static Binaries.Builder builder() {
         return new Binaries.Builder();
+    }
+
+    /**
+     * <p>Creates and returns a <strong>copy</strong> of {@code this} instance, but with an updated value for {@link catalogue.primitives.Binaries#base64S base64S} (i.e., containing an additional element).</p>
+     * 
+     * @param base64S
+     *     specific value to be added into {@link catalogue.primitives.Binaries#base64S base64S}
+     * @return
+     *     a new instance of this class, similar to {@code this} instance but with a single differing field
+     */
+    public Binaries withAdditionalBase64S(final byte[] base64S) {
+        return this.toBuilder().addBase64S(base64S).build();
+    }
+
+    /**
+     * <p>Creates and returns a <strong>copy</strong> of {@code this} instance, but with an updated value for {@link catalogue.primitives.Binaries#base64S base64S} (i.e., missing a specific element).</p>
+     * 
+     * @param base64S
+     *     specific value to be removed from {@link catalogue.primitives.Binaries#base64S base64S}
+     * @return
+     *     a new instance of this class, similar to {@code this} instance but with a single differing field
+     */
+    public Binaries withoutSpecificBase64S(final byte[] base64S) {
+        return this.toBuilder().removeBase64S(base64S).build();
+    }
+
+    /**
+     * <p>Creates and returns a <strong>copy</strong> of {@code this} instance, but with an updated value for {@link catalogue.primitives.Binaries#ints ints} (i.e., containing an additional element).</p>
+     * 
+     * @param ints
+     *     specific value to be added into {@link catalogue.primitives.Binaries#ints ints}
+     * @return
+     *     a new instance of this class, similar to {@code this} instance but with a single differing field
+     */
+    public Binaries withAdditionalInts(final Integer ints) {
+        return this.toBuilder().addInts(ints).build();
+    }
+
+    /**
+     * <p>Creates and returns a <strong>copy</strong> of {@code this} instance, but with an updated value for {@link catalogue.primitives.Binaries#ints ints} (i.e., missing a specific element).</p>
+     * 
+     * @param ints
+     *     specific value to be removed from {@link catalogue.primitives.Binaries#ints ints}
+     * @return
+     *     a new instance of this class, similar to {@code this} instance but with a single differing field
+     */
+    public Binaries withoutSpecificInts(final Integer ints) {
+        return this.toBuilder().removeInts(ints).build();
     }
 
 
@@ -5694,7 +5964,7 @@ public class Binaries {
      * </ul>
      * 
      */
-    public static class Builder {
+    protected static class Builder {
 
         protected byte[] base64 = null;
         protected byte[] optionalBase64 = null;
@@ -6000,8 +6270,8 @@ import javax.xml.bind.annotation.XmlType;
  * 
  * 
  * <p><strong>Implementation Note:</strong> This type has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process:<ul>
- * <li>Constructors: the default constructor has been added; the all-values constructor has been added ({@code protected}, since only the generated code itself and the sub-classes need it)</li>
- * <li>Builder: the {@linkplain catalogue.primitives.Primitives.Builder embedded builder} and the methods {@link #builder()} and {@link #toBuilder()} have been added</li>
+ * <li>Constructors: the all-values constructor has been added; the default constructor has been added</li>
+ * <li>Builder: the {@linkplain catalogue.primitives.Primitives.Builder embedded builder} and the methods {@link #builder()} and {@link #toBuilder()} have been added ({@code protected}, since only the withers of the instance and the sub-classes need them)</li>
  * </ul>
  * 
  */
@@ -6110,7 +6380,7 @@ public class Primitives {
      * @param aByte
      *     new value for {@link catalogue.primitives.Primitives#aByte aByte}
      */
-    protected Primitives(final boolean aBoolean, final byte aByte, final short aShort, final int anInt, final long aLong, final float aFloat, final double aDouble, final Boolean optionalBoolean, final Byte optionalByte, final Short optionalShort, final Integer optionalInt, final Long optionalLong, final Float optionalFloat, final Double optionalDouble) {
+    public Primitives(final boolean aBoolean, final byte aByte, final short aShort, final int anInt, final long aLong, final float aFloat, final double aDouble, final Boolean optionalBoolean, final Byte optionalByte, final Short optionalShort, final Integer optionalInt, final Long optionalLong, final Float optionalFloat, final Double optionalDouble) {
         // below fields are assigned with their according parameter
         this.aBoolean = aBoolean;
         this.aByte = aByte;
@@ -6414,7 +6684,7 @@ public class Primitives {
      * @return
      *     a new instance of the {@linkplain catalogue.primitives.Primitives.Builder embedded builder}, initialised with the values of {@code this} instance
      */
-    public Primitives.Builder toBuilder() {
+    protected Primitives.Builder toBuilder() {
         return new Primitives.Builder(this);
     }
 
@@ -6424,7 +6694,7 @@ public class Primitives {
      * @return
      *     a new instance of the {@linkplain catalogue.primitives.Primitives.Builder embedded builder}, without any properties initialisation
      */
-    public static Primitives.Builder builder() {
+    protected static Primitives.Builder builder() {
         return new Primitives.Builder();
     }
 
@@ -6437,7 +6707,7 @@ public class Primitives {
      * </ul>
      * 
      */
-    public static class Builder {
+    protected static class Builder {
 
         protected boolean aBoolean = false;
         protected byte aByte = 0;

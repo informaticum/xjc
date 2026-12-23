@@ -23,8 +23,10 @@ import static de.informaticum.xjc.plugins.i18n.ClassNotesMessages.CLONING;
 import static de.informaticum.xjc.plugins.i18n.ClassNotesMessages.CONSTRUCTORS;
 import static de.informaticum.xjc.plugins.i18n.ClassNotesMessages.FACTORY_METHODS;
 import static de.informaticum.xjc.plugins.i18n.ClassNotesMessages.WITHERS;
+import static de.informaticum.xjc.plugins.i18n.ConstructionPluginMessages.ADDITIONAL_INSTANCE_WITHER_DESCRIPTION;
 import static de.informaticum.xjc.plugins.i18n.ConstructionPluginMessages.ADDITIONAL_WITHER_NOTE;
 import static de.informaticum.xjc.plugins.i18n.ConstructionPluginMessages.ATTRIBUTES_PARAM;
+import static de.informaticum.xjc.plugins.i18n.ConstructionPluginMessages.BINARY_INSTANCE_WITHER_DESCRIPTION;
 import static de.informaticum.xjc.plugins.i18n.ConstructionPluginMessages.BINARY_WITHER_NOTE;
 import static de.informaticum.xjc.plugins.i18n.ConstructionPluginMessages.BUILDER_ABSTRACT_INTERNAL_NOTE;
 import static de.informaticum.xjc.plugins.i18n.ConstructionPluginMessages.BUILDER_ABSTRACT_NOTE;
@@ -60,8 +62,8 @@ import static de.informaticum.xjc.plugins.i18n.ConstructionPluginMessages.ADDER_
 import static de.informaticum.xjc.plugins.i18n.ConstructionPluginMessages.ADDER_COMMENT;
 import static de.informaticum.xjc.plugins.i18n.ConstructionPluginMessages.ADDER_JAVADOC;
 import static de.informaticum.xjc.plugins.i18n.ConstructionPluginMessages.ADDER_RETURN;
-import static de.informaticum.xjc.plugins.i18n.ConstructionPluginMessages.ADDITIONAL_WITHER_DESCRIPTION;
-import static de.informaticum.xjc.plugins.i18n.ConstructionPluginMessages.BINARY_WITHER_DESCRIPTION;
+import static de.informaticum.xjc.plugins.i18n.ConstructionPluginMessages.ADDITIONAL_BUILDER_WITHER_DESCRIPTION;
+import static de.informaticum.xjc.plugins.i18n.ConstructionPluginMessages.BINARY_BUILDER_WITHER_DESCRIPTION;
 import static de.informaticum.xjc.plugins.i18n.ConstructionPluginMessages.BUILDER_BINARY_WITHER_COMMENT;
 import static de.informaticum.xjc.plugins.i18n.ConstructionPluginMessages.BUILDER_BYTEBUFFER_WITHER_JAVADOC;
 import static de.informaticum.xjc.plugins.i18n.ConstructionPluginMessages.BUILDER_INPUTSTREAM_WITHER_JAVADOC;
@@ -119,7 +121,7 @@ import static de.informaticum.xjc.plugins.i18n.ConstructionPluginMessages.EMPTY_
 import static de.informaticum.xjc.plugins.i18n.ConstructionPluginMessages.EMPTY_ELEMENT_NAME;
 import static de.informaticum.xjc.plugins.i18n.ConstructionPluginMessages.EMPTY_ELEMENT_NAMESPACE;
 import static de.informaticum.xjc.plugins.i18n.ConstructionPluginMessages.EMPTY_ELEMENT_RETURN;
-import static de.informaticum.xjc.plugins.i18n.ConstructionPluginMessages.FACTORY_WITHER_DESCRIPTION;
+import static de.informaticum.xjc.plugins.i18n.ConstructionPluginMessages.INSTANCE_WITHER_DESCRIPTION;
 import static de.informaticum.xjc.plugins.i18n.ConstructionPluginMessages.HIDDEN_FACTORIES_DESCRIPTION;
 import static de.informaticum.xjc.plugins.i18n.ConstructionPluginMessages.OPTION_DESCRIPTION;
 import static de.informaticum.xjc.plugins.i18n.ConstructionPluginMessages.PROTECTED_CONSTRUCTOR_COMMENT;
@@ -283,10 +285,12 @@ extends AssignmentPlugin {
     private final CommandLineArgument optionProtectedDefaultConstructor = new CommandLineArgument("construction-hide-default-constructor", PROTECTED_DEFAULT_CONSTRUCTOR_DESCRIPTION.format(this.optionGenerateDefaultConstructor));
     private final CommandLineArgument optionGenerateClone               = new CommandLineArgument("construction-clone",                    CLONE_DESCRIPTION.format(CLONE_SIGNATURE));
     private final CommandLineArgument optionGenerateBuilder             = new CommandLineArgument("construction-builder",                  BUILDER_DESCRIPTION.format(this.optionGenerateValuesConstructor));
-    private final CommandLineArgument optionGenerateFactoryWither       = new CommandLineArgument("construction-factory-withers",          FACTORY_WITHER_DESCRIPTION.format(this.optionGenerateBuilder));
-    private final CommandLineArgument optionGenerateAdditionalWither    = new CommandLineArgument("construction-additional-withers",       ADDITIONAL_WITHER_DESCRIPTION.format(this.optionGenerateBuilder, this.optionGenerateFactoryWither));
-    private final CommandLineArgument optionGenerateBinaryWither        = new CommandLineArgument("construction-binary-withers",           BINARY_WITHER_DESCRIPTION.format(this.optionGenerateBuilder, this.optionGenerateFactoryWither));
-    private final CommandLineArgument optionGenerateChoiceChecks        = new CommandLineArgument("construction-choice-checks",            CHOICE_CHECKS_DESCRIPTION.format(this.optionGenerateValuesConstructor, this.optionGenerateFactoryWither));
+    private final CommandLineArgument optionGenerateInstanceWither           = new CommandLineArgument("construction-instance-withers",           INSTANCE_WITHER_DESCRIPTION.format(this.optionGenerateBuilder));
+    private final CommandLineArgument optionGenerateAdditionalBuilderWither  = new CommandLineArgument("construction-additional-builder-withers", ADDITIONAL_BUILDER_WITHER_DESCRIPTION.format(this.optionGenerateBuilder));
+    private final CommandLineArgument optionGenerateBinaryBuilderWither      = new CommandLineArgument("construction-binary-builder-withers",     BINARY_BUILDER_WITHER_DESCRIPTION.format(this.optionGenerateBuilder));
+    private final CommandLineArgument optionGenerateAdditionalInstanceWither = new CommandLineArgument("construction-additional-instance-withers", ADDITIONAL_INSTANCE_WITHER_DESCRIPTION.format(this.optionGenerateAdditionalBuilderWither));
+    private final CommandLineArgument optionGenerateBinaryInstanceWither     = new CommandLineArgument("construction-binary-instance-withers",    BINARY_INSTANCE_WITHER_DESCRIPTION.format(this.optionGenerateBinaryBuilderWither));
+    private final CommandLineArgument optionGenerateChoiceChecks        = new CommandLineArgument("construction-choice-checks",            CHOICE_CHECKS_DESCRIPTION.format(this.optionGenerateValuesConstructor, this.optionGenerateInstanceWither));
     private final CommandLineArgument optionGenerateChoiceFactories     = new CommandLineArgument("construction-choice-factories",         CHOICE_FACTORIES_DESCRIPTION.format(this.optionGenerateValuesConstructor));
     private final CommandLineArgument optionHideDefaultFactories        = new CommandLineArgument("construction-hide-default-factories",   HIDDEN_FACTORIES_DESCRIPTION.text());
     private final CommandLineArgument optionRemoveDefaultFactories      = new CommandLineArgument("construction-remove-default-factories", REMOVE_FACTORIES_DESCRIPTION.format(this.optionHideDefaultFactories));
@@ -328,8 +332,9 @@ extends AssignmentPlugin {
                                 this.optionGenerateValuesConstructor, this.optionGenerateBasicConstructor,               // value constructor options
                                 this.optionGenerateCopyConstructor,                                             // copy constructor options
                                 this.optionGenerateClone,                                                        // clone options
-                                this.optionGenerateBuilder, this.optionGenerateFactoryWither, this.optionGenerateAdditionalWither, // builder/factory method options
-                                this.optionGenerateBinaryWither,                                                // binary builder/factory method options
+                                this.optionGenerateBuilder, this.optionGenerateInstanceWither,                  // builder/instance wither options
+                                this.optionGenerateAdditionalBuilderWither, this.optionGenerateBinaryBuilderWither, // additional/binary builder wither options
+                                this.optionGenerateAdditionalInstanceWither, this.optionGenerateBinaryInstanceWither, // additional/binary instance wither options
                                 this.optionGenerateChoiceChecks, this.optionGenerateChoiceFactories,                     // choice options
                                 this.optionHideDefaultFactories, this.optionRemoveDefaultFactories);                     // ObjectFactory options
         return concat(super.getPluginArguments().stream(), args.stream()).collect(toList());
@@ -338,11 +343,14 @@ extends AssignmentPlugin {
     @Override
     public final boolean prepareRun() {
         final var result = super.prepareRun();
-        // Factory wither-methods require embedded Builder.
-        this.optionGenerateFactoryWither.activates(this.optionGenerateBuilder);
-        // Additional and binary wither-methods are methods of the embedded Builder (and, only if factory wither-methods are generated, also factory methods).
-        this.optionGenerateAdditionalWither.activates(this.optionGenerateBuilder);
-        this.optionGenerateBinaryWither.activates(this.optionGenerateBuilder);
+        // Additional and binary wither-methods of the instance call the according methods of the embedded Builder.
+        this.optionGenerateAdditionalInstanceWither.activates(this.optionGenerateAdditionalBuilderWither);
+        this.optionGenerateBinaryInstanceWither.activates(this.optionGenerateBinaryBuilderWither);
+        // Wither-methods of the instance require embedded Builder.
+        this.optionGenerateInstanceWither.activates(this.optionGenerateBuilder);
+        // Additional and binary wither-methods are methods of the embedded Builder.
+        this.optionGenerateAdditionalBuilderWither.activates(this.optionGenerateBuilder);
+        this.optionGenerateBinaryBuilderWither.activates(this.optionGenerateBuilder);
         // The checks of the choices are part of the constructors taking the values of the alternatives.
         this.optionGenerateChoiceChecks.activates(this.optionGenerateValuesConstructor);
         // The factory methods of the alternatives call the all-values constructor.
@@ -384,7 +392,9 @@ extends AssignmentPlugin {
         this.optionGenerateClone.doOnActivation(this::generateClone, clazz);
         this.optionGenerateChoiceFactories.doOnActivation(c -> $valCtor.ifPresent($vc -> this.generateChoiceFactories(c, $vc)), clazz);
         final var $builder = this.optionGenerateBuilder.getOnActivation(c -> $valCtor.map($vc -> this.generateBuilder(c, $vc)).orElse(null), clazz);
-        this.optionGenerateFactoryWither.doOnActivation(c -> $builder.ifPresent($b -> this.generateWithers(c, $b)), clazz);
+        if (this.optionGenerateInstanceWither.isActivated() || this.optionGenerateAdditionalInstanceWither.isActivated() || this.optionGenerateBinaryInstanceWither.isActivated()) {
+            $builder.ifPresent($b -> this.generateWithers(clazz, $b));
+        }
         this.optionProtectedDefaultConstructor.doOnActivation(c -> $defCtor.ifPresent($dc -> this.hideDefaultConstructor(c, $dc, $reqCtor, $valCtor, $builder.filter($b -> this.isPublicBuilder()))), clazz);
         this.optionHideDefaultFactories.doOnActivation(this::hideDefaultFactory, clazz);
         this.optionRemoveDefaultFactories.doOnActivation(this::removeDefaultFactory, clazz);
@@ -393,10 +403,10 @@ extends AssignmentPlugin {
 
     /**
      * The embedded builder is part of the public API only if the user asks for it, either explicitly or by an option that adds further methods to the builder. In contrast, the
-     * factory wither-methods only utilise it. The accessibility is the same for all classes, since a builder extends the builder of the super-class.
+     * wither-methods of the instance only utilise it. The accessibility is the same for all classes, since a builder extends the builder of the super-class.
      */
     private final boolean isPublicBuilder() {
-        return this.optionGenerateBuilder.isRequested() || this.optionGenerateAdditionalWither.isActivated() || this.optionGenerateBinaryWither.isActivated();
+        return this.optionGenerateBuilder.isRequested() || this.optionGenerateAdditionalBuilderWither.isRequested() || this.optionGenerateBinaryBuilderWither.isRequested();
     }
 
     /**
@@ -899,14 +909,14 @@ extends AssignmentPlugin {
             this.accordingAssignmentAndJavadoc(property, $wither, $witherParam, WITHOUT_DEFAULT_VALUE, cloneExpressionFor(property.getValue().type(), $storedWitherParam, eagerCollectionClassOf(field)).orElse($storedWitherParam));
             $wither.body()._return($this);
 }
-            if (this.optionGenerateBinaryWither.isActivated() && this.isBinaryType($field.type())) {
+            if (this.optionGenerateBinaryBuilderWither.isActivated() && this.isBinaryType($field.type())) {
                 // (F.1) Generate Builder's binary "wither"-methods for declared byte[] property
                 // [XyzClass.Builder#withAbcFrom(ByteBuffer), XyzClass.Builder#withAbcFrom(InputStream)]
                 this.generateBinaryBuilderWither(clazz, $Builder, property, modifiers, this.reference(ByteBuffer.class),
                                                  $source -> invoke(this.remainingBytesOf(clazz)).arg($source));
                 this.generateBinaryBuilderWither(clazz, $Builder, property, modifiers, this.reference(InputStream.class), $source -> $source.invoke("readAllBytes"));
             }
-            if (this.optionGenerateAdditionalWither.isActivated() && field.getPropertyInfo().isCollection() && !isIndexed(field)) {
+            if (this.optionGenerateAdditionalBuilderWither.isActivated() && field.getPropertyInfo().isCollection() && !isIndexed(field)) {
 {
                 // (D.1) Generate Builder's "adder"-method for declared Collection<T> property [XyzClass.Builder#addAbc(T)]
                 final var $adder = $Builder.method(modifiers & ~ABSTRACT, $Builder, guessAdderName(field));
@@ -958,7 +968,7 @@ extends AssignmentPlugin {
             $wither.body()._return($this);
             relayThrows(getMethod($SuperBuilder, guessWitherName(field), this.parameterTypeOf(field, $field)).get(), $wither);
 }
-            if (this.optionGenerateBinaryWither.isActivated() && this.isBinaryType($field.type())) {
+            if (this.optionGenerateBinaryBuilderWither.isActivated() && this.isBinaryType($field.type())) {
                 // (F.1++) Override Builder's binary "wither"-methods for each inherited byte[] property [XyzClass.Builder#withAbcFrom(ByteBuffer), ...]
                 for (final var $SourceType : List.of(this.reference(ByteBuffer.class), this.reference(InputStream.class))) {
                     final var $superWither = getMethod($SuperBuilder, guessWitherName(field) + FROM, $SourceType).get();
@@ -972,7 +982,7 @@ extends AssignmentPlugin {
                     relayThrows($superWither, $binaryWither);
                 }
             }
-            if (this.optionGenerateAdditionalWither.isActivated() && field.getPropertyInfo().isCollection() && !isIndexed(field)) {
+            if (this.optionGenerateAdditionalBuilderWither.isActivated() && field.getPropertyInfo().isCollection() && !isIndexed(field)) {
 {
                 // (D.1++) Override Builder's "adder"-method for each inherited Collection<T> property [XyzClass.Builder#addAbc(T)]
                 final var $adder = $Builder.method(modifiers & ~ABSTRACT, $Builder, guessAdderName(field));
@@ -1048,7 +1058,7 @@ extends AssignmentPlugin {
     }
 
     /**
-     * Generates the "wither" factory method for the attributes of an attribute wildcard ({@code xs:anyAttribute}), which utilises the embedded builder.
+     * Generates the instance "wither"-method for the attributes of an attribute wildcard ({@code xs:anyAttribute}), which utilises the embedded builder.
      */
     private final void generateAttributesWither(final ClassOutline clazz, final JDefinedClass $Builder, final JFieldVar $attributes, final int modifiers) {
         final var $ImplClass = clazz.getImplClass();
@@ -1098,7 +1108,7 @@ extends AssignmentPlugin {
     }
 
     /**
-     * Generates a binary "wither" factory method for the given {@code byte[]} property, which utilises the according binary "wither"-method of the embedded builder.
+     * Generates a binary instance "wither"-method for the given {@code byte[]} property, which utilises the according binary "wither"-method of the embedded builder.
      */
     private final void generateBinaryWither(final ClassOutline clazz, final JDefinedClass $Builder, final Entry<FieldOutline, JFieldVar> property, final int modifiers,
                                             final JClass $SourceType, final boolean inherited) {
@@ -1143,7 +1153,7 @@ extends AssignmentPlugin {
     }
 
     /**
-     * Returns the fields a "wither" factory method must reset in order to replace the chosen alternative of an {@code xs:choice}: Such a method immediately builds a new instance,
+     * Returns the fields a instance "wither"-method must reset in order to replace the chosen alternative of an {@code xs:choice}: Such a method immediately builds a new instance,
      * and so there is no other way to change the alternative if the choice is checked. (In comparison, the embedded builder does not replace anything, since several
      * alternatives within one call chain most likely are a mistake.)
      *
@@ -1181,58 +1191,58 @@ extends AssignmentPlugin {
         final var modifiers = $ImplClass.mods().getValue() & ~STATIC; // exclude "static" modifier (happens for nested types)
         final var $implClassToBuilder = getMethod($ImplClass, toBuilder).get();
         final var inheritedProperties = superAndGeneratedPropertiesOf(clazz.getSuperClass());
-        superOrDeclaredAttributeWildcardOf(clazz).ifPresent($attributes -> this.generateAttributesWither(clazz, $Builder, $attributes, modifiers));
+        superOrDeclaredAttributeWildcardOf(clazz).filter($a -> this.optionGenerateInstanceWither.isActivated()).ifPresent($attributes -> this.generateAttributesWither(clazz, $Builder, $attributes, modifiers));
         for (final var property : superAndGeneratedPropertiesOf(clazz).entrySet()) {
             final var field = property.getKey();
             final var $field = property.getValue();
             final var $builderBuild = getMethod($Builder, build).get();
-{
-            // A.0/2: Preliminary
-            final var $builderWither = getMethod($Builder, guessWitherName(field), this.parameterTypeOf(field, $field)).get();
-            final var $builderWitherParam = $builderWither.params().get(0);
-            note($ImplClass, WITHERS, WITHER_NOTE, javadocNameOf($Builder));
-            // A.1/2: Create "wither" factory method
-            final var $wither = $ImplClass.method(modifiers, $ImplClass, guessWitherName(field));
-            final var $witherParam = $wither.param(FINAL, $builderWitherParam.type(), $builderWitherParam.name());
-            // a separate interface (generateValueClass="false") declares the new method, too (returning the interface)
-            declareAtInterface(clazz, $wither, clazz.ref);
-            if (inheritedProperties.containsKey(field)) {
-                $wither.annotate(Override.class);
-            } else {
-                javadocSection($wither).append(WITHER_JAVADOC.format(javadocNameOf(field.parent().getImplClass()), javadocNameOf($field)));
-                // javadocSection($wither.javadoc().addParam($parameter)).append(WITHER_ARGUMENT.format(javadocNameOf(field.parent().getImplClass()), javadocNameOf($field)));
-                javadocSection($wither.javadoc().addReturn()).append(WITHER_RETURN.text());
-                relayParamDoc($builderWither, $wither, $builderWitherParam);
-            }
-            this.hijackGeneratedAnnotation($ImplClass, $wither, ConstructionPlugin.class, WITHER_COMMENT.text());
-            // A.2/2: Implement "wither" factory method
-            if (!$wither.mods().isAbstract()) {
-                final var others = this.otherAlternativesOf(clazz, field);
-                this.documentReplacedAlternatives($wither, others);
-                if (!others.isEmpty()) {
-                    // no other alternative is replaced if the given value does not choose this one
-                    $wither.body()._if(Choice.isNotChosen(field, $witherParam))._then()
-                                  ._return($this.invoke($implClassToBuilder).invoke($builderWither).arg($witherParam).invoke($builderBuild));
-                }
-                $wither.body()._return(reset($this.invoke($implClassToBuilder), others).invoke($builderWither).arg($witherParam).invoke($builderBuild));
+            if (this.optionGenerateInstanceWither.isActivated()) {
+                // A.0/2: Preliminary
+                final var $builderWither = getMethod($Builder, guessWitherName(field), this.parameterTypeOf(field, $field)).get();
+                final var $builderWitherParam = $builderWither.params().get(0);
+                note($ImplClass, WITHERS, WITHER_NOTE, javadocNameOf($Builder));
+                // A.1/2: Create instance "wither"-method
+                final var $wither = $ImplClass.method(modifiers, $ImplClass, guessWitherName(field));
+                final var $witherParam = $wither.param(FINAL, $builderWitherParam.type(), $builderWitherParam.name());
+                // a separate interface (generateValueClass="false") declares the new method, too (returning the interface)
+                declareAtInterface(clazz, $wither, clazz.ref);
                 if (inheritedProperties.containsKey(field)) {
-                    relayThrows($builderWither, $wither);
-                    // TODO: Relay @throws of $builderBuild? Currently no need, exception of $builderWither is sufficient enough.
+                    $wither.annotate(Override.class);
                 } else {
-                    relayThrows($builderWither, $wither, COPY_JAVADOC);
-                    // TODO: Relay @throws of $builderBuild? Currently no need, exception of $builderWither is sufficient enough.
+                    javadocSection($wither).append(WITHER_JAVADOC.format(javadocNameOf(field.parent().getImplClass()), javadocNameOf($field)));
+                    // javadocSection($wither.javadoc().addParam($parameter)).append(WITHER_ARGUMENT.format(javadocNameOf(field.parent().getImplClass()), javadocNameOf($field)));
+                    javadocSection($wither.javadoc().addReturn()).append(WITHER_RETURN.text());
+                    relayParamDoc($builderWither, $wither, $builderWitherParam);
                 }
-                this.declareChoiceCheck($builderBuild, $wither, others, inheritedProperties.containsKey(field));
+                this.hijackGeneratedAnnotation($ImplClass, $wither, ConstructionPlugin.class, WITHER_COMMENT.text());
+                // A.2/2: Implement instance "wither"-method
+                if (!$wither.mods().isAbstract()) {
+                    final var others = this.otherAlternativesOf(clazz, field);
+                    this.documentReplacedAlternatives($wither, others);
+                    if (!others.isEmpty()) {
+                        // no other alternative is replaced if the given value does not choose this one
+                        $wither.body()._if(Choice.isNotChosen(field, $witherParam))._then()
+                                      ._return($this.invoke($implClassToBuilder).invoke($builderWither).arg($witherParam).invoke($builderBuild));
+                    }
+                    $wither.body()._return(reset($this.invoke($implClassToBuilder), others).invoke($builderWither).arg($witherParam).invoke($builderBuild));
+                    if (inheritedProperties.containsKey(field)) {
+                        relayThrows($builderWither, $wither);
+                        // TODO: Relay @throws of $builderBuild? Currently no need, exception of $builderWither is sufficient enough.
+                    } else {
+                        relayThrows($builderWither, $wither, COPY_JAVADOC);
+                        // TODO: Relay @throws of $builderBuild? Currently no need, exception of $builderWither is sufficient enough.
+                    }
+                    this.declareChoiceCheck($builderBuild, $wither, others, inheritedProperties.containsKey(field));
+                }
             }
-}
-            if (this.optionGenerateBinaryWither.isActivated() && this.isBinaryType($field.type())) {
+            if (this.optionGenerateBinaryInstanceWither.isActivated() && this.isBinaryType($field.type())) {
                 note($ImplClass, WITHERS, BINARY_WITHER_NOTE);
-                // D.0/2: Generate binary "wither" factory methods [XyzClass#withAbcFrom(ByteBuffer), XyzClass#withAbcFrom(InputStream)]
+                // D.0/2: Generate binary instance "wither"-methods [XyzClass#withAbcFrom(ByteBuffer), XyzClass#withAbcFrom(InputStream)]
                 for (final var $SourceType : List.of(this.reference(ByteBuffer.class), this.reference(InputStream.class))) {
                     this.generateBinaryWither(clazz, $Builder, property, modifiers, $SourceType, inheritedProperties.containsKey(field));
                 }
             }
-            if (this.optionGenerateAdditionalWither.isActivated() && field.getPropertyInfo().isCollection() && !isIndexed(field)) {
+            if (this.optionGenerateAdditionalInstanceWither.isActivated() && field.getPropertyInfo().isCollection() && !isIndexed(field)) {
                 note($ImplClass, WITHERS, ADDITIONAL_WITHER_NOTE);
 {
                 // B.0/2: Preliminary
