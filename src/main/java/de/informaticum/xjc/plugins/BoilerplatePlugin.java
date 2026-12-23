@@ -13,6 +13,14 @@ import static com.sun.codemodel.JMod.STATIC;
 import static com.sun.codemodel.JOp.cond;
 import static com.sun.codemodel.JOp.not;
 import static de.informaticum.xjc.plugins.ClassNotes.note;
+import static de.informaticum.xjc.plugins.i18n.BoilerplatePluginMessages.ABBREVIATE_COMMENT;
+import static de.informaticum.xjc.plugins.i18n.BoilerplatePluginMessages.ABBREVIATE_ELEMENTS_DESCRIPTION;
+import static de.informaticum.xjc.plugins.i18n.BoilerplatePluginMessages.ABBREVIATE_ELEMENTS_JAVADOC;
+import static de.informaticum.xjc.plugins.i18n.BoilerplatePluginMessages.ABBREVIATE_JAVADOC;
+import static de.informaticum.xjc.plugins.i18n.BoilerplatePluginMessages.ABBREVIATE_PARAM;
+import static de.informaticum.xjc.plugins.i18n.BoilerplatePluginMessages.ABBREVIATE_RETURN;
+import static de.informaticum.xjc.plugins.i18n.BoilerplatePluginMessages.ABBREVIATE_TEXTS_DESCRIPTION;
+import static de.informaticum.xjc.plugins.i18n.BoilerplatePluginMessages.ABBREVIATE_TEXTS_JAVADOC;
 import static de.informaticum.xjc.plugins.i18n.BoilerplatePluginMessages.CONTENT_BINARY_NOTE;
 import static de.informaticum.xjc.plugins.i18n.BoilerplatePluginMessages.CONTENT_DOM_NOTE;
 import static de.informaticum.xjc.plugins.i18n.BoilerplatePluginMessages.CONTENT_ELEMENT_NOTE;
@@ -52,9 +60,11 @@ import static de.informaticum.xjc.plugins.i18n.BoilerplatePluginMessages.TOSTRIN
 import static de.informaticum.xjc.plugins.i18n.ClassNotesMessages.OBJECT_METHODS;
 import static de.informaticum.xjc.util.Assertions.assertAbsent;
 import static de.informaticum.xjc.util.Assertions.assertNoPrimitive;
+import static de.informaticum.xjc.util.Assertions.assertTrue;
 import static de.informaticum.xjc.util.CodeModelAnalysis.$null;
 import static de.informaticum.xjc.util.CodeModelAnalysis.$super;
 import static de.informaticum.xjc.util.CodeModelAnalysis.$this;
+import static de.informaticum.xjc.util.CodeModelAnalysis.isCollectionType;
 import static de.informaticum.xjc.util.OutlineAnalysis.attributeWildcardOf;
 import static de.informaticum.xjc.util.OutlineAnalysis.fullNameOf;
 import static de.informaticum.xjc.util.OutlineAnalysis.generatedPropertiesOf;
@@ -62,12 +72,17 @@ import static de.informaticum.xjc.util.OutlineAnalysis.getMethod;
 import static de.informaticum.xjc.util.OutlineAnalysis.holdsBinaryItems;
 import static de.informaticum.xjc.util.OutlineAnalysis.holdsUntypedElements;
 import static de.informaticum.xjc.util.OutlineAnalysis.isReferenceProperty;
+import static java.lang.Integer.parseInt;
 import static java.lang.String.format;
 import static java.util.Arrays.asList;
+import static java.util.stream.Collectors.joining;
+import static java.util.stream.Stream.concat;
 import static org.slf4j.LoggerFactory.getLogger;
+import java.lang.reflect.Array;
 import java.util.AbstractMap.SimpleImmutableEntry;
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.Collection;
 import java.util.Collections;
 import java.util.HashMap;
 import java.util.Iterator;
@@ -129,6 +144,9 @@ extends AdoptAnnotationsPlugin {
     private static final String contentEquals = "contentEquals";
     private static final String contentHashCode = "contentHashCode";
     private static final String contentToString = "contentToString";
+    private static final String abbreviate = "abbreviate";
+    private static final String ELLIPSIS = "...";
+    private static final String ILLEGAL_ABBREVIATION = "The arguments of option '%s' must be three numbers <max> <first> <last>, and <first> plus <last> must not exceed <max>, but they were: %s";
     private static final String domEquals = "domEquals";
     private static final String domAttributesOf = "domAttributesOf";
     private static final String domChildrenOf = "domChildrenOf";
@@ -137,6 +155,8 @@ extends AdoptAnnotationsPlugin {
     private final CommandLineArgument optionGenerateEquals   = new CommandLineArgument("boilerplate-equals",   GENERATE_EQUALS_DESCRIPTION  .format(EQUALS_SIGNATURE,   "-boilerplate-hashCode"));
     private final CommandLineArgument optionGenerateHashCode = new CommandLineArgument("boilerplate-hashCode", GENERATE_HASHCODE_DESCRIPTION.format(HASHCODE_SIGNATURE, "-boilerplate-equals"));
     private final CommandLineArgument optionGenerateToString = new CommandLineArgument("boilerplate-toString", GENERATE_TOSTRING_DESCRIPTION.format(TOSTRING_SIGNATURE));
+    private final CommandLineArgument optionAbbreviateTexts    = new CommandLineArgument("boilerplate-toString-abbreviate-texts",    ABBREVIATE_TEXTS_DESCRIPTION.format(this.optionGenerateToString),    "max", "first", "last");
+    private final CommandLineArgument optionAbbreviateElements = new CommandLineArgument("boilerplate-toString-abbreviate-elements", ABBREVIATE_ELEMENTS_DESCRIPTION.format(this.optionGenerateToString), "max", "first", "last");
 
     /**
      * Creates a new instance of this XJC plug-in.
@@ -160,13 +180,17 @@ extends AdoptAnnotationsPlugin {
 
     @Override
     public final List<XjcOption> getPluginArguments() {
-        return asList(this.optionGenerateEquals, this.optionGenerateHashCode, this.optionGenerateToString);
+        return asList(this.optionGenerateEquals, this.optionGenerateHashCode, this.optionGenerateToString, this.optionAbbreviateTexts, this.optionAbbreviateElements);
     }
 
     @Override
     public final boolean prepareRun() {
         this.optionGenerateEquals.activates(this.optionGenerateHashCode);
         this.optionGenerateHashCode.activates(this.optionGenerateEquals);
+        for (final var option : List.of(this.optionAbbreviateTexts, this.optionAbbreviateElements)) {
+            option.activates(this.optionGenerateToString);
+            option.doOnActivation(() -> assertTrue(isAbbreviation(option.getParameterValues()), () -> format(ILLEGAL_ABBREVIATION, option, option.getParameterValues())));
+        }
         return true;
     }
 
@@ -341,7 +365,10 @@ extends AdoptAnnotationsPlugin {
             final var field = property.getKey();
             final var name = field.getPropertyInfo().getName(true);
             final var $field = property.getValue();
-            if (isComparedByContent(field)) {
+            if (this.isAbbreviated(field, $field.type())) {
+                // represent by the abbreviated content
+                $pieces = $pieces.invoke("add").arg(lit(name + ": ").plus(invoke(this.abbreviateOf(clazz)).arg($this.ref($field))));
+            } else if (isComparedByContent(field)) {
                 // represent by the content, since neither JAXBElement nor any array overrides Object#toString()
                 $pieces = $pieces.invoke("add").arg(lit(name + ": ").plus(invoke(this.contentToStringOf(clazz)).arg($this.ref($field))));
             } else if ($field.type().isPrimitive()) {
@@ -371,6 +398,121 @@ extends AdoptAnnotationsPlugin {
             $pieces = $pieces.invoke("add").arg(lit("Super: ").plus($super.invoke(toString)));
         }
         $toString.body()._return($pieces.invoke(toString));
+    }
+
+    /**
+     * Checks whether the value of the given field may be abbreviated according to the activated options, i.e., whether it is a text, a collection, an array, or a value of an
+     * unknown type. (Numbers, dates, enumeration constants etc. are short, and the instances of generated classes abbreviate their own values.)
+     */
+    private final boolean isAbbreviated(final FieldOutline field, final JType $type) {
+        final var texts = this.optionAbbreviateTexts.isActivated();
+        final var elements = this.optionAbbreviateElements.isActivated();
+        if ($type.isArray() && $type.elementType().isPrimitive()) {
+            return elements; // these elements are no texts
+        } else if ($type.equals(this.reference(String.class))) {
+            return texts;
+        } else {
+            return (texts || elements) && (isComparedByContent(field) || isCollectionType($type) || $type.isArray() || $type.equals(this.reference(Object.class)));
+        }
+    }
+
+    private static final boolean isAbbreviation(final List<String> values) {
+        return values.stream().allMatch(v -> v.matches("\\d{1,9}")) && parseInt(values.get(1)) + parseInt(values.get(2)) <= parseInt(values.get(0));
+    }
+
+    /**
+     * @return the numbers {@code max}, {@code first}, and {@code last} of the given option
+     */
+    private static final int[] numbersOf(final CommandLineArgument option) {
+        return option.getParameterValues().stream().mapToInt(Integer::parseInt).toArray();
+    }
+
+    /**
+     * @implNote The abbreviated text is composed immediately, i.e., without rendering the whole value first.
+     */
+    private final JMethod abbreviateOf(final ClassOutline clazz) {
+        final var $Object = this.reference(Object.class);
+        final var $existing = clazz.getImplClass().getMethod(abbreviate, new JType[] { $Object });
+        if ($existing != null) {
+            return $existing;
+        }
+        final var texts = this.optionAbbreviateTexts.getOnActivation(() -> numbersOf(this.optionAbbreviateTexts));
+        final var elements = this.optionAbbreviateElements.getOnActivation(() -> numbersOf(this.optionAbbreviateElements));
+        final var javadoc = concat(texts.map(n -> ABBREVIATE_TEXTS_JAVADOC.format(n[0], n[1], n[2])).stream(),
+                                   elements.map(n -> ABBREVIATE_ELEMENTS_JAVADOC.format(n[0], n[1], n[2])).stream()).collect(joining(" "));
+        final var $method = this.helperOf(clazz, abbreviate, this.reference(String.class), ABBREVIATE_JAVADOC.format(javadoc), ABBREVIATE_RETURN.text(),
+                                          ABBREVIATE_COMMENT.format(abbreviate), $Object, ABBREVIATE_PARAM.text(), "value");
+        final var $value = $method.params().get(0);
+        final var $body = $method.body();
+        // texts (counted by code points, so no surrogate pair will be split)
+        texts.ifPresent(n -> {
+            final var $String = this.reference(String.class);
+            final var $texts = $body._if($value._instanceof($String))._then();
+            final var $text = $texts.decl(FINAL, $String, "text", cast($String, $value));
+            $texts._if($text.invoke("codePointCount").arg(lit(0)).arg($text.invoke("length")).lte(lit(n[0])))._then()._return($text);
+            $texts._return($text.invoke("substring").arg(lit(0)).arg($text.invoke("offsetByCodePoints").arg(lit(0)).arg(lit(n[1])))
+                                .plus(lit(ELLIPSIS))
+                                .plus($text.invoke("substring").arg($text.invoke("offsetByCodePoints").arg($text.invoke("length")).arg(lit(-n[2])))));
+        });
+        // collections (without abbreviating the elements, there may be texts to abbreviate)
+        final var $Collection = this.reference(Collection.class);
+        final var $AnyCollection = $Collection.narrow(this.codeModel().wildcard());
+        final var $collections = $body._if($value._instanceof($Collection))._then();
+        final var $StringJoiner = this.reference(StringJoiner.class);
+        if (elements.isPresent()) {
+            final var n = elements.orElseThrow();
+            final var $size = $collections.decl(FINAL, this.codeModel().INT, "size", ((JExpression) cast($AnyCollection, $value)).invoke("size"));
+            final var $items = $collections.decl(FINAL, $StringJoiner, "items", _new($StringJoiner).arg(", ").arg("[").arg("]"));
+            final var $index = $collections.decl(this.codeModel().INT, "index", lit(0));
+            final var $loop = $collections.forEach($Object, "item", cast($AnyCollection, $value));
+            final var $shown = $loop.body()._if($size.lte(lit(n[0])).cor($index.lt(lit(n[1]))).cor($index.gte($size.minus(lit(n[2])))));
+            $shown._then().invoke($items, "add").arg(invoke($method).arg($loop.var()));
+            $shown._elseif($index.eq(lit(n[1])))._then().invoke($items, "add").arg(lit(ELLIPSIS));
+            $loop.body().assign($index, $index.plus(lit(1)));
+            $collections._return($items.invoke(toString));
+        } else {
+            final var $items = $collections.decl(FINAL, $StringJoiner, "items", _new($StringJoiner).arg(", ").arg("[").arg("]"));
+            final var $loop = $collections.forEach($Object, "item", cast($AnyCollection, $value));
+            $loop.body().invoke($items, "add").arg(invoke($method).arg($loop.var()));
+            $collections._return($items.invoke(toString));
+        }
+        // values without any suitable #toString() on their own (see #contentToStringOf(ClassOutline))
+        if (hasReferenceProperties(clazz)) {
+            final var $JAXBElement = this.anyJAXBElement();
+            final var $elements = $body._if($value._instanceof(this.reference(JAXBElement.class)))._then();
+            final var $element = $elements.decl(FINAL, $JAXBElement, "element", cast($JAXBElement, $value));
+            $elements._return($element.invoke("getName").invoke("getLocalPart").plus(lit("=")).plus(cond($element.invoke("isNil"), lit("nil"), invoke($method).arg($element.invoke("getValue")))));
+        }
+        if (holdsDomElements(clazz)) {
+            final var $Element = this.reference(Element.class);
+            final var $nodes = $body._if($value._instanceof($Element))._then();
+            final var $node = $nodes.decl(FINAL, $Element, "element", cast($Element, $value));
+            $nodes._return($node.invoke("getLocalName").plus(lit("=")).plus(invoke($method).arg($node.invoke("getTextContent"))));
+        }
+        // arrays
+        if (generatedPropertiesOf(clazz).entrySet().stream().anyMatch(p -> isComparedByContent(p.getKey()) || (p.getValue().type().isArray() && this.isAbbreviated(p.getKey(), p.getValue().type())))) {
+            final var $Array = this.reference(Array.class);
+            final var $arrays = $body._if($value.ne($null).cand($value.invoke("getClass").invoke("isArray")))._then();
+            final var $length = $arrays.decl(FINAL, this.codeModel().INT, "length", $Array.staticInvoke("getLength").arg($value));
+            final var $elements = $arrays.decl(FINAL, $StringJoiner, "elements", _new($StringJoiner).arg(", ").arg("[").arg("]"));
+            final var $each = $arrays._for();
+            final var $position = $each.init(this.codeModel().INT, "position", lit(0));
+            $each.test($position.lt($length));
+            $each.update($position.incr());
+            final var $element = invoke($method).arg($Array.staticInvoke("get").arg($value).arg($position));
+            if (elements.isPresent()) {
+                final var n = elements.orElseThrow();
+                final var $omitted = $each.body()._if($length.gt(lit(n[0])).cand($position.eq(lit(n[1]))));
+                $omitted._then().invoke($elements, "add").arg(lit(ELLIPSIS));
+                $omitted._then().assign($position, $length.minus(lit(n[2] + 1)));
+                $omitted._else().invoke($elements, "add").arg($element);
+            } else {
+                $each.body().invoke($elements, "add").arg($element);
+            }
+            $arrays._return($elements.invoke(toString));
+        }
+        $body._return(this.reference(Objects.class).staticInvoke(toString).arg($value));
+        return $method;
     }
 
     /**
@@ -549,7 +691,9 @@ extends AdoptAnnotationsPlugin {
         final var $loop = $list.forEach(this.reference(Object.class), "item", cast(this.anyList(), $value));
         $loop.body().invoke($items, "add").arg(invoke($method).arg($loop.var()));
         $list._return($items.invoke(toString));
-        $body._if($value._instanceof(this.codeModel().BYTE.array()))._then()._return(this.reference(Arrays.class).staticInvoke(toString).arg(cast(this.codeModel().BYTE.array(), $value)));
+        final var $bytes = cast(this.codeModel().BYTE.array(), $value);
+        $body._if($value._instanceof(this.codeModel().BYTE.array()))._then()
+             ._return(this.reference(Arrays.class).staticInvoke(toString).arg($bytes));
         $body._return(this.reference(Objects.class).staticInvoke(toString).arg($value));
         return $method;
     }

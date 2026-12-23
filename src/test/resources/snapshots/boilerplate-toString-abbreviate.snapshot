@@ -1,0 +1,2000 @@
+# Snapshot of case: boilerplate-toString-abbreviate
+# Schemas: /xsd/binaries.xsd /xsd/references.xsd /xsd/anyattribute.xsd
+# XJC arguments: -informaticum-xjc-boilerplate -boilerplate-toString-abbreviate-texts 20 10 5 -boilerplate-toString-abbreviate-elements 7 3 2
+# Successful: true
+=== FILE catalogue/anyattribute/AbstractTicket.java ===
+
+package catalogue.anyattribute;
+
+import java.util.HashMap;
+import java.util.Map;
+import java.util.Objects;
+import java.util.StringJoiner;
+import javax.xml.bind.annotation.XmlAccessType;
+import javax.xml.bind.annotation.XmlAccessorType;
+import javax.xml.bind.annotation.XmlAnyAttribute;
+import javax.xml.bind.annotation.XmlSeeAlso;
+import javax.xml.bind.annotation.XmlType;
+import javax.xml.namespace.QName;
+
+
+/**
+ * <p>Java-Klasse für AbstractTicket complex type.
+ * 
+ * <p>Das folgende Schemafragment gibt den erwarteten Content an, der in dieser Klasse enthalten ist.
+ * 
+ * <pre>
+ * &lt;complexType name="AbstractTicket"&gt;
+ *   &lt;complexContent&gt;
+ *     &lt;restriction base="{http://www.w3.org/2001/XMLSchema}anyType"&gt;
+ *       &lt;anyAttribute processContents='lax' namespace='##other'/&gt;
+ *     &lt;/restriction&gt;
+ *   &lt;/complexContent&gt;
+ * &lt;/complexType&gt;
+ * </pre>
+ * 
+ * 
+ * <p><strong>Implementation Note:</strong> This type has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process:<ul>
+ * <li>Object methods: the method {@link #toString()} has been added, which lists all fields</li>
+ * </ul>
+ * 
+ */
+@XmlAccessorType(XmlAccessType.FIELD)
+@XmlType(name = "AbstractTicket")
+@XmlSeeAlso({
+    Ticket.class
+})
+public abstract class AbstractTicket {
+
+    @XmlAnyAttribute
+    private Map<QName, String> otherAttributes = new HashMap<QName, String>();
+
+    /**
+     * Gets a map that contains attributes that aren't bound to any typed property on this class.
+     * 
+     * <p>
+     * the map is keyed by the name of the attribute and 
+     * the value is the string value of the attribute.
+     * 
+     * the map returned by this method is live, and you can add new attribute
+     * by updating the map directly. Because of this design, there's no setter.
+     * 
+     * 
+     * @return
+     *     always non-null
+     */
+    public Map<QName, String> getOtherAttributes() {
+        return otherAttributes;
+    }
+
+    @Override
+    public String toString() {
+        return new StringJoiner(", ", "AbstractTicket[", "]").add(("OtherAttributes: "+ Objects.toString(this.otherAttributes))).toString();
+    }
+
+}
+=== FILE catalogue/anyattribute/Marker.java ===
+
+package catalogue.anyattribute;
+
+import java.util.HashMap;
+import java.util.Map;
+import java.util.Objects;
+import java.util.StringJoiner;
+import javax.xml.bind.annotation.XmlAccessType;
+import javax.xml.bind.annotation.XmlAccessorType;
+import javax.xml.bind.annotation.XmlAnyAttribute;
+import javax.xml.bind.annotation.XmlType;
+import javax.xml.namespace.QName;
+
+
+/**
+ * <p>Java-Klasse für Marker complex type.
+ * 
+ * <p>Das folgende Schemafragment gibt den erwarteten Content an, der in dieser Klasse enthalten ist.
+ * 
+ * <pre>
+ * &lt;complexType name="Marker"&gt;
+ *   &lt;complexContent&gt;
+ *     &lt;restriction base="{http://www.w3.org/2001/XMLSchema}anyType"&gt;
+ *       &lt;anyAttribute processContents='lax' namespace='##other'/&gt;
+ *     &lt;/restriction&gt;
+ *   &lt;/complexContent&gt;
+ * &lt;/complexType&gt;
+ * </pre>
+ * 
+ * 
+ * <p><strong>Implementation Note:</strong> This type has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process:<ul>
+ * <li>Object methods: the method {@link #toString()} has been added, which lists all fields</li>
+ * </ul>
+ * 
+ */
+@XmlAccessorType(XmlAccessType.FIELD)
+@XmlType(name = "Marker")
+public class Marker {
+
+    @XmlAnyAttribute
+    private Map<QName, String> otherAttributes = new HashMap<QName, String>();
+
+    /**
+     * Gets a map that contains attributes that aren't bound to any typed property on this class.
+     * 
+     * <p>
+     * the map is keyed by the name of the attribute and 
+     * the value is the string value of the attribute.
+     * 
+     * the map returned by this method is live, and you can add new attribute
+     * by updating the map directly. Because of this design, there's no setter.
+     * 
+     * 
+     * @return
+     *     always non-null
+     */
+    public Map<QName, String> getOtherAttributes() {
+        return otherAttributes;
+    }
+
+    @Override
+    public String toString() {
+        return new StringJoiner(", ", "Marker[", "]").add(("OtherAttributes: "+ Objects.toString(this.otherAttributes))).toString();
+    }
+
+}
+=== FILE catalogue/anyattribute/ObjectFactory.java ===
+
+package catalogue.anyattribute;
+
+import javax.xml.bind.annotation.XmlRegistry;
+
+
+/**
+ * This object contains factory methods for each 
+ * Java content interface and Java element interface 
+ * generated in the catalogue.anyattribute package. 
+ * <p>An ObjectFactory allows you to programatically 
+ * construct new instances of the Java representation 
+ * for XML content. The Java representation of XML 
+ * content can consist of schema derived interfaces 
+ * and classes representing the binding of schema 
+ * type definitions, element declarations and model 
+ * groups.  Factory methods for each of these are 
+ * provided in this class.
+ * 
+ */
+@XmlRegistry
+public class ObjectFactory {
+
+
+    /**
+     * Create a new ObjectFactory that can be used to create new instances of schema derived classes for package: catalogue.anyattribute
+     * 
+     */
+    public ObjectFactory() {
+    }
+
+    /**
+     * Create an instance of {@link Token }
+     * 
+     */
+    public Token createToken() {
+        return new Token();
+    }
+
+    /**
+     * Create an instance of {@link SignedToken }
+     * 
+     */
+    public SignedToken createSignedToken() {
+        return new SignedToken();
+    }
+
+    /**
+     * Create an instance of {@link Ticket }
+     * 
+     */
+    public Ticket createTicket() {
+        return new Ticket();
+    }
+
+    /**
+     * Create an instance of {@link Marker }
+     * 
+     */
+    public Marker createMarker() {
+        return new Marker();
+    }
+
+}
+=== FILE catalogue/anyattribute/SignedToken.java ===
+
+package catalogue.anyattribute;
+
+import java.util.Collection;
+import java.util.Objects;
+import java.util.StringJoiner;
+import javax.xml.bind.annotation.XmlAccessType;
+import javax.xml.bind.annotation.XmlAccessorType;
+import javax.xml.bind.annotation.XmlElement;
+import javax.xml.bind.annotation.XmlType;
+
+
+/**
+ * <p>Java-Klasse für SignedToken complex type.
+ * 
+ * <p>Das folgende Schemafragment gibt den erwarteten Content an, der in dieser Klasse enthalten ist.
+ * 
+ * <pre>
+ * &lt;complexType name="SignedToken"&gt;
+ *   &lt;complexContent&gt;
+ *     &lt;extension base="{urn:informaticum:xjc:test:anyattribute}Token"&gt;
+ *       &lt;sequence&gt;
+ *         &lt;element name="signature" type="{http://www.w3.org/2001/XMLSchema}string"/&gt;
+ *       &lt;/sequence&gt;
+ *       &lt;anyAttribute processContents='lax' namespace='##other'/&gt;
+ *     &lt;/extension&gt;
+ *   &lt;/complexContent&gt;
+ * &lt;/complexType&gt;
+ * </pre>
+ * 
+ * 
+ * <p><strong>Implementation Note:</strong> This type has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process:<ul>
+ * <li>Object methods: the method {@link #toString()} has been added, which lists all fields</li>
+ * </ul>
+ * 
+ */
+@XmlAccessorType(XmlAccessType.FIELD)
+@XmlType(name = "SignedToken", propOrder = {
+    "signature"
+})
+public class SignedToken
+    extends Token
+{
+
+    @XmlElement(required = true)
+    protected String signature;
+
+    /**
+     * Ruft den Wert der signature-Eigenschaft ab.
+     * 
+     * @return
+     *     possible object is
+     *     {@link String }
+     *     
+     */
+    public String getSignature() {
+        return signature;
+    }
+
+    /**
+     * Legt den Wert der signature-Eigenschaft fest.
+     * 
+     * @param value
+     *     allowed object is
+     *     {@link String }
+     *     
+     */
+    public void setSignature(String value) {
+        this.signature = value;
+    }
+
+    @Override
+    public String toString() {
+        return new StringJoiner(", ", "SignedToken[", "]").add(("Signature: "+ abbreviate(this.signature))).add(("Super: "+ super.toString())).toString();
+    }
+
+    /**
+     * <p>Represents the given value as text. Of a text with more than 20 characters, only the first 10 and the last 5 ones are kept. Of a collection or array with more than 7 elements, only the first 3 and the last 2 ones are kept.</p>
+     * 
+     * @param value
+     *     the value to represent
+     * @return
+     *     the (abbreviated) text of the given value
+     */
+    private static String abbreviate(final Object value) {
+        if (value instanceof String) {
+            final String text = ((String) value);
+            if (text.codePointCount(0, text.length())<= 20) {
+                return text;
+            }
+            return ((text.substring(0, text.offsetByCodePoints(0, 10))+"...")+ text.substring(text.offsetByCodePoints(text.length(), -5)));
+        }
+        if (value instanceof Collection) {
+            final int size = ((Collection<?> ) value).size();
+            final StringJoiner items = new StringJoiner(", ", "[", "]");
+            int index = 0;
+            for (Object item: ((Collection<?> ) value)) {
+                if (((size<= 7)||(index< 3))||(index >= (size- 2))) {
+                    items.add(abbreviate(item));
+                } else {
+                    if (index == 3) {
+                        items.add("...");
+                    }
+                }
+                index = (index + 1);
+            }
+            return items.toString();
+        }
+        return Objects.toString(value);
+    }
+
+}
+=== FILE catalogue/anyattribute/Ticket.java ===
+
+package catalogue.anyattribute;
+
+import java.util.StringJoiner;
+import javax.xml.bind.annotation.XmlAccessType;
+import javax.xml.bind.annotation.XmlAccessorType;
+import javax.xml.bind.annotation.XmlType;
+
+
+/**
+ * <p>Java-Klasse für Ticket complex type.
+ * 
+ * <p>Das folgende Schemafragment gibt den erwarteten Content an, der in dieser Klasse enthalten ist.
+ * 
+ * <pre>
+ * &lt;complexType name="Ticket"&gt;
+ *   &lt;complexContent&gt;
+ *     &lt;extension base="{urn:informaticum:xjc:test:anyattribute}AbstractTicket"&gt;
+ *       &lt;sequence&gt;
+ *         &lt;element name="number" type="{http://www.w3.org/2001/XMLSchema}int"/&gt;
+ *       &lt;/sequence&gt;
+ *       &lt;anyAttribute processContents='lax' namespace='##other'/&gt;
+ *     &lt;/extension&gt;
+ *   &lt;/complexContent&gt;
+ * &lt;/complexType&gt;
+ * </pre>
+ * 
+ * 
+ * <p><strong>Implementation Note:</strong> This type has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process:<ul>
+ * <li>Object methods: the method {@link #toString()} has been added, which lists all fields</li>
+ * </ul>
+ * 
+ */
+@XmlAccessorType(XmlAccessType.FIELD)
+@XmlType(name = "Ticket", propOrder = {
+    "number"
+})
+public class Ticket
+    extends AbstractTicket
+{
+
+    protected int number;
+
+    /**
+     * Ruft den Wert der number-Eigenschaft ab.
+     * 
+     */
+    public int getNumber() {
+        return number;
+    }
+
+    /**
+     * Legt den Wert der number-Eigenschaft fest.
+     * 
+     */
+    public void setNumber(int value) {
+        this.number = value;
+    }
+
+    @Override
+    public String toString() {
+        return new StringJoiner(", ", "Ticket[", "]").add(("Number: "+ Integer.toString(this.number))).add(("Super: "+ super.toString())).toString();
+    }
+
+}
+=== FILE catalogue/anyattribute/Token.java ===
+
+package catalogue.anyattribute;
+
+import java.util.Collection;
+import java.util.HashMap;
+import java.util.Map;
+import java.util.Objects;
+import java.util.StringJoiner;
+import javax.xml.bind.annotation.XmlAccessType;
+import javax.xml.bind.annotation.XmlAccessorType;
+import javax.xml.bind.annotation.XmlAnyAttribute;
+import javax.xml.bind.annotation.XmlAttribute;
+import javax.xml.bind.annotation.XmlElement;
+import javax.xml.bind.annotation.XmlSeeAlso;
+import javax.xml.bind.annotation.XmlType;
+import javax.xml.namespace.QName;
+
+
+/**
+ * <p>Java-Klasse für Token complex type.
+ * 
+ * <p>Das folgende Schemafragment gibt den erwarteten Content an, der in dieser Klasse enthalten ist.
+ * 
+ * <pre>
+ * &lt;complexType name="Token"&gt;
+ *   &lt;complexContent&gt;
+ *     &lt;restriction base="{http://www.w3.org/2001/XMLSchema}anyType"&gt;
+ *       &lt;sequence&gt;
+ *         &lt;element name="value" type="{http://www.w3.org/2001/XMLSchema}string"/&gt;
+ *       &lt;/sequence&gt;
+ *       &lt;attribute name="id" type="{http://www.w3.org/2001/XMLSchema}string" /&gt;
+ *       &lt;anyAttribute processContents='lax' namespace='##other'/&gt;
+ *     &lt;/restriction&gt;
+ *   &lt;/complexContent&gt;
+ * &lt;/complexType&gt;
+ * </pre>
+ * 
+ * 
+ * <p><strong>Implementation Note:</strong> This type has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process:<ul>
+ * <li>Object methods: the method {@link #toString()} has been added, which lists all fields</li>
+ * </ul>
+ * 
+ */
+@XmlAccessorType(XmlAccessType.FIELD)
+@XmlType(name = "Token", propOrder = {
+    "value"
+})
+@XmlSeeAlso({
+    SignedToken.class
+})
+public class Token {
+
+    @XmlElement(required = true)
+    protected String value;
+    @XmlAttribute(name = "id")
+    protected String id;
+    @XmlAnyAttribute
+    private Map<QName, String> otherAttributes = new HashMap<QName, String>();
+
+    /**
+     * Ruft den Wert der value-Eigenschaft ab.
+     * 
+     * @return
+     *     possible object is
+     *     {@link String }
+     *     
+     */
+    public String getValue() {
+        return value;
+    }
+
+    /**
+     * Legt den Wert der value-Eigenschaft fest.
+     * 
+     * @param value
+     *     allowed object is
+     *     {@link String }
+     *     
+     */
+    public void setValue(String value) {
+        this.value = value;
+    }
+
+    /**
+     * Ruft den Wert der id-Eigenschaft ab.
+     * 
+     * @return
+     *     possible object is
+     *     {@link String }
+     *     
+     */
+    public String getId() {
+        return id;
+    }
+
+    /**
+     * Legt den Wert der id-Eigenschaft fest.
+     * 
+     * @param value
+     *     allowed object is
+     *     {@link String }
+     *     
+     */
+    public void setId(String value) {
+        this.id = value;
+    }
+
+    /**
+     * Gets a map that contains attributes that aren't bound to any typed property on this class.
+     * 
+     * <p>
+     * the map is keyed by the name of the attribute and 
+     * the value is the string value of the attribute.
+     * 
+     * the map returned by this method is live, and you can add new attribute
+     * by updating the map directly. Because of this design, there's no setter.
+     * 
+     * 
+     * @return
+     *     always non-null
+     */
+    public Map<QName, String> getOtherAttributes() {
+        return otherAttributes;
+    }
+
+    @Override
+    public String toString() {
+        return new StringJoiner(", ", "Token[", "]").add(("Value: "+ abbreviate(this.value))).add(("Id: "+ abbreviate(this.id))).add(("OtherAttributes: "+ Objects.toString(this.otherAttributes))).toString();
+    }
+
+    /**
+     * <p>Represents the given value as text. Of a text with more than 20 characters, only the first 10 and the last 5 ones are kept. Of a collection or array with more than 7 elements, only the first 3 and the last 2 ones are kept.</p>
+     * 
+     * @param value
+     *     the value to represent
+     * @return
+     *     the (abbreviated) text of the given value
+     */
+    private static String abbreviate(final Object value) {
+        if (value instanceof String) {
+            final String text = ((String) value);
+            if (text.codePointCount(0, text.length())<= 20) {
+                return text;
+            }
+            return ((text.substring(0, text.offsetByCodePoints(0, 10))+"...")+ text.substring(text.offsetByCodePoints(text.length(), -5)));
+        }
+        if (value instanceof Collection) {
+            final int size = ((Collection<?> ) value).size();
+            final StringJoiner items = new StringJoiner(", ", "[", "]");
+            int index = 0;
+            for (Object item: ((Collection<?> ) value)) {
+                if (((size<= 7)||(index< 3))||(index >= (size- 2))) {
+                    items.add(abbreviate(item));
+                } else {
+                    if (index == 3) {
+                        items.add("...");
+                    }
+                }
+                index = (index + 1);
+            }
+            return items.toString();
+        }
+        return Objects.toString(value);
+    }
+
+}
+=== FILE catalogue/anyattribute/package-info.java ===
+@javax.xml.bind.annotation.XmlSchema(namespace = "urn:informaticum:xjc:test:anyattribute", elementFormDefault = javax.xml.bind.annotation.XmlNsForm.QUALIFIED)
+package catalogue.anyattribute;
+=== FILE catalogue/binaries/ArchivedBinaries.java ===
+
+package catalogue.binaries;
+
+import java.util.Collection;
+import java.util.Objects;
+import java.util.StringJoiner;
+import javax.xml.bind.annotation.XmlAccessType;
+import javax.xml.bind.annotation.XmlAccessorType;
+import javax.xml.bind.annotation.XmlElement;
+import javax.xml.bind.annotation.XmlType;
+
+
+/**
+ * <p>Java-Klasse für ArchivedBinaries complex type.
+ * 
+ * <p>Das folgende Schemafragment gibt den erwarteten Content an, der in dieser Klasse enthalten ist.
+ * 
+ * <pre>
+ * &lt;complexType name="ArchivedBinaries"&gt;
+ *   &lt;complexContent&gt;
+ *     &lt;extension base="{urn:informaticum:xjc:test:binaries}Binaries"&gt;
+ *       &lt;sequence&gt;
+ *         &lt;element name="label" type="{http://www.w3.org/2001/XMLSchema}string"/&gt;
+ *       &lt;/sequence&gt;
+ *     &lt;/extension&gt;
+ *   &lt;/complexContent&gt;
+ * &lt;/complexType&gt;
+ * </pre>
+ * 
+ * 
+ * <p><strong>Implementation Note:</strong> This type has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process:<ul>
+ * <li>Object methods: the method {@link #toString()} has been added, which lists all fields</li>
+ * </ul>
+ * 
+ */
+@XmlAccessorType(XmlAccessType.FIELD)
+@XmlType(name = "ArchivedBinaries", propOrder = {
+    "label"
+})
+public class ArchivedBinaries
+    extends Binaries
+{
+
+    @XmlElement(required = true)
+    protected String label;
+
+    /**
+     * Ruft den Wert der label-Eigenschaft ab.
+     * 
+     * @return
+     *     possible object is
+     *     {@link String }
+     *     
+     */
+    public String getLabel() {
+        return label;
+    }
+
+    /**
+     * Legt den Wert der label-Eigenschaft fest.
+     * 
+     * @param value
+     *     allowed object is
+     *     {@link String }
+     *     
+     */
+    public void setLabel(String value) {
+        this.label = value;
+    }
+
+    @Override
+    public String toString() {
+        return new StringJoiner(", ", "ArchivedBinaries[", "]").add(("Label: "+ abbreviate(this.label))).add(("Super: "+ super.toString())).toString();
+    }
+
+    /**
+     * <p>Represents the given value as text. Of a text with more than 20 characters, only the first 10 and the last 5 ones are kept. Of a collection or array with more than 7 elements, only the first 3 and the last 2 ones are kept.</p>
+     * 
+     * @param value
+     *     the value to represent
+     * @return
+     *     the (abbreviated) text of the given value
+     */
+    private static String abbreviate(final Object value) {
+        if (value instanceof String) {
+            final String text = ((String) value);
+            if (text.codePointCount(0, text.length())<= 20) {
+                return text;
+            }
+            return ((text.substring(0, text.offsetByCodePoints(0, 10))+"...")+ text.substring(text.offsetByCodePoints(text.length(), -5)));
+        }
+        if (value instanceof Collection) {
+            final int size = ((Collection<?> ) value).size();
+            final StringJoiner items = new StringJoiner(", ", "[", "]");
+            int index = 0;
+            for (Object item: ((Collection<?> ) value)) {
+                if (((size<= 7)||(index< 3))||(index >= (size- 2))) {
+                    items.add(abbreviate(item));
+                } else {
+                    if (index == 3) {
+                        items.add("...");
+                    }
+                }
+                index = (index + 1);
+            }
+            return items.toString();
+        }
+        return Objects.toString(value);
+    }
+
+}
+=== FILE catalogue/binaries/Binaries.java ===
+
+package catalogue.binaries;
+
+import java.lang.reflect.Array;
+import java.util.ArrayList;
+import java.util.Collection;
+import java.util.List;
+import java.util.Objects;
+import java.util.StringJoiner;
+import javax.xml.bind.DatatypeConverter;
+import javax.xml.bind.JAXBElement;
+import javax.xml.bind.annotation.XmlAccessType;
+import javax.xml.bind.annotation.XmlAccessorType;
+import javax.xml.bind.annotation.XmlAttribute;
+import javax.xml.bind.annotation.XmlElement;
+import javax.xml.bind.annotation.XmlElementRef;
+import javax.xml.bind.annotation.XmlSchemaType;
+import javax.xml.bind.annotation.XmlSeeAlso;
+import javax.xml.bind.annotation.XmlType;
+import javax.xml.bind.annotation.adapters.HexBinaryAdapter;
+import javax.xml.bind.annotation.adapters.XmlJavaTypeAdapter;
+
+
+/**
+ * <p>Java-Klasse für Binaries complex type.
+ * 
+ * <p>Das folgende Schemafragment gibt den erwarteten Content an, der in dieser Klasse enthalten ist.
+ * 
+ * <pre>
+ * &lt;complexType name="Binaries"&gt;
+ *   &lt;complexContent&gt;
+ *     &lt;restriction base="{http://www.w3.org/2001/XMLSchema}anyType"&gt;
+ *       &lt;sequence&gt;
+ *         &lt;element name="document" type="{http://www.w3.org/2001/XMLSchema}base64Binary"/&gt;
+ *         &lt;element name="optionalDocument" type="{http://www.w3.org/2001/XMLSchema}base64Binary" minOccurs="0"/&gt;
+ *         &lt;element name="nillableDocument" type="{http://www.w3.org/2001/XMLSchema}base64Binary" minOccurs="0"/&gt;
+ *         &lt;element name="attachment" type="{http://www.w3.org/2001/XMLSchema}base64Binary" maxOccurs="unbounded" minOccurs="0"/&gt;
+ *       &lt;/sequence&gt;
+ *       &lt;attribute name="signature" type="{http://www.w3.org/2001/XMLSchema}base64Binary" default="AQID" /&gt;
+ *       &lt;attribute name="checksum" type="{http://www.w3.org/2001/XMLSchema}hexBinary" default="CAFE" /&gt;
+ *     &lt;/restriction&gt;
+ *   &lt;/complexContent&gt;
+ * &lt;/complexType&gt;
+ * </pre>
+ * 
+ * 
+ * <p><strong>Implementation Note:</strong> This type has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process:<ul>
+ * <li>Object methods: the method {@link #toString()} has been added, which lists all fields; {@link javax.xml.bind.JAXBElement} values are processed by their content, since they override none of these methods; binary data within lists ({@code byte[]}) are processed by their content, since arrays override none of these methods</li>
+ * </ul>
+ * 
+ */
+@XmlAccessorType(XmlAccessType.FIELD)
+@XmlType(name = "Binaries", propOrder = {
+    "document",
+    "optionalDocument",
+    "nillableDocument",
+    "attachment"
+})
+@XmlSeeAlso({
+    ArchivedBinaries.class
+})
+public class Binaries {
+
+    @XmlElement(required = true)
+    protected byte[] document;
+    protected byte[] optionalDocument;
+    @XmlElementRef(name = "nillableDocument", namespace = "urn:informaticum:xjc:test:binaries", type = JAXBElement.class, required = false)
+    protected JAXBElement<byte[]> nillableDocument;
+    protected List<byte[]> attachment;
+    @XmlAttribute(name = "signature")
+    protected byte[] signature;
+    @XmlAttribute(name = "checksum")
+    @XmlJavaTypeAdapter(HexBinaryAdapter.class)
+    @XmlSchemaType(name = "hexBinary")
+    protected byte[] checksum;
+
+    /**
+     * Ruft den Wert der document-Eigenschaft ab.
+     * 
+     * @return
+     *     possible object is
+     *     byte[]
+     */
+    public byte[] getDocument() {
+        return document;
+    }
+
+    /**
+     * Legt den Wert der document-Eigenschaft fest.
+     * 
+     * @param value
+     *     allowed object is
+     *     byte[]
+     */
+    public void setDocument(byte[] value) {
+        this.document = value;
+    }
+
+    /**
+     * Ruft den Wert der optionalDocument-Eigenschaft ab.
+     * 
+     * @return
+     *     possible object is
+     *     byte[]
+     */
+    public byte[] getOptionalDocument() {
+        return optionalDocument;
+    }
+
+    /**
+     * Legt den Wert der optionalDocument-Eigenschaft fest.
+     * 
+     * @param value
+     *     allowed object is
+     *     byte[]
+     */
+    public void setOptionalDocument(byte[] value) {
+        this.optionalDocument = value;
+    }
+
+    /**
+     * Ruft den Wert der nillableDocument-Eigenschaft ab.
+     * 
+     * @return
+     *     possible object is
+     *     {@link JAXBElement }{@code <}{@link byte[]}{@code >}
+     *     
+     */
+    public JAXBElement<byte[]> getNillableDocument() {
+        return nillableDocument;
+    }
+
+    /**
+     * Legt den Wert der nillableDocument-Eigenschaft fest.
+     * 
+     * @param value
+     *     allowed object is
+     *     {@link JAXBElement }{@code <}{@link byte[]}{@code >}
+     *     
+     */
+    public void setNillableDocument(JAXBElement<byte[]> value) {
+        this.nillableDocument = value;
+    }
+
+    /**
+     * Gets the value of the attachment property.
+     * 
+     * <p>
+     * This accessor method returns a reference to the live list,
+     * not a snapshot. Therefore any modification you make to the
+     * returned list will be present inside the JAXB object.
+     * This is why there is not a <CODE>set</CODE> method for the attachment property.
+     * 
+     * <p>
+     * For example, to add a new item, do as follows:
+     * <pre>
+     *    getAttachment().add(newItem);
+     * </pre>
+     * 
+     * 
+     * <p>
+     * Objects of the following type(s) are allowed in the list
+     * byte[]
+     * 
+     */
+    public List<byte[]> getAttachment() {
+        if (attachment == null) {
+            attachment = new ArrayList<byte[]>();
+        }
+        return this.attachment;
+    }
+
+    /**
+     * Ruft den Wert der signature-Eigenschaft ab.
+     * 
+     * @return
+     *     possible object is
+     *     byte[]
+     */
+    public byte[] getSignature() {
+        if (signature == null) {
+            return DatatypeConverter.parseBase64Binary("AQID");
+        } else {
+            return signature;
+        }
+    }
+
+    /**
+     * Legt den Wert der signature-Eigenschaft fest.
+     * 
+     * @param value
+     *     allowed object is
+     *     byte[]
+     */
+    public void setSignature(byte[] value) {
+        this.signature = value;
+    }
+
+    /**
+     * Ruft den Wert der checksum-Eigenschaft ab.
+     * 
+     * @return
+     *     possible object is
+     *     {@link String }
+     *     
+     */
+    public byte[] getChecksum() {
+        if (checksum == null) {
+            return new HexBinaryAdapter().unmarshal("CAFE");
+        } else {
+            return checksum;
+        }
+    }
+
+    /**
+     * Legt den Wert der checksum-Eigenschaft fest.
+     * 
+     * @param value
+     *     allowed object is
+     *     {@link String }
+     *     
+     */
+    public void setChecksum(byte[] value) {
+        this.checksum = value;
+    }
+
+    @Override
+    public String toString() {
+        return new StringJoiner(", ", "Binaries[", "]").add(("Document: "+ abbreviate(this.document))).add(("OptionalDocument: "+ abbreviate(this.optionalDocument))).add(("NillableDocument: "+ abbreviate(this.nillableDocument))).add(("Attachment: "+ abbreviate(this.attachment))).add(("Signature: "+ abbreviate(this.signature))).add(("Checksum: "+ abbreviate(this.checksum))).toString();
+    }
+
+    /**
+     * <p>Represents the given value as text. Of a text with more than 20 characters, only the first 10 and the last 5 ones are kept. Of a collection or array with more than 7 elements, only the first 3 and the last 2 ones are kept.</p>
+     * 
+     * @param value
+     *     the value to represent
+     * @return
+     *     the (abbreviated) text of the given value
+     */
+    private static String abbreviate(final Object value) {
+        if (value instanceof String) {
+            final String text = ((String) value);
+            if (text.codePointCount(0, text.length())<= 20) {
+                return text;
+            }
+            return ((text.substring(0, text.offsetByCodePoints(0, 10))+"...")+ text.substring(text.offsetByCodePoints(text.length(), -5)));
+        }
+        if (value instanceof Collection) {
+            final int size = ((Collection<?> ) value).size();
+            final StringJoiner items = new StringJoiner(", ", "[", "]");
+            int index = 0;
+            for (Object item: ((Collection<?> ) value)) {
+                if (((size<= 7)||(index< 3))||(index >= (size- 2))) {
+                    items.add(abbreviate(item));
+                } else {
+                    if (index == 3) {
+                        items.add("...");
+                    }
+                }
+                index = (index + 1);
+            }
+            return items.toString();
+        }
+        if (value instanceof JAXBElement) {
+            final JAXBElement<?> element = ((JAXBElement<?> ) value);
+            return ((element.getName().getLocalPart()+"=")+(element.isNil()?"nil":abbreviate(element.getValue())));
+        }
+        if ((value!= null)&&value.getClass().isArray()) {
+            final int length = Array.getLength(value);
+            final StringJoiner elements = new StringJoiner(", ", "[", "]");
+            for (int position = 0; (position<length); position ++) {
+                if ((length > 7)&&(position == 3)) {
+                    elements.add("...");
+                    position = (length- 3);
+                } else {
+                    elements.add(abbreviate(Array.get(value, position)));
+                }
+            }
+            return elements.toString();
+        }
+        return Objects.toString(value);
+    }
+
+}
+=== FILE catalogue/binaries/BinaryChoice.java ===
+
+package catalogue.binaries;
+
+import java.lang.reflect.Array;
+import java.util.ArrayList;
+import java.util.Collection;
+import java.util.List;
+import java.util.Objects;
+import java.util.StringJoiner;
+import javax.xml.bind.annotation.XmlAccessType;
+import javax.xml.bind.annotation.XmlAccessorType;
+import javax.xml.bind.annotation.XmlElement;
+import javax.xml.bind.annotation.XmlElements;
+import javax.xml.bind.annotation.XmlType;
+
+
+/**
+ * <p>Java-Klasse für BinaryChoice complex type.
+ * 
+ * <p>Das folgende Schemafragment gibt den erwarteten Content an, der in dieser Klasse enthalten ist.
+ * 
+ * <pre>
+ * &lt;complexType name="BinaryChoice"&gt;
+ *   &lt;complexContent&gt;
+ *     &lt;restriction base="{http://www.w3.org/2001/XMLSchema}anyType"&gt;
+ *       &lt;choice maxOccurs="unbounded"&gt;
+ *         &lt;element name="checksum" type="{http://www.w3.org/2001/XMLSchema}base64Binary"/&gt;
+ *         &lt;element name="number" type="{http://www.w3.org/2001/XMLSchema}int"/&gt;
+ *       &lt;/choice&gt;
+ *     &lt;/restriction&gt;
+ *   &lt;/complexContent&gt;
+ * &lt;/complexType&gt;
+ * </pre>
+ * 
+ * 
+ * <p><strong>Implementation Note:</strong> This type has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process:<ul>
+ * <li>Object methods: the method {@link #toString()} has been added, which lists all fields; binary data within lists ({@code byte[]}) are processed by their content, since arrays override none of these methods</li>
+ * </ul>
+ * 
+ */
+@XmlAccessorType(XmlAccessType.FIELD)
+@XmlType(name = "BinaryChoice", propOrder = {
+    "checksumOrNumber"
+})
+public class BinaryChoice {
+
+    @XmlElements({
+        @XmlElement(name = "checksum", type = byte[].class),
+        @XmlElement(name = "number", type = Integer.class)
+    })
+    protected List<Object> checksumOrNumber;
+
+    /**
+     * Gets the value of the checksumOrNumber property.
+     * 
+     * <p>
+     * This accessor method returns a reference to the live list,
+     * not a snapshot. Therefore any modification you make to the
+     * returned list will be present inside the JAXB object.
+     * This is why there is not a <CODE>set</CODE> method for the checksumOrNumber property.
+     * 
+     * <p>
+     * For example, to add a new item, do as follows:
+     * <pre>
+     *    getChecksumOrNumber().add(newItem);
+     * </pre>
+     * 
+     * 
+     * <p>
+     * Objects of the following type(s) are allowed in the list
+     * byte[] {@link Integer }
+     * 
+     * 
+     */
+    public List<Object> getChecksumOrNumber() {
+        if (checksumOrNumber == null) {
+            checksumOrNumber = new ArrayList<Object>();
+        }
+        return this.checksumOrNumber;
+    }
+
+    @Override
+    public String toString() {
+        return new StringJoiner(", ", "BinaryChoice[", "]").add(("ChecksumOrNumber: "+ abbreviate(this.checksumOrNumber))).toString();
+    }
+
+    /**
+     * <p>Represents the given value as text. Of a text with more than 20 characters, only the first 10 and the last 5 ones are kept. Of a collection or array with more than 7 elements, only the first 3 and the last 2 ones are kept.</p>
+     * 
+     * @param value
+     *     the value to represent
+     * @return
+     *     the (abbreviated) text of the given value
+     */
+    private static String abbreviate(final Object value) {
+        if (value instanceof String) {
+            final String text = ((String) value);
+            if (text.codePointCount(0, text.length())<= 20) {
+                return text;
+            }
+            return ((text.substring(0, text.offsetByCodePoints(0, 10))+"...")+ text.substring(text.offsetByCodePoints(text.length(), -5)));
+        }
+        if (value instanceof Collection) {
+            final int size = ((Collection<?> ) value).size();
+            final StringJoiner items = new StringJoiner(", ", "[", "]");
+            int index = 0;
+            for (Object item: ((Collection<?> ) value)) {
+                if (((size<= 7)||(index< 3))||(index >= (size- 2))) {
+                    items.add(abbreviate(item));
+                } else {
+                    if (index == 3) {
+                        items.add("...");
+                    }
+                }
+                index = (index + 1);
+            }
+            return items.toString();
+        }
+        if ((value!= null)&&value.getClass().isArray()) {
+            final int length = Array.getLength(value);
+            final StringJoiner elements = new StringJoiner(", ", "[", "]");
+            for (int position = 0; (position<length); position ++) {
+                if ((length > 7)&&(position == 3)) {
+                    elements.add("...");
+                    position = (length- 3);
+                } else {
+                    elements.add(abbreviate(Array.get(value, position)));
+                }
+            }
+            return elements.toString();
+        }
+        return Objects.toString(value);
+    }
+
+}
+=== FILE catalogue/binaries/ObjectFactory.java ===
+
+package catalogue.binaries;
+
+import javax.xml.bind.JAXBElement;
+import javax.xml.bind.annotation.XmlElementDecl;
+import javax.xml.bind.annotation.XmlRegistry;
+import javax.xml.namespace.QName;
+
+
+/**
+ * This object contains factory methods for each 
+ * Java content interface and Java element interface 
+ * generated in the catalogue.binaries package. 
+ * <p>An ObjectFactory allows you to programatically 
+ * construct new instances of the Java representation 
+ * for XML content. The Java representation of XML 
+ * content can consist of schema derived interfaces 
+ * and classes representing the binding of schema 
+ * type definitions, element declarations and model 
+ * groups.  Factory methods for each of these are 
+ * provided in this class.
+ * 
+ */
+@XmlRegistry
+public class ObjectFactory {
+
+    private final static QName _BinariesNillableDocument_QNAME = new QName("urn:informaticum:xjc:test:binaries", "nillableDocument");
+
+    /**
+     * Create a new ObjectFactory that can be used to create new instances of schema derived classes for package: catalogue.binaries
+     * 
+     */
+    public ObjectFactory() {
+    }
+
+    /**
+     * Create an instance of {@link Binaries }
+     * 
+     */
+    public Binaries createBinaries() {
+        return new Binaries();
+    }
+
+    /**
+     * Create an instance of {@link ArchivedBinaries }
+     * 
+     */
+    public ArchivedBinaries createArchivedBinaries() {
+        return new ArchivedBinaries();
+    }
+
+    /**
+     * Create an instance of {@link BinaryChoice }
+     * 
+     */
+    public BinaryChoice createBinaryChoice() {
+        return new BinaryChoice();
+    }
+
+    /**
+     * Create an instance of {@link JAXBElement }{@code <}{@link byte[]}{@code >}
+     * 
+     * @param value
+     *     Java instance representing xml element's value.
+     * @return
+     *     the new instance of {@link JAXBElement }{@code <}{@link byte[]}{@code >}
+     */
+    @XmlElementDecl(namespace = "urn:informaticum:xjc:test:binaries", name = "nillableDocument", scope = Binaries.class)
+    public JAXBElement<byte[]> createBinariesNillableDocument(byte[] value) {
+        return new JAXBElement<byte[]>(_BinariesNillableDocument_QNAME, byte[].class, Binaries.class, ((byte[]) value));
+    }
+
+}
+=== FILE catalogue/binaries/package-info.java ===
+@javax.xml.bind.annotation.XmlSchema(namespace = "urn:informaticum:xjc:test:binaries", elementFormDefault = javax.xml.bind.annotation.XmlNsForm.QUALIFIED)
+package catalogue.binaries;
+=== FILE catalogue/references/Card.java ===
+
+package catalogue.references;
+
+import java.util.Collection;
+import java.util.Objects;
+import java.util.StringJoiner;
+import javax.xml.bind.annotation.XmlAccessType;
+import javax.xml.bind.annotation.XmlAccessorType;
+import javax.xml.bind.annotation.XmlElement;
+import javax.xml.bind.annotation.XmlType;
+
+
+/**
+ * <p>Java-Klasse für Card complex type.
+ * 
+ * <p>Das folgende Schemafragment gibt den erwarteten Content an, der in dieser Klasse enthalten ist.
+ * 
+ * <pre>
+ * &lt;complexType name="Card"&gt;
+ *   &lt;complexContent&gt;
+ *     &lt;restriction base="{http://www.w3.org/2001/XMLSchema}anyType"&gt;
+ *       &lt;sequence&gt;
+ *         &lt;element name="number" type="{http://www.w3.org/2001/XMLSchema}string"/&gt;
+ *       &lt;/sequence&gt;
+ *     &lt;/restriction&gt;
+ *   &lt;/complexContent&gt;
+ * &lt;/complexType&gt;
+ * </pre>
+ * 
+ * 
+ * <p><strong>Implementation Note:</strong> This type has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process:<ul>
+ * <li>Object methods: the method {@link #toString()} has been added, which lists all fields</li>
+ * </ul>
+ * 
+ */
+@XmlAccessorType(XmlAccessType.FIELD)
+@XmlType(name = "Card", propOrder = {
+    "number"
+})
+public class Card {
+
+    @XmlElement(required = true)
+    protected String number;
+
+    /**
+     * Ruft den Wert der number-Eigenschaft ab.
+     * 
+     * @return
+     *     possible object is
+     *     {@link String }
+     *     
+     */
+    public String getNumber() {
+        return number;
+    }
+
+    /**
+     * Legt den Wert der number-Eigenschaft fest.
+     * 
+     * @param value
+     *     allowed object is
+     *     {@link String }
+     *     
+     */
+    public void setNumber(String value) {
+        this.number = value;
+    }
+
+    @Override
+    public String toString() {
+        return new StringJoiner(", ", "Card[", "]").add(("Number: "+ abbreviate(this.number))).toString();
+    }
+
+    /**
+     * <p>Represents the given value as text. Of a text with more than 20 characters, only the first 10 and the last 5 ones are kept. Of a collection or array with more than 7 elements, only the first 3 and the last 2 ones are kept.</p>
+     * 
+     * @param value
+     *     the value to represent
+     * @return
+     *     the (abbreviated) text of the given value
+     */
+    private static String abbreviate(final Object value) {
+        if (value instanceof String) {
+            final String text = ((String) value);
+            if (text.codePointCount(0, text.length())<= 20) {
+                return text;
+            }
+            return ((text.substring(0, text.offsetByCodePoints(0, 10))+"...")+ text.substring(text.offsetByCodePoints(text.length(), -5)));
+        }
+        if (value instanceof Collection) {
+            final int size = ((Collection<?> ) value).size();
+            final StringJoiner items = new StringJoiner(", ", "[", "]");
+            int index = 0;
+            for (Object item: ((Collection<?> ) value)) {
+                if (((size<= 7)||(index< 3))||(index >= (size- 2))) {
+                    items.add(abbreviate(item));
+                } else {
+                    if (index == 3) {
+                        items.add("...");
+                    }
+                }
+                index = (index + 1);
+            }
+            return items.toString();
+        }
+        return Objects.toString(value);
+    }
+
+}
+=== FILE catalogue/references/Contact.java ===
+
+package catalogue.references;
+
+import java.io.Serializable;
+import java.lang.reflect.Array;
+import java.util.ArrayList;
+import java.util.Collection;
+import java.util.List;
+import java.util.Objects;
+import java.util.StringJoiner;
+import javax.xml.bind.JAXBElement;
+import javax.xml.bind.annotation.XmlAccessType;
+import javax.xml.bind.annotation.XmlAccessorType;
+import javax.xml.bind.annotation.XmlAnyElement;
+import javax.xml.bind.annotation.XmlElementRef;
+import javax.xml.bind.annotation.XmlElementRefs;
+import javax.xml.bind.annotation.XmlMixed;
+import javax.xml.bind.annotation.XmlType;
+import org.w3c.dom.Element;
+
+
+/**
+ * <p>Java-Klasse für Contact complex type.
+ * 
+ * <p>Das folgende Schemafragment gibt den erwarteten Content an, der in dieser Klasse enthalten ist.
+ * 
+ * <pre>
+ * &lt;complexType name="Contact"&gt;
+ *   &lt;complexContent&gt;
+ *     &lt;restriction base="{http://www.w3.org/2001/XMLSchema}anyType"&gt;
+ *       &lt;sequence&gt;
+ *         &lt;element ref="{urn:informaticum:xjc:test:references}payment"/&gt;
+ *         &lt;choice maxOccurs="unbounded"&gt;
+ *           &lt;element name="home" type="{http://www.w3.org/2001/XMLSchema}string"/&gt;
+ *           &lt;element name="work" type="{http://www.w3.org/2001/XMLSchema}string"/&gt;
+ *         &lt;/choice&gt;
+ *         &lt;element name="note" minOccurs="0"&gt;
+ *           &lt;complexType&gt;
+ *             &lt;complexContent&gt;
+ *               &lt;restriction base="{http://www.w3.org/2001/XMLSchema}anyType"&gt;
+ *                 &lt;sequence&gt;
+ *                   &lt;element name="em" type="{http://www.w3.org/2001/XMLSchema}string" maxOccurs="unbounded" minOccurs="0"/&gt;
+ *                 &lt;/sequence&gt;
+ *               &lt;/restriction&gt;
+ *             &lt;/complexContent&gt;
+ *           &lt;/complexType&gt;
+ *         &lt;/element&gt;
+ *         &lt;any processContents='lax' namespace='##other' maxOccurs="unbounded" minOccurs="0"/&gt;
+ *       &lt;/sequence&gt;
+ *     &lt;/restriction&gt;
+ *   &lt;/complexContent&gt;
+ * &lt;/complexType&gt;
+ * </pre>
+ * 
+ * 
+ * <p><strong>Implementation Note:</strong> This type has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process:<ul>
+ * <li>Object methods: the method {@link #toString()} has been added, which lists all fields; {@link javax.xml.bind.JAXBElement} values are processed by their content, since they override none of these methods; DOM elements ({@link org.w3c.dom.Element}, the content of wildcards and of elements without a type) are processed by their content, since they override none of these methods</li>
+ * </ul>
+ * 
+ */
+@XmlAccessorType(XmlAccessType.FIELD)
+@XmlType(name = "Contact", propOrder = {
+    "payment",
+    "homeOrWork",
+    "note",
+    "any"
+})
+public class Contact {
+
+    @XmlElementRef(name = "payment", namespace = "urn:informaticum:xjc:test:references", type = JAXBElement.class)
+    protected JAXBElement<Card> payment;
+    @XmlElementRefs({
+        @XmlElementRef(name = "home", namespace = "urn:informaticum:xjc:test:references", type = JAXBElement.class, required = false),
+        @XmlElementRef(name = "work", namespace = "urn:informaticum:xjc:test:references", type = JAXBElement.class, required = false)
+    })
+    protected List<JAXBElement<String>> homeOrWork;
+    protected Contact.Note note;
+    @XmlAnyElement(lax = true)
+    protected List<Object> any;
+
+    /**
+     * Ruft den Wert der payment-Eigenschaft ab.
+     * 
+     * @return
+     *     possible object is
+     *     {@link JAXBElement }{@code <}{@link Card }{@code >}
+     *     {@link JAXBElement }{@code <}{@link Card }{@code >}
+     *     {@link JAXBElement }{@code <}{@link Card }{@code >}
+     *     
+     */
+    public JAXBElement<Card> getPayment() {
+        return payment;
+    }
+
+    /**
+     * Legt den Wert der payment-Eigenschaft fest.
+     * 
+     * @param value
+     *     allowed object is
+     *     {@link JAXBElement }{@code <}{@link Card }{@code >}
+     *     {@link JAXBElement }{@code <}{@link Card }{@code >}
+     *     {@link JAXBElement }{@code <}{@link Card }{@code >}
+     *     
+     */
+    public void setPayment(JAXBElement<Card> value) {
+        this.payment = value;
+    }
+
+    /**
+     * Gets the value of the homeOrWork property.
+     * 
+     * <p>
+     * This accessor method returns a reference to the live list,
+     * not a snapshot. Therefore any modification you make to the
+     * returned list will be present inside the JAXB object.
+     * This is why there is not a <CODE>set</CODE> method for the homeOrWork property.
+     * 
+     * <p>
+     * For example, to add a new item, do as follows:
+     * <pre>
+     *    getHomeOrWork().add(newItem);
+     * </pre>
+     * 
+     * 
+     * <p>
+     * Objects of the following type(s) are allowed in the list
+     * {@link JAXBElement }{@code <}{@link String }{@code >}
+     * {@link JAXBElement }{@code <}{@link String }{@code >}
+     * 
+     * 
+     */
+    public List<JAXBElement<String>> getHomeOrWork() {
+        if (homeOrWork == null) {
+            homeOrWork = new ArrayList<JAXBElement<String>>();
+        }
+        return this.homeOrWork;
+    }
+
+    /**
+     * Ruft den Wert der note-Eigenschaft ab.
+     * 
+     * @return
+     *     possible object is
+     *     {@link Contact.Note }
+     *     
+     */
+    public Contact.Note getNote() {
+        return note;
+    }
+
+    /**
+     * Legt den Wert der note-Eigenschaft fest.
+     * 
+     * @param value
+     *     allowed object is
+     *     {@link Contact.Note }
+     *     
+     */
+    public void setNote(Contact.Note value) {
+        this.note = value;
+    }
+
+    /**
+     * Gets the value of the any property.
+     * 
+     * <p>
+     * This accessor method returns a reference to the live list,
+     * not a snapshot. Therefore any modification you make to the
+     * returned list will be present inside the JAXB object.
+     * This is why there is not a <CODE>set</CODE> method for the any property.
+     * 
+     * <p>
+     * For example, to add a new item, do as follows:
+     * <pre>
+     *    getAny().add(newItem);
+     * </pre>
+     * 
+     * 
+     * <p>
+     * Objects of the following type(s) are allowed in the list
+     * {@link Object }
+     * {@link Element }
+     * 
+     * 
+     */
+    public List<Object> getAny() {
+        if (any == null) {
+            any = new ArrayList<Object>();
+        }
+        return this.any;
+    }
+
+    @Override
+    public String toString() {
+        return new StringJoiner(", ", "Contact[", "]").add(("Payment: "+ abbreviate(this.payment))).add(("HomeOrWork: "+ abbreviate(this.homeOrWork))).add(("Note: "+ Objects.toString(this.note))).add(("Any: "+ abbreviate(this.any))).toString();
+    }
+
+    /**
+     * <p>Represents the given value as text. Of a text with more than 20 characters, only the first 10 and the last 5 ones are kept. Of a collection or array with more than 7 elements, only the first 3 and the last 2 ones are kept.</p>
+     * 
+     * @param value
+     *     the value to represent
+     * @return
+     *     the (abbreviated) text of the given value
+     */
+    private static String abbreviate(final Object value) {
+        if (value instanceof String) {
+            final String text = ((String) value);
+            if (text.codePointCount(0, text.length())<= 20) {
+                return text;
+            }
+            return ((text.substring(0, text.offsetByCodePoints(0, 10))+"...")+ text.substring(text.offsetByCodePoints(text.length(), -5)));
+        }
+        if (value instanceof Collection) {
+            final int size = ((Collection<?> ) value).size();
+            final StringJoiner items = new StringJoiner(", ", "[", "]");
+            int index = 0;
+            for (Object item: ((Collection<?> ) value)) {
+                if (((size<= 7)||(index< 3))||(index >= (size- 2))) {
+                    items.add(abbreviate(item));
+                } else {
+                    if (index == 3) {
+                        items.add("...");
+                    }
+                }
+                index = (index + 1);
+            }
+            return items.toString();
+        }
+        if (value instanceof JAXBElement) {
+            final JAXBElement<?> element = ((JAXBElement<?> ) value);
+            return ((element.getName().getLocalPart()+"=")+(element.isNil()?"nil":abbreviate(element.getValue())));
+        }
+        if (value instanceof Element) {
+            final Element element = ((Element) value);
+            return ((element.getLocalName()+"=")+ abbreviate(element.getTextContent()));
+        }
+        if ((value!= null)&&value.getClass().isArray()) {
+            final int length = Array.getLength(value);
+            final StringJoiner elements = new StringJoiner(", ", "[", "]");
+            for (int position = 0; (position<length); position ++) {
+                if ((length > 7)&&(position == 3)) {
+                    elements.add("...");
+                    position = (length- 3);
+                } else {
+                    elements.add(abbreviate(Array.get(value, position)));
+                }
+            }
+            return elements.toString();
+        }
+        return Objects.toString(value);
+    }
+
+
+    /**
+     * <p>Java-Klasse für anonymous complex type.
+     * 
+     * <p>Das folgende Schemafragment gibt den erwarteten Content an, der in dieser Klasse enthalten ist.
+     * 
+     * <pre>
+     * &lt;complexType&gt;
+     *   &lt;complexContent&gt;
+     *     &lt;restriction base="{http://www.w3.org/2001/XMLSchema}anyType"&gt;
+     *       &lt;sequence&gt;
+     *         &lt;element name="em" type="{http://www.w3.org/2001/XMLSchema}string" maxOccurs="unbounded" minOccurs="0"/&gt;
+     *       &lt;/sequence&gt;
+     *     &lt;/restriction&gt;
+     *   &lt;/complexContent&gt;
+     * &lt;/complexType&gt;
+     * </pre>
+     * 
+     * 
+     * <p><strong>Implementation Note:</strong> This type has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process:<ul>
+     * <li>Object methods: the method {@link #toString()} has been added, which lists all fields; {@link javax.xml.bind.JAXBElement} values are processed by their content, since they override none of these methods</li>
+     * </ul>
+     * 
+     */
+    @XmlAccessorType(XmlAccessType.FIELD)
+    @XmlType(name = "", propOrder = {
+        "content"
+    })
+    public static class Note {
+
+        @XmlElementRef(name = "em", namespace = "urn:informaticum:xjc:test:references", type = JAXBElement.class, required = false)
+        @XmlMixed
+        protected List<Serializable> content;
+
+        /**
+         * Gets the value of the content property.
+         * 
+         * <p>
+         * This accessor method returns a reference to the live list,
+         * not a snapshot. Therefore any modification you make to the
+         * returned list will be present inside the JAXB object.
+         * This is why there is not a <CODE>set</CODE> method for the content property.
+         * 
+         * <p>
+         * For example, to add a new item, do as follows:
+         * <pre>
+         *    getContent().add(newItem);
+         * </pre>
+         * 
+         * 
+         * <p>
+         * Objects of the following type(s) are allowed in the list
+         * {@link String }
+         * {@link JAXBElement }{@code <}{@link String }{@code >}
+         * 
+         * 
+         */
+        public List<Serializable> getContent() {
+            if (content == null) {
+                content = new ArrayList<Serializable>();
+            }
+            return this.content;
+        }
+
+        @Override
+        public String toString() {
+            return new StringJoiner(", ", "Note[", "]").add(("Content: "+ abbreviate(this.content))).toString();
+        }
+
+        /**
+         * <p>Represents the given value as text. Of a text with more than 20 characters, only the first 10 and the last 5 ones are kept. Of a collection or array with more than 7 elements, only the first 3 and the last 2 ones are kept.</p>
+         * 
+         * @param value
+         *     the value to represent
+         * @return
+         *     the (abbreviated) text of the given value
+         */
+        private static String abbreviate(final Object value) {
+            if (value instanceof String) {
+                final String text = ((String) value);
+                if (text.codePointCount(0, text.length())<= 20) {
+                    return text;
+                }
+                return ((text.substring(0, text.offsetByCodePoints(0, 10))+"...")+ text.substring(text.offsetByCodePoints(text.length(), -5)));
+            }
+            if (value instanceof Collection) {
+                final int size = ((Collection<?> ) value).size();
+                final StringJoiner items = new StringJoiner(", ", "[", "]");
+                int index = 0;
+                for (Object item: ((Collection<?> ) value)) {
+                    if (((size<= 7)||(index< 3))||(index >= (size- 2))) {
+                        items.add(abbreviate(item));
+                    } else {
+                        if (index == 3) {
+                            items.add("...");
+                        }
+                    }
+                    index = (index + 1);
+                }
+                return items.toString();
+            }
+            if (value instanceof JAXBElement) {
+                final JAXBElement<?> element = ((JAXBElement<?> ) value);
+                return ((element.getName().getLocalPart()+"=")+(element.isNil()?"nil":abbreviate(element.getValue())));
+            }
+            if ((value!= null)&&value.getClass().isArray()) {
+                final int length = Array.getLength(value);
+                final StringJoiner elements = new StringJoiner(", ", "[", "]");
+                for (int position = 0; (position<length); position ++) {
+                    if ((length > 7)&&(position == 3)) {
+                        elements.add("...");
+                        position = (length- 3);
+                    } else {
+                        elements.add(abbreviate(Array.get(value, position)));
+                    }
+                }
+                return elements.toString();
+            }
+            return Objects.toString(value);
+        }
+
+    }
+
+}
+=== FILE catalogue/references/ObjectFactory.java ===
+
+package catalogue.references;
+
+import javax.xml.bind.JAXBElement;
+import javax.xml.bind.annotation.XmlElementDecl;
+import javax.xml.bind.annotation.XmlRegistry;
+import javax.xml.namespace.QName;
+
+
+/**
+ * This object contains factory methods for each 
+ * Java content interface and Java element interface 
+ * generated in the catalogue.references package. 
+ * <p>An ObjectFactory allows you to programatically 
+ * construct new instances of the Java representation 
+ * for XML content. The Java representation of XML 
+ * content can consist of schema derived interfaces 
+ * and classes representing the binding of schema 
+ * type definitions, element declarations and model 
+ * groups.  Factory methods for each of these are 
+ * provided in this class.
+ * 
+ */
+@XmlRegistry
+public class ObjectFactory {
+
+    private final static QName _Payment_QNAME = new QName("urn:informaticum:xjc:test:references", "payment");
+    private final static QName _CreditCard_QNAME = new QName("urn:informaticum:xjc:test:references", "creditCard");
+    private final static QName _Voucher_QNAME = new QName("urn:informaticum:xjc:test:references", "voucher");
+    private final static QName _Contact_QNAME = new QName("urn:informaticum:xjc:test:references", "contact");
+    private final static QName _Order_QNAME = new QName("urn:informaticum:xjc:test:references", "order");
+    private final static QName _ContactHome_QNAME = new QName("urn:informaticum:xjc:test:references", "home");
+    private final static QName _ContactWork_QNAME = new QName("urn:informaticum:xjc:test:references", "work");
+    private final static QName _ContactNoteEm_QNAME = new QName("urn:informaticum:xjc:test:references", "em");
+
+    /**
+     * Create a new ObjectFactory that can be used to create new instances of schema derived classes for package: catalogue.references
+     * 
+     */
+    public ObjectFactory() {
+    }
+
+    /**
+     * Create an instance of {@link Contact }
+     * 
+     */
+    public Contact createContact() {
+        return new Contact();
+    }
+
+    /**
+     * Create an instance of {@link Card }
+     * 
+     */
+    public Card createCard() {
+        return new Card();
+    }
+
+    /**
+     * Create an instance of {@link Order }
+     * 
+     */
+    public Order createOrder() {
+        return new Order();
+    }
+
+    /**
+     * Create an instance of {@link Contact.Note }
+     * 
+     */
+    public Contact.Note createContactNote() {
+        return new Contact.Note();
+    }
+
+    /**
+     * Create an instance of {@link JAXBElement }{@code <}{@link Card }{@code >}
+     * 
+     * @param value
+     *     Java instance representing xml element's value.
+     * @return
+     *     the new instance of {@link JAXBElement }{@code <}{@link Card }{@code >}
+     */
+    @XmlElementDecl(namespace = "urn:informaticum:xjc:test:references", name = "payment")
+    public JAXBElement<Card> createPayment(Card value) {
+        return new JAXBElement<Card>(_Payment_QNAME, Card.class, null, value);
+    }
+
+    /**
+     * Create an instance of {@link JAXBElement }{@code <}{@link Card }{@code >}
+     * 
+     * @param value
+     *     Java instance representing xml element's value.
+     * @return
+     *     the new instance of {@link JAXBElement }{@code <}{@link Card }{@code >}
+     */
+    @XmlElementDecl(namespace = "urn:informaticum:xjc:test:references", name = "creditCard", substitutionHeadNamespace = "urn:informaticum:xjc:test:references", substitutionHeadName = "payment")
+    public JAXBElement<Card> createCreditCard(Card value) {
+        return new JAXBElement<Card>(_CreditCard_QNAME, Card.class, null, value);
+    }
+
+    /**
+     * Create an instance of {@link JAXBElement }{@code <}{@link Card }{@code >}
+     * 
+     * @param value
+     *     Java instance representing xml element's value.
+     * @return
+     *     the new instance of {@link JAXBElement }{@code <}{@link Card }{@code >}
+     */
+    @XmlElementDecl(namespace = "urn:informaticum:xjc:test:references", name = "voucher", substitutionHeadNamespace = "urn:informaticum:xjc:test:references", substitutionHeadName = "payment")
+    public JAXBElement<Card> createVoucher(Card value) {
+        return new JAXBElement<Card>(_Voucher_QNAME, Card.class, null, value);
+    }
+
+    /**
+     * Create an instance of {@link JAXBElement }{@code <}{@link Contact }{@code >}
+     * 
+     * @param value
+     *     Java instance representing xml element's value.
+     * @return
+     *     the new instance of {@link JAXBElement }{@code <}{@link Contact }{@code >}
+     */
+    @XmlElementDecl(namespace = "urn:informaticum:xjc:test:references", name = "contact")
+    public JAXBElement<Contact> createContact(Contact value) {
+        return new JAXBElement<Contact>(_Contact_QNAME, Contact.class, null, value);
+    }
+
+    /**
+     * Create an instance of {@link JAXBElement }{@code <}{@link Order }{@code >}
+     * 
+     * @param value
+     *     Java instance representing xml element's value.
+     * @return
+     *     the new instance of {@link JAXBElement }{@code <}{@link Order }{@code >}
+     */
+    @XmlElementDecl(namespace = "urn:informaticum:xjc:test:references", name = "order")
+    public JAXBElement<Order> createOrder(Order value) {
+        return new JAXBElement<Order>(_Order_QNAME, Order.class, null, value);
+    }
+
+    /**
+     * Create an instance of {@link JAXBElement }{@code <}{@link String }{@code >}
+     * 
+     * @param value
+     *     Java instance representing xml element's value.
+     * @return
+     *     the new instance of {@link JAXBElement }{@code <}{@link String }{@code >}
+     */
+    @XmlElementDecl(namespace = "urn:informaticum:xjc:test:references", name = "home", scope = Contact.class)
+    public JAXBElement<String> createContactHome(String value) {
+        return new JAXBElement<String>(_ContactHome_QNAME, String.class, Contact.class, value);
+    }
+
+    /**
+     * Create an instance of {@link JAXBElement }{@code <}{@link String }{@code >}
+     * 
+     * @param value
+     *     Java instance representing xml element's value.
+     * @return
+     *     the new instance of {@link JAXBElement }{@code <}{@link String }{@code >}
+     */
+    @XmlElementDecl(namespace = "urn:informaticum:xjc:test:references", name = "work", scope = Contact.class)
+    public JAXBElement<String> createContactWork(String value) {
+        return new JAXBElement<String>(_ContactWork_QNAME, String.class, Contact.class, value);
+    }
+
+    /**
+     * Create an instance of {@link JAXBElement }{@code <}{@link String }{@code >}
+     * 
+     * @param value
+     *     Java instance representing xml element's value.
+     * @return
+     *     the new instance of {@link JAXBElement }{@code <}{@link String }{@code >}
+     */
+    @XmlElementDecl(namespace = "urn:informaticum:xjc:test:references", name = "em", scope = Contact.Note.class)
+    public JAXBElement<String> createContactNoteEm(String value) {
+        return new JAXBElement<String>(_ContactNoteEm_QNAME, String.class, Contact.Note.class, value);
+    }
+
+}
+=== FILE catalogue/references/Order.java ===
+
+package catalogue.references;
+
+import java.lang.reflect.Array;
+import java.util.Collection;
+import java.util.Objects;
+import java.util.StringJoiner;
+import javax.xml.bind.JAXBElement;
+import javax.xml.bind.annotation.XmlAccessType;
+import javax.xml.bind.annotation.XmlAccessorType;
+import javax.xml.bind.annotation.XmlAnyElement;
+import javax.xml.bind.annotation.XmlElement;
+import javax.xml.bind.annotation.XmlType;
+import org.w3c.dom.Element;
+
+
+/**
+ * <p>Java-Klasse für Order complex type.
+ * 
+ * <p>Das folgende Schemafragment gibt den erwarteten Content an, der in dieser Klasse enthalten ist.
+ * 
+ * <pre>
+ * &lt;complexType name="Order"&gt;
+ *   &lt;complexContent&gt;
+ *     &lt;restriction base="{http://www.w3.org/2001/XMLSchema}anyType"&gt;
+ *       &lt;sequence&gt;
+ *         &lt;element name="id" type="{http://www.w3.org/2001/XMLSchema}string"/&gt;
+ *         &lt;any processContents='skip' namespace='##other' minOccurs="0"/&gt;
+ *       &lt;/sequence&gt;
+ *     &lt;/restriction&gt;
+ *   &lt;/complexContent&gt;
+ * &lt;/complexType&gt;
+ * </pre>
+ * 
+ * 
+ * <p><strong>Implementation Note:</strong> This type has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process:<ul>
+ * <li>Object methods: the method {@link #toString()} has been added, which lists all fields; {@link javax.xml.bind.JAXBElement} values are processed by their content, since they override none of these methods; DOM elements ({@link org.w3c.dom.Element}, the content of wildcards and of elements without a type) are processed by their content, since they override none of these methods</li>
+ * </ul>
+ * 
+ */
+@XmlAccessorType(XmlAccessType.FIELD)
+@XmlType(name = "Order", propOrder = {
+    "id",
+    "any"
+})
+public class Order {
+
+    @XmlElement(required = true)
+    protected String id;
+    @XmlAnyElement
+    protected Element any;
+
+    /**
+     * Ruft den Wert der id-Eigenschaft ab.
+     * 
+     * @return
+     *     possible object is
+     *     {@link String }
+     *     
+     */
+    public String getId() {
+        return id;
+    }
+
+    /**
+     * Legt den Wert der id-Eigenschaft fest.
+     * 
+     * @param value
+     *     allowed object is
+     *     {@link String }
+     *     
+     */
+    public void setId(String value) {
+        this.id = value;
+    }
+
+    /**
+     * Ruft den Wert der any-Eigenschaft ab.
+     * 
+     * @return
+     *     possible object is
+     *     {@link Element }
+     *     
+     */
+    public Element getAny() {
+        return any;
+    }
+
+    /**
+     * Legt den Wert der any-Eigenschaft fest.
+     * 
+     * @param value
+     *     allowed object is
+     *     {@link Element }
+     *     
+     */
+    public void setAny(Element value) {
+        this.any = value;
+    }
+
+    @Override
+    public String toString() {
+        return new StringJoiner(", ", "Order[", "]").add(("Id: "+ abbreviate(this.id))).add(("Any: "+ abbreviate(this.any))).toString();
+    }
+
+    /**
+     * <p>Represents the given value as text. Of a text with more than 20 characters, only the first 10 and the last 5 ones are kept. Of a collection or array with more than 7 elements, only the first 3 and the last 2 ones are kept.</p>
+     * 
+     * @param value
+     *     the value to represent
+     * @return
+     *     the (abbreviated) text of the given value
+     */
+    private static String abbreviate(final Object value) {
+        if (value instanceof String) {
+            final String text = ((String) value);
+            if (text.codePointCount(0, text.length())<= 20) {
+                return text;
+            }
+            return ((text.substring(0, text.offsetByCodePoints(0, 10))+"...")+ text.substring(text.offsetByCodePoints(text.length(), -5)));
+        }
+        if (value instanceof Collection) {
+            final int size = ((Collection<?> ) value).size();
+            final StringJoiner items = new StringJoiner(", ", "[", "]");
+            int index = 0;
+            for (Object item: ((Collection<?> ) value)) {
+                if (((size<= 7)||(index< 3))||(index >= (size- 2))) {
+                    items.add(abbreviate(item));
+                } else {
+                    if (index == 3) {
+                        items.add("...");
+                    }
+                }
+                index = (index + 1);
+            }
+            return items.toString();
+        }
+        if (value instanceof JAXBElement) {
+            final JAXBElement<?> element = ((JAXBElement<?> ) value);
+            return ((element.getName().getLocalPart()+"=")+(element.isNil()?"nil":abbreviate(element.getValue())));
+        }
+        if (value instanceof Element) {
+            final Element element = ((Element) value);
+            return ((element.getLocalName()+"=")+ abbreviate(element.getTextContent()));
+        }
+        if ((value!= null)&&value.getClass().isArray()) {
+            final int length = Array.getLength(value);
+            final StringJoiner elements = new StringJoiner(", ", "[", "]");
+            for (int position = 0; (position<length); position ++) {
+                if ((length > 7)&&(position == 3)) {
+                    elements.add("...");
+                    position = (length- 3);
+                } else {
+                    elements.add(abbreviate(Array.get(value, position)));
+                }
+            }
+            return elements.toString();
+        }
+        return Objects.toString(value);
+    }
+
+}
+=== FILE catalogue/references/package-info.java ===
+@javax.xml.bind.annotation.XmlSchema(namespace = "urn:informaticum:xjc:test:references", elementFormDefault = javax.xml.bind.annotation.XmlNsForm.QUALIFIED)
+package catalogue.references;

@@ -34,6 +34,46 @@ implements ResourceBundleEntry {
      */
     GENERATE_TOSTRING_DESCRIPTION,
 
+    /**
+     * The description of option {@code -boilerplate-toString-abbreviate-texts}.
+     */
+    ABBREVIATE_TEXTS_DESCRIPTION,
+
+    /**
+     * The description of option {@code -boilerplate-toString-abbreviate-elements}.
+     */
+    ABBREVIATE_ELEMENTS_DESCRIPTION,
+
+    /**
+     * The Javadoc of the helper method that abbreviates a value.
+     */
+    ABBREVIATE_JAVADOC,
+
+    /**
+     * The part of the Javadoc of the helper method regarding texts.
+     */
+    ABBREVIATE_TEXTS_JAVADOC,
+
+    /**
+     * The part of the Javadoc of the helper method regarding the elements of collections and arrays.
+     */
+    ABBREVIATE_ELEMENTS_JAVADOC,
+
+    /**
+     * The {@code @param} text of the helper method that abbreviates a text.
+     */
+    ABBREVIATE_PARAM,
+
+    /**
+     * The {@code @return} text of the helper method that abbreviates a text.
+     */
+    ABBREVIATE_RETURN,
+
+    /**
+     * The comment within the {@code @Generated} annotation of the helper method that abbreviates a text.
+     */
+    ABBREVIATE_COMMENT,
+
     /* C. Main Javadoc Contents and Javadoc Supply (@param, @throws, etc.) */
 
     /**

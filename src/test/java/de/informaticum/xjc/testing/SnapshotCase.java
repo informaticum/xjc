@@ -135,6 +135,8 @@ public final class SnapshotCase {
         cases.add(new SnapshotCase("boilerplate", CATALOGUE, BOILERPLATE));
         BOILERPLATE_OPTIONS.forEach(o -> cases.add(new SnapshotCase(name(o), CATALOGUE, BOILERPLATE, o)));
         cases.add(new SnapshotCase("boilerplate-all", CATALOGUE, concat(BOILERPLATE, BOILERPLATE_OPTIONS)));
+        cases.add(new SnapshotCase("boilerplate-toString-abbreviate", List.of("/xsd/binaries.xsd", "/xsd/references.xsd", "/xsd/anyattribute.xsd"), BOILERPLATE,
+                                   "-boilerplate-toString-abbreviate-texts", "20", "10", "5", "-boilerplate-toString-abbreviate-elements", "7", "3", "2"));
         // properties plug-in: activation only, each option on its own, each general option, relevant combinations, all options
         cases.add(new SnapshotCase("properties", CATALOGUE, PROPERTIES));
         PROPERTIES_OPTIONS.forEach(o -> cases.add(new SnapshotCase(name(o), CATALOGUE, PROPERTIES, o)));
