@@ -38,6 +38,16 @@ public class PrimitiveSetterOfWrapperFieldTest {
     }
 
     @Test
+    public void isSetMethodsAreFinalGetters()
+    throws Exception {
+        final var result = XjcRunner.forSchema("/xsd/isset.xsd").args("-informaticum-xjc-properties", "-properties-final-getters").run();
+        assertThat(result.isSuccessful()).isTrue();
+        assertThat(result.source("catalogue/isset/Order.java")).contains("public final boolean isSetName()", "public final boolean isSetItems()", "public final boolean isSetQuantity()")
+                                                               .contains("public void unsetQuantity()");
+        result.compile().close();
+    }
+
+    @Test
     public void xjcGeneratesWrapperFieldWithPrimitiveAccessors() {
         final var plain = XjcRunner.forSchemas(SCHEMAS).run();
         assertThat(plain.isSuccessful()).isTrue();

@@ -97,7 +97,7 @@ public class Collections {
         return this.optionalStrings;
     }
 
-    public boolean isSetOptionalStrings() {
+    public final boolean isSetOptionalStrings() {
         return ((this.optionalStrings!= null)&&(!this.optionalStrings.isEmpty()));
     }
 
@@ -134,7 +134,7 @@ public class Collections {
         return this.requiredStrings;
     }
 
-    public boolean isSetRequiredStrings() {
+    public final boolean isSetRequiredStrings() {
         return ((this.requiredStrings!= null)&&(!this.requiredStrings.isEmpty()));
     }
 
@@ -171,7 +171,7 @@ public class Collections {
         return this.boundedInts;
     }
 
-    public boolean isSetBoundedInts() {
+    public final boolean isSetBoundedInts() {
         return ((this.boundedInts!= null)&&(!this.boundedInts.isEmpty()));
     }
 
@@ -208,7 +208,7 @@ public class Collections {
         return this.items;
     }
 
-    public boolean isSetItems() {
+    public final boolean isSetItems() {
         return ((this.items!= null)&&(!this.items.isEmpty()));
     }
 
@@ -246,7 +246,7 @@ public class Collections {
         return this.textOrNumber;
     }
 
-    public boolean isSetTextOrNumber() {
+    public final boolean isSetTextOrNumber() {
         return ((this.textOrNumber!= null)&&(!this.textOrNumber.isEmpty()));
     }
 
@@ -321,7 +321,7 @@ public class Item {
         this.label = value;
     }
 
-    public boolean isSetLabel() {
+    public final boolean isSetLabel() {
         return (this.label!= null);
     }
 
@@ -471,7 +471,7 @@ public class SingleCollection {
         return this.values;
     }
 
-    public boolean isSetValues() {
+    public final boolean isSetValues() {
         return ((this.values!= null)&&(!this.values.isEmpty()));
     }
 
@@ -553,7 +553,7 @@ public class Address {
         this.street = value;
     }
 
-    public boolean isSetStreet() {
+    public final boolean isSetStreet() {
         return (this.street!= null);
     }
 
@@ -581,7 +581,7 @@ public class Address {
         this.city = value;
     }
 
-    public boolean isSetCity() {
+    public final boolean isSetCity() {
         return (this.city!= null);
     }
 
@@ -672,7 +672,7 @@ public class Customer {
         this.name = value;
     }
 
-    public boolean isSetName() {
+    public final boolean isSetName() {
         return (this.name!= null);
     }
 
@@ -700,7 +700,7 @@ public class Customer {
         this.homeAddress = value;
     }
 
-    public boolean isSetHomeAddress() {
+    public final boolean isSetHomeAddress() {
         return (this.homeAddress!= null);
     }
 
@@ -728,7 +728,7 @@ public class Customer {
         this.workAddress = value;
     }
 
-    public boolean isSetWorkAddress() {
+    public final boolean isSetWorkAddress() {
         return (this.workAddress!= null);
     }
 
@@ -761,7 +761,7 @@ public class Customer {
         return this.comment;
     }
 
-    public boolean isSetComment() {
+    public final boolean isSetComment() {
         return ((this.comment!= null)&&(!this.comment.isEmpty()));
     }
 
@@ -793,7 +793,7 @@ public class Customer {
         this.nickname = value;
     }
 
-    public boolean isSetNickname() {
+    public final boolean isSetNickname() {
         return (this.nickname!= null);
     }
 
@@ -1069,7 +1069,7 @@ public class Fields {
         this.requiredString = value;
     }
 
-    public boolean isSetRequiredString() {
+    public final boolean isSetRequiredString() {
         return (this.requiredString!= null);
     }
 
@@ -1097,7 +1097,7 @@ public class Fields {
         this.optionalString = value;
     }
 
-    public boolean isSetOptionalString() {
+    public final boolean isSetOptionalString() {
         return (this.optionalString!= null);
     }
 
@@ -1125,7 +1125,7 @@ public class Fields {
         this.defaultedString = value;
     }
 
-    public boolean isSetDefaultedString() {
+    public final boolean isSetDefaultedString() {
         return (this.defaultedString!= null);
     }
 
@@ -1145,7 +1145,7 @@ public class Fields {
         this.requiredInt = value;
     }
 
-    public boolean isSetRequiredInt() {
+    public final boolean isSetRequiredInt() {
         return true;
     }
 
@@ -1173,7 +1173,7 @@ public class Fields {
         this.optionalInt = value;
     }
 
-    public boolean isSetOptionalInt() {
+    public final boolean isSetOptionalInt() {
         return (this.optionalInt!= null);
     }
 
@@ -1201,7 +1201,7 @@ public class Fields {
         this.defaultedInt = value;
     }
 
-    public boolean isSetDefaultedInt() {
+    public final boolean isSetDefaultedInt() {
         return (this.defaultedInt!= null);
     }
 
@@ -1221,7 +1221,7 @@ public class Fields {
         this.requiredBoolean = value;
     }
 
-    public boolean isSetRequiredBoolean() {
+    public final boolean isSetRequiredBoolean() {
         return true;
     }
 
@@ -1249,7 +1249,7 @@ public class Fields {
         this.optionalBoolean = value;
     }
 
-    public boolean isSetOptionalBoolean() {
+    public final boolean isSetOptionalBoolean() {
         return (this.optionalBoolean!= null);
     }
 
@@ -1277,7 +1277,7 @@ public class Fields {
         this.requiredDecimal = value;
     }
 
-    public boolean isSetRequiredDecimal() {
+    public final boolean isSetRequiredDecimal() {
         return (this.requiredDecimal!= null);
     }
 
@@ -1305,7 +1305,7 @@ public class Fields {
         this.optionalDate = value;
     }
 
-    public boolean isSetOptionalDate() {
+    public final boolean isSetOptionalDate() {
         return (this.optionalDate!= null);
     }
 
@@ -1333,7 +1333,7 @@ public class Fields {
         this.nillableString = value;
     }
 
-    public boolean isSetNillableString() {
+    public final boolean isSetNillableString() {
         return (this.nillableString!= null);
     }
 
@@ -1361,7 +1361,7 @@ public class Fields {
         this.optionalNillableString = value;
     }
 
-    public boolean isSetOptionalNillableString() {
+    public final boolean isSetOptionalNillableString() {
         return (this.optionalNillableString!= null);
     }
 
@@ -1389,7 +1389,7 @@ public class Fields {
         this.requiredAttribute = value;
     }
 
-    public boolean isSetRequiredAttribute() {
+    public final boolean isSetRequiredAttribute() {
         return (this.requiredAttribute!= null);
     }
 
@@ -1417,7 +1417,7 @@ public class Fields {
         this.optionalAttribute = value;
     }
 
-    public boolean isSetOptionalAttribute() {
+    public final boolean isSetOptionalAttribute() {
         return (this.optionalAttribute!= null);
     }
 
@@ -1449,7 +1449,7 @@ public class Fields {
         this.defaultedAttribute = value;
     }
 
-    public boolean isSetDefaultedAttribute() {
+    public final boolean isSetDefaultedAttribute() {
         return (this.defaultedAttribute!= null);
     }
 
@@ -1623,7 +1623,7 @@ public class Customised {
         this.name = value;
     }
 
-    public boolean isSetName() {
+    public final boolean isSetName() {
         return (this.name!= null);
     }
 
@@ -1651,7 +1651,7 @@ public class Customised {
         this.optionalCount = value;
     }
 
-    public boolean isSetOptionalCount() {
+    public final boolean isSetOptionalCount() {
         return (this.optionalCount!= null);
     }
 
@@ -1684,7 +1684,7 @@ public class Customised {
         return this.values;
     }
 
-    public boolean isSetValues() {
+    public final boolean isSetValues() {
         return ((this.values!= null)&&(!this.values.isEmpty()));
     }
 
@@ -1807,7 +1807,7 @@ public abstract class AbstractBase {
         this.id = value;
     }
 
-    public boolean isSetId() {
+    public final boolean isSetId() {
         return (this.id!= null);
     }
 
@@ -1880,7 +1880,7 @@ public class DerivedFromFieldless
         this.value = value;
     }
 
-    public boolean isSetValue() {
+    public final boolean isSetValue() {
         return (this.value!= null);
     }
 
@@ -2020,7 +2020,7 @@ public class Leaf
         this.count = value;
     }
 
-    public boolean isSetCount() {
+    public final boolean isSetCount() {
         return true;
     }
 
@@ -2053,7 +2053,7 @@ public class Leaf
         return this.tags;
     }
 
-    public boolean isSetTags() {
+    public final boolean isSetTags() {
         return ((this.tags!= null)&&(!this.tags.isEmpty()));
     }
 
@@ -2133,7 +2133,7 @@ public class Middle
         this.name = value;
     }
 
-    public boolean isSetName() {
+    public final boolean isSetName() {
         return (this.name!= null);
     }
 
@@ -2437,7 +2437,7 @@ public class Outer {
         this.colour = value;
     }
 
-    public boolean isSetColour() {
+    public final boolean isSetColour() {
         return (this.colour!= null);
     }
 
@@ -2465,7 +2465,7 @@ public class Outer {
         this.inner = value;
     }
 
-    public boolean isSetInner() {
+    public final boolean isSetInner() {
         return (this.inner!= null);
     }
 
@@ -2498,7 +2498,7 @@ public class Outer {
         return this.inners;
     }
 
-    public boolean isSetInners() {
+    public final boolean isSetInners() {
         return ((this.inners!= null)&&(!this.inners.isEmpty()));
     }
 
@@ -2530,7 +2530,7 @@ public class Outer {
         this.size = value;
     }
 
-    public boolean isSetSize() {
+    public final boolean isSetSize() {
         return (this.size!= null);
     }
 
@@ -2604,7 +2604,7 @@ public class Outer {
             this.text = value;
         }
 
-        public boolean isSetText() {
+        public final boolean isSetText() {
             return (this.text!= null);
         }
 
@@ -2632,7 +2632,7 @@ public class Outer {
             this.innermost = value;
         }
 
-        public boolean isSetInnermost() {
+        public final boolean isSetInnermost() {
             return (this.innermost!= null);
         }
 
@@ -2684,7 +2684,7 @@ public class Outer {
                 this.flag = value;
             }
 
-            public boolean isSetFlag() {
+            public final boolean isSetFlag() {
                 return true;
             }
 
@@ -2740,7 +2740,7 @@ public class Outer {
             this.number = value;
         }
 
-        public boolean isSetNumber() {
+        public final boolean isSetNumber() {
             return true;
         }
 
@@ -2838,7 +2838,7 @@ public class Binaries {
         this.base64 = value;
     }
 
-    public boolean isSetBase64() {
+    public final boolean isSetBase64() {
         return (this.base64 != null);
     }
 
@@ -2864,7 +2864,7 @@ public class Binaries {
         this.optionalBase64 = value;
     }
 
-    public boolean isSetOptionalBase64() {
+    public final boolean isSetOptionalBase64() {
         return (this.optionalBase64 != null);
     }
 
@@ -2892,7 +2892,7 @@ public class Binaries {
         this.hex = value;
     }
 
-    public boolean isSetHex() {
+    public final boolean isSetHex() {
         return (this.hex!= null);
     }
 
@@ -2924,7 +2924,7 @@ public class Binaries {
         return this.base64S;
     }
 
-    public boolean isSetBase64S() {
+    public final boolean isSetBase64S() {
         return ((this.base64S!= null)&&(!this.base64S.isEmpty()));
     }
 
@@ -2961,7 +2961,7 @@ public class Binaries {
         return this.ints;
     }
 
-    public boolean isSetInts() {
+    public final boolean isSetInts() {
         return ((this.ints!= null)&&(!this.ints.isEmpty()));
     }
 
@@ -3114,7 +3114,7 @@ public class Primitives {
         this.aBoolean = value;
     }
 
-    public boolean isSetABoolean() {
+    public final boolean isSetABoolean() {
         return true;
     }
 
@@ -3134,7 +3134,7 @@ public class Primitives {
         this.aByte = value;
     }
 
-    public boolean isSetAByte() {
+    public final boolean isSetAByte() {
         return true;
     }
 
@@ -3154,7 +3154,7 @@ public class Primitives {
         this.aShort = value;
     }
 
-    public boolean isSetAShort() {
+    public final boolean isSetAShort() {
         return true;
     }
 
@@ -3174,7 +3174,7 @@ public class Primitives {
         this.anInt = value;
     }
 
-    public boolean isSetAnInt() {
+    public final boolean isSetAnInt() {
         return true;
     }
 
@@ -3194,7 +3194,7 @@ public class Primitives {
         this.aLong = value;
     }
 
-    public boolean isSetALong() {
+    public final boolean isSetALong() {
         return true;
     }
 
@@ -3214,7 +3214,7 @@ public class Primitives {
         this.aFloat = value;
     }
 
-    public boolean isSetAFloat() {
+    public final boolean isSetAFloat() {
         return true;
     }
 
@@ -3234,7 +3234,7 @@ public class Primitives {
         this.aDouble = value;
     }
 
-    public boolean isSetADouble() {
+    public final boolean isSetADouble() {
         return true;
     }
 
@@ -3262,7 +3262,7 @@ public class Primitives {
         this.optionalBoolean = value;
     }
 
-    public boolean isSetOptionalBoolean() {
+    public final boolean isSetOptionalBoolean() {
         return (this.optionalBoolean!= null);
     }
 
@@ -3290,7 +3290,7 @@ public class Primitives {
         this.optionalByte = value;
     }
 
-    public boolean isSetOptionalByte() {
+    public final boolean isSetOptionalByte() {
         return (this.optionalByte!= null);
     }
 
@@ -3318,7 +3318,7 @@ public class Primitives {
         this.optionalShort = value;
     }
 
-    public boolean isSetOptionalShort() {
+    public final boolean isSetOptionalShort() {
         return (this.optionalShort!= null);
     }
 
@@ -3346,7 +3346,7 @@ public class Primitives {
         this.optionalInt = value;
     }
 
-    public boolean isSetOptionalInt() {
+    public final boolean isSetOptionalInt() {
         return (this.optionalInt!= null);
     }
 
@@ -3374,7 +3374,7 @@ public class Primitives {
         this.optionalLong = value;
     }
 
-    public boolean isSetOptionalLong() {
+    public final boolean isSetOptionalLong() {
         return (this.optionalLong!= null);
     }
 
@@ -3402,7 +3402,7 @@ public class Primitives {
         this.optionalFloat = value;
     }
 
-    public boolean isSetOptionalFloat() {
+    public final boolean isSetOptionalFloat() {
         return (this.optionalFloat!= null);
     }
 
@@ -3430,7 +3430,7 @@ public class Primitives {
         this.optionalDouble = value;
     }
 
-    public boolean isSetOptionalDouble() {
+    public final boolean isSetOptionalDouble() {
         return (this.optionalDouble!= null);
     }
 

@@ -215,8 +215,8 @@ public class Collections implements Cloneable
         return ((this.optionalStrings == null)?java.util.Collections.emptyList():java.util.Collections.unmodifiableList(this.optionalStrings));
     }
 
-    @Generated(value = "com.sun.tools.xjc.Driver", comments = "JAXB RI v2.3.5")
-    public boolean isSetOptionalStrings() {
+    @Generated(value = "com.sun.tools.xjc.Driver", comments = (("JAXB RI v2.3.5")+" In order to increase code robustness, this getter method has been set 'final' by the de.informaticum.xjc.plugins.PropertyPlugin during the JAXB/XJC code generating process."))
+    public final boolean isSetOptionalStrings() {
         return ((this.optionalStrings!= null)&&(!this.optionalStrings.isEmpty()));
     }
 
@@ -249,8 +249,8 @@ public class Collections implements Cloneable
         return ((this.requiredStrings == null)?java.util.Collections.emptyList():java.util.Collections.unmodifiableList(this.requiredStrings));
     }
 
-    @Generated(value = "com.sun.tools.xjc.Driver", comments = "JAXB RI v2.3.5")
-    public boolean isSetRequiredStrings() {
+    @Generated(value = "com.sun.tools.xjc.Driver", comments = (("JAXB RI v2.3.5")+" In order to increase code robustness, this getter method has been set 'final' by the de.informaticum.xjc.plugins.PropertyPlugin during the JAXB/XJC code generating process."))
+    public final boolean isSetRequiredStrings() {
         return ((this.requiredStrings!= null)&&(!this.requiredStrings.isEmpty()));
     }
 
@@ -283,8 +283,8 @@ public class Collections implements Cloneable
         return ((this.boundedInts == null)?java.util.Collections.emptyList():java.util.Collections.unmodifiableList(this.boundedInts));
     }
 
-    @Generated(value = "com.sun.tools.xjc.Driver", comments = "JAXB RI v2.3.5")
-    public boolean isSetBoundedInts() {
+    @Generated(value = "com.sun.tools.xjc.Driver", comments = (("JAXB RI v2.3.5")+" In order to increase code robustness, this getter method has been set 'final' by the de.informaticum.xjc.plugins.PropertyPlugin during the JAXB/XJC code generating process."))
+    public final boolean isSetBoundedInts() {
         return ((this.boundedInts!= null)&&(!this.boundedInts.isEmpty()));
     }
 
@@ -317,8 +317,8 @@ public class Collections implements Cloneable
         return ((this.items == null)?java.util.Collections.emptyList():java.util.Collections.unmodifiableList(this.items));
     }
 
-    @Generated(value = "com.sun.tools.xjc.Driver", comments = "JAXB RI v2.3.5")
-    public boolean isSetItems() {
+    @Generated(value = "com.sun.tools.xjc.Driver", comments = (("JAXB RI v2.3.5")+" In order to increase code robustness, this getter method has been set 'final' by the de.informaticum.xjc.plugins.PropertyPlugin during the JAXB/XJC code generating process."))
+    public final boolean isSetItems() {
         return ((this.items!= null)&&(!this.items.isEmpty()));
     }
 
@@ -352,8 +352,8 @@ public class Collections implements Cloneable
         return ((this.textOrNumber == null)?java.util.Collections.emptyList():java.util.Collections.unmodifiableList(this.textOrNumber));
     }
 
-    @Generated(value = "com.sun.tools.xjc.Driver", comments = "JAXB RI v2.3.5")
-    public boolean isSetTextOrNumber() {
+    @Generated(value = "com.sun.tools.xjc.Driver", comments = (("JAXB RI v2.3.5")+" In order to increase code robustness, this getter method has been set 'final' by the de.informaticum.xjc.plugins.PropertyPlugin during the JAXB/XJC code generating process."))
+    public final boolean isSetTextOrNumber() {
         return ((this.textOrNumber!= null)&&(!this.textOrNumber.isEmpty()));
     }
 
@@ -1161,8 +1161,8 @@ public class Item implements Cloneable
         this.label = value;
     }
 
-    @Generated(value = "com.sun.tools.xjc.Driver", comments = "JAXB RI v2.3.5")
-    public boolean isSetLabel() {
+    @Generated(value = "com.sun.tools.xjc.Driver", comments = (("JAXB RI v2.3.5")+" In order to increase code robustness, this getter method has been set 'final' by the de.informaticum.xjc.plugins.PropertyPlugin during the JAXB/XJC code generating process."))
+    public final boolean isSetLabel() {
         return (this.label!= null);
     }
 
@@ -1525,8 +1525,8 @@ public class SingleCollection implements Cloneable
         return ((this.values == null)?Collections.emptyList():Collections.unmodifiableList(this.values));
     }
 
-    @Generated(value = "com.sun.tools.xjc.Driver", comments = "JAXB RI v2.3.5")
-    public boolean isSetValues() {
+    @Generated(value = "com.sun.tools.xjc.Driver", comments = (("JAXB RI v2.3.5")+" In order to increase code robustness, this getter method has been set 'final' by the de.informaticum.xjc.plugins.PropertyPlugin during the JAXB/XJC code generating process."))
+    public final boolean isSetValues() {
         return ((this.values!= null)&&(!this.values.isEmpty()));
     }
 
@@ -1921,8 +1921,8 @@ public class Address implements Cloneable
         this.street = value;
     }
 
-    @Generated(value = "com.sun.tools.xjc.Driver", comments = "JAXB RI v2.3.5")
-    public boolean isSetStreet() {
+    @Generated(value = "com.sun.tools.xjc.Driver", comments = (("JAXB RI v2.3.5")+" In order to increase code robustness, this getter method has been set 'final' by the de.informaticum.xjc.plugins.PropertyPlugin during the JAXB/XJC code generating process."))
+    public final boolean isSetStreet() {
         return (this.street!= null);
     }
 
@@ -1956,8 +1956,8 @@ public class Address implements Cloneable
         this.city = value;
     }
 
-    @Generated(value = "com.sun.tools.xjc.Driver", comments = "JAXB RI v2.3.5")
-    public boolean isSetCity() {
+    @Generated(value = "com.sun.tools.xjc.Driver", comments = (("JAXB RI v2.3.5")+" In order to increase code robustness, this getter method has been set 'final' by the de.informaticum.xjc.plugins.PropertyPlugin during the JAXB/XJC code generating process."))
+    public final boolean isSetCity() {
         return (this.city!= null);
     }
 
@@ -2422,8 +2422,8 @@ public class Customer implements Cloneable
         this.name = value;
     }
 
-    @Generated(value = "com.sun.tools.xjc.Driver", comments = "JAXB RI v2.3.5")
-    public boolean isSetName() {
+    @Generated(value = "com.sun.tools.xjc.Driver", comments = (("JAXB RI v2.3.5")+" In order to increase code robustness, this getter method has been set 'final' by the de.informaticum.xjc.plugins.PropertyPlugin during the JAXB/XJC code generating process."))
+    public final boolean isSetName() {
         return (this.name!= null);
     }
 
@@ -2459,8 +2459,8 @@ public class Customer implements Cloneable
         this.homeAddress = ((value == null)?null:((Address) value.clone()));
     }
 
-    @Generated(value = "com.sun.tools.xjc.Driver", comments = "JAXB RI v2.3.5")
-    public boolean isSetHomeAddress() {
+    @Generated(value = "com.sun.tools.xjc.Driver", comments = (("JAXB RI v2.3.5")+" In order to increase code robustness, this getter method has been set 'final' by the de.informaticum.xjc.plugins.PropertyPlugin during the JAXB/XJC code generating process."))
+    public final boolean isSetHomeAddress() {
         return (this.homeAddress!= null);
     }
 
@@ -2495,8 +2495,8 @@ public class Customer implements Cloneable
         this.workAddress = ((value == null)?null:((Address) value.clone()));
     }
 
-    @Generated(value = "com.sun.tools.xjc.Driver", comments = "JAXB RI v2.3.5")
-    public boolean isSetWorkAddress() {
+    @Generated(value = "com.sun.tools.xjc.Driver", comments = (("JAXB RI v2.3.5")+" In order to increase code robustness, this getter method has been set 'final' by the de.informaticum.xjc.plugins.PropertyPlugin during the JAXB/XJC code generating process."))
+    public final boolean isSetWorkAddress() {
         return (this.workAddress!= null);
     }
 
@@ -2524,8 +2524,8 @@ public class Customer implements Cloneable
         return ((this.comment == null)?Collections.emptyList():Collections.unmodifiableList(this.comment));
     }
 
-    @Generated(value = "com.sun.tools.xjc.Driver", comments = "JAXB RI v2.3.5")
-    public boolean isSetComment() {
+    @Generated(value = "com.sun.tools.xjc.Driver", comments = (("JAXB RI v2.3.5")+" In order to increase code robustness, this getter method has been set 'final' by the de.informaticum.xjc.plugins.PropertyPlugin during the JAXB/XJC code generating process."))
+    public final boolean isSetComment() {
         return ((this.comment!= null)&&(!this.comment.isEmpty()));
     }
 
@@ -2563,8 +2563,8 @@ public class Customer implements Cloneable
         this.nickname = value;
     }
 
-    @Generated(value = "com.sun.tools.xjc.Driver", comments = "JAXB RI v2.3.5")
-    public boolean isSetNickname() {
+    @Generated(value = "com.sun.tools.xjc.Driver", comments = (("JAXB RI v2.3.5")+" In order to increase code robustness, this getter method has been set 'final' by the de.informaticum.xjc.plugins.PropertyPlugin during the JAXB/XJC code generating process."))
+    public final boolean isSetNickname() {
         return (this.nickname!= null);
     }
 
@@ -3768,8 +3768,8 @@ public class Fields implements Cloneable
         this.requiredString = value;
     }
 
-    @Generated(value = "com.sun.tools.xjc.Driver", comments = "JAXB RI v2.3.5")
-    public boolean isSetRequiredString() {
+    @Generated(value = "com.sun.tools.xjc.Driver", comments = (("JAXB RI v2.3.5")+" In order to increase code robustness, this getter method has been set 'final' by the de.informaticum.xjc.plugins.PropertyPlugin during the JAXB/XJC code generating process."))
+    public final boolean isSetRequiredString() {
         return (this.requiredString!= null);
     }
 
@@ -3802,8 +3802,8 @@ public class Fields implements Cloneable
         this.optionalString = value;
     }
 
-    @Generated(value = "com.sun.tools.xjc.Driver", comments = "JAXB RI v2.3.5")
-    public boolean isSetOptionalString() {
+    @Generated(value = "com.sun.tools.xjc.Driver", comments = (("JAXB RI v2.3.5")+" In order to increase code robustness, this getter method has been set 'final' by the de.informaticum.xjc.plugins.PropertyPlugin during the JAXB/XJC code generating process."))
+    public final boolean isSetOptionalString() {
         return (this.optionalString!= null);
     }
 
@@ -3836,8 +3836,8 @@ public class Fields implements Cloneable
         this.defaultedString = value;
     }
 
-    @Generated(value = "com.sun.tools.xjc.Driver", comments = "JAXB RI v2.3.5")
-    public boolean isSetDefaultedString() {
+    @Generated(value = "com.sun.tools.xjc.Driver", comments = (("JAXB RI v2.3.5")+" In order to increase code robustness, this getter method has been set 'final' by the de.informaticum.xjc.plugins.PropertyPlugin during the JAXB/XJC code generating process."))
+    public final boolean isSetDefaultedString() {
         return (this.defaultedString!= null);
     }
 
@@ -3865,8 +3865,8 @@ public class Fields implements Cloneable
         this.requiredInt = value;
     }
 
-    @Generated(value = "com.sun.tools.xjc.Driver", comments = "JAXB RI v2.3.5")
-    public boolean isSetRequiredInt() {
+    @Generated(value = "com.sun.tools.xjc.Driver", comments = (("JAXB RI v2.3.5")+" In order to increase code robustness, this getter method has been set 'final' by the de.informaticum.xjc.plugins.PropertyPlugin during the JAXB/XJC code generating process."))
+    public final boolean isSetRequiredInt() {
         return true;
     }
 
@@ -3899,8 +3899,8 @@ public class Fields implements Cloneable
         this.optionalInt = value;
     }
 
-    @Generated(value = "com.sun.tools.xjc.Driver", comments = "JAXB RI v2.3.5")
-    public boolean isSetOptionalInt() {
+    @Generated(value = "com.sun.tools.xjc.Driver", comments = (("JAXB RI v2.3.5")+" In order to increase code robustness, this getter method has been set 'final' by the de.informaticum.xjc.plugins.PropertyPlugin during the JAXB/XJC code generating process."))
+    public final boolean isSetOptionalInt() {
         return (this.optionalInt!= null);
     }
 
@@ -3933,8 +3933,8 @@ public class Fields implements Cloneable
         this.defaultedInt = value;
     }
 
-    @Generated(value = "com.sun.tools.xjc.Driver", comments = "JAXB RI v2.3.5")
-    public boolean isSetDefaultedInt() {
+    @Generated(value = "com.sun.tools.xjc.Driver", comments = (("JAXB RI v2.3.5")+" In order to increase code robustness, this getter method has been set 'final' by the de.informaticum.xjc.plugins.PropertyPlugin during the JAXB/XJC code generating process."))
+    public final boolean isSetDefaultedInt() {
         return (this.defaultedInt!= null);
     }
 
@@ -3962,8 +3962,8 @@ public class Fields implements Cloneable
         this.requiredBoolean = value;
     }
 
-    @Generated(value = "com.sun.tools.xjc.Driver", comments = "JAXB RI v2.3.5")
-    public boolean isSetRequiredBoolean() {
+    @Generated(value = "com.sun.tools.xjc.Driver", comments = (("JAXB RI v2.3.5")+" In order to increase code robustness, this getter method has been set 'final' by the de.informaticum.xjc.plugins.PropertyPlugin during the JAXB/XJC code generating process."))
+    public final boolean isSetRequiredBoolean() {
         return true;
     }
 
@@ -3996,8 +3996,8 @@ public class Fields implements Cloneable
         this.optionalBoolean = value;
     }
 
-    @Generated(value = "com.sun.tools.xjc.Driver", comments = "JAXB RI v2.3.5")
-    public boolean isSetOptionalBoolean() {
+    @Generated(value = "com.sun.tools.xjc.Driver", comments = (("JAXB RI v2.3.5")+" In order to increase code robustness, this getter method has been set 'final' by the de.informaticum.xjc.plugins.PropertyPlugin during the JAXB/XJC code generating process."))
+    public final boolean isSetOptionalBoolean() {
         return (this.optionalBoolean!= null);
     }
 
@@ -4031,8 +4031,8 @@ public class Fields implements Cloneable
         this.requiredDecimal = value;
     }
 
-    @Generated(value = "com.sun.tools.xjc.Driver", comments = "JAXB RI v2.3.5")
-    public boolean isSetRequiredDecimal() {
+    @Generated(value = "com.sun.tools.xjc.Driver", comments = (("JAXB RI v2.3.5")+" In order to increase code robustness, this getter method has been set 'final' by the de.informaticum.xjc.plugins.PropertyPlugin during the JAXB/XJC code generating process."))
+    public final boolean isSetRequiredDecimal() {
         return (this.requiredDecimal!= null);
     }
 
@@ -4067,8 +4067,8 @@ public class Fields implements Cloneable
         this.optionalDate = ((value == null)?null:((XMLGregorianCalendar) value.clone()));
     }
 
-    @Generated(value = "com.sun.tools.xjc.Driver", comments = "JAXB RI v2.3.5")
-    public boolean isSetOptionalDate() {
+    @Generated(value = "com.sun.tools.xjc.Driver", comments = (("JAXB RI v2.3.5")+" In order to increase code robustness, this getter method has been set 'final' by the de.informaticum.xjc.plugins.PropertyPlugin during the JAXB/XJC code generating process."))
+    public final boolean isSetOptionalDate() {
         return (this.optionalDate!= null);
     }
 
@@ -4102,8 +4102,8 @@ public class Fields implements Cloneable
         this.nillableString = value;
     }
 
-    @Generated(value = "com.sun.tools.xjc.Driver", comments = "JAXB RI v2.3.5")
-    public boolean isSetNillableString() {
+    @Generated(value = "com.sun.tools.xjc.Driver", comments = (("JAXB RI v2.3.5")+" In order to increase code robustness, this getter method has been set 'final' by the de.informaticum.xjc.plugins.PropertyPlugin during the JAXB/XJC code generating process."))
+    public final boolean isSetNillableString() {
         return (this.nillableString!= null);
     }
 
@@ -4136,8 +4136,8 @@ public class Fields implements Cloneable
         this.optionalNillableString = value;
     }
 
-    @Generated(value = "com.sun.tools.xjc.Driver", comments = "JAXB RI v2.3.5")
-    public boolean isSetOptionalNillableString() {
+    @Generated(value = "com.sun.tools.xjc.Driver", comments = (("JAXB RI v2.3.5")+" In order to increase code robustness, this getter method has been set 'final' by the de.informaticum.xjc.plugins.PropertyPlugin during the JAXB/XJC code generating process."))
+    public final boolean isSetOptionalNillableString() {
         return (this.optionalNillableString!= null);
     }
 
@@ -4171,8 +4171,8 @@ public class Fields implements Cloneable
         this.requiredAttribute = value;
     }
 
-    @Generated(value = "com.sun.tools.xjc.Driver", comments = "JAXB RI v2.3.5")
-    public boolean isSetRequiredAttribute() {
+    @Generated(value = "com.sun.tools.xjc.Driver", comments = (("JAXB RI v2.3.5")+" In order to increase code robustness, this getter method has been set 'final' by the de.informaticum.xjc.plugins.PropertyPlugin during the JAXB/XJC code generating process."))
+    public final boolean isSetRequiredAttribute() {
         return (this.requiredAttribute!= null);
     }
 
@@ -4205,8 +4205,8 @@ public class Fields implements Cloneable
         this.optionalAttribute = value;
     }
 
-    @Generated(value = "com.sun.tools.xjc.Driver", comments = "JAXB RI v2.3.5")
-    public boolean isSetOptionalAttribute() {
+    @Generated(value = "com.sun.tools.xjc.Driver", comments = (("JAXB RI v2.3.5")+" In order to increase code robustness, this getter method has been set 'final' by the de.informaticum.xjc.plugins.PropertyPlugin during the JAXB/XJC code generating process."))
+    public final boolean isSetOptionalAttribute() {
         return (this.optionalAttribute!= null);
     }
 
@@ -4239,8 +4239,8 @@ public class Fields implements Cloneable
         this.defaultedAttribute = value;
     }
 
-    @Generated(value = "com.sun.tools.xjc.Driver", comments = "JAXB RI v2.3.5")
-    public boolean isSetDefaultedAttribute() {
+    @Generated(value = "com.sun.tools.xjc.Driver", comments = (("JAXB RI v2.3.5")+" In order to increase code robustness, this getter method has been set 'final' by the de.informaticum.xjc.plugins.PropertyPlugin during the JAXB/XJC code generating process."))
+    public final boolean isSetDefaultedAttribute() {
         return (this.defaultedAttribute!= null);
     }
 
@@ -5378,8 +5378,8 @@ public class Customised implements Cloneable
         this.name = value;
     }
 
-    @Generated(value = "com.sun.tools.xjc.Driver", comments = "JAXB RI v2.3.5")
-    public boolean isSetName() {
+    @Generated(value = "com.sun.tools.xjc.Driver", comments = (("JAXB RI v2.3.5")+" In order to increase code robustness, this getter method has been set 'final' by the de.informaticum.xjc.plugins.PropertyPlugin during the JAXB/XJC code generating process."))
+    public final boolean isSetName() {
         return (this.name!= null);
     }
 
@@ -5412,8 +5412,8 @@ public class Customised implements Cloneable
         this.optionalCount = value;
     }
 
-    @Generated(value = "com.sun.tools.xjc.Driver", comments = "JAXB RI v2.3.5")
-    public boolean isSetOptionalCount() {
+    @Generated(value = "com.sun.tools.xjc.Driver", comments = (("JAXB RI v2.3.5")+" In order to increase code robustness, this getter method has been set 'final' by the de.informaticum.xjc.plugins.PropertyPlugin during the JAXB/XJC code generating process."))
+    public final boolean isSetOptionalCount() {
         return (this.optionalCount!= null);
     }
 
@@ -5441,8 +5441,8 @@ public class Customised implements Cloneable
         return ((this.values == null)?Collections.emptyList():Collections.unmodifiableList(this.values));
     }
 
-    @Generated(value = "com.sun.tools.xjc.Driver", comments = "JAXB RI v2.3.5")
-    public boolean isSetValues() {
+    @Generated(value = "com.sun.tools.xjc.Driver", comments = (("JAXB RI v2.3.5")+" In order to increase code robustness, this getter method has been set 'final' by the de.informaticum.xjc.plugins.PropertyPlugin during the JAXB/XJC code generating process."))
+    public final boolean isSetValues() {
         return ((this.values!= null)&&(!this.values.isEmpty()));
     }
 
@@ -5957,8 +5957,8 @@ public abstract class AbstractBase implements Cloneable
         this.id = value;
     }
 
-    @Generated(value = "com.sun.tools.xjc.Driver", comments = "JAXB RI v2.3.5")
-    public boolean isSetId() {
+    @Generated(value = "com.sun.tools.xjc.Driver", comments = (("JAXB RI v2.3.5")+" In order to increase code robustness, this getter method has been set 'final' by the de.informaticum.xjc.plugins.PropertyPlugin during the JAXB/XJC code generating process."))
+    public final boolean isSetId() {
         return (this.id!= null);
     }
 
@@ -6250,8 +6250,8 @@ public class DerivedFromFieldless
         this.value = value;
     }
 
-    @Generated(value = "com.sun.tools.xjc.Driver", comments = "JAXB RI v2.3.5")
-    public boolean isSetValue() {
+    @Generated(value = "com.sun.tools.xjc.Driver", comments = (("JAXB RI v2.3.5")+" In order to increase code robustness, this getter method has been set 'final' by the de.informaticum.xjc.plugins.PropertyPlugin during the JAXB/XJC code generating process."))
+    public final boolean isSetValue() {
         return (this.value!= null);
     }
 
@@ -7050,8 +7050,8 @@ public class Leaf
         this.count = value;
     }
 
-    @Generated(value = "com.sun.tools.xjc.Driver", comments = "JAXB RI v2.3.5")
-    public boolean isSetCount() {
+    @Generated(value = "com.sun.tools.xjc.Driver", comments = (("JAXB RI v2.3.5")+" In order to increase code robustness, this getter method has been set 'final' by the de.informaticum.xjc.plugins.PropertyPlugin during the JAXB/XJC code generating process."))
+    public final boolean isSetCount() {
         return true;
     }
 
@@ -7079,8 +7079,8 @@ public class Leaf
         return ((this.tags == null)?Collections.emptyList():Collections.unmodifiableList(this.tags));
     }
 
-    @Generated(value = "com.sun.tools.xjc.Driver", comments = "JAXB RI v2.3.5")
-    public boolean isSetTags() {
+    @Generated(value = "com.sun.tools.xjc.Driver", comments = (("JAXB RI v2.3.5")+" In order to increase code robustness, this getter method has been set 'final' by the de.informaticum.xjc.plugins.PropertyPlugin during the JAXB/XJC code generating process."))
+    public final boolean isSetTags() {
         return ((this.tags!= null)&&(!this.tags.isEmpty()));
     }
 
@@ -7540,8 +7540,8 @@ public class Middle
         this.name = value;
     }
 
-    @Generated(value = "com.sun.tools.xjc.Driver", comments = "JAXB RI v2.3.5")
-    public boolean isSetName() {
+    @Generated(value = "com.sun.tools.xjc.Driver", comments = (("JAXB RI v2.3.5")+" In order to increase code robustness, this getter method has been set 'final' by the de.informaticum.xjc.plugins.PropertyPlugin during the JAXB/XJC code generating process."))
+    public final boolean isSetName() {
         return (this.name!= null);
     }
 
@@ -8118,8 +8118,8 @@ public class Outer implements Cloneable
         this.colour = value;
     }
 
-    @Generated(value = "com.sun.tools.xjc.Driver", comments = "JAXB RI v2.3.5")
-    public boolean isSetColour() {
+    @Generated(value = "com.sun.tools.xjc.Driver", comments = (("JAXB RI v2.3.5")+" In order to increase code robustness, this getter method has been set 'final' by the de.informaticum.xjc.plugins.PropertyPlugin during the JAXB/XJC code generating process."))
+    public final boolean isSetColour() {
         return (this.colour!= null);
     }
 
@@ -8155,8 +8155,8 @@ public class Outer implements Cloneable
         this.inner = ((value == null)?null:((Outer.Inner) value.clone()));
     }
 
-    @Generated(value = "com.sun.tools.xjc.Driver", comments = "JAXB RI v2.3.5")
-    public boolean isSetInner() {
+    @Generated(value = "com.sun.tools.xjc.Driver", comments = (("JAXB RI v2.3.5")+" In order to increase code robustness, this getter method has been set 'final' by the de.informaticum.xjc.plugins.PropertyPlugin during the JAXB/XJC code generating process."))
+    public final boolean isSetInner() {
         return (this.inner!= null);
     }
 
@@ -8184,8 +8184,8 @@ public class Outer implements Cloneable
         return ((this.inners == null)?Collections.emptyList():Collections.unmodifiableList(this.inners));
     }
 
-    @Generated(value = "com.sun.tools.xjc.Driver", comments = "JAXB RI v2.3.5")
-    public boolean isSetInners() {
+    @Generated(value = "com.sun.tools.xjc.Driver", comments = (("JAXB RI v2.3.5")+" In order to increase code robustness, this getter method has been set 'final' by the de.informaticum.xjc.plugins.PropertyPlugin during the JAXB/XJC code generating process."))
+    public final boolean isSetInners() {
         return ((this.inners!= null)&&(!this.inners.isEmpty()));
     }
 
@@ -8223,8 +8223,8 @@ public class Outer implements Cloneable
         this.size = value;
     }
 
-    @Generated(value = "com.sun.tools.xjc.Driver", comments = "JAXB RI v2.3.5")
-    public boolean isSetSize() {
+    @Generated(value = "com.sun.tools.xjc.Driver", comments = (("JAXB RI v2.3.5")+" In order to increase code robustness, this getter method has been set 'final' by the de.informaticum.xjc.plugins.PropertyPlugin during the JAXB/XJC code generating process."))
+    public final boolean isSetSize() {
         return (this.size!= null);
     }
 
@@ -8767,8 +8767,8 @@ public class Outer implements Cloneable
             this.text = value;
         }
 
-        @Generated(value = "com.sun.tools.xjc.Driver", comments = "JAXB RI v2.3.5")
-        public boolean isSetText() {
+        @Generated(value = "com.sun.tools.xjc.Driver", comments = (("JAXB RI v2.3.5")+" In order to increase code robustness, this getter method has been set 'final' by the de.informaticum.xjc.plugins.PropertyPlugin during the JAXB/XJC code generating process."))
+        public final boolean isSetText() {
             return (this.text!= null);
         }
 
@@ -8803,8 +8803,8 @@ public class Outer implements Cloneable
             this.innermost = ((value == null)?null:((Outer.Inner.Innermost) value.clone()));
         }
 
-        @Generated(value = "com.sun.tools.xjc.Driver", comments = "JAXB RI v2.3.5")
-        public boolean isSetInnermost() {
+        @Generated(value = "com.sun.tools.xjc.Driver", comments = (("JAXB RI v2.3.5")+" In order to increase code robustness, this getter method has been set 'final' by the de.informaticum.xjc.plugins.PropertyPlugin during the JAXB/XJC code generating process."))
+        public final boolean isSetInnermost() {
             return (this.innermost!= null);
         }
 
@@ -9136,8 +9136,8 @@ public class Outer implements Cloneable
                 this.flag = value;
             }
 
-            @Generated(value = "com.sun.tools.xjc.Driver", comments = "JAXB RI v2.3.5")
-            public boolean isSetFlag() {
+            @Generated(value = "com.sun.tools.xjc.Driver", comments = (("JAXB RI v2.3.5")+" In order to increase code robustness, this getter method has been set 'final' by the de.informaticum.xjc.plugins.PropertyPlugin during the JAXB/XJC code generating process."))
+            public final boolean isSetFlag() {
                 return true;
             }
 
@@ -9406,8 +9406,8 @@ public class Outer implements Cloneable
             this.number = value;
         }
 
-        @Generated(value = "com.sun.tools.xjc.Driver", comments = "JAXB RI v2.3.5")
-        public boolean isSetNumber() {
+        @Generated(value = "com.sun.tools.xjc.Driver", comments = (("JAXB RI v2.3.5")+" In order to increase code robustness, this getter method has been set 'final' by the de.informaticum.xjc.plugins.PropertyPlugin during the JAXB/XJC code generating process."))
+        public final boolean isSetNumber() {
             return true;
         }
 
@@ -9824,8 +9824,8 @@ public class Binaries implements Cloneable
         this.base64 = ((value == null)?null:((byte[]) value.clone()));
     }
 
-    @Generated(value = "com.sun.tools.xjc.Driver", comments = "JAXB RI v2.3.5")
-    public boolean isSetBase64() {
+    @Generated(value = "com.sun.tools.xjc.Driver", comments = (("JAXB RI v2.3.5")+" In order to increase code robustness, this getter method has been set 'final' by the de.informaticum.xjc.plugins.PropertyPlugin during the JAXB/XJC code generating process."))
+    public final boolean isSetBase64() {
         return (this.base64 != null);
     }
 
@@ -9859,8 +9859,8 @@ public class Binaries implements Cloneable
         this.optionalBase64 = ((value == null)?null:((byte[]) value.clone()));
     }
 
-    @Generated(value = "com.sun.tools.xjc.Driver", comments = "JAXB RI v2.3.5")
-    public boolean isSetOptionalBase64() {
+    @Generated(value = "com.sun.tools.xjc.Driver", comments = (("JAXB RI v2.3.5")+" In order to increase code robustness, this getter method has been set 'final' by the de.informaticum.xjc.plugins.PropertyPlugin during the JAXB/XJC code generating process."))
+    public final boolean isSetOptionalBase64() {
         return (this.optionalBase64 != null);
     }
 
@@ -9896,8 +9896,8 @@ public class Binaries implements Cloneable
         this.hex = ((value == null)?null:((byte[]) value.clone()));
     }
 
-    @Generated(value = "com.sun.tools.xjc.Driver", comments = "JAXB RI v2.3.5")
-    public boolean isSetHex() {
+    @Generated(value = "com.sun.tools.xjc.Driver", comments = (("JAXB RI v2.3.5")+" In order to increase code robustness, this getter method has been set 'final' by the de.informaticum.xjc.plugins.PropertyPlugin during the JAXB/XJC code generating process."))
+    public final boolean isSetHex() {
         return (this.hex!= null);
     }
 
@@ -9924,8 +9924,8 @@ public class Binaries implements Cloneable
         return ((this.base64S == null)?Collections.emptyList():Collections.unmodifiableList(this.base64S));
     }
 
-    @Generated(value = "com.sun.tools.xjc.Driver", comments = "JAXB RI v2.3.5")
-    public boolean isSetBase64S() {
+    @Generated(value = "com.sun.tools.xjc.Driver", comments = (("JAXB RI v2.3.5")+" In order to increase code robustness, this getter method has been set 'final' by the de.informaticum.xjc.plugins.PropertyPlugin during the JAXB/XJC code generating process."))
+    public final boolean isSetBase64S() {
         return ((this.base64S!= null)&&(!this.base64S.isEmpty()));
     }
 
@@ -9958,8 +9958,8 @@ public class Binaries implements Cloneable
         return ((this.ints == null)?Collections.emptyList():Collections.unmodifiableList(this.ints));
     }
 
-    @Generated(value = "com.sun.tools.xjc.Driver", comments = "JAXB RI v2.3.5")
-    public boolean isSetInts() {
+    @Generated(value = "com.sun.tools.xjc.Driver", comments = (("JAXB RI v2.3.5")+" In order to increase code robustness, this getter method has been set 'final' by the de.informaticum.xjc.plugins.PropertyPlugin during the JAXB/XJC code generating process."))
+    public final boolean isSetInts() {
         return ((this.ints!= null)&&(!this.ints.isEmpty()));
     }
 
@@ -11349,8 +11349,8 @@ public class Primitives implements Cloneable
         this.aBoolean = value;
     }
 
-    @Generated(value = "com.sun.tools.xjc.Driver", comments = "JAXB RI v2.3.5")
-    public boolean isSetABoolean() {
+    @Generated(value = "com.sun.tools.xjc.Driver", comments = (("JAXB RI v2.3.5")+" In order to increase code robustness, this getter method has been set 'final' by the de.informaticum.xjc.plugins.PropertyPlugin during the JAXB/XJC code generating process."))
+    public final boolean isSetABoolean() {
         return true;
     }
 
@@ -11378,8 +11378,8 @@ public class Primitives implements Cloneable
         this.aByte = value;
     }
 
-    @Generated(value = "com.sun.tools.xjc.Driver", comments = "JAXB RI v2.3.5")
-    public boolean isSetAByte() {
+    @Generated(value = "com.sun.tools.xjc.Driver", comments = (("JAXB RI v2.3.5")+" In order to increase code robustness, this getter method has been set 'final' by the de.informaticum.xjc.plugins.PropertyPlugin during the JAXB/XJC code generating process."))
+    public final boolean isSetAByte() {
         return true;
     }
 
@@ -11407,8 +11407,8 @@ public class Primitives implements Cloneable
         this.aShort = value;
     }
 
-    @Generated(value = "com.sun.tools.xjc.Driver", comments = "JAXB RI v2.3.5")
-    public boolean isSetAShort() {
+    @Generated(value = "com.sun.tools.xjc.Driver", comments = (("JAXB RI v2.3.5")+" In order to increase code robustness, this getter method has been set 'final' by the de.informaticum.xjc.plugins.PropertyPlugin during the JAXB/XJC code generating process."))
+    public final boolean isSetAShort() {
         return true;
     }
 
@@ -11436,8 +11436,8 @@ public class Primitives implements Cloneable
         this.anInt = value;
     }
 
-    @Generated(value = "com.sun.tools.xjc.Driver", comments = "JAXB RI v2.3.5")
-    public boolean isSetAnInt() {
+    @Generated(value = "com.sun.tools.xjc.Driver", comments = (("JAXB RI v2.3.5")+" In order to increase code robustness, this getter method has been set 'final' by the de.informaticum.xjc.plugins.PropertyPlugin during the JAXB/XJC code generating process."))
+    public final boolean isSetAnInt() {
         return true;
     }
 
@@ -11465,8 +11465,8 @@ public class Primitives implements Cloneable
         this.aLong = value;
     }
 
-    @Generated(value = "com.sun.tools.xjc.Driver", comments = "JAXB RI v2.3.5")
-    public boolean isSetALong() {
+    @Generated(value = "com.sun.tools.xjc.Driver", comments = (("JAXB RI v2.3.5")+" In order to increase code robustness, this getter method has been set 'final' by the de.informaticum.xjc.plugins.PropertyPlugin during the JAXB/XJC code generating process."))
+    public final boolean isSetALong() {
         return true;
     }
 
@@ -11494,8 +11494,8 @@ public class Primitives implements Cloneable
         this.aFloat = value;
     }
 
-    @Generated(value = "com.sun.tools.xjc.Driver", comments = "JAXB RI v2.3.5")
-    public boolean isSetAFloat() {
+    @Generated(value = "com.sun.tools.xjc.Driver", comments = (("JAXB RI v2.3.5")+" In order to increase code robustness, this getter method has been set 'final' by the de.informaticum.xjc.plugins.PropertyPlugin during the JAXB/XJC code generating process."))
+    public final boolean isSetAFloat() {
         return true;
     }
 
@@ -11523,8 +11523,8 @@ public class Primitives implements Cloneable
         this.aDouble = value;
     }
 
-    @Generated(value = "com.sun.tools.xjc.Driver", comments = "JAXB RI v2.3.5")
-    public boolean isSetADouble() {
+    @Generated(value = "com.sun.tools.xjc.Driver", comments = (("JAXB RI v2.3.5")+" In order to increase code robustness, this getter method has been set 'final' by the de.informaticum.xjc.plugins.PropertyPlugin during the JAXB/XJC code generating process."))
+    public final boolean isSetADouble() {
         return true;
     }
 
@@ -11557,8 +11557,8 @@ public class Primitives implements Cloneable
         this.optionalBoolean = value;
     }
 
-    @Generated(value = "com.sun.tools.xjc.Driver", comments = "JAXB RI v2.3.5")
-    public boolean isSetOptionalBoolean() {
+    @Generated(value = "com.sun.tools.xjc.Driver", comments = (("JAXB RI v2.3.5")+" In order to increase code robustness, this getter method has been set 'final' by the de.informaticum.xjc.plugins.PropertyPlugin during the JAXB/XJC code generating process."))
+    public final boolean isSetOptionalBoolean() {
         return (this.optionalBoolean!= null);
     }
 
@@ -11591,8 +11591,8 @@ public class Primitives implements Cloneable
         this.optionalByte = value;
     }
 
-    @Generated(value = "com.sun.tools.xjc.Driver", comments = "JAXB RI v2.3.5")
-    public boolean isSetOptionalByte() {
+    @Generated(value = "com.sun.tools.xjc.Driver", comments = (("JAXB RI v2.3.5")+" In order to increase code robustness, this getter method has been set 'final' by the de.informaticum.xjc.plugins.PropertyPlugin during the JAXB/XJC code generating process."))
+    public final boolean isSetOptionalByte() {
         return (this.optionalByte!= null);
     }
 
@@ -11625,8 +11625,8 @@ public class Primitives implements Cloneable
         this.optionalShort = value;
     }
 
-    @Generated(value = "com.sun.tools.xjc.Driver", comments = "JAXB RI v2.3.5")
-    public boolean isSetOptionalShort() {
+    @Generated(value = "com.sun.tools.xjc.Driver", comments = (("JAXB RI v2.3.5")+" In order to increase code robustness, this getter method has been set 'final' by the de.informaticum.xjc.plugins.PropertyPlugin during the JAXB/XJC code generating process."))
+    public final boolean isSetOptionalShort() {
         return (this.optionalShort!= null);
     }
 
@@ -11659,8 +11659,8 @@ public class Primitives implements Cloneable
         this.optionalInt = value;
     }
 
-    @Generated(value = "com.sun.tools.xjc.Driver", comments = "JAXB RI v2.3.5")
-    public boolean isSetOptionalInt() {
+    @Generated(value = "com.sun.tools.xjc.Driver", comments = (("JAXB RI v2.3.5")+" In order to increase code robustness, this getter method has been set 'final' by the de.informaticum.xjc.plugins.PropertyPlugin during the JAXB/XJC code generating process."))
+    public final boolean isSetOptionalInt() {
         return (this.optionalInt!= null);
     }
 
@@ -11693,8 +11693,8 @@ public class Primitives implements Cloneable
         this.optionalLong = value;
     }
 
-    @Generated(value = "com.sun.tools.xjc.Driver", comments = "JAXB RI v2.3.5")
-    public boolean isSetOptionalLong() {
+    @Generated(value = "com.sun.tools.xjc.Driver", comments = (("JAXB RI v2.3.5")+" In order to increase code robustness, this getter method has been set 'final' by the de.informaticum.xjc.plugins.PropertyPlugin during the JAXB/XJC code generating process."))
+    public final boolean isSetOptionalLong() {
         return (this.optionalLong!= null);
     }
 
@@ -11727,8 +11727,8 @@ public class Primitives implements Cloneable
         this.optionalFloat = value;
     }
 
-    @Generated(value = "com.sun.tools.xjc.Driver", comments = "JAXB RI v2.3.5")
-    public boolean isSetOptionalFloat() {
+    @Generated(value = "com.sun.tools.xjc.Driver", comments = (("JAXB RI v2.3.5")+" In order to increase code robustness, this getter method has been set 'final' by the de.informaticum.xjc.plugins.PropertyPlugin during the JAXB/XJC code generating process."))
+    public final boolean isSetOptionalFloat() {
         return (this.optionalFloat!= null);
     }
 
@@ -11761,8 +11761,8 @@ public class Primitives implements Cloneable
         this.optionalDouble = value;
     }
 
-    @Generated(value = "com.sun.tools.xjc.Driver", comments = "JAXB RI v2.3.5")
-    public boolean isSetOptionalDouble() {
+    @Generated(value = "com.sun.tools.xjc.Driver", comments = (("JAXB RI v2.3.5")+" In order to increase code robustness, this getter method has been set 'final' by the de.informaticum.xjc.plugins.PropertyPlugin during the JAXB/XJC code generating process."))
+    public final boolean isSetOptionalDouble() {
         return (this.optionalDouble!= null);
     }
 

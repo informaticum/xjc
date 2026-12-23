@@ -667,6 +667,14 @@ public enum OutlineAnalysis {
     public static final String UNSET = "unset";
 
     /**
+     * The prefix of XJC's {@code isSetXyz()} methods.
+     *
+     * @see #generatedIsSettersOf(ClassOutline)
+     * @see com.sun.tools.xjc.generator.bean.field.IsSetField
+     */
+    public static final String IS_SET = "isSet";
+
+    /**
      * The prefix of the "wither"-methods.
      *
      * @see #guessWitherName(FieldOutline)
@@ -1266,6 +1274,27 @@ public enum OutlineAnalysis {
             }
         }
         return unsetters;
+    }
+
+    /**
+     * Returns {@linkplain #generatedPropertiesOf(ClassOutline) all declared fields} that XJC has rendered as an {@link IsSetField} (see {@link #isIsSetField(FieldOutline)}) and
+     * each according {@code isSetXyz()} method of a given {@link ClassOutline class outline}.
+     *
+     * The returned {@link LinkedHashMap} is ordered similarly to the result order of {@link ClassOutline#getDeclaredFields()}.
+     *
+     * @param clazz
+     *            the class to analyse
+     * @return a map of all such declared fields and according {@code isSetXyz()} method
+     */
+    public static final LinkedHashMap<FieldOutline, Entry<JFieldVar, JMethod>> generatedIsSettersOf(final ClassOutline clazz) {
+        final var isSetters = new LinkedHashMap<FieldOutline, Entry<JFieldVar, JMethod>>();
+        for (final var property : generatedPropertiesOf(clazz).entrySet()) {
+            final var field = property.getKey();
+            if (isIsSetField(field)) {
+                getMethod(clazz, IS_SET + field.getPropertyInfo().getName(true)).ifPresent($isSetter -> isSetters.put(field, new SimpleImmutableEntry<>(property.getValue(), $isSetter)));
+            }
+        }
+        return isSetters;
     }
 
     /**
