@@ -112,9 +112,9 @@ public class CodeRetrofitTest {
         final var $original = this.$origin.annotate(Deprecated.class);
         final var $copy = CodeRetrofit.copyAnnotation($original, this.$caller);
         assertThat($copy.getAnnotationMembers()).isEmpty();
-        // cosmetic difference only: the copy always initialises its (empty) member map and, thus, is rendered with parentheses
+        // neither the original nor the copy is rendered with parentheses
         assertThat(CodeModelAnalysis.render($original)).isEqualTo("@java.lang.Deprecated");
-        assertThat(CodeModelAnalysis.render($copy)).isEqualTo("@java.lang.Deprecated()");
+        assertThat(CodeModelAnalysis.render($copy)).isEqualTo("@java.lang.Deprecated");
     }
 
 }

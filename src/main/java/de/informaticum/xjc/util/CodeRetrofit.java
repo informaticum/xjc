@@ -197,6 +197,9 @@ public enum CodeRetrofit {
      */
     public static final JAnnotationUse copyAnnotation(final JAnnotationUse $annotation, final JAnnotatable $target) {
         final var $copy = $target.annotate($annotation.getAnnotationClass());
+        if ($annotation.getAnnotationMembers().isEmpty()) {
+            return $copy; // without the internal field, there are no superfluous parentheses
+        }
         $copy.getAnnotationMembers(); // initialises the internal field
         Map<String, JAnnotationValue> $members = readInternalField(JAnnotationUse.class, ANNOTATION_MEMBERS, $copy);
         if ($members == null) {
