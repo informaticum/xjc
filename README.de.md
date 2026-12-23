@@ -5,6 +5,7 @@ Zugegeben, XML/SOAP und Web-Services mögen altmodische Techniken sein -- aber s
 # Informaticums Plugins für angepassten JAXB/JAX-WS-Java-Code
 
 Dieses Projekt bietet einige Plugins, die zusammen mit der Code-Generierung verwendet werden können, z. B. durch das [Apache CXF WSDL-to-Java Plugin](https://cxf.apache.org/docs/maven-cxf-codegen-plugin-wsdl-to-java.html).
+(Wie sich auf dieser Grundlage ein eigenes Plugin schreiben lässt, beschreibt [xjc-plugins für Enthusiasten](ENTHUSIAST.de.md).)
 
 Die Plugins werden in der Reihenfolge ihrer Ausführung vorgestellt.
 Unabhängig von der Reihenfolge der `xjc`-Argumente laufen die Plugins immer in dieser Reihenfolge (trace, reuse, boilerplate, construction, properties), da einige von ihnen auf dem Code aufbauen, den ein vorheriges erzeugt hat.
