@@ -50,6 +50,8 @@ import static de.informaticum.xjc.plugins.i18n.BoilerplatePluginMessages.OPTION_
 import static de.informaticum.xjc.plugins.i18n.BoilerplatePluginMessages.TOSTRING_COMMENT;
 import static de.informaticum.xjc.plugins.i18n.BoilerplatePluginMessages.TOSTRING_NOTE;
 import static de.informaticum.xjc.plugins.i18n.ClassNotesMessages.OBJECT_METHODS;
+import static de.informaticum.xjc.util.Assertions.assertAbsent;
+import static de.informaticum.xjc.util.Assertions.assertNoPrimitive;
 import static de.informaticum.xjc.util.CodeModelAnalysis.$null;
 import static de.informaticum.xjc.util.CodeModelAnalysis.$super;
 import static de.informaticum.xjc.util.CodeModelAnalysis.$this;
@@ -62,7 +64,6 @@ import static de.informaticum.xjc.util.OutlineAnalysis.holdsUntypedElements;
 import static de.informaticum.xjc.util.OutlineAnalysis.isReferenceProperty;
 import static java.lang.String.format;
 import static java.util.Arrays.asList;
-import static org.assertj.core.api.Assertions.assertThat;
 import static org.slf4j.LoggerFactory.getLogger;
 import java.util.AbstractMap.SimpleImmutableEntry;
 import java.util.ArrayList;
@@ -185,7 +186,7 @@ extends AdoptAnnotationsPlugin {
             return;
         };
         // 1/4: Declare
-        assertThat($lookup).isNotPresent();
+        assertAbsent($lookup, "There must not be any method #equals(Object) yet.");
         LOG.info(GENERATE_METHOD, fullNameOf(clazz), EQUALS_SIGNATURE);
         final var $ImplClass = clazz.getImplClass();
         final var $equals = $ImplClass.method(PUBLIC, boolean.class, equals);
@@ -229,7 +230,7 @@ extends AdoptAnnotationsPlugin {
                     $comparisons.add($Arrays.staticInvoke("equals").arg($this.ref($field)).arg($that.ref($field)));
                 } else if ($field.type().isArray()) {
                     // invoke Arrays#deepEquals(Object[],Object[]) comparison for arrays of non-primitive types
-                    assertThat($field.type().elementType().isPrimitive()).isFalse();
+                    assertNoPrimitive($field.type().elementType());
                     $comparisons.add($Arrays.staticInvoke("deepEquals").arg($this.ref($field)).arg($that.ref($field)));
                 } else {
                     // invoke Objects#equals(Object,Object) in any other case
@@ -249,7 +250,7 @@ extends AdoptAnnotationsPlugin {
             return;
         };
         // 1/4: Declare
-        assertThat($lookup).isNotPresent();
+        assertAbsent($lookup, "There must not be any method #hashCode() yet.");
         LOG.info(GENERATE_METHOD, fullNameOf(clazz), HASHCODE_SIGNATURE);
         final var $ImplClass = clazz.getImplClass();
         final var $hashCode = $ImplClass.method(PUBLIC, int.class, hashCode);
@@ -283,7 +284,7 @@ extends AdoptAnnotationsPlugin {
                 $hashCodeArgs.arg($Arrays.staticInvoke("hashCode").arg($this.ref($field)));
             } else if ($field.type().isArray()) {
                 // invoke Arrays#deepHashCode(Object[]) calculation for arrays of non-primitive types
-                assertThat($field.type().elementType().isPrimitive()).isFalse();
+                assertNoPrimitive($field.type().elementType());
                 $hashCodeArgs.arg($Arrays.staticInvoke("deepHashCode").arg($this.ref($field)));
             } else {
                 // collect this non-primitive field as an argument for subsequent Arrays#hashCode(Object[]) in any other case
@@ -320,7 +321,7 @@ extends AdoptAnnotationsPlugin {
             return;
         };
         // 1/4: Declare
-        assertThat($lookup).isNotPresent();
+        assertAbsent($lookup, "There must not be any method #toString() yet.");
         LOG.info(GENERATE_METHOD, fullNameOf(clazz), TOSTRING_SIGNATURE);
         final var $ImplClass = clazz.getImplClass();
         final var $toString = $ImplClass.method(PUBLIC, String.class, toString);
@@ -355,7 +356,7 @@ extends AdoptAnnotationsPlugin {
                 $pieces = $pieces.invoke("add").arg(lit(name + ": ").plus($Arrays.staticInvoke("toString").arg($this.ref($field))));
             } else if ($field.type().isArray()) {
                 // invoke Arrays#deepToString(Object[]) calculation for arrays of non-primitive types
-                assertThat($field.type().elementType().isPrimitive()).isFalse();
+                assertNoPrimitive($field.type().elementType());
                 $pieces = $pieces.invoke("add").arg(lit(name + ": ").plus($Arrays.staticInvoke("deepToString").arg($this.ref($field))));
             } else {
                 // invoke Objects#toString(Object) in any other case

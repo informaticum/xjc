@@ -2,6 +2,11 @@ package de.informaticum.xjc.util;
 
 import static com.sun.codemodel.JExpr._new;
 import static com.sun.codemodel.JExpr.lit;
+import static de.informaticum.xjc.util.Assertions.assertFalse;
+import static de.informaticum.xjc.util.Assertions.assertPresent;
+import static de.informaticum.xjc.util.Assertions.assertTrue;
+import static de.informaticum.xjc.util.Assertions.assertVoidMethod;
+import static de.informaticum.xjc.util.Assertions.fail;
 import static de.informaticum.xjc.util.CodeModelAnalysis.deoptionalisedTypeFor;
 import static de.informaticum.xjc.util.CodeModelAnalysis.emptyImmutableInstanceOf;
 import static de.informaticum.xjc.util.CodeModelAnalysis.emptyModifiableInstanceOf;
@@ -10,7 +15,6 @@ import static de.informaticum.xjc.util.Lenience.LENIENT_BREAKPOINT_MESSAGE;
 import static de.informaticum.xjc.util.ReflectionUtil.readInternalField;
 import static java.util.Arrays.stream;
 import static java.util.stream.Collectors.toList;
-import static org.assertj.core.api.Assertions.assertThat;
 import static org.slf4j.LoggerFactory.getLogger;
 import java.util.AbstractMap.SimpleImmutableEntry;
 import java.util.ArrayList;
@@ -136,7 +140,7 @@ public enum OutlineAnalysis {
             // Unreachable for XJC itself: The four kinds above are (at the moment) the only (final) sub-classes of CPropertyInfo created by XJC.
             LOG.error(UNKNOWN_PROPERTY_KIND, fullNameOf(field.parent()), property.getName(false), property.getClass().getName());
             if (!LENIENT) {
-                assertThat(property).withFailMessage(LENIENT_BREAKPOINT_MESSAGE).isInstanceOfAny(CElementPropertyInfo.class, CReferencePropertyInfo.class, CAttributePropertyInfo.class, CValuePropertyInfo.class);
+                fail(LENIENT_BREAKPOINT_MESSAGE);
             }
             return false;
         }
@@ -499,7 +503,7 @@ public enum OutlineAnalysis {
         }
         LOG.error(UNEXPECTED_DOM_HANDLER, propertyName, handler == null ? null : handler.fullName(), expected);
         if (!LENIENT) {
-            assertThat(handler == null ? null : handler.fullName()).withFailMessage(LENIENT_BREAKPOINT_MESSAGE).isEqualTo(expected);
+            fail(LENIENT_BREAKPOINT_MESSAGE);
         }
         return false;
     }
@@ -560,7 +564,7 @@ public enum OutlineAnalysis {
         final var $model = outline.getCodeModel();
         final var property = field.getPropertyInfo();
         if (property.defaultValue != null) {
-            assertThat(property.isCollection()).isFalse();
+            assertFalse(property.isCollection(), () -> "The collection property [" + fullNameOf(field.parent()) + "#" + property.getName(false) + "] must not have any default value.");
             final var $default = property.defaultValue.compute(outline);
             if ($default != null) {
                 return Optional.of($default);
@@ -1166,17 +1170,17 @@ public enum OutlineAnalysis {
                 final var $getter = $getterLookup.get();
                 final var $returned = $getter.type().boxify();
                 final var $deoptionalised = deoptionalisedTypeFor($returned);
-                assertThat(accessorTypesOf(field, $field).stream().map(JType::boxify).anyMatch($t ->
+                assertTrue(accessorTypesOf(field, $field).stream().map(JType::boxify).anyMatch($t ->
                   // this is the obvious assertion:
                   $returned.equals($t) ||
                   // this is the alternative assertion (because PropertyPlugin modifies the getter methods):
                   $deoptionalised.map($d -> $d.boxify().equals($t)).orElse(false)
-                )).isTrue();
+                ), () -> "The getter [" + fullNameOf(clazz) + "#" + getterName + "()] must return the type of its field, but returns: " + $returned.fullName());
                 getters.put(field, new SimpleImmutableEntry<>($field, $getter));
             } else {
                 LOG.error("Unexpectedly, there is no getter method [#{}()] for declared field {} of class [{}].", getterName, $field.name(), fullNameOf(clazz));
                 if (!LENIENT) {
-                    assertThat($getterLookup).withFailMessage(LENIENT_BREAKPOINT_MESSAGE).isNotEmpty();
+                    assertPresent($getterLookup, LENIENT_BREAKPOINT_MESSAGE);
                 }
             }
         }
@@ -1204,14 +1208,14 @@ public enum OutlineAnalysis {
                                                                     .or(() -> isIsSetField(field) ? getMethod(clazz, setterName, $field.type().unboxify()) : Optional.empty());
             if ($setterLookup.isPresent()) {
                 final var $setter = $setterLookup.get();
-                assertThat($setter.type()).isEqualByComparingTo(clazz.getImplClass().owner().VOID);
+                assertVoidMethod($setter);
                 setters.put(field, new SimpleImmutableEntry<>($field, $setter));
             } else if (field.getPropertyInfo().isCollection()) {
                 LOG.info("Expectedly, there is no setter method [{}#{}({})] for declared collection field [{}].", fullNameOf(clazz), setterName, $field.type(), $field.name());
             } else {
                 LOG.error("Unexpectedly, there is no setter method [{}#{}({})] for declared field [{}].", fullNameOf(clazz), setterName, $field.type(), $field.name());
                 if (!LENIENT) {
-                    assertThat($setterLookup).withFailMessage(LENIENT_BREAKPOINT_MESSAGE).isNotEmpty();
+                    assertPresent($setterLookup, LENIENT_BREAKPOINT_MESSAGE);
                 }
             }
         }
@@ -1239,7 +1243,7 @@ public enum OutlineAnalysis {
                 final var $unsetterLookup = getMethod(clazz, unsetterName);
                 if ($unsetterLookup.isPresent()) {
                     final var $unsetter = $unsetterLookup.get();
-                    assertThat($unsetter.type()).isEqualByComparingTo(clazz.getImplClass().owner().VOID);
+                    assertVoidMethod($unsetter);
                     unsetters.put(field, new SimpleImmutableEntry<>($field, $unsetter));
                 } else {
                     LOG.debug("Expectedly, there is no unset method [{}#{}()] for declared field [{}].", fullNameOf(clazz), unsetterName, $field.name());

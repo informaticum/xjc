@@ -92,6 +92,18 @@ import static de.informaticum.xjc.plugins.i18n.PropertyPluginMessages.WHICH_JAVA
 import static de.informaticum.xjc.plugins.i18n.PropertyPluginMessages.WHICH_OPTIONAL_RETURN;
 import static de.informaticum.xjc.plugins.i18n.PropertyPluginMessages.WHICH_RETURN;
 import static de.informaticum.xjc.plugins.i18n.PropertyPluginMessages.WHICH_THROWS;
+import static de.informaticum.xjc.util.Assertions.assertAbsent;
+import static de.informaticum.xjc.util.Assertions.assertCollectionMethod;
+import static de.informaticum.xjc.util.Assertions.assertCollectionType;
+import static de.informaticum.xjc.util.Assertions.assertDeactivated;
+import static de.informaticum.xjc.util.Assertions.assertDefault;
+import static de.informaticum.xjc.util.Assertions.assertFalse;
+import static de.informaticum.xjc.util.Assertions.assertNoCollectionMethod;
+import static de.informaticum.xjc.util.Assertions.assertNoOptionalMethod;
+import static de.informaticum.xjc.util.Assertions.assertNoPrimitive;
+import static de.informaticum.xjc.util.Assertions.assertNoReference;
+import static de.informaticum.xjc.util.Assertions.assertPrimitive;
+import static de.informaticum.xjc.util.Assertions.assertReference;
 import static de.informaticum.xjc.util.ChoiceAnalysis.CHOICE;
 import static de.informaticum.xjc.util.ChoiceAnalysis.choicesOf;
 import static de.informaticum.xjc.util.ChoiceAnalysis.obstaclesOf;
@@ -126,10 +138,8 @@ import static de.informaticum.xjc.util.OutlineAnalysis.removeAtInterface;
 import static de.informaticum.xjc.util.OutlineAnalysis.javadocNameOf;
 import static de.informaticum.xjc.util.OutlineAnalysis.userClassesExtending;
 import static java.util.Arrays.asList;
-import static java.util.function.Predicate.not;
 import static java.util.stream.Collectors.toList;
 import static java.util.stream.Stream.concat;
-import static org.assertj.core.api.Assertions.assertThat;
 import static org.slf4j.LoggerFactory.getLogger;
 import java.io.ByteArrayInputStream;
 import java.io.IOException;
@@ -158,7 +168,6 @@ import com.sun.tools.xjc.outline.FieldOutline;
 import de.informaticum.xjc.api.CommandLineArgument;
 import de.informaticum.xjc.api.XjcOption;
 import de.informaticum.xjc.util.Choice;
-import de.informaticum.xjc.util.CodeModelAnalysis;
 import de.informaticum.xjc.util.OutlineAnalysis;
 import org.slf4j.Logger;
 import org.xml.sax.SAXException;
@@ -455,50 +464,50 @@ extends AssignmentPlugin {
             this.hijackGeneratedAnnotation(bricks.$ImplClass, bricks.$getter, PropertyPlugin.class, GETTER_COMMENT.text());
             // 2/3: Refactor getter method (the original description remains the first part of its Javadoc)
             if (bricks.$field.type().isPrimitive()) {
-                assertThat(bricks.$getter).matches(not(CodeModelAnalysis::isCollectionMethod));
-                assertThat(isOptionalMethod(bricks.$getter)).isFalse();
-                assertThat(bricks.$returnType.isPrimitive()).isTrue();
-                assertThat(bricks.$returnType.isReference()).isFalse();
+                assertNoCollectionMethod(bricks.$getter);
+                assertNoOptionalMethod(bricks.$getter);
+                assertPrimitive(bricks.$returnType);
+                assertNoReference(bricks.$returnType);
                 LOG.info(REFACTOR_JUST_STRAIGHT, fullNameOf(bricks.clazz), bricks.$getter.name());
                 GetterRefactoring.PRIMITIVE_PROPERTY.supersedeGetter(bricks);
             } else if (bricks.info.isCollection()) {
-                assertThat(bricks.$getter).matches(CodeModelAnalysis::isCollectionMethod);
-                assertThat(isOptionalMethod(bricks.$getter)).isFalse();
-                assertThat(bricks.$returnType.isPrimitive()).isFalse();
-                assertThat(bricks.$returnType.isReference()).isTrue();
+                assertCollectionMethod(bricks.$getter);
+                assertNoOptionalMethod(bricks.$getter);
+                assertNoPrimitive(bricks.$returnType);
+                assertReference(bricks.$returnType);
                 if (bricks.$default.isPresent() && this.optionUnmodifiableCollections.isActivated()) {
                     LOG.info(REFACTOR_AS_UNMODIFIABLE_AND_DEFAULTED, fullNameOf(bricks.clazz), bricks.$getter.name());
                     GetterRefactoring.DEFAULTED_UNMODIFIABLE_COLLECTION_PROPERTY.supersedeGetter(bricks);
                 } else if (bricks.$default.isPresent()) {
-                    assertThat(this.optionUnmodifiableCollections.isActivated()).isFalse();
+                    assertDeactivated(this.optionUnmodifiableCollections);
                     LOG.info(REFACTOR_AS_DEFAULTED, fullNameOf(bricks.clazz), bricks.$getter.name());
                     GetterRefactoring.DEFAULTED_MODIFIABLE_COLLECTION_PROPERTY.supersedeGetter(bricks);
                 } else if (this.optionOptionalGetters.isActivated() && isOptional(bricks.field) && this.optionUnmodifiableCollections.isActivated()) {
                     LOG.info(REFACTOR_AS_UNMODIFIABLE_AND_OPTIONAL, fullNameOf(bricks.clazz), bricks.$getter.name());
                     GetterRefactoring.OPTIONAL_UNMODIFIABLE_COLLECTION_PROPERTY.supersedeGetter(bricks);
                 } else if (this.optionOptionalGetters.isActivated() && isOptional(bricks.field)) {
-                    assertThat(this.optionUnmodifiableCollections.isActivated()).isFalse();
+                    assertDeactivated(this.optionUnmodifiableCollections);
                     LOG.info(REFACTOR_AS_OPTIONAL, fullNameOf(bricks.clazz), bricks.$getter.name());
                     GetterRefactoring.OPTIONAL_MODIFIABLE_COLLECTION_PROPERTY.supersedeGetter(bricks);
                 } else if (this.optionUnmodifiableCollections.isActivated()) {
                     LOG.info(REFACTOR_AS_UNMODIFIABLE, fullNameOf(bricks.clazz), bricks.$getter.name());
                     GetterRefactoring.UNMODIFIABLE_COLLECTION_PROPERTY.supersedeGetter(bricks);
                 } else {
-                    assertThat(this.optionUnmodifiableCollections.isActivated()).isFalse();
+                    assertDeactivated(this.optionUnmodifiableCollections);
                     LOG.info(REFACTOR_JUST_STRAIGHT, fullNameOf(bricks.clazz), bricks.$getter.name());
                     GetterRefactoring.MODIFIABLE_COLLECTION_PROPERTY.supersedeGetter(bricks);
                 }
             // } else if ($.$returnType.isArray()) { // TODO: handle array type similar to collections (defensive copies, non-modifiable, etc.)
             } else {
-                assertThat(bricks.$getter).matches(not(CodeModelAnalysis::isCollectionMethod));
-                assertThat(isOptionalMethod(bricks.$getter)).isFalse();
-                // assertThat($.$returnType.isPrimitive()).isFalse(); // TODO: return type may be primitive, even if property is not
-                // assertThat($.$returnType.isReference()).isTrue();  // TODO: return type may be primitive, even if property is not
+                assertNoCollectionMethod(bricks.$getter);
+                assertNoOptionalMethod(bricks.$getter);
+                // assertNoPrimitive(bricks.$returnType); // TODO: return type may be primitive, even if property is not
+                // assertReference(bricks.$returnType);   // TODO: return type may be primitive, even if property is not
                 if (bricks.$default.isPresent()) {
                     LOG.info(REFACTOR_AS_DEFAULTED, fullNameOf(bricks.clazz), bricks.$getter.name());
                     GetterRefactoring.DEFAULTED_PROPERTY.supersedeGetter(bricks);
                 } else if (this.optionOptionalGetters.isActivated() && isOptional(bricks.field)) {
-                    assertThat(isOptionalMethod(bricks.$getter)).withFailMessage("This case is not considered yet ;-(").isFalse(/* TODO: Handle getters that already return Optional */);
+                    assertNoOptionalMethod(bricks.$getter); // TODO: Handle getters that already return Optional
                     LOG.info(REFACTOR_AS_OPTIONAL, fullNameOf(bricks.clazz), bricks.$getter.name());
                     GetterRefactoring.OPTIONAL_PROPERTY.supersedeGetter(bricks);
                 } else {
@@ -534,7 +543,7 @@ extends AssignmentPlugin {
             return $lookup.get();
         }
         // 1/4: Declare
-        assertThat($lookup).isNotPresent();
+        assertAbsent($lookup, () -> "There must not be any method #" + methodName + "(...) yet.");
         LOG.info(GENERATE_ORDEFAULT, fullNameOf(accessor.clazz), methodName, $type, accessor.$field.name());
         final var methodMods = accessor.$method.mods().getValue();
         final var $getOrDefault = accessor.$ImplClass.method(methodMods, $type, methodName);
@@ -572,8 +581,8 @@ extends AssignmentPlugin {
             return Optional.empty();
         }
         // 1/4: Declare
-        assertThat($lookup).isNotPresent();
-        assertThat($default).isPresent();
+        assertAbsent($lookup, () -> "There must not be any method #" + methodName + "(...) yet.");
+        assertDefault($default);
         LOG.info(GENERATE_ORDEFAULT, fullNameOf(accessor.clazz), methodName, "", accessor.$field.name());
         final var methodMods = $getOrDefault.mods().getValue();
         final var $type = $getOrDefault.type();
@@ -637,7 +646,7 @@ extends AssignmentPlugin {
         LOG.info(GENERATE_VIEW, fullNameOf(accessor.clazz), methodName, accessor.$field.name());
         final var optional = isOptionalMethod(accessor.$method);
         final var $default = OutlineAnalysis.defaultExpressionFor(accessor.field, false, false);
-        assertThat(optional && $default.isPresent()).withFailMessage("An optional getter is generated for fields without default value only.").isFalse();
+        assertFalse(optional && $default.isPresent(), "An optional getter is generated for fields without default value only.");
         final var $ViewType = this.reference(viewType);
         final var $type = optional ? optionalTypeFor($ViewType) : $ViewType;
         final var $view = accessor.$ImplClass.method(accessor.$method.mods().getValue(), $type, methodName);
@@ -795,7 +804,7 @@ extends AssignmentPlugin {
                 LOG.info(SKIP_INDEXED_PROPERTY, "creation of collection setter method", fullNameOf(clazz), $field.name());
                 continue;
             }
-            assertThat(isCollectionType($field.type())).isTrue();
+            assertCollectionType($field.type());
             final var setterName = guessSetterName(field);
             // 0/4: Skip as necessary
             final var $lookup = accessorTypesOf(field, $field).stream().map($t -> getMethod(clazz, setterName, $t)).flatMap(Optional::stream).findFirst();
@@ -804,7 +813,7 @@ extends AssignmentPlugin {
                 continue;
             }
             // 1/4: Declare
-            assertThat($lookup).isNotPresent();
+            assertAbsent($lookup, () -> "There must not be any method #" + setterName + "(...) yet.");
             LOG.info(GENERATE_SETTER, fullNameOf(clazz), setterName, $field.type(), $field.name());
             final var $ImplClass = clazz.getImplClass();
             final var $setter = $ImplClass.method(PUBLIC, this.codeModel().VOID, setterName);

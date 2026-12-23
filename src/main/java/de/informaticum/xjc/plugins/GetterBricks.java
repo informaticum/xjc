@@ -1,10 +1,10 @@
 package de.informaticum.xjc.plugins;
 
+import static de.informaticum.xjc.util.Assertions.assertCollectionType;
 import static de.informaticum.xjc.util.CodeModelAnalysis.$this;
 import static de.informaticum.xjc.util.CodeModelAnalysis.optionalTypeFor;
 import static de.informaticum.xjc.util.CodeModelAnalysis.unmodifiableViewFactoryFor;
 import static java.util.stream.Collectors.joining;
-import static org.assertj.core.api.Assertions.assertThat;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
@@ -20,7 +20,6 @@ import com.sun.codemodel.JType;
 import com.sun.tools.xjc.model.CPropertyInfo;
 import com.sun.tools.xjc.outline.ClassOutline;
 import com.sun.tools.xjc.outline.FieldOutline;
-import de.informaticum.xjc.util.CodeModelAnalysis;
 
 /*package*/ final class GetterBricks {
 
@@ -68,7 +67,7 @@ import de.informaticum.xjc.util.CodeModelAnalysis;
 
     /*package*/ final JInvocation $view() {
         // no precalculation, on-demand only ($returnType might be non-collection type and that causes an IllegalArgumentException)
-        assertThat(this.$returnType).matches(CodeModelAnalysis::isCollectionType);
+        assertCollectionType(this.$returnType);
         return unmodifiableViewFactoryFor(this.$returnType).arg(this.$prop);
     }
 

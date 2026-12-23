@@ -6,6 +6,7 @@ import static com.sun.codemodel.JExpr._super;
 import static com.sun.codemodel.JExpr._this;
 import static com.sun.codemodel.JExpr.cast;
 import static com.sun.codemodel.JExpr.direct;
+import static de.informaticum.xjc.util.Assertions.assertTrue;
 import static de.informaticum.xjc.util.IterationUtil.iterableOf;
 import static de.informaticum.xjc.util.IterationUtil.streamOf;
 import static de.informaticum.xjc.util.ReflectionUtil.invokeInternalMethod;
@@ -26,7 +27,6 @@ import static java.util.Collections.unmodifiableSet;
 import static java.util.Collections.unmodifiableSortedSet;
 import static java.util.List.of;
 import static java.util.stream.Collectors.toList;
-import static org.assertj.core.api.Assertions.assertThat;
 import java.io.StringWriter;
 import java.util.ArrayList;
 import java.util.Collection;
@@ -77,8 +77,6 @@ public enum CodeModelAnalysis {
     /*pkg*/ static final String OUTER_FIELD = "outer";
 
     private static final JClass[] DIAMOND = {};
-
-    private static final String UNEXPECTED_MODIFICATION = "WTF! The long-time existing constructor/factory-method has been modified ;-(";
 
     /**
      * Syntactic sugar, actually just a synonym of {@link com.sun.codemodel.JExpr#_super()}.
@@ -289,20 +287,20 @@ public enum CodeModelAnalysis {
         final var $model = $type.owner();
         final var $primitive = $type.unboxify();
         if ($model.DOUBLE.equals($primitive)) {
-            assertThat(OptionalDouble.empty()).withFailMessage(UNEXPECTED_MODIFICATION).isNotPresent();
-            assertThat(OptionalDouble.of(0.0d)).withFailMessage(UNEXPECTED_MODIFICATION).hasValue(0);
+            assertTrue(OptionalDouble.empty().isEmpty(), "OptionalDouble#empty() must not have any value.");
+            assertTrue(OptionalDouble.of(0.0d).getAsDouble() == 0.0d, "OptionalDouble#of(0.0d) must have the given value.");
             return $model.ref(OptionalDouble.class);
         } else if ($model.INT.equals($primitive)) {
-            assertThat(OptionalInt.empty()).withFailMessage(UNEXPECTED_MODIFICATION).isNotPresent();
-            assertThat(OptionalInt.of(0)).withFailMessage(UNEXPECTED_MODIFICATION).hasValue(0);
+            assertTrue(OptionalInt.empty().isEmpty(), "OptionalInt#empty() must not have any value.");
+            assertTrue(OptionalInt.of(0).getAsInt() == 0, "OptionalInt#of(0) must have the given value.");
             return $model.ref(OptionalInt.class);
         } else if ($model.LONG.equals($primitive)) {
-            assertThat(OptionalLong.empty()).withFailMessage(UNEXPECTED_MODIFICATION).isNotPresent();
-            assertThat(OptionalLong.of(0L)).withFailMessage(UNEXPECTED_MODIFICATION).hasValue(0);
+            assertTrue(OptionalLong.empty().isEmpty(), "OptionalLong#empty() must not have any value.");
+            assertTrue(OptionalLong.of(0L).getAsLong() == 0L, "OptionalLong#of(0L) must have the given value.");
             return $model.ref(OptionalLong.class);
         } else {
-            assertThat(Optional.empty()).withFailMessage(UNEXPECTED_MODIFICATION).isNotPresent();
-            assertThat(Optional.of("")).withFailMessage(UNEXPECTED_MODIFICATION).hasValue("");
+            assertTrue(Optional.empty().isEmpty(), "Optional#empty() must not have any value.");
+            assertTrue(Optional.of("").get().isEmpty(), "Optional#of(\"\") must have the given value.");
             return $model.ref(Optional.class).narrow($type.boxify());
         }
     }
@@ -332,7 +330,7 @@ public enum CodeModelAnalysis {
             if ($Narrowed.isEmpty()) {
                 return Optional.of($model.ref(Object.class));
             } else {
-                assertThat($Narrowed).hasSize(1);
+                assertTrue($Narrowed.size() == 1, () -> "An Optional must have exactly one type parameter, but found: " + $Narrowed);
                 return Optional.of($Narrowed.get(0));
             }
         } else {
@@ -470,7 +468,7 @@ public enum CodeModelAnalysis {
     public static final JInvocation emptyImmutableInstanceOf(final JType $type)
     throws IllegalArgumentException {
         final var kind = collectionKindOf($type).orElseThrow(() -> new IllegalArgumentException("There is no empty-collection instance of type " + $type));
-        assertThat(kind.emptyImmutableCheck.get()).withFailMessage(UNEXPECTED_MODIFICATION).isEmpty();
+        assertTrue(kind.emptyImmutableCheck.get().isEmpty(), () -> "Collections#" + kind.emptyImmutableFactory + "() must be empty.");
         return $type.owner().ref(Collections.class).staticInvoke(kind.emptyImmutableFactory);
     }
 
@@ -486,7 +484,7 @@ public enum CodeModelAnalysis {
     public static final JInvocation emptyModifiableInstanceOf(final JType $type)
     throws IllegalArgumentException {
         final var kind = collectionKindOf($type).orElseThrow(() -> new IllegalArgumentException("There is no default-collection instance of type " + $type));
-        assertThat(kind.modifiableCheck.get()).withFailMessage(UNEXPECTED_MODIFICATION).isEmpty();
+        assertTrue(kind.modifiableCheck.get().isEmpty(), () -> "A new instance of " + kind.modifiableType.getName() + " must be empty.");
         return _new($type.owner().ref(kind.modifiableType).narrow(DIAMOND));
     }
 
@@ -502,7 +500,7 @@ public enum CodeModelAnalysis {
     public static final JInvocation copyFactoryFor(final JType $type)
     throws IllegalArgumentException {
         final var kind = collectionKindOf($type).orElseThrow(() -> new IllegalArgumentException("There is no copy-collection factory for type " + $type));
-        assertThat(kind.copyCheck.get()).withFailMessage(UNEXPECTED_MODIFICATION).isEmpty();
+        assertTrue(kind.copyCheck.get().isEmpty(), () -> "The copy of an empty collection as " + kind.modifiableType.getName() + " must be empty.");
         return _new($type.owner().ref(kind.modifiableType).narrow(DIAMOND));
     }
 
@@ -518,7 +516,7 @@ public enum CodeModelAnalysis {
     public static final JInvocation unmodifiableViewFactoryFor(final JType $type)
     throws IllegalArgumentException {
         final var kind = collectionKindOf($type).orElseThrow(() -> new IllegalArgumentException("There is no unmodifiable-view-collection factory for type " + $type));
-        assertThat(kind.unmodifiableViewCheck.get()).withFailMessage(UNEXPECTED_MODIFICATION).isEmpty();
+        assertTrue(kind.unmodifiableViewCheck.get().isEmpty(), () -> "Collections#" + kind.unmodifiableViewFactory + "(...) must be empty for an empty collection.");
         return $type.owner().ref(Collections.class).staticInvoke(kind.unmodifiableViewFactory);
     }
 
@@ -651,7 +649,7 @@ public enum CodeModelAnalysis {
                 return $result.or(() -> {
                     final var $parent = $Scope.parentContainer();
                     if ($parent.isClass()) {
-                        assertThat($parent).isInstanceOf(JDefinedClass.class);
+                        assertTrue($parent instanceof JDefinedClass, () -> "The parent container of the class [" + $Scope.fullName() + "] must be a defined class, too.");
                         return getTypeVariable((JDefinedClass) $parent, stvn);
                     } else {
                         return Optional.empty();
@@ -936,7 +934,7 @@ public enum CodeModelAnalysis {
      */
     public static final Optional<JDefinedClass> getEmbeddedClass(final JDefinedClass $Class, final String name) {
         final var embedded = streamOf($Class.classes()).filter(c -> name.equals(c.name())).collect(toList());
-        assertThat(embedded).hasSizeBetween(0, 1);
+        assertTrue(embedded.size() <= 1, () -> "The class [" + $Class.fullName() + "] must have at most one nested class [" + name + "].");
         return (embedded.isEmpty()) ? Optional.empty() : Optional.of(embedded.get(0)); 
     }
 

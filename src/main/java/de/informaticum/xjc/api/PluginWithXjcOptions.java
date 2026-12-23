@@ -2,10 +2,10 @@ package de.informaticum.xjc.api;
 
 import static de.informaticum.xjc.api.CommandLineArgument.COMMAND_LINE_OPTION_PREFIX;
 import static de.informaticum.xjc.api.i18n.PluginWithXjcOptionsMessages.ADDITIONAL_ARGUMENTS_INTRODUCTION;
+import static de.informaticum.xjc.util.Assertions.assertTrue;
 import static java.lang.String.format;
 import static java.util.Collections.emptyList;
 import static java.util.stream.Collectors.joining;
-import static org.assertj.core.api.Assertions.assertThat;
 import java.util.List;
 import java.util.Map.Entry;
 import java.util.concurrent.atomic.AtomicBoolean;
@@ -130,7 +130,7 @@ extends Plugin {
                 for (final var cadger : this.getCadgerArguments()) {
                     if (cadger.getArgument().equals(arguments[i])) {
                         final var consumed = cadger.parseArgument(options, arguments, i);
-                        assertThat(consumed).isPositive();
+                        assertTrue(consumed > 0, () -> "The option [" + cadger.getArgument() + "] must consume at least one argument, but has consumed: " + consumed);
                         i += (consumed - 1);
                     }
                 }

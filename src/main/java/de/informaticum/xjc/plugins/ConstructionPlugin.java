@@ -141,6 +141,11 @@ import static de.informaticum.xjc.plugins.i18n.ConstructionPluginMessages.WITHER
 import static de.informaticum.xjc.plugins.i18n.ConstructionPluginMessages.WITHER_JAVADOC;
 import static de.informaticum.xjc.plugins.i18n.ConstructionPluginMessages.WITHER_NOTE;
 import static de.informaticum.xjc.plugins.i18n.ConstructionPluginMessages.WITHER_RETURN;
+import static de.informaticum.xjc.util.Assertions.assertAbsent;
+import static de.informaticum.xjc.util.Assertions.assertInterface;
+import static de.informaticum.xjc.util.Assertions.assertPresent;
+import static de.informaticum.xjc.util.Assertions.assertRemoved;
+import static de.informaticum.xjc.util.Assertions.assertTrue;
 import static de.informaticum.xjc.util.ChoiceAnalysis.CHOICE;
 import static de.informaticum.xjc.util.ChoiceAnalysis.choiceOf;
 import static de.informaticum.xjc.util.ChoiceAnalysis.choicesOf;
@@ -195,7 +200,6 @@ import static java.util.function.Predicate.not;
 import static java.util.stream.Collectors.joining;
 import static java.util.stream.Collectors.toList;
 import static java.util.stream.Stream.concat;
-import static org.assertj.core.api.Assertions.assertThat;
 import static org.slf4j.LoggerFactory.getLogger;
 import java.io.IOException;
 import java.io.InputStream;
@@ -424,7 +428,7 @@ extends AssignmentPlugin {
     }
 
     private final void addInterface(final ClassOutline clazz, final Class<?> interfaceClass) {
-        assertThat(interfaceClass).isInterface();
+        assertInterface(interfaceClass);
         final var $ImplClass = clazz.getImplClass();
         final var $InterfaceClass = this.reference(interfaceClass);
         if ($InterfaceClass.isAssignableFrom($ImplClass)) {
@@ -444,7 +448,7 @@ extends AssignmentPlugin {
             return $lookup.get();
         }
         // 1/4: Declare
-        assertThat($lookup).isNotPresent();
+        assertAbsent($lookup, () -> "There must not be any " + label + " constructor yet.");
         LOG.info(GENERATE_CONSTRUCTOR, label, fullNameOf(clazz));
         final var superClass = Optional.ofNullable(clazz.getSuperClass());
         final var $ImplClass = clazz.getImplClass();
@@ -653,7 +657,7 @@ extends AssignmentPlugin {
             return;
         }
         // 1/4: Declare
-        assertThat($lookup).isNotPresent();
+        assertAbsent($lookup, "There must not be any copy constructor yet.");
         LOG.info(GENERATE_CONSTRUCTOR, copy, fullNameOf(clazz));
         final var superClass = Optional.ofNullable(clazz.getSuperClass());
         final var $ImplClass = clazz.getImplClass();
@@ -725,7 +729,7 @@ extends AssignmentPlugin {
      */
     private final void delegateFactory(final ClassOutline clazz, final JMethod $factory) {
         final var $ObjectFactory = clazz._package().objectFactory();
-        assertThat(getMethod($ObjectFactory, $factory.name())).isPresent();
+        assertPresent(getMethod($ObjectFactory, $factory.name()), () -> "There must be a factory method [" + $ObjectFactory.fullName() + "#" + $factory.name() + "()].");
         LOG.info(DELEGATE_FACTORY, clazz._package()._package().name(), $factory.name(), $ObjectFactory.fullName());
         eraseBody($factory)._return(_new($ObjectFactory).invoke($factory.name()));
         note(interfaceFactoryOf(clazz), FACTORY_METHODS, DELEGATING_FACTORY_NOTE, javadocNameOf($ObjectFactory));
@@ -739,10 +743,10 @@ extends AssignmentPlugin {
             return;
         }
         // 1/4: Declare
-        assertThat($lookup).isNotPresent();
+        assertAbsent($lookup, "There must not be any method #clone() yet.");
         LOG.info(GENERATE_METHOD, fullNameOf(clazz), CLONE_SIGNATURE);
         final var $ImplClass = clazz.getImplClass();
-        assertThat(this.reference(Cloneable.class).isAssignableFrom($ImplClass)).isTrue();
+        assertTrue(this.reference(Cloneable.class).isAssignableFrom($ImplClass), () -> "The class [" + $ImplClass.fullName() + "] must implement the interface Cloneable.");
         final var $clone = $ImplClass.method(PUBLIC, $ImplClass, clone);
         // 2/4: Annotate
         $clone.annotate(Override.class);
@@ -795,7 +799,7 @@ extends AssignmentPlugin {
             return $lookup.get();
         }
         // 1/5: Create Builder, Constructors, and Factory methods
-        assertThat($lookup).isNotPresent();
+        assertAbsent($lookup, () -> "There must not be any nested class [" + builderClassName + "] yet.");
         final var superClazz = clazz.getSuperClass();
         final var superBuilder = Optional.ofNullable(superClazz).flatMap(s -> getEmbeddedClass(s, guessBuilderName(s)));
         final var $ImplClass = clazz.getImplClass();
@@ -1326,7 +1330,7 @@ extends AssignmentPlugin {
         $factoryLookup.ifPresent($factory -> {
             LOG.info(REMOVE_FACTORY, $ObjectFactory.fullName(), $factory.name());
             $ObjectFactory.methods().remove($factory);
-            assertThat(getMethod($ObjectFactory, guessFactoryName(clazz))).isEmpty();
+            assertRemoved(getMethod($ObjectFactory, guessFactoryName(clazz)));
             note($ObjectFactory, FACTORY_METHODS, REMOVED_FACTORY_NOTE);
         });
     }
@@ -1341,7 +1345,7 @@ extends AssignmentPlugin {
             final var $ObjectFactory = interfaceFactoryOf(clazz);
             LOG.info(REMOVE_FACTORY, $ObjectFactory.fullName(), $factory.name());
             $ObjectFactory.methods().remove($factory);
-            assertThat(interfaceFactoryMethodOf(clazz)).isEmpty();
+            assertRemoved(interfaceFactoryMethodOf(clazz));
             note($ObjectFactory, FACTORY_METHODS, REMOVED_FACTORY_NOTE);
         });
     }

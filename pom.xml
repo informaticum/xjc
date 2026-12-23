@@ -90,15 +90,6 @@
     </dependency>
     <dependency>
       <!--
-       ! This project hardens the internal assumptions using the AssertJ expressions. So, this dependency must be
-       ! referred to as "compile" scoped.
-       !-->
-      <groupId>org.assertj</groupId>
-      <artifactId>assertj-core</artifactId>
-      <scope>compile</scope>
-    </dependency>
-    <dependency>
-      <!--
        ! This project is linked against the slf4j API. In result, the specific execution context must provide a specific
        ! implementation dependency, e.g., "logback-classic". (Unless such an implementation dependency is provided, no
        ! logging messages will be seen.)
@@ -106,6 +97,11 @@
       <groupId>org.slf4j</groupId>
       <artifactId>slf4j-api</artifactId>
       <scope>compile</scope>
+    </dependency>
+    <dependency>
+      <groupId>org.assertj</groupId>
+      <artifactId>assertj-core</artifactId>
+      <scope>test</scope>
     </dependency>
     <dependency>
       <!--

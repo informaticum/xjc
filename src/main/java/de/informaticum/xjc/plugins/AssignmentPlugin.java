@@ -31,10 +31,13 @@ import static de.informaticum.xjc.plugins.i18n.AssignmentPluginMessages.REMAININ
 import static de.informaticum.xjc.plugins.i18n.AssignmentPluginMessages.REMAINING_BYTES_RETURN;
 import static de.informaticum.xjc.plugins.i18n.AssignmentPluginMessages.REQUIRED_FIELD;
 import static de.informaticum.xjc.plugins.i18n.AssignmentPluginMessages.UNMODIFIABLE_COLLECTIONS_DESCRIPTION;
+import static de.informaticum.xjc.util.Assertions.assertDeclaredException;
+import static de.informaticum.xjc.util.Assertions.assertFalse;
+import static de.informaticum.xjc.util.Assertions.assertNoDefault;
+import static de.informaticum.xjc.util.Assertions.assertOptional;
 import static de.informaticum.xjc.util.CodeModelAnalysis.$null;
 import static de.informaticum.xjc.util.CodeModelAnalysis.$this;
 import static de.informaticum.xjc.util.CodeModelAnalysis.cloneExpressionFor;
-import static de.informaticum.xjc.util.CodeModelAnalysis.doesThrow;
 import static de.informaticum.xjc.util.CodeModelAnalysis.javadocNameOf;
 import static de.informaticum.xjc.util.CodeModelAnalysis.pecsProducerTypeOf;
 import static de.informaticum.xjc.util.CodeModelAnalysis.render;
@@ -43,13 +46,11 @@ import static de.informaticum.xjc.util.CodeRetrofit.javadocBreak;
 import static de.informaticum.xjc.util.CodeRetrofit.javadocSection;
 import static de.informaticum.xjc.util.OutlineAnalysis.eagerCollectionClassOf;
 import static de.informaticum.xjc.util.OutlineAnalysis.fullNameOf;
-import static de.informaticum.xjc.util.OutlineAnalysis.isOptional;
 import static de.informaticum.xjc.util.OutlineAnalysis.isRequired;
 import static de.informaticum.xjc.util.OutlineAnalysis.javadocNameOf;
 import static de.informaticum.xjc.util.OutlineAnalysis.outlineOf;
 import static java.util.function.Predicate.not;
 import static java.util.stream.Collectors.toList;
-import static org.assertj.core.api.Assertions.assertThat;
 import static org.slf4j.LoggerFactory.getLogger;
 import java.io.ByteArrayInputStream;
 import java.io.IOException;
@@ -530,17 +531,17 @@ extends AdoptAnnotationsPlugin {
                 $setter.body().assign($this.ref($field), cond($expression.eq($null), $default.get(), $nonNull));
             }
         } else if (isRequired(field)) {
-            assertThat($default).isNotPresent();
-            assertThat(render($expression)).isNotEqualTo(render($null));
+            assertNoDefault($default);
+            assertFalse(sameRendering($expression, $null), () -> "The required field [" + $field.name() + "] must not be assigned to null.");
             final var $IllegalArgumentException = outlineOf(field).getCodeModel().ref(IllegalArgumentException.class);
             $setter._throws($IllegalArgumentException);
-            assertThat(doesThrow($setter, $IllegalArgumentException)).isTrue();
+            assertDeclaredException($setter, $IllegalArgumentException);
             final var $condition = $setter.body()._if($expression.eq($null));
             $condition._then()._throw(_new($IllegalArgumentException).arg(lit("Required field '" + $field.name() + "' cannot be assigned to null!")));
             $condition._else().assign($this.ref($field), $nonNull);
         } else {
-            assertThat($default).isNotPresent();
-            assertThat(isOptional(field)).isTrue();
+            assertNoDefault($default);
+            assertOptional(field);
             // This is the target expression: "this.$field = ($expression == $null) ? $null : $nonNull;" ...
             if (sameRendering($expression, $null)) {
                 // ... but in this case, the target expression is effectively similar to: "this.$field = $null;"
@@ -575,16 +576,16 @@ extends AdoptAnnotationsPlugin {
         } else if ($default.isPresent()) {
             javadoc = DEFAULTED_FIELD.format(javadocNameOf(field.parent()), javadocNameOf($field), render($default.get()));
         } else if (isRequired(field)) {
-            assertThat($default).isNotPresent();
+            assertNoDefault($default);
             javadoc = REQUIRED_FIELD.format(javadocNameOf(field.parent()), javadocNameOf($field));
             final var $IllegalArgumentException = outlineOf(field).getCodeModel().ref(IllegalArgumentException.class);
-            assertThat(doesThrow($setter, $IllegalArgumentException)).isTrue();
+            assertDeclaredException($setter, $IllegalArgumentException);
             if (!$setter.javadoc().addThrows($IllegalArgumentException).contains(ILLEGAL_ARGUMENT.text())) {
                 javadocSection($setter.javadoc().addThrows($IllegalArgumentException)).append(ILLEGAL_ARGUMENT.text());
             }
         } else {
-            assertThat($default).isNotPresent();
-            assertThat(isOptional(field)).isTrue();
+            assertNoDefault($default);
+            assertOptional(field);
             javadoc = OPTIONAL_FIELD.format(javadocNameOf(field.parent()), javadocNameOf($field));
         }
         javadocSection($setter.javadoc().addParam($field)).append(javadoc);
@@ -611,12 +612,12 @@ extends AdoptAnnotationsPlugin {
             } else if ($default.isPresent()) {
                 // not a candidate
             } else if (isRequired(field)) {
-                assertThat($default).isNotPresent();
+                assertNoDefault($default);
                 // this is a candidate
                 candidates.put(field, $field);
             } else {
-                assertThat($default).isNotPresent();
-                assertThat(isOptional(field)).isTrue();
+                assertNoDefault($default);
+                assertOptional(field);
                 // not a candidate
             }
         }

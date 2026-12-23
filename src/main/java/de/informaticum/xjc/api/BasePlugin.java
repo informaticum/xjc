@@ -1,6 +1,7 @@
 package de.informaticum.xjc.api;
 
 import static de.informaticum.xjc.api.i18n.BasePluginMessages.PLUGIN_WITHOUT_OPTION;
+import static de.informaticum.xjc.util.Assertions.assertTrue;
 import static de.informaticum.xjc.util.CustomizableOutlineComparator.sorted;
 import static de.informaticum.xjc.util.Lenience.LENIENT;
 import static de.informaticum.xjc.util.Lenience.LENIENT_BREAKPOINT_MESSAGE;
@@ -9,7 +10,6 @@ import static java.lang.String.format;
 import static java.util.Comparator.comparingInt;
 import static java.util.stream.Collectors.toList;
 import static java.util.stream.Stream.concat;
-import static org.assertj.core.api.Assertions.assertThat;
 import static org.slf4j.LoggerFactory.getLogger;
 import java.util.ArrayList;
 import java.util.List;
@@ -278,7 +278,7 @@ implements InitialisedOutline, InitialisedOptions, InitialisedErrorHandler {
                 if (element == null) {
                     LOG.error("An element information with a class flag (i.e. {}) should have a corresponding element outline!", elementInfo.fullName());
                     if (!LENIENT) {
-                        assertThat(element).withFailMessage(LENIENT_BREAKPOINT_MESSAGE).isNotNull();
+                        assertTrue(element != null, LENIENT_BREAKPOINT_MESSAGE);
                     }
                 } else {
                     result &= this.runElement(element);
@@ -291,7 +291,7 @@ implements InitialisedOutline, InitialisedOptions, InitialisedErrorHandler {
                 if (element != null) {
                     LOG.error("An element information without a class flag (i.e. {}) should have no corresponding element outline!", elementInfo.fullName());
                     if (!LENIENT) {
-                        assertThat(element).withFailMessage(LENIENT_BREAKPOINT_MESSAGE).isNull();
+                        assertTrue(element == null, LENIENT_BREAKPOINT_MESSAGE);
                     }
                 }
                 result &= this.runElementInfo(elementInfo);

@@ -1,5 +1,6 @@
 package de.informaticum.xjc.util;
 
+import static de.informaticum.xjc.util.Assertions.assertTrue;
 import static de.informaticum.xjc.util.Lenience.LENIENT;
 import static de.informaticum.xjc.util.Lenience.LENIENT_BREAKPOINT_MESSAGE;
 import static de.informaticum.xjc.util.OutlineAnalysis.fullNameOf;
@@ -8,7 +9,6 @@ import static java.util.stream.Collectors.joining;
 import static java.util.stream.Collectors.toList;
 import static java.util.stream.Collectors.toSet;
 import static java.util.stream.Stream.concat;
-import static org.assertj.core.api.Assertions.assertThat;
 import static org.slf4j.LoggerFactory.getLogger;
 import java.util.ArrayList;
 import java.util.HashSet;
@@ -259,7 +259,7 @@ public enum ChoiceAnalysis {
         }
         LOG.error(AMBIGUOUS_ALTERNATIVES, className, duplicates);
         if (!LENIENT) {
-            assertThat(duplicates).withFailMessage(LENIENT_BREAKPOINT_MESSAGE).isEmpty();
+            assertTrue(duplicates.isEmpty(), LENIENT_BREAKPOINT_MESSAGE);
         }
         return false;
     }

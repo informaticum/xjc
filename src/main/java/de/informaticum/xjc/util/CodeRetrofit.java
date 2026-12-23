@@ -1,12 +1,12 @@
 package de.informaticum.xjc.util;
 
+import static de.informaticum.xjc.util.Assertions.assertTrue;
 import static de.informaticum.xjc.util.CodeModelAnalysis.allJavadocParams;
 import static de.informaticum.xjc.util.CodeModelAnalysis.allJavadocThrows;
 import static de.informaticum.xjc.util.CodeModelAnalysis.allThrows;
 import static de.informaticum.xjc.util.ReflectionUtil.readInternalField;
 import static de.informaticum.xjc.util.ReflectionUtil.writeInternalField;
 import static java.lang.String.format;
-import static org.assertj.core.api.Assertions.assertThat;
 import java.util.Comparator;
 import java.util.LinkedHashMap;
 import java.util.Map;
@@ -164,7 +164,7 @@ public enum CodeRetrofit {
             if (reason == null) {
                 // do not copy Javadoc
             } else if (COPY_JAVADOC.equals(reason)) {
-                assertThat(javadocThrows).containsKey($throwable);
+                assertTrue(javadocThrows.containsKey($throwable), () -> "The Javadoc of [" + $origin.name() + "] must describe the exception [" + $throwable.fullName() + "].");
                 $caller.javadoc().addThrows($throwable).addAll($origin.javadoc().addThrows($throwable));
             } else {
                 $caller.javadoc().addThrows($throwable).append(reason);
@@ -184,7 +184,7 @@ public enum CodeRetrofit {
      */
     public static final void relayParamDoc(final JMethod $origin, final JMethod $caller, final JVar $param) {
         final var javadocParams = allJavadocParams($origin);
-        assertThat(javadocParams).containsKey($param.name());
+        assertTrue(javadocParams.containsKey($param.name()), () -> "The Javadoc of [" + $origin.name() + "] must describe the parameter [" + $param.name() + "].");
         $caller.javadoc().addParam($param).addAll($origin.javadoc().addParam($param));
     }
 
@@ -208,7 +208,7 @@ public enum CodeRetrofit {
             writeInternalField(JAnnotationUse.class, ANNOTATION_MEMBERS, $copy, new LinkedHashMap<String, JAnnotationValue>());
             $members = readInternalField(JAnnotationUse.class, ANNOTATION_MEMBERS, $copy);
         }
-        assertThat($members).isNotNull();
+        assertTrue($members != null, "The annotation members must have been initialised.");
         $members.putAll($annotation.getAnnotationMembers());
         return $copy;
     }

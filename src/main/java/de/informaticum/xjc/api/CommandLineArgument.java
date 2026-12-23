@@ -1,9 +1,9 @@
 package de.informaticum.xjc.api;
 
+import static de.informaticum.xjc.util.Assertions.assertTrue;
 import static java.util.Arrays.asList;
 import static java.util.Collections.emptyList;
 import static java.util.Objects.requireNonNull;
-import static org.assertj.core.api.Assertions.assertThat;
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -120,7 +120,8 @@ implements XjcOption {
     @Override
     public final int parseArgument(final Options options, final String[] arguments, int index)
     throws BadCommandLineException {
-        assertThat(this.argument).isEqualTo(arguments[index]);
+        final var current = arguments[index];
+        assertTrue(this.argument.equals(current), () -> "The option [" + this.argument + "] cannot parse the argument [" + current + "].");
         this.activated = true;
         this.requested = true;
         for (final var entry : this.optionParameters.entrySet()) {

@@ -35,6 +35,8 @@ import static de.informaticum.xjc.plugins.i18n.PropertyPluginMessages.STRAIGHT_V
 import static de.informaticum.xjc.plugins.i18n.PropertyPluginMessages.UNMODIFIABLE_COLLECTION_OR_EMPTY_RETURN;
 import static de.informaticum.xjc.plugins.i18n.PropertyPluginMessages.UNMODIFIABLE_COLLECTION_RETURN;
 import static de.informaticum.xjc.plugins.i18n.PropertyPluginMessages.UNMODIFIABLE_GETTER_JAVADOC_BEGIN;
+import static de.informaticum.xjc.util.Assertions.assertCollectionType;
+import static de.informaticum.xjc.util.Assertions.assertDefault;
 import static de.informaticum.xjc.util.CodeModelAnalysis.$null;
 import static de.informaticum.xjc.util.CodeModelAnalysis.javadocNameOf;
 import static de.informaticum.xjc.util.CodeModelAnalysis.javadocSimpleNameOf;
@@ -46,14 +48,12 @@ import static de.informaticum.xjc.util.CodeRetrofit.javadocBreak;
 import static de.informaticum.xjc.util.CodeRetrofit.javadocSection;
 import static de.informaticum.xjc.util.OutlineAnalysis.isRequired;
 import static de.informaticum.xjc.util.OutlineAnalysis.retypeAtInterface;
-import static org.assertj.core.api.Assertions.assertThat;
 import java.util.Optional;
 import java.util.function.Function;
 import com.sun.codemodel.JExpression;
 import com.sun.codemodel.JType;
 import de.informaticum.xjc.api.ResourceBundleEntry;
 import de.informaticum.xjc.plugins.i18n.PropertyPluginMessages;
-import de.informaticum.xjc.util.CodeModelAnalysis;
 
 /*package*/ enum GetterRefactoring {
 
@@ -68,8 +68,8 @@ import de.informaticum.xjc.util.CodeModelAnalysis;
 
     DEFAULTED_UNMODIFIABLE_COLLECTION_PROPERTY(STRAIGHT_GETTER_JAVADOC_BEGIN, GETTER_JAVADOC_END, UNMODIFIABLE_COLLECTION_OR_EMPTY_RETURN) {
         @Override /*package*/ final JExpression returnExpression(final GetterBricks $) {
-            assertThat($.$default).isPresent();
-            assertThat($.$returnType).matches(CodeModelAnalysis::isCollectionType);
+            assertDefault($.$default);
+            assertCollectionType($.$returnType);
             return(cond($.$prop.eq($null), $.$default.get(), $.$view()));
         }
         @Override /*package*/ final ResourceBundleEntry[] notes(final GetterBricks $) {
@@ -79,7 +79,7 @@ import de.informaticum.xjc.util.CodeModelAnalysis;
 
     DEFAULTED_MODIFIABLE_COLLECTION_PROPERTY(STRAIGHT_GETTER_JAVADOC_BEGIN, GETTER_JAVADOC_END, STRAIGHT_COLLECTION_OR_EMPTY_RETURN) {
         @Override /*package*/ final JExpression returnExpression(final GetterBricks $) {
-            assertThat($.$default).isPresent();
+            assertDefault($.$default);
             return(cond($.$prop.eq($null), $.$default.get(), $.$nonNull));
         }
         @Override /*package*/ final ResourceBundleEntry[] notes(final GetterBricks $) {
@@ -89,7 +89,7 @@ import de.informaticum.xjc.util.CodeModelAnalysis;
 
     OPTIONAL_UNMODIFIABLE_COLLECTION_PROPERTY(OPTIONAL_UNMODIFIABLE_GETTER_JAVADOC_BEGIN, GETTER_JAVADOC_END, OPTIONAL_UNMODIFIABLE_COLLECTION_RETURN) {
         @Override /*package*/ final JExpression returnExpression(final GetterBricks $) {
-            assertThat($.$returnType).matches(CodeModelAnalysis::isCollectionType);
+            assertCollectionType($.$returnType);
             return(cond($.$prop.eq($null), $.$optionalEmpty, $.$optionalOf.arg($.$view())));
         }
         @Override /*package*/ final Optional<JType> returnType(final GetterBricks $) {
@@ -120,7 +120,7 @@ import de.informaticum.xjc.util.CodeModelAnalysis;
 
     UNMODIFIABLE_COLLECTION_PROPERTY(UNMODIFIABLE_GETTER_JAVADOC_BEGIN, GETTER_JAVADOC_END, UNMODIFIABLE_COLLECTION_RETURN) {
         @Override /*package*/ final JExpression returnExpression(final GetterBricks $) {
-            assertThat($.$returnType).matches(CodeModelAnalysis::isCollectionType);
+            assertCollectionType($.$returnType);
             return(cond($.$prop.eq($null), $null, $.$view()));
         }
         @Override /*package*/ final ResourceBundleEntry[] notes(final GetterBricks $) {
@@ -136,14 +136,14 @@ import de.informaticum.xjc.util.CodeModelAnalysis;
 
     DEFAULTED_PROPERTY(STRAIGHT_GETTER_JAVADOC_BEGIN, GETTER_JAVADOC_END, STRAIGHT_DEFAULTED_VALUE_RETURN) {
         @Override /*package*/ final JExpression returnExpression(final GetterBricks $) {
-            assertThat($.$default).isPresent();
+            assertDefault($.$default);
             return(cond($.$prop.eq($null), $.$default.get(), $.$nonNull));
         }
         @Override /*package*/ final ResourceBundleEntry[] notes(final GetterBricks $) {
             return new ResourceBundleEntry[]{DECLARATION_TYPE.apply($), NOTE_DEFAULTED_VALUE};
         }
         @Override /*package*/ void supersedeJavadoc(final GetterBricks $) {
-            assertThat($.$default).isPresent();
+            assertDefault($.$default);
             this.supersedeJavadoc($, render($.$default.get()));
         }
     },
