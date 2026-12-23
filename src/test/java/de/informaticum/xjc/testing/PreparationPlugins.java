@@ -2,6 +2,7 @@ package de.informaticum.xjc.testing;
 
 import static com.sun.codemodel.JMod.PUBLIC;
 import static de.informaticum.xjc.util.CodeModelAnalysis.getDefinedClass;
+import static de.informaticum.xjc.util.CodeRetrofit.eraseBody;
 import org.xml.sax.ErrorHandler;
 import com.sun.codemodel.JDefinedClass;
 import com.sun.tools.xjc.Options;
@@ -72,6 +73,7 @@ public final class PreparationPlugins {
             final var $model = outline.getCodeModel();
             final var $getter = $Fields.getMethod("getOptionalString", new com.sun.codemodel.JType[0]);
             $getter.type($model.ref(java.util.Optional.class).narrow(String.class));
+            eraseBody($getter)._return($model.ref(java.util.Optional.class).staticInvoke("ofNullable").arg($Fields.fields().get("optionalString")));
             return true;
         }
 

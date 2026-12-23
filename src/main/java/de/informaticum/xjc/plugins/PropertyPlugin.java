@@ -206,6 +206,7 @@ extends AssignmentPlugin {
     private static final String SKIP_FOR_USER_CLASS = "Skip the options {} for class [{}], because the user-specified implementation class(es) {} extend(s) it.";
     private static final String REMOVE_SETTER = "Remove setter method [{}#{}(...)].";
     private static final String REFACTOR_SETTER = "Refactor [{}#{}({})]: store a defensive copy of the given value.";
+    private static final String SKIP_OPTIONAL_GETTER = "Skip refactoring of getter method [{}#{}] because it already returns [{}].";
     private static final String SKIP_INDEXED_PROPERTY = "Skip {} for indexed property [{}#{}] because XJC's indexed accessor methods already copy the array.";
     private static final String SKIP_ADOPTED_SETTER = "Skip refactoring of setter method [{}#{}({})] for property [{}] because there is no such setter method.";
 
@@ -459,6 +460,11 @@ extends AssignmentPlugin {
                 LOG.info(SKIP_INDEXED_PROPERTY, "refactoring of getter method", fullNameOf(clazz), getter.getValue().getKey().name());
                 continue;
             }
+            if (isOptionalMethod(getter.getValue().getValue())) {
+                // another plug-in has already refactored this getter, or this plug-in has done so during a previous run
+                LOG.info(SKIP_OPTIONAL_GETTER, fullNameOf(clazz), getter.getValue().getValue().name(), getter.getValue().getValue().type().name());
+                continue;
+            }
             final var bricks = new GetterBricks(this, new PropertyAccessor(getter));
             // 1/3: Annotate
             this.hijackGeneratedAnnotation(bricks.$ImplClass, bricks.$getter, PropertyPlugin.class, GETTER_COMMENT.text());
@@ -507,7 +513,7 @@ extends AssignmentPlugin {
                     LOG.info(REFACTOR_AS_DEFAULTED, fullNameOf(bricks.clazz), bricks.$getter.name());
                     GetterRefactoring.DEFAULTED_PROPERTY.supersedeGetter(bricks);
                 } else if (this.optionOptionalGetters.isActivated() && isOptional(bricks.field)) {
-                    assertNoOptionalMethod(bricks.$getter); // TODO: Handle getters that already return Optional
+                    assertNoOptionalMethod(bricks.$getter);
                     LOG.info(REFACTOR_AS_OPTIONAL, fullNameOf(bricks.clazz), bricks.$getter.name());
                     GetterRefactoring.OPTIONAL_PROPERTY.supersedeGetter(bricks);
                 } else {
