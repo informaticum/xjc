@@ -384,12 +384,13 @@ public final class XjcRunner {
         }
 
         /**
-         * Compiles all generated Java sources (using the current test classpath) and returns a class loader for the compiled classes.
+         * Compiles all generated Java sources (using the current test classpath) and returns a class loader for the compiled classes. The Javadoc is checked,
+         * too (see {@link #compile(Map)}).
          *
          * @return the compiled classes; to be closed after usage (removes the temporary directories)
          * @throws AssertionError
-         *             if the generated code does not compile (listing all compiler diagnostics, each prefixed by its locale-independent diagnostic code in brackets, e.g.,
-         *             {@code [compiler.err.doesnt.exist]})
+         *             if the generated code does not compile or its Javadoc is flawed (listing all compiler diagnostics, each prefixed by its locale-independent diagnostic code
+         *             in brackets, e.g., {@code [compiler.err.doesnt.exist]})
          */
         public CompiledClasses compile() {
             return this.compile(Map.of());
@@ -398,13 +399,17 @@ public final class XjcRunner {
         /**
          * Compiles all generated Java sources together with the given additional sources (e.g., a user-written implementation class the generated code refers to; using the
          * current test classpath) and returns a class loader for the compiled classes.
+         * <p>
+         * The Javadoc (incl. the one of private members) is checked by {@code doclint}, e.g., for broken links and invalid HTML. Its group {@code missing} is excluded, because
+         * XJC itself generates many members (e.g., all fields) without or with incomplete Javadoc. Any warning is an error, except for the ones on API marked for removal,
+         * which XJC still uses.
          *
          * @param additionalSources
          *            additional Java sources, keyed by their relative path (e.g., {@code "smoke/MyPerson.java"})
          * @return the compiled classes; to be closed after usage (removes the temporary directories)
          * @throws AssertionError
-         *             if the code does not compile (listing all compiler diagnostics, each prefixed by its locale-independent diagnostic code in brackets, e.g.,
-         *             {@code [compiler.err.doesnt.exist]})
+         *             if the code does not compile or its Javadoc is flawed (listing all compiler diagnostics, each prefixed by its locale-independent diagnostic code in
+         *             brackets, e.g., {@code [compiler.err.doesnt.exist]})
          */
         public CompiledClasses compile(final Map<String, String> additionalSources) {
             try {
@@ -422,7 +427,7 @@ public final class XjcRunner {
                 final var diagnostics = new DiagnosticCollector<JavaFileObject>();
                 try (final var fileManager = compiler.getStandardFileManager(diagnostics, null, UTF_8)) {
                     final var compilerOptions = asList("-d", classDir.toString(), "-classpath", System.getProperty("java.class.path"), "-proc:none", "-encoding", "UTF-8",
-                                                       "-Xmaxerrs", "100000", "-Xmaxwarns", "100000");
+                                                       "-Xmaxerrs", "100000", "-Xmaxwarns", "100000", "-Xlint:-removal", "-Xdoclint:all/private,-missing", "-Werror");
                     final var task = compiler.getTask(null, fileManager, diagnostics, compilerOptions, null, fileManager.getJavaFileObjectsFromFiles(javaFiles));
                     if (!task.call()) {
                         // render the diagnostics before deleting the sources, because javac reads the source line to render it ("(source unavailable)" otherwise)

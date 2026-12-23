@@ -24,7 +24,7 @@ import de.informaticum.xjc.testing.SnapshotCase;
 @RunWith(Parameterized.class)
 public class PluginSnapshotTest {
 
-    private static final Pattern DIAGNOSTIC_CODE = Pattern.compile("\\[(compiler\\.err\\.[^\\]]+)\\]");
+    private static final Pattern DIAGNOSTIC_CODE = Pattern.compile("\\[(compiler\\.(?:err|warn)\\.[^\\]]+)\\]");
 
     @Parameters(name = "{0}")
     public static Collection<Object[]> cases() {
@@ -51,12 +51,12 @@ public class PluginSnapshotTest {
                 assertThat(compiled).isNotNull();
             }
         } else {
-            // proof of the known bug(s): exactly the expected compiler errors must occur (see SnapshotCase#KNOWN_COMPILE_FAILURES)
+            // proof of the known bug(s): exactly the expected compiler errors must occur (see SnapshotCase#KNOWN_COMPILE_FAILURES), but no warning (e.g., on the Javadoc)
             final var failure = catchThrowableOfType(AssertionError.class, result::compile);
             assertThat(failure).as("case '%s' is expected to fail compilation because of %s", this.snapshotCase.name(), knownFailure).isNotNull();
             final var expectedCodes = knownFailure.stream().map(k -> k.substring(k.indexOf(' ') + 1)).collect(toSet());
             final var actualCodes = DIAGNOSTIC_CODE.matcher(failure.getMessage()).results().map(m -> m.group(1)).collect(toSet());
-            assertThat(actualCodes).as("compiler errors of case '%s'", this.snapshotCase.name()).isEqualTo(expectedCodes);
+            assertThat(actualCodes).as("compiler errors and warnings of case '%s'", this.snapshotCase.name()).isEqualTo(expectedCodes);
         }
     }
 

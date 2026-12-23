@@ -5,6 +5,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatExceptionOfType;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import java.util.List;
+import java.util.Map;
 import org.junit.Test;
 import com.sun.tools.xjc.Plugin;
 
@@ -29,6 +30,17 @@ public class XjcRunnerTest {
             final var person = compiled.loadClass("smoke.Person").getConstructor().newInstance();
             assertThat(person.getClass().getMethod("getNickname").invoke(person)).isInstanceOf(List.class);
         }
+    }
+
+    @Test
+    public void testFlawedJavadocIsRejected() {
+        final var result = XjcRunner.forSchema(SMOKE).args("-p", "smoke").run();
+        final var brokenLink = Map.of("smoke/BrokenLink.java", "package smoke; /** {@link Person#getName()()} */ class BrokenLink {}");
+        assertThatExceptionOfType(AssertionError.class).isThrownBy(() -> result.compile(brokenLink)).withMessageContaining("BrokenLink.java:1:");
+        final var brokenHtml = Map.of("smoke/BrokenHtml.java", "package smoke; /** <b>unclosed */ class BrokenHtml {}");
+        assertThatExceptionOfType(AssertionError.class).isThrownBy(() -> result.compile(brokenHtml)).withMessageContaining("BrokenHtml.java:1:");
+        final var emptyTag = Map.of("smoke/EmptyTag.java", "package smoke; /** Only a warning: <p></p> */ class EmptyTag {}");
+        assertThatExceptionOfType(AssertionError.class).isThrownBy(() -> result.compile(emptyTag)).withMessageContaining("EmptyTag.java:1:");
     }
 
     @Test
