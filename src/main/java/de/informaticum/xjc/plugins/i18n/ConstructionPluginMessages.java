@@ -402,11 +402,6 @@ implements ResourceBundleEntry {
     WITHER_JAVADOC,
 
     /**
-     * The {@code @param} text of the different value of a "wither"-method.
-     */
-    WITHER_ARGUMENT,
-
-    /**
      * The {@code @throws} text of a "wither"-method that rejects an invalid instance.
      */
     WITHER_ILLEGAL_INSTANCE,

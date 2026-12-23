@@ -15,7 +15,6 @@ import static java.util.Optional.ofNullable;
 import static org.slf4j.LoggerFactory.getLogger;
 import java.util.List;
 import java.util.Optional;
-import javax.annotation.processing.Generated;
 import com.sun.codemodel.JAnnotatable;
 import com.sun.codemodel.JAnnotationUse;
 import com.sun.tools.xjc.AbortException;
@@ -30,13 +29,14 @@ import de.informaticum.xjc.api.CommandLineArgument;
 import de.informaticum.xjc.api.XjcOption;
 
 /**
- * Base class for custom {@linkplain Plugin XJC plug-ins} for the purpose of adopting the {@link Generated}-annotation behaviour of the
+ * Base class for custom {@linkplain Plugin XJC plug-ins} for the purpose of adopting the {@link javax.annotation.processing.Generated}-annotation behaviour of the
  * {@linkplain com.sun.tools.xjc.addon.at_generated.PluginImpl AtGenerated-Plugin}. In detail, it adopts the XJC options {@link #optionAdoptGenerated},
  * {@link #optionAdoptGeneratedNoDate}, and {@link #optionAdoptGeneratedClass}. Depending on whether they are activated or not, the code will similarly create such annotations (or
  * will copy and adopt these if already present).
  * 
- * @implNote This plug-in adopts the {@link Generated}-annotation behaviour of the {@linkplain com.sun.tools.xjc.addon.at_generated.PluginImpl AtGenerated-Plugin}. Thus, the
- *           arguments of this plug-in must be listed as {@linkplain #getCadgerArguments() cadger arguments}.
+ * @implNote This plug-in adopts the {@link javax.annotation.processing.Generated}-annotation behaviour of the
+ *           {@linkplain com.sun.tools.xjc.addon.at_generated.PluginImpl AtGenerated-Plugin}. Thus, the arguments of this plug-in must be listed as
+ *           {@linkplain #getCadgerArguments() cadger arguments}.
  */
 public abstract class AdoptAnnotationsPlugin
 extends BasePlugin {

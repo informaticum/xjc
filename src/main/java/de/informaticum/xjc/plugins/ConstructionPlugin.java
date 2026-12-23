@@ -1224,7 +1224,6 @@ extends AssignmentPlugin {
                     $wither.annotate(Override.class);
                 } else {
                     javadocSection($wither).append(WITHER_JAVADOC.format(javadocNameOf(field.parent().getImplClass()), javadocNameOf($field)));
-                    // javadocSection($wither.javadoc().addParam($parameter)).append(WITHER_ARGUMENT.format(javadocNameOf(field.parent().getImplClass()), javadocNameOf($field)));
                     javadocSection($wither.javadoc().addReturn()).append(WITHER_RETURN.text());
                     relayParamDoc($builderWither, $wither, $builderWitherParam);
                 }

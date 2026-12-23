@@ -69,7 +69,6 @@ import com.sun.codemodel.JFieldVar;
 import com.sun.codemodel.JMethod;
 import com.sun.codemodel.JType;
 import com.sun.codemodel.JVar;
-import com.sun.tools.xjc.Plugin;
 import com.sun.tools.xjc.outline.ClassOutline;
 import com.sun.tools.xjc.outline.FieldOutline;
 import de.informaticum.xjc.api.CommandLineArgument;
@@ -78,7 +77,7 @@ import de.informaticum.xjc.util.OutlineAnalysis;
 import org.slf4j.Logger;
 
 /**
- * Base class for custom {@linkplain Plugin XJC plug-ins} for the purpose of generating (field) assignments. It supports four XJC options, namely
+ * Base class for custom {@linkplain com.sun.tools.xjc.Plugin XJC plug-ins} for the purpose of generating (field) assignments. It supports four XJC options, namely
  * {@link #optionNotNullCollections}, {@link #optionUnmodifiableCollections}, {@link #optionDefensiveCopies}, and {@link #optionPecsParameters}. Depending on whether they are
  * activated or not, the code will be generated accordingly.
  */
