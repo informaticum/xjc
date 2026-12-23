@@ -67,6 +67,16 @@
     <dependencies>
       <dependency>
         <!--
+         ! This artifact is not used at all, but it is managed by the BOM imported below. Since the POM of version 1.2 is
+         ! invalid ("distributionManagement.status" must not be specified), the previous version is used to get rid of the
+         ! annoying WARNING of the Maven site. (There is no later version.)
+         !-->
+        <groupId>xml-resolver</groupId>
+        <artifactId>xml-resolver</artifactId>
+        <version>1.1</version>
+      </dependency>
+      <dependency>
+        <!--
          ! The Apache CXF CodeGen Plug-In shall be used as a bill-of-materials (BOM) in order to depend on the exact
          ! same versions of all 3rd-party libraries as used when running the CXF-based code generation.
          !-->
