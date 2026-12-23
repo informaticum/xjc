@@ -131,7 +131,6 @@ import static de.informaticum.xjc.plugins.i18n.ConstructionPluginMessages.REMOVE
 import static de.informaticum.xjc.plugins.i18n.ConstructionPluginMessages.REMOVER_JAVADOC;
 import static de.informaticum.xjc.plugins.i18n.ConstructionPluginMessages.REMOVER_RETURN;
 import static de.informaticum.xjc.plugins.i18n.ConstructionPluginMessages.REMOVE_FACTORIES_DESCRIPTION;
-import static de.informaticum.xjc.plugins.i18n.ConstructionPluginMessages.TOBUILDER_ILLEGAL_INSTANCE;
 import static de.informaticum.xjc.plugins.i18n.ConstructionPluginMessages.TOBUILDER_METHOD_COMMENT;
 import static de.informaticum.xjc.plugins.i18n.ConstructionPluginMessages.TOBUILDER_METHOD_JAVADOC;
 import static de.informaticum.xjc.plugins.i18n.ConstructionPluginMessages.TOBUILDER_METHOD_RETURN;
@@ -880,12 +879,7 @@ extends AssignmentPlugin {
 }
             // (B.2++) ImplClass's #toBuilder() method returns new Builder instance [XyzClass#toBuilder()]
             $toBuilder.body()._return(_new($Builder).arg($this));
-            // Do not simply relay thrown IllegalArgumentException because the 'null' instance will not happen.
-            // However, some fields may be invalid and this (unexpected) scenario must be identified.
-            if (!this.filterIllegalArgumentExceptionCandidates(superAndGeneratedPropertiesOf(clazz), false /* because builderBlueprintConstructor does not use default values */).isEmpty()) {
-                $toBuilder._throws(IllegalArgumentException.class);
-                javadocSection($toBuilder.javadoc().addThrows(IllegalArgumentException.class)).append(TOBUILDER_ILLEGAL_INSTANCE.format(javadocNameOf($Builder)));
-            }
+            // Do not relay thrown IllegalArgumentException because the 'null' instance will not happen.
         }
         // (A.3++) Implement blueprint constructor's parameter validation [XyzClass.Builder#Builder(XyzClass)]
         if (superClazz == null) {
@@ -900,8 +894,14 @@ extends AssignmentPlugin {
             // (A.1++) Generate field into embedded Builder (must be 'protected' to be accessible by sub-builders) [XyzClass.Builder]
             $Builder.field(PROTECTED, $field.type(), $field.name(), this.defaultExpressionFor(field).orElse($null));
             // (A.3++) Declare blueprint constructor's field assignment (no defaults; always copied, since the builder's adders modify the stored collections, and so the
-            //         blueprint must never share them) [XyzClass.Builder#Builder(XyzClass)]
-            accordingAssignment(property, $builderBlueprintConstructor, $blueprintParam.ref($field), WITHOUT_DEFAULT_VALUE, cloneExpressionFor(property.getValue().type(), $blueprintParam.ref($field), eagerCollectionClassOf(field)).orElse($blueprintParam.ref($field)));
+            //         blueprint must never share them; even an incomplete blueprint is accepted, since it may be completed until #build() checks the result)
+            //         [XyzClass.Builder#Builder(XyzClass)]
+            final var $blueprintValue = $blueprintParam.ref($field);
+            if ($field.type().isPrimitive()) {
+                $builderBlueprintConstructor.body().assign($this.ref($field), $blueprintValue);
+            } else {
+                assignOrNull($field, $builderBlueprintConstructor, $blueprintValue, cloneExpressionFor($field.type(), $blueprintValue, eagerCollectionClassOf(field)).orElse($blueprintValue));
+            }
 {
             // (C.1) Generate Builder's "wither"-method for declared property [XyzClass.Builder#withAbc(AbcType)]
             final var $wither = $Builder.method(modifiers & ~ABSTRACT, $Builder, guessWitherName(field));

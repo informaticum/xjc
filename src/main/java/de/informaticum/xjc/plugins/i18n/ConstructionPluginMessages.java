@@ -397,11 +397,6 @@ implements ResourceBundleEntry {
     TOBUILDER_METHOD_RETURN,
 
     /**
-     * The {@code @throws} text of the {@code toBuilder()} method.
-     */
-    TOBUILDER_ILLEGAL_INSTANCE,
-
-    /**
      * The Javadoc of a "wither"-method.
      */
     WITHER_JAVADOC,

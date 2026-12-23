@@ -104,7 +104,7 @@ public abstract class AbstractContainer {
     }
 
     /**
-     * <p>Returns a new instance of the {@linkplain catalogue.inheritedcollections.AbstractContainer.Builder embedded builder}, with all properties initialised with the current values of {@code this} instance.</p>
+     * <p>Returns a new instance of the {@linkplain catalogue.inheritedcollections.AbstractContainer.Builder embedded builder}, with all properties initialised with the current values of {@code this} instance. These values are not checked, so an incomplete instance can be completed; its builder checks the result.</p>
      * 
      * @return
      *     a new instance of the {@linkplain catalogue.inheritedcollections.AbstractContainer.Builder embedded builder}, initialised with the values of {@code this} instance
@@ -167,7 +167,7 @@ public abstract class AbstractContainer {
          * @param blueprint
          *     the blueprint instance to get all initial values from
          * @throws IllegalArgumentException
-         *     iff the given blueprint instance is {@code null} or any blueprint instance's field is invalid (e.g., {@code null})
+         *     iff the given blueprint instance is {@code null}
          */
         protected Builder(final AbstractContainer blueprint)
             throws IllegalArgumentException
@@ -343,7 +343,7 @@ public class Container
     }
 
     /**
-     * <p>Returns a new instance of the {@linkplain catalogue.inheritedcollections.Container.Builder embedded builder}, with all properties initialised with the current values of {@code this} instance.</p>
+     * <p>Returns a new instance of the {@linkplain catalogue.inheritedcollections.Container.Builder embedded builder}, with all properties initialised with the current values of {@code this} instance. These values are not checked, so an incomplete instance can be completed; its builder checks the result.</p>
      * 
      * @return
      *     a new instance of the {@linkplain catalogue.inheritedcollections.Container.Builder embedded builder}, initialised with the values of {@code this} instance
@@ -443,7 +443,7 @@ public class Container
          * @param blueprint
          *     the blueprint instance to get all initial values from
          * @throws IllegalArgumentException
-         *     iff the given blueprint instance is {@code null} or any blueprint instance's field is invalid (e.g., {@code null})
+         *     iff the given blueprint instance is {@code null}
          */
         protected Builder(final Container blueprint)
             throws IllegalArgumentException
@@ -639,7 +639,7 @@ public class SpecialContainer
     }
 
     /**
-     * <p>Returns a new instance of the {@linkplain catalogue.inheritedcollections.SpecialContainer.Builder embedded builder}, with all properties initialised with the current values of {@code this} instance.</p>
+     * <p>Returns a new instance of the {@linkplain catalogue.inheritedcollections.SpecialContainer.Builder embedded builder}, with all properties initialised with the current values of {@code this} instance. These values are not checked, so an incomplete instance can be completed; its builder checks the result.</p>
      * 
      * @return
      *     a new instance of the {@linkplain catalogue.inheritedcollections.SpecialContainer.Builder embedded builder}, initialised with the values of {@code this} instance
@@ -717,7 +717,7 @@ public class SpecialContainer
          * @param blueprint
          *     the blueprint instance to get all initial values from
          * @throws IllegalArgumentException
-         *     iff the given blueprint instance is {@code null} or any blueprint instance's field is invalid (e.g., {@code null})
+         *     iff the given blueprint instance is {@code null}
          */
         protected Builder(final SpecialContainer blueprint)
             throws IllegalArgumentException

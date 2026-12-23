@@ -542,17 +542,33 @@ extends AdoptAnnotationsPlugin {
         } else {
             assertNoDefault($default);
             assertOptional(field);
-            // This is the target expression: "this.$field = ($expression == $null) ? $null : $nonNull;" ...
-            if (sameRendering($expression, $null)) {
-                // ... but in this case, the target expression is effectively similar to: "this.$field = $null;"
-                $setter.body().assign($this.ref($field), $null);
-            } else if (sameRendering($expression, $nonNull)) {
-                // ... but in this case, the target expression is effectively similar to: "this.$field = $nonNull;"
-                $setter.body().assign($this.ref($field), $nonNull);
-            } else {
-                // ... and in any other case, the target expression will be used without any optimisation/modification.
-                $setter.body().assign($this.ref($field), cond($expression.eq($null), $null, $nonNull));
-            }
+            assignOrNull($field, $setter, $expression, $nonNull);
+        }
+    }
+
+    /**
+     * Assigns the given expression to the given field without any check, i.e., even a required field may become {@code null}.
+     *
+     * @param $field
+     *            the field to assign
+     * @param $setter
+     *            the method/constructor to add the assignment to
+     * @param $expression
+     *            the value to assign
+     * @param $nonNull
+     *            the expression to assign instead if the value is not {@code null} (e.g., a copy of it)
+     */
+    protected static final void assignOrNull(final JFieldVar $field, final JMethod $setter, final JExpression $expression, final JExpression $nonNull) {
+        // This is the target expression: "this.$field = ($expression == $null) ? $null : $nonNull;" ...
+        if (sameRendering($expression, $null)) {
+            // ... but in this case, the target expression is effectively similar to: "this.$field = $null;"
+            $setter.body().assign($this.ref($field), $null);
+        } else if (sameRendering($expression, $nonNull)) {
+            // ... but in this case, the target expression is effectively similar to: "this.$field = $nonNull;"
+            $setter.body().assign($this.ref($field), $nonNull);
+        } else {
+            // ... and in any other case, the target expression will be used without any optimisation/modification.
+            $setter.body().assign($this.ref($field), cond($expression.eq($null), $null, $nonNull));
         }
     }
 

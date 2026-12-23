@@ -113,7 +113,7 @@ public abstract class AbstractTicket implements Cloneable
     }
 
     /**
-     * <p>Returns a new instance of the {@linkplain catalogue.anyattribute.AbstractTicket.Builder embedded builder}, with all properties initialised with the current values of {@code this} instance.</p>
+     * <p>Returns a new instance of the {@linkplain catalogue.anyattribute.AbstractTicket.Builder embedded builder}, with all properties initialised with the current values of {@code this} instance. These values are not checked, so an incomplete instance can be completed; its builder checks the result.</p>
      * 
      * @return
      *     a new instance of the {@linkplain catalogue.anyattribute.AbstractTicket.Builder embedded builder}, initialised with the values of {@code this} instance
@@ -154,7 +154,7 @@ public abstract class AbstractTicket implements Cloneable
          * @param blueprint
          *     the blueprint instance to get all initial values from
          * @throws IllegalArgumentException
-         *     iff the given blueprint instance is {@code null} or any blueprint instance's field is invalid (e.g., {@code null})
+         *     iff the given blueprint instance is {@code null}
          */
         protected Builder(final AbstractTicket blueprint)
             throws IllegalArgumentException
@@ -315,7 +315,7 @@ public class Marker implements Cloneable
     }
 
     /**
-     * <p>Returns a new instance of the {@linkplain catalogue.anyattribute.Marker.Builder embedded builder}, with all properties initialised with the current values of {@code this} instance.</p>
+     * <p>Returns a new instance of the {@linkplain catalogue.anyattribute.Marker.Builder embedded builder}, with all properties initialised with the current values of {@code this} instance. These values are not checked, so an incomplete instance can be completed; its builder checks the result.</p>
      * 
      * @return
      *     a new instance of the {@linkplain catalogue.anyattribute.Marker.Builder embedded builder}, initialised with the values of {@code this} instance
@@ -370,7 +370,7 @@ public class Marker implements Cloneable
          * @param blueprint
          *     the blueprint instance to get all initial values from
          * @throws IllegalArgumentException
-         *     iff the given blueprint instance is {@code null} or any blueprint instance's field is invalid (e.g., {@code null})
+         *     iff the given blueprint instance is {@code null}
          */
         protected Builder(final Marker blueprint)
             throws IllegalArgumentException
@@ -639,17 +639,13 @@ public class SignedToken
     }
 
     /**
-     * <p>Returns a new instance of the {@linkplain catalogue.anyattribute.SignedToken.Builder embedded builder}, with all properties initialised with the current values of {@code this} instance.</p>
+     * <p>Returns a new instance of the {@linkplain catalogue.anyattribute.SignedToken.Builder embedded builder}, with all properties initialised with the current values of {@code this} instance. These values are not checked, so an incomplete instance can be completed; its builder checks the result.</p>
      * 
      * @return
      *     a new instance of the {@linkplain catalogue.anyattribute.SignedToken.Builder embedded builder}, initialised with the values of {@code this} instance
-     * @throws IllegalArgumentException
-     *     iff {@code this} instance holds any invalid field and, thus, the {@linkplain catalogue.anyattribute.SignedToken.Builder embedded builder} rejects it
      */
     @Override
-    protected SignedToken.Builder toBuilder()
-        throws IllegalArgumentException
-    {
+    protected SignedToken.Builder toBuilder() {
         return new SignedToken.Builder(this);
     }
 
@@ -725,17 +721,13 @@ public class SignedToken
          * @param blueprint
          *     the blueprint instance to get all initial values from
          * @throws IllegalArgumentException
-         *     iff the given blueprint instance is {@code null} or any blueprint instance's field is invalid (e.g., {@code null})
+         *     iff the given blueprint instance is {@code null}
          */
         protected Builder(final SignedToken blueprint)
             throws IllegalArgumentException
         {
             super(blueprint);
-            if (blueprint.signature == null) {
-                throw new IllegalArgumentException("Required field 'signature' cannot be assigned to null!");
-            } else {
-                this.signature = blueprint.signature;
-            }
+            this.signature = blueprint.signature;
         }
 
         /**
@@ -917,7 +909,7 @@ public class Ticket
     }
 
     /**
-     * <p>Returns a new instance of the {@linkplain catalogue.anyattribute.Ticket.Builder embedded builder}, with all properties initialised with the current values of {@code this} instance.</p>
+     * <p>Returns a new instance of the {@linkplain catalogue.anyattribute.Ticket.Builder embedded builder}, with all properties initialised with the current values of {@code this} instance. These values are not checked, so an incomplete instance can be completed; its builder checks the result.</p>
      * 
      * @return
      *     a new instance of the {@linkplain catalogue.anyattribute.Ticket.Builder embedded builder}, initialised with the values of {@code this} instance
@@ -983,7 +975,7 @@ public class Ticket
          * @param blueprint
          *     the blueprint instance to get all initial values from
          * @throws IllegalArgumentException
-         *     iff the given blueprint instance is {@code null} or any blueprint instance's field is invalid (e.g., {@code null})
+         *     iff the given blueprint instance is {@code null}
          */
         protected Builder(final Ticket blueprint)
             throws IllegalArgumentException
@@ -1235,16 +1227,12 @@ public class Token implements Cloneable
     }
 
     /**
-     * <p>Returns a new instance of the {@linkplain catalogue.anyattribute.Token.Builder embedded builder}, with all properties initialised with the current values of {@code this} instance.</p>
+     * <p>Returns a new instance of the {@linkplain catalogue.anyattribute.Token.Builder embedded builder}, with all properties initialised with the current values of {@code this} instance. These values are not checked, so an incomplete instance can be completed; its builder checks the result.</p>
      * 
      * @return
      *     a new instance of the {@linkplain catalogue.anyattribute.Token.Builder embedded builder}, initialised with the values of {@code this} instance
-     * @throws IllegalArgumentException
-     *     iff {@code this} instance holds any invalid field and, thus, the {@linkplain catalogue.anyattribute.Token.Builder embedded builder} rejects it
      */
-    protected Token.Builder toBuilder()
-        throws IllegalArgumentException
-    {
+    protected Token.Builder toBuilder() {
         return new Token.Builder(this);
     }
 
@@ -1326,7 +1314,7 @@ public class Token implements Cloneable
          * @param blueprint
          *     the blueprint instance to get all initial values from
          * @throws IllegalArgumentException
-         *     iff the given blueprint instance is {@code null} or any blueprint instance's field is invalid (e.g., {@code null})
+         *     iff the given blueprint instance is {@code null}
          */
         protected Builder(final Token blueprint)
             throws IllegalArgumentException
@@ -1334,11 +1322,7 @@ public class Token implements Cloneable
             if (blueprint == null) {
                 throw new IllegalArgumentException("Required argument 'blueprint' must not be null!");
             }
-            if (blueprint.value == null) {
-                throw new IllegalArgumentException("Required field 'value' cannot be assigned to null!");
-            } else {
-                this.value = blueprint.value;
-            }
+            this.value = blueprint.value;
             this.id = blueprint.id;
             this.otherAttributes.putAll(blueprint.otherAttributes);
         }

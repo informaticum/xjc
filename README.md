@@ -793,9 +793,7 @@ public class Person {
 
     [...]
 
-    public Person.Builder toBuilder()
-        throws IllegalArgumentException
-    {
+    public Person.Builder toBuilder() {
         return new Person.Builder(this);
     }
 
@@ -1163,6 +1161,7 @@ public class Person implements Cloneable
 
 Generates a builder, i.e., a nested class `Builder` with a `#withXyz(T)` method for each field, plus `#builder()` and `#toBuilder()` (and activates `-construction-values-constructor`, which the builder uses). Unless that parameter is given, too, the constructor is `protected`.
 The builder copies the given values (e.g., collections and arrays) regardless of `-general-defensive-copies`, since its adders modify its collections and so must never share them with the caller or with the blueprint instance of `#toBuilder()`.
+`#toBuilder()` does not check the values of the instance, so an incomplete instance (e.g., unmarshalled from an invalid document) can be completed: `person.toBuilder().withName("Max").build()`. It is `#build()` that rejects a missing required value.
 The attributes of an attribute wildcard (`xs:anyAttribute`, i.e., the map `otherAttributes`) are not a parameter of any constructor; instead, the builder keeps them by `#toBuilder()` and replaces them by `#withOtherAttributes(Map)`.
 With `-general-initialise-collections`, the builder starts with empty collections instead of `null`; with `-general-defensive-copies`, the constructor called by `#build()` copies in addition, so the builder and the built instance do not share values either; with `-general-pecs-parameters`, the `#withXyz(T)` methods of collection fields accept covariant collections (see [general parameters](#general-parameters-of-the-construction-and-properties-plugin)).
 
@@ -1185,9 +1184,7 @@ public class Person {
 
     [...]
 
-    public Person.Builder toBuilder()
-        throws IllegalArgumentException
-    {
+    public Person.Builder toBuilder() {
         return new Person.Builder(this);
     }
 

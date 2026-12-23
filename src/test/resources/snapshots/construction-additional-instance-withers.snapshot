@@ -273,16 +273,12 @@ public class Collections {
     }
 
     /**
-     * <p>Returns a new instance of the {@linkplain catalogue.collections.Collections.Builder embedded builder}, with all properties initialised with the current values of {@code this} instance.</p>
+     * <p>Returns a new instance of the {@linkplain catalogue.collections.Collections.Builder embedded builder}, with all properties initialised with the current values of {@code this} instance. These values are not checked, so an incomplete instance can be completed; its builder checks the result.</p>
      * 
      * @return
      *     a new instance of the {@linkplain catalogue.collections.Collections.Builder embedded builder}, initialised with the values of {@code this} instance
-     * @throws IllegalArgumentException
-     *     iff {@code this} instance holds any invalid field and, thus, the {@linkplain catalogue.collections.Collections.Builder embedded builder} rejects it
      */
-    protected Collections.Builder toBuilder()
-        throws IllegalArgumentException
-    {
+    protected Collections.Builder toBuilder() {
         return new Collections.Builder(this);
     }
 
@@ -446,7 +442,7 @@ public class Collections {
          * @param blueprint
          *     the blueprint instance to get all initial values from
          * @throws IllegalArgumentException
-         *     iff the given blueprint instance is {@code null} or any blueprint instance's field is invalid (e.g., {@code null})
+         *     iff the given blueprint instance is {@code null}
          */
         protected Builder(final Collections blueprint)
             throws IllegalArgumentException
@@ -455,16 +451,8 @@ public class Collections {
                 throw new IllegalArgumentException("Required argument 'blueprint' must not be null!");
             }
             this.optionalStrings = ((blueprint.optionalStrings == null)?null:new ArrayList<>(blueprint.optionalStrings));
-            if (blueprint.requiredStrings == null) {
-                throw new IllegalArgumentException("Required field 'requiredStrings' cannot be assigned to null!");
-            } else {
-                this.requiredStrings = new ArrayList<>(blueprint.requiredStrings);
-            }
-            if (blueprint.boundedInts == null) {
-                throw new IllegalArgumentException("Required field 'boundedInts' cannot be assigned to null!");
-            } else {
-                this.boundedInts = new ArrayList<>(blueprint.boundedInts);
-            }
+            this.requiredStrings = ((blueprint.requiredStrings == null)?null:new ArrayList<>(blueprint.requiredStrings));
+            this.boundedInts = ((blueprint.boundedInts == null)?null:new ArrayList<>(blueprint.boundedInts));
             this.items = ((blueprint.items == null)?null:new ArrayList<>(blueprint.items));
             this.textOrNumber = ((blueprint.textOrNumber == null)?null:new ArrayList<>(blueprint.textOrNumber));
         }
@@ -822,16 +810,12 @@ public class Item {
     }
 
     /**
-     * <p>Returns a new instance of the {@linkplain catalogue.collections.Item.Builder embedded builder}, with all properties initialised with the current values of {@code this} instance.</p>
+     * <p>Returns a new instance of the {@linkplain catalogue.collections.Item.Builder embedded builder}, with all properties initialised with the current values of {@code this} instance. These values are not checked, so an incomplete instance can be completed; its builder checks the result.</p>
      * 
      * @return
      *     a new instance of the {@linkplain catalogue.collections.Item.Builder embedded builder}, initialised with the values of {@code this} instance
-     * @throws IllegalArgumentException
-     *     iff {@code this} instance holds any invalid field and, thus, the {@linkplain catalogue.collections.Item.Builder embedded builder} rejects it
      */
-    protected Item.Builder toBuilder()
-        throws IllegalArgumentException
-    {
+    protected Item.Builder toBuilder() {
         return new Item.Builder(this);
     }
 
@@ -871,7 +855,7 @@ public class Item {
          * @param blueprint
          *     the blueprint instance to get all initial values from
          * @throws IllegalArgumentException
-         *     iff the given blueprint instance is {@code null} or any blueprint instance's field is invalid (e.g., {@code null})
+         *     iff the given blueprint instance is {@code null}
          */
         protected Builder(final Item blueprint)
             throws IllegalArgumentException
@@ -879,11 +863,7 @@ public class Item {
             if (blueprint == null) {
                 throw new IllegalArgumentException("Required argument 'blueprint' must not be null!");
             }
-            if (blueprint.label == null) {
-                throw new IllegalArgumentException("Required field 'label' cannot be assigned to null!");
-            } else {
-                this.label = blueprint.label;
-            }
+            this.label = blueprint.label;
         }
 
         /**
@@ -1096,7 +1076,7 @@ public class SingleCollection {
     }
 
     /**
-     * <p>Returns a new instance of the {@linkplain catalogue.collections.SingleCollection.Builder embedded builder}, with all properties initialised with the current values of {@code this} instance.</p>
+     * <p>Returns a new instance of the {@linkplain catalogue.collections.SingleCollection.Builder embedded builder}, with all properties initialised with the current values of {@code this} instance. These values are not checked, so an incomplete instance can be completed; its builder checks the result.</p>
      * 
      * @return
      *     a new instance of the {@linkplain catalogue.collections.SingleCollection.Builder embedded builder}, initialised with the values of {@code this} instance
@@ -1165,7 +1145,7 @@ public class SingleCollection {
          * @param blueprint
          *     the blueprint instance to get all initial values from
          * @throws IllegalArgumentException
-         *     iff the given blueprint instance is {@code null} or any blueprint instance's field is invalid (e.g., {@code null})
+         *     iff the given blueprint instance is {@code null}
          */
         protected Builder(final SingleCollection blueprint)
             throws IllegalArgumentException
@@ -1373,16 +1353,12 @@ public class Address {
     }
 
     /**
-     * <p>Returns a new instance of the {@linkplain catalogue.elements.Address.Builder embedded builder}, with all properties initialised with the current values of {@code this} instance.</p>
+     * <p>Returns a new instance of the {@linkplain catalogue.elements.Address.Builder embedded builder}, with all properties initialised with the current values of {@code this} instance. These values are not checked, so an incomplete instance can be completed; its builder checks the result.</p>
      * 
      * @return
      *     a new instance of the {@linkplain catalogue.elements.Address.Builder embedded builder}, initialised with the values of {@code this} instance
-     * @throws IllegalArgumentException
-     *     iff {@code this} instance holds any invalid field and, thus, the {@linkplain catalogue.elements.Address.Builder embedded builder} rejects it
      */
-    protected Address.Builder toBuilder()
-        throws IllegalArgumentException
-    {
+    protected Address.Builder toBuilder() {
         return new Address.Builder(this);
     }
 
@@ -1423,7 +1399,7 @@ public class Address {
          * @param blueprint
          *     the blueprint instance to get all initial values from
          * @throws IllegalArgumentException
-         *     iff the given blueprint instance is {@code null} or any blueprint instance's field is invalid (e.g., {@code null})
+         *     iff the given blueprint instance is {@code null}
          */
         protected Builder(final Address blueprint)
             throws IllegalArgumentException
@@ -1431,16 +1407,8 @@ public class Address {
             if (blueprint == null) {
                 throw new IllegalArgumentException("Required argument 'blueprint' must not be null!");
             }
-            if (blueprint.street == null) {
-                throw new IllegalArgumentException("Required field 'street' cannot be assigned to null!");
-            } else {
-                this.street = blueprint.street;
-            }
-            if (blueprint.city == null) {
-                throw new IllegalArgumentException("Required field 'city' cannot be assigned to null!");
-            } else {
-                this.city = blueprint.city;
-            }
+            this.street = blueprint.street;
+            this.city = blueprint.city;
         }
 
         /**
@@ -1748,16 +1716,12 @@ public class Customer {
     }
 
     /**
-     * <p>Returns a new instance of the {@linkplain catalogue.elements.Customer.Builder embedded builder}, with all properties initialised with the current values of {@code this} instance.</p>
+     * <p>Returns a new instance of the {@linkplain catalogue.elements.Customer.Builder embedded builder}, with all properties initialised with the current values of {@code this} instance. These values are not checked, so an incomplete instance can be completed; its builder checks the result.</p>
      * 
      * @return
      *     a new instance of the {@linkplain catalogue.elements.Customer.Builder embedded builder}, initialised with the values of {@code this} instance
-     * @throws IllegalArgumentException
-     *     iff {@code this} instance holds any invalid field and, thus, the {@linkplain catalogue.elements.Customer.Builder embedded builder} rejects it
      */
-    protected Customer.Builder toBuilder()
-        throws IllegalArgumentException
-    {
+    protected Customer.Builder toBuilder() {
         return new Customer.Builder(this);
     }
 
@@ -1825,7 +1789,7 @@ public class Customer {
          * @param blueprint
          *     the blueprint instance to get all initial values from
          * @throws IllegalArgumentException
-         *     iff the given blueprint instance is {@code null} or any blueprint instance's field is invalid (e.g., {@code null})
+         *     iff the given blueprint instance is {@code null}
          */
         protected Builder(final Customer blueprint)
             throws IllegalArgumentException
@@ -1833,16 +1797,8 @@ public class Customer {
             if (blueprint == null) {
                 throw new IllegalArgumentException("Required argument 'blueprint' must not be null!");
             }
-            if (blueprint.name == null) {
-                throw new IllegalArgumentException("Required field 'name' cannot be assigned to null!");
-            } else {
-                this.name = blueprint.name;
-            }
-            if (blueprint.homeAddress == null) {
-                throw new IllegalArgumentException("Required field 'homeAddress' cannot be assigned to null!");
-            } else {
-                this.homeAddress = blueprint.homeAddress;
-            }
+            this.name = blueprint.name;
+            this.homeAddress = blueprint.homeAddress;
             this.workAddress = blueprint.workAddress;
             this.comment = ((blueprint.comment == null)?null:new ArrayList<>(blueprint.comment));
             this.nickname = blueprint.nickname;
@@ -2133,7 +2089,7 @@ public class EmptyType {
     }
 
     /**
-     * <p>Returns a new instance of the {@linkplain catalogue.fields.EmptyType.Builder embedded builder}, with all properties initialised with the current values of {@code this} instance.</p>
+     * <p>Returns a new instance of the {@linkplain catalogue.fields.EmptyType.Builder embedded builder}, with all properties initialised with the current values of {@code this} instance. These values are not checked, so an incomplete instance can be completed; its builder checks the result.</p>
      * 
      * @return
      *     a new instance of the {@linkplain catalogue.fields.EmptyType.Builder embedded builder}, initialised with the values of {@code this} instance
@@ -2175,7 +2131,7 @@ public class EmptyType {
          * @param blueprint
          *     the blueprint instance to get all initial values from
          * @throws IllegalArgumentException
-         *     iff the given blueprint instance is {@code null} or any blueprint instance's field is invalid (e.g., {@code null})
+         *     iff the given blueprint instance is {@code null}
          */
         protected Builder(final EmptyType blueprint)
             throws IllegalArgumentException
@@ -2794,16 +2750,12 @@ public class Fields {
     }
 
     /**
-     * <p>Returns a new instance of the {@linkplain catalogue.fields.Fields.Builder embedded builder}, with all properties initialised with the current values of {@code this} instance.</p>
+     * <p>Returns a new instance of the {@linkplain catalogue.fields.Fields.Builder embedded builder}, with all properties initialised with the current values of {@code this} instance. These values are not checked, so an incomplete instance can be completed; its builder checks the result.</p>
      * 
      * @return
      *     a new instance of the {@linkplain catalogue.fields.Fields.Builder embedded builder}, initialised with the values of {@code this} instance
-     * @throws IllegalArgumentException
-     *     iff {@code this} instance holds any invalid field and, thus, the {@linkplain catalogue.fields.Fields.Builder embedded builder} rejects it
      */
-    protected Fields.Builder toBuilder()
-        throws IllegalArgumentException
-    {
+    protected Fields.Builder toBuilder() {
         return new Fields.Builder(this);
     }
 
@@ -2858,7 +2810,7 @@ public class Fields {
          * @param blueprint
          *     the blueprint instance to get all initial values from
          * @throws IllegalArgumentException
-         *     iff the given blueprint instance is {@code null} or any blueprint instance's field is invalid (e.g., {@code null})
+         *     iff the given blueprint instance is {@code null}
          */
         protected Builder(final Fields blueprint)
             throws IllegalArgumentException
@@ -2866,11 +2818,7 @@ public class Fields {
             if (blueprint == null) {
                 throw new IllegalArgumentException("Required argument 'blueprint' must not be null!");
             }
-            if (blueprint.requiredString == null) {
-                throw new IllegalArgumentException("Required field 'requiredString' cannot be assigned to null!");
-            } else {
-                this.requiredString = blueprint.requiredString;
-            }
+            this.requiredString = blueprint.requiredString;
             this.optionalString = blueprint.optionalString;
             this.defaultedString = blueprint.defaultedString;
             this.requiredInt = blueprint.requiredInt;
@@ -2878,23 +2826,11 @@ public class Fields {
             this.defaultedInt = blueprint.defaultedInt;
             this.requiredBoolean = blueprint.requiredBoolean;
             this.optionalBoolean = blueprint.optionalBoolean;
-            if (blueprint.requiredDecimal == null) {
-                throw new IllegalArgumentException("Required field 'requiredDecimal' cannot be assigned to null!");
-            } else {
-                this.requiredDecimal = blueprint.requiredDecimal;
-            }
+            this.requiredDecimal = blueprint.requiredDecimal;
             this.optionalDate = ((blueprint.optionalDate == null)?null:((XMLGregorianCalendar) blueprint.optionalDate.clone()));
-            if (blueprint.nillableString == null) {
-                throw new IllegalArgumentException("Required field 'nillableString' cannot be assigned to null!");
-            } else {
-                this.nillableString = blueprint.nillableString;
-            }
+            this.nillableString = blueprint.nillableString;
             this.optionalNillableString = blueprint.optionalNillableString;
-            if (blueprint.requiredAttribute == null) {
-                throw new IllegalArgumentException("Required field 'requiredAttribute' cannot be assigned to null!");
-            } else {
-                this.requiredAttribute = blueprint.requiredAttribute;
-            }
+            this.requiredAttribute = blueprint.requiredAttribute;
             this.optionalAttribute = blueprint.optionalAttribute;
             this.defaultedAttribute = blueprint.defaultedAttribute;
             this.fixedAttribute = blueprint.fixedAttribute;
@@ -3344,7 +3280,7 @@ public abstract class AbstractBase {
     }
 
     /**
-     * <p>Returns a new instance of the {@linkplain catalogue.inheritance.AbstractBase.Builder embedded builder}, with all properties initialised with the current values of {@code this} instance.</p>
+     * <p>Returns a new instance of the {@linkplain catalogue.inheritance.AbstractBase.Builder embedded builder}, with all properties initialised with the current values of {@code this} instance. These values are not checked, so an incomplete instance can be completed; its builder checks the result.</p>
      * 
      * @return
      *     a new instance of the {@linkplain catalogue.inheritance.AbstractBase.Builder embedded builder}, initialised with the values of {@code this} instance
@@ -3377,7 +3313,7 @@ public abstract class AbstractBase {
          * @param blueprint
          *     the blueprint instance to get all initial values from
          * @throws IllegalArgumentException
-         *     iff the given blueprint instance is {@code null} or any blueprint instance's field is invalid (e.g., {@code null})
+         *     iff the given blueprint instance is {@code null}
          */
         protected Builder(final AbstractBase blueprint)
             throws IllegalArgumentException
@@ -3385,11 +3321,7 @@ public abstract class AbstractBase {
             if (blueprint == null) {
                 throw new IllegalArgumentException("Required argument 'blueprint' must not be null!");
             }
-            if (blueprint.id == null) {
-                throw new IllegalArgumentException("Required field 'id' cannot be assigned to null!");
-            } else {
-                this.id = blueprint.id;
-            }
+            this.id = blueprint.id;
         }
 
         /**
@@ -3526,17 +3458,13 @@ public class DerivedFromFieldless
     }
 
     /**
-     * <p>Returns a new instance of the {@linkplain catalogue.inheritance.DerivedFromFieldless.Builder embedded builder}, with all properties initialised with the current values of {@code this} instance.</p>
+     * <p>Returns a new instance of the {@linkplain catalogue.inheritance.DerivedFromFieldless.Builder embedded builder}, with all properties initialised with the current values of {@code this} instance. These values are not checked, so an incomplete instance can be completed; its builder checks the result.</p>
      * 
      * @return
      *     a new instance of the {@linkplain catalogue.inheritance.DerivedFromFieldless.Builder embedded builder}, initialised with the values of {@code this} instance
-     * @throws IllegalArgumentException
-     *     iff {@code this} instance holds any invalid field and, thus, the {@linkplain catalogue.inheritance.DerivedFromFieldless.Builder embedded builder} rejects it
      */
     @Override
-    protected DerivedFromFieldless.Builder toBuilder()
-        throws IllegalArgumentException
-    {
+    protected DerivedFromFieldless.Builder toBuilder() {
         return new DerivedFromFieldless.Builder(this);
     }
 
@@ -3579,17 +3507,13 @@ public class DerivedFromFieldless
          * @param blueprint
          *     the blueprint instance to get all initial values from
          * @throws IllegalArgumentException
-         *     iff the given blueprint instance is {@code null} or any blueprint instance's field is invalid (e.g., {@code null})
+         *     iff the given blueprint instance is {@code null}
          */
         protected Builder(final DerivedFromFieldless blueprint)
             throws IllegalArgumentException
         {
             super(blueprint);
-            if (blueprint.value == null) {
-                throw new IllegalArgumentException("Required field 'value' cannot be assigned to null!");
-            } else {
-                this.value = blueprint.value;
-            }
+            this.value = blueprint.value;
         }
 
         /**
@@ -3680,7 +3604,7 @@ public class FieldlessBase {
     }
 
     /**
-     * <p>Returns a new instance of the {@linkplain catalogue.inheritance.FieldlessBase.Builder embedded builder}, with all properties initialised with the current values of {@code this} instance.</p>
+     * <p>Returns a new instance of the {@linkplain catalogue.inheritance.FieldlessBase.Builder embedded builder}, with all properties initialised with the current values of {@code this} instance. These values are not checked, so an incomplete instance can be completed; its builder checks the result.</p>
      * 
      * @return
      *     a new instance of the {@linkplain catalogue.inheritance.FieldlessBase.Builder embedded builder}, initialised with the values of {@code this} instance
@@ -3722,7 +3646,7 @@ public class FieldlessBase {
          * @param blueprint
          *     the blueprint instance to get all initial values from
          * @throws IllegalArgumentException
-         *     iff the given blueprint instance is {@code null} or any blueprint instance's field is invalid (e.g., {@code null})
+         *     iff the given blueprint instance is {@code null}
          */
         protected Builder(final FieldlessBase blueprint)
             throws IllegalArgumentException
@@ -3809,17 +3733,13 @@ public class FieldlessDerived
     }
 
     /**
-     * <p>Returns a new instance of the {@linkplain catalogue.inheritance.FieldlessDerived.Builder embedded builder}, with all properties initialised with the current values of {@code this} instance.</p>
+     * <p>Returns a new instance of the {@linkplain catalogue.inheritance.FieldlessDerived.Builder embedded builder}, with all properties initialised with the current values of {@code this} instance. These values are not checked, so an incomplete instance can be completed; its builder checks the result.</p>
      * 
      * @return
      *     a new instance of the {@linkplain catalogue.inheritance.FieldlessDerived.Builder embedded builder}, initialised with the values of {@code this} instance
-     * @throws IllegalArgumentException
-     *     iff {@code this} instance holds any invalid field and, thus, the {@linkplain catalogue.inheritance.FieldlessDerived.Builder embedded builder} rejects it
      */
     @Override
-    protected FieldlessDerived.Builder toBuilder()
-        throws IllegalArgumentException
-    {
+    protected FieldlessDerived.Builder toBuilder() {
         return new FieldlessDerived.Builder(this);
     }
 
@@ -3861,7 +3781,7 @@ public class FieldlessDerived
          * @param blueprint
          *     the blueprint instance to get all initial values from
          * @throws IllegalArgumentException
-         *     iff the given blueprint instance is {@code null} or any blueprint instance's field is invalid (e.g., {@code null})
+         *     iff the given blueprint instance is {@code null}
          */
         protected Builder(final FieldlessDerived blueprint)
             throws IllegalArgumentException
@@ -4035,17 +3955,13 @@ public class Leaf
     }
 
     /**
-     * <p>Returns a new instance of the {@linkplain catalogue.inheritance.Leaf.Builder embedded builder}, with all properties initialised with the current values of {@code this} instance.</p>
+     * <p>Returns a new instance of the {@linkplain catalogue.inheritance.Leaf.Builder embedded builder}, with all properties initialised with the current values of {@code this} instance. These values are not checked, so an incomplete instance can be completed; its builder checks the result.</p>
      * 
      * @return
      *     a new instance of the {@linkplain catalogue.inheritance.Leaf.Builder embedded builder}, initialised with the values of {@code this} instance
-     * @throws IllegalArgumentException
-     *     iff {@code this} instance holds any invalid field and, thus, the {@linkplain catalogue.inheritance.Leaf.Builder embedded builder} rejects it
      */
     @Override
-    protected Leaf.Builder toBuilder()
-        throws IllegalArgumentException
-    {
+    protected Leaf.Builder toBuilder() {
         return new Leaf.Builder(this);
     }
 
@@ -4113,7 +4029,7 @@ public class Leaf
          * @param blueprint
          *     the blueprint instance to get all initial values from
          * @throws IllegalArgumentException
-         *     iff the given blueprint instance is {@code null} or any blueprint instance's field is invalid (e.g., {@code null})
+         *     iff the given blueprint instance is {@code null}
          */
         protected Builder(final Leaf blueprint)
             throws IllegalArgumentException
@@ -4317,17 +4233,13 @@ public class Middle
     }
 
     /**
-     * <p>Returns a new instance of the {@linkplain catalogue.inheritance.Middle.Builder embedded builder}, with all properties initialised with the current values of {@code this} instance.</p>
+     * <p>Returns a new instance of the {@linkplain catalogue.inheritance.Middle.Builder embedded builder}, with all properties initialised with the current values of {@code this} instance. These values are not checked, so an incomplete instance can be completed; its builder checks the result.</p>
      * 
      * @return
      *     a new instance of the {@linkplain catalogue.inheritance.Middle.Builder embedded builder}, initialised with the values of {@code this} instance
-     * @throws IllegalArgumentException
-     *     iff {@code this} instance holds any invalid field and, thus, the {@linkplain catalogue.inheritance.Middle.Builder embedded builder} rejects it
      */
     @Override
-    protected Middle.Builder toBuilder()
-        throws IllegalArgumentException
-    {
+    protected Middle.Builder toBuilder() {
         return new Middle.Builder(this);
     }
 
@@ -4370,7 +4282,7 @@ public class Middle
          * @param blueprint
          *     the blueprint instance to get all initial values from
          * @throws IllegalArgumentException
-         *     iff the given blueprint instance is {@code null} or any blueprint instance's field is invalid (e.g., {@code null})
+         *     iff the given blueprint instance is {@code null}
          */
         protected Builder(final Middle blueprint)
             throws IllegalArgumentException
@@ -4848,16 +4760,12 @@ public class Outer {
     }
 
     /**
-     * <p>Returns a new instance of the {@linkplain catalogue.nested.Outer.Builder embedded builder}, with all properties initialised with the current values of {@code this} instance.</p>
+     * <p>Returns a new instance of the {@linkplain catalogue.nested.Outer.Builder embedded builder}, with all properties initialised with the current values of {@code this} instance. These values are not checked, so an incomplete instance can be completed; its builder checks the result.</p>
      * 
      * @return
      *     a new instance of the {@linkplain catalogue.nested.Outer.Builder embedded builder}, initialised with the values of {@code this} instance
-     * @throws IllegalArgumentException
-     *     iff {@code this} instance holds any invalid field and, thus, the {@linkplain catalogue.nested.Outer.Builder embedded builder} rejects it
      */
-    protected Outer.Builder toBuilder()
-        throws IllegalArgumentException
-    {
+    protected Outer.Builder toBuilder() {
         return new Outer.Builder(this);
     }
 
@@ -4924,7 +4832,7 @@ public class Outer {
          * @param blueprint
          *     the blueprint instance to get all initial values from
          * @throws IllegalArgumentException
-         *     iff the given blueprint instance is {@code null} or any blueprint instance's field is invalid (e.g., {@code null})
+         *     iff the given blueprint instance is {@code null}
          */
         protected Builder(final Outer blueprint)
             throws IllegalArgumentException
@@ -4932,16 +4840,8 @@ public class Outer {
             if (blueprint == null) {
                 throw new IllegalArgumentException("Required argument 'blueprint' must not be null!");
             }
-            if (blueprint.colour == null) {
-                throw new IllegalArgumentException("Required field 'colour' cannot be assigned to null!");
-            } else {
-                this.colour = blueprint.colour;
-            }
-            if (blueprint.inner == null) {
-                throw new IllegalArgumentException("Required field 'inner' cannot be assigned to null!");
-            } else {
-                this.inner = blueprint.inner;
-            }
+            this.colour = blueprint.colour;
+            this.inner = blueprint.inner;
             this.inners = ((blueprint.inners == null)?null:new ArrayList<>(blueprint.inners));
             this.size = blueprint.size;
         }
@@ -5194,16 +5094,12 @@ public class Outer {
         }
 
         /**
-         * <p>Returns a new instance of the {@linkplain catalogue.nested.Outer.Inner.Builder embedded builder}, with all properties initialised with the current values of {@code this} instance.</p>
+         * <p>Returns a new instance of the {@linkplain catalogue.nested.Outer.Inner.Builder embedded builder}, with all properties initialised with the current values of {@code this} instance. These values are not checked, so an incomplete instance can be completed; its builder checks the result.</p>
          * 
          * @return
          *     a new instance of the {@linkplain catalogue.nested.Outer.Inner.Builder embedded builder}, initialised with the values of {@code this} instance
-         * @throws IllegalArgumentException
-         *     iff {@code this} instance holds any invalid field and, thus, the {@linkplain catalogue.nested.Outer.Inner.Builder embedded builder} rejects it
          */
-        protected Outer.Inner.Builder toBuilder()
-            throws IllegalArgumentException
-        {
+        protected Outer.Inner.Builder toBuilder() {
             return new Outer.Inner.Builder(this);
         }
 
@@ -5244,7 +5140,7 @@ public class Outer {
              * @param blueprint
              *     the blueprint instance to get all initial values from
              * @throws IllegalArgumentException
-             *     iff the given blueprint instance is {@code null} or any blueprint instance's field is invalid (e.g., {@code null})
+             *     iff the given blueprint instance is {@code null}
              */
             protected Builder(final Outer.Inner blueprint)
                 throws IllegalArgumentException
@@ -5252,11 +5148,7 @@ public class Outer {
                 if (blueprint == null) {
                     throw new IllegalArgumentException("Required argument 'blueprint' must not be null!");
                 }
-                if (blueprint.text == null) {
-                    throw new IllegalArgumentException("Required field 'text' cannot be assigned to null!");
-                } else {
-                    this.text = blueprint.text;
-                }
+                this.text = blueprint.text;
                 this.innermost = blueprint.innermost;
             }
 
@@ -5384,7 +5276,7 @@ public class Outer {
             }
 
             /**
-             * <p>Returns a new instance of the {@linkplain catalogue.nested.Outer.Inner.Innermost.Builder embedded builder}, with all properties initialised with the current values of {@code this} instance.</p>
+             * <p>Returns a new instance of the {@linkplain catalogue.nested.Outer.Inner.Innermost.Builder embedded builder}, with all properties initialised with the current values of {@code this} instance. These values are not checked, so an incomplete instance can be completed; its builder checks the result.</p>
              * 
              * @return
              *     a new instance of the {@linkplain catalogue.nested.Outer.Inner.Innermost.Builder embedded builder}, initialised with the values of {@code this} instance
@@ -5429,7 +5321,7 @@ public class Outer {
                  * @param blueprint
                  *     the blueprint instance to get all initial values from
                  * @throws IllegalArgumentException
-                 *     iff the given blueprint instance is {@code null} or any blueprint instance's field is invalid (e.g., {@code null})
+                 *     iff the given blueprint instance is {@code null}
                  */
                 protected Builder(final Outer.Inner.Innermost blueprint)
                     throws IllegalArgumentException
@@ -5543,7 +5435,7 @@ public class Outer {
         }
 
         /**
-         * <p>Returns a new instance of the {@linkplain catalogue.nested.Outer.Inners.Builder embedded builder}, with all properties initialised with the current values of {@code this} instance.</p>
+         * <p>Returns a new instance of the {@linkplain catalogue.nested.Outer.Inners.Builder embedded builder}, with all properties initialised with the current values of {@code this} instance. These values are not checked, so an incomplete instance can be completed; its builder checks the result.</p>
          * 
          * @return
          *     a new instance of the {@linkplain catalogue.nested.Outer.Inners.Builder embedded builder}, initialised with the values of {@code this} instance
@@ -5588,7 +5480,7 @@ public class Outer {
              * @param blueprint
              *     the blueprint instance to get all initial values from
              * @throws IllegalArgumentException
-             *     iff the given blueprint instance is {@code null} or any blueprint instance's field is invalid (e.g., {@code null})
+             *     iff the given blueprint instance is {@code null}
              */
             protected Builder(final Outer.Inners blueprint)
                 throws IllegalArgumentException
@@ -5884,16 +5776,12 @@ public class Binaries {
     }
 
     /**
-     * <p>Returns a new instance of the {@linkplain catalogue.primitives.Binaries.Builder embedded builder}, with all properties initialised with the current values of {@code this} instance.</p>
+     * <p>Returns a new instance of the {@linkplain catalogue.primitives.Binaries.Builder embedded builder}, with all properties initialised with the current values of {@code this} instance. These values are not checked, so an incomplete instance can be completed; its builder checks the result.</p>
      * 
      * @return
      *     a new instance of the {@linkplain catalogue.primitives.Binaries.Builder embedded builder}, initialised with the values of {@code this} instance
-     * @throws IllegalArgumentException
-     *     iff {@code this} instance holds any invalid field and, thus, the {@linkplain catalogue.primitives.Binaries.Builder embedded builder} rejects it
      */
-    protected Binaries.Builder toBuilder()
-        throws IllegalArgumentException
-    {
+    protected Binaries.Builder toBuilder() {
         return new Binaries.Builder(this);
     }
 
@@ -5985,7 +5873,7 @@ public class Binaries {
          * @param blueprint
          *     the blueprint instance to get all initial values from
          * @throws IllegalArgumentException
-         *     iff the given blueprint instance is {@code null} or any blueprint instance's field is invalid (e.g., {@code null})
+         *     iff the given blueprint instance is {@code null}
          */
         protected Builder(final Binaries blueprint)
             throws IllegalArgumentException
@@ -5993,23 +5881,11 @@ public class Binaries {
             if (blueprint == null) {
                 throw new IllegalArgumentException("Required argument 'blueprint' must not be null!");
             }
-            if (blueprint.base64 == null) {
-                throw new IllegalArgumentException("Required field 'base64' cannot be assigned to null!");
-            } else {
-                this.base64 = ((byte[]) blueprint.base64 .clone());
-            }
+            this.base64 = ((blueprint.base64 == null)?null:((byte[]) blueprint.base64 .clone()));
             this.optionalBase64 = ((blueprint.optionalBase64 == null)?null:((byte[]) blueprint.optionalBase64 .clone()));
-            if (blueprint.hex == null) {
-                throw new IllegalArgumentException("Required field 'hex' cannot be assigned to null!");
-            } else {
-                this.hex = ((byte[]) blueprint.hex.clone());
-            }
+            this.hex = ((blueprint.hex == null)?null:((byte[]) blueprint.hex.clone()));
             this.base64S = ((blueprint.base64S == null)?null:new ArrayList<>(blueprint.base64S));
-            if (blueprint.ints == null) {
-                throw new IllegalArgumentException("Required field 'ints' cannot be assigned to null!");
-            } else {
-                this.ints = new ArrayList<>(blueprint.ints);
-            }
+            this.ints = ((blueprint.ints == null)?null:new ArrayList<>(blueprint.ints));
         }
 
         /**
@@ -6679,7 +6555,7 @@ public class Primitives {
     }
 
     /**
-     * <p>Returns a new instance of the {@linkplain catalogue.primitives.Primitives.Builder embedded builder}, with all properties initialised with the current values of {@code this} instance.</p>
+     * <p>Returns a new instance of the {@linkplain catalogue.primitives.Primitives.Builder embedded builder}, with all properties initialised with the current values of {@code this} instance. These values are not checked, so an incomplete instance can be completed; its builder checks the result.</p>
      * 
      * @return
      *     a new instance of the {@linkplain catalogue.primitives.Primitives.Builder embedded builder}, initialised with the values of {@code this} instance
@@ -6737,7 +6613,7 @@ public class Primitives {
          * @param blueprint
          *     the blueprint instance to get all initial values from
          * @throws IllegalArgumentException
-         *     iff the given blueprint instance is {@code null} or any blueprint instance's field is invalid (e.g., {@code null})
+         *     iff the given blueprint instance is {@code null}
          */
         protected Builder(final Primitives blueprint)
             throws IllegalArgumentException

@@ -180,7 +180,7 @@ public abstract class AbstractIdentifier {
     }
 
     /**
-     * <p>Returns a new instance of the {@linkplain catalogue.choices.AbstractIdentifier.Builder embedded builder}, with all properties initialised with the current values of {@code this} instance.</p>
+     * <p>Returns a new instance of the {@linkplain catalogue.choices.AbstractIdentifier.Builder embedded builder}, with all properties initialised with the current values of {@code this} instance. These values are not checked, so an incomplete instance can be completed; its builder checks the result.</p>
      * 
      * @return
      *     a new instance of the {@linkplain catalogue.choices.AbstractIdentifier.Builder embedded builder}, initialised with the values of {@code this} instance
@@ -234,7 +234,7 @@ public abstract class AbstractIdentifier {
          * @param blueprint
          *     the blueprint instance to get all initial values from
          * @throws IllegalArgumentException
-         *     iff the given blueprint instance is {@code null} or any blueprint instance's field is invalid (e.g., {@code null})
+         *     iff the given blueprint instance is {@code null}
          */
         protected Builder(final AbstractIdentifier blueprint)
             throws IllegalArgumentException
@@ -457,7 +457,7 @@ public class Choice {
     }
 
     /**
-     * <p>Returns a new instance of the {@linkplain catalogue.choices.Choice.Builder embedded builder}, with all properties initialised with the current values of {@code this} instance.</p>
+     * <p>Returns a new instance of the {@linkplain catalogue.choices.Choice.Builder embedded builder}, with all properties initialised with the current values of {@code this} instance. These values are not checked, so an incomplete instance can be completed; its builder checks the result.</p>
      * 
      * @return
      *     a new instance of the {@linkplain catalogue.choices.Choice.Builder embedded builder}, initialised with the values of {@code this} instance
@@ -545,7 +545,7 @@ public class Choice {
          * @param blueprint
          *     the blueprint instance to get all initial values from
          * @throws IllegalArgumentException
-         *     iff the given blueprint instance is {@code null} or any blueprint instance's field is invalid (e.g., {@code null})
+         *     iff the given blueprint instance is {@code null}
          */
         protected Builder(final Choice blueprint)
             throws IllegalArgumentException
@@ -808,7 +808,7 @@ public class Contact {
     }
 
     /**
-     * <p>Returns a new instance of the {@linkplain catalogue.choices.Contact.Builder embedded builder}, with all properties initialised with the current values of {@code this} instance.</p>
+     * <p>Returns a new instance of the {@linkplain catalogue.choices.Contact.Builder embedded builder}, with all properties initialised with the current values of {@code this} instance. These values are not checked, so an incomplete instance can be completed; its builder checks the result.</p>
      * 
      * @return
      *     a new instance of the {@linkplain catalogue.choices.Contact.Builder embedded builder}, initialised with the values of {@code this} instance
@@ -909,7 +909,7 @@ public class Contact {
          * @param blueprint
          *     the blueprint instance to get all initial values from
          * @throws IllegalArgumentException
-         *     iff the given blueprint instance is {@code null} or any blueprint instance's field is invalid (e.g., {@code null})
+         *     iff the given blueprint instance is {@code null}
          */
         protected Builder(final Contact blueprint)
             throws IllegalArgumentException
@@ -1274,7 +1274,7 @@ public class FieldTypes {
     }
 
     /**
-     * <p>Returns a new instance of the {@linkplain catalogue.choices.FieldTypes.Builder embedded builder}, with all properties initialised with the current values of {@code this} instance.</p>
+     * <p>Returns a new instance of the {@linkplain catalogue.choices.FieldTypes.Builder embedded builder}, with all properties initialised with the current values of {@code this} instance. These values are not checked, so an incomplete instance can be completed; its builder checks the result.</p>
      * 
      * @return
      *     a new instance of the {@linkplain catalogue.choices.FieldTypes.Builder embedded builder}, initialised with the values of {@code this} instance
@@ -1516,7 +1516,7 @@ public class FieldTypes {
          * @param blueprint
          *     the blueprint instance to get all initial values from
          * @throws IllegalArgumentException
-         *     iff the given blueprint instance is {@code null} or any blueprint instance's field is invalid (e.g., {@code null})
+         *     iff the given blueprint instance is {@code null}
          */
         protected Builder(final FieldTypes blueprint)
             throws IllegalArgumentException
@@ -1757,7 +1757,7 @@ public class Identifier
     }
 
     /**
-     * <p>Returns a new instance of the {@linkplain catalogue.choices.Identifier.Builder embedded builder}, with all properties initialised with the current values of {@code this} instance.</p>
+     * <p>Returns a new instance of the {@linkplain catalogue.choices.Identifier.Builder embedded builder}, with all properties initialised with the current values of {@code this} instance. These values are not checked, so an incomplete instance can be completed; its builder checks the result.</p>
      * 
      * @return
      *     a new instance of the {@linkplain catalogue.choices.Identifier.Builder embedded builder}, initialised with the values of {@code this} instance
@@ -1833,7 +1833,7 @@ public class Identifier
          * @param blueprint
          *     the blueprint instance to get all initial values from
          * @throws IllegalArgumentException
-         *     iff the given blueprint instance is {@code null} or any blueprint instance's field is invalid (e.g., {@code null})
+         *     iff the given blueprint instance is {@code null}
          */
         protected Builder(final Identifier blueprint)
             throws IllegalArgumentException
@@ -2123,7 +2123,7 @@ public class Nested {
     }
 
     /**
-     * <p>Returns a new instance of the {@linkplain catalogue.choices.Nested.Builder embedded builder}, with all properties initialised with the current values of {@code this} instance.</p>
+     * <p>Returns a new instance of the {@linkplain catalogue.choices.Nested.Builder embedded builder}, with all properties initialised with the current values of {@code this} instance. These values are not checked, so an incomplete instance can be completed; its builder checks the result.</p>
      * 
      * @return
      *     a new instance of the {@linkplain catalogue.choices.Nested.Builder embedded builder}, initialised with the values of {@code this} instance
@@ -2255,7 +2255,7 @@ public class Nested {
          * @param blueprint
          *     the blueprint instance to get all initial values from
          * @throws IllegalArgumentException
-         *     iff the given blueprint instance is {@code null} or any blueprint instance's field is invalid (e.g., {@code null})
+         *     iff the given blueprint instance is {@code null}
          */
         protected Builder(final Nested blueprint)
             throws IllegalArgumentException
@@ -2748,7 +2748,7 @@ public class OptionalAlternative {
     }
 
     /**
-     * <p>Returns a new instance of the {@linkplain catalogue.choices.OptionalAlternative.Builder embedded builder}, with all properties initialised with the current values of {@code this} instance.</p>
+     * <p>Returns a new instance of the {@linkplain catalogue.choices.OptionalAlternative.Builder embedded builder}, with all properties initialised with the current values of {@code this} instance. These values are not checked, so an incomplete instance can be completed; its builder checks the result.</p>
      * 
      * @return
      *     a new instance of the {@linkplain catalogue.choices.OptionalAlternative.Builder embedded builder}, initialised with the values of {@code this} instance
@@ -2836,7 +2836,7 @@ public class OptionalAlternative {
          * @param blueprint
          *     the blueprint instance to get all initial values from
          * @throws IllegalArgumentException
-         *     iff the given blueprint instance is {@code null} or any blueprint instance's field is invalid (e.g., {@code null})
+         *     iff the given blueprint instance is {@code null}
          */
         protected Builder(final OptionalAlternative blueprint)
             throws IllegalArgumentException
@@ -3100,7 +3100,7 @@ public class OptionalSequence {
     }
 
     /**
-     * <p>Returns a new instance of the {@linkplain catalogue.choices.OptionalSequence.Builder embedded builder}, with all properties initialised with the current values of {@code this} instance.</p>
+     * <p>Returns a new instance of the {@linkplain catalogue.choices.OptionalSequence.Builder embedded builder}, with all properties initialised with the current values of {@code this} instance. These values are not checked, so an incomplete instance can be completed; its builder checks the result.</p>
      * 
      * @return
      *     a new instance of the {@linkplain catalogue.choices.OptionalSequence.Builder embedded builder}, initialised with the values of {@code this} instance
@@ -3201,7 +3201,7 @@ public class OptionalSequence {
          * @param blueprint
          *     the blueprint instance to get all initial values from
          * @throws IllegalArgumentException
-         *     iff the given blueprint instance is {@code null} or any blueprint instance's field is invalid (e.g., {@code null})
+         *     iff the given blueprint instance is {@code null}
          */
         protected Builder(final OptionalSequence blueprint)
             throws IllegalArgumentException
@@ -3531,16 +3531,12 @@ public class Payment {
     }
 
     /**
-     * <p>Returns a new instance of the {@linkplain catalogue.choices.Payment.Builder embedded builder}, with all properties initialised with the current values of {@code this} instance.</p>
+     * <p>Returns a new instance of the {@linkplain catalogue.choices.Payment.Builder embedded builder}, with all properties initialised with the current values of {@code this} instance. These values are not checked, so an incomplete instance can be completed; its builder checks the result.</p>
      * 
      * @return
      *     a new instance of the {@linkplain catalogue.choices.Payment.Builder embedded builder}, initialised with the values of {@code this} instance
-     * @throws IllegalArgumentException
-     *     iff {@code this} instance holds any invalid field and, thus, the {@linkplain catalogue.choices.Payment.Builder embedded builder} rejects it
      */
-    protected Payment.Builder toBuilder()
-        throws IllegalArgumentException
-    {
+    protected Payment.Builder toBuilder() {
         return new Payment.Builder(this);
     }
 
@@ -3662,7 +3658,7 @@ public class Payment {
          * @param blueprint
          *     the blueprint instance to get all initial values from
          * @throws IllegalArgumentException
-         *     iff the given blueprint instance is {@code null} or any blueprint instance's field is invalid (e.g., {@code null})
+         *     iff the given blueprint instance is {@code null}
          */
         protected Builder(final Payment blueprint)
             throws IllegalArgumentException
@@ -3670,11 +3666,7 @@ public class Payment {
             if (blueprint == null) {
                 throw new IllegalArgumentException("Required argument 'blueprint' must not be null!");
             }
-            if (blueprint.amount == null) {
-                throw new IllegalArgumentException("Required field 'amount' cannot be assigned to null!");
-            } else {
-                this.amount = blueprint.amount;
-            }
+            this.amount = blueprint.amount;
             this.iban = blueprint.iban;
             this.cardNumber = blueprint.cardNumber;
             this.voucher = blueprint.voucher;
@@ -3883,17 +3875,13 @@ public class PaymentWithNote
     }
 
     /**
-     * <p>Returns a new instance of the {@linkplain catalogue.choices.PaymentWithNote.Builder embedded builder}, with all properties initialised with the current values of {@code this} instance.</p>
+     * <p>Returns a new instance of the {@linkplain catalogue.choices.PaymentWithNote.Builder embedded builder}, with all properties initialised with the current values of {@code this} instance. These values are not checked, so an incomplete instance can be completed; its builder checks the result.</p>
      * 
      * @return
      *     a new instance of the {@linkplain catalogue.choices.PaymentWithNote.Builder embedded builder}, initialised with the values of {@code this} instance
-     * @throws IllegalArgumentException
-     *     iff {@code this} instance holds any invalid field and, thus, the {@linkplain catalogue.choices.PaymentWithNote.Builder embedded builder} rejects it
      */
     @Override
-    protected PaymentWithNote.Builder toBuilder()
-        throws IllegalArgumentException
-    {
+    protected PaymentWithNote.Builder toBuilder() {
         return new PaymentWithNote.Builder(this);
     }
 
@@ -3997,7 +3985,7 @@ public class PaymentWithNote
          * @param blueprint
          *     the blueprint instance to get all initial values from
          * @throws IllegalArgumentException
-         *     iff the given blueprint instance is {@code null} or any blueprint instance's field is invalid (e.g., {@code null})
+         *     iff the given blueprint instance is {@code null}
          */
         protected Builder(final PaymentWithNote blueprint)
             throws IllegalArgumentException
@@ -4248,17 +4236,13 @@ public class PaymentWithReceipt
     }
 
     /**
-     * <p>Returns a new instance of the {@linkplain catalogue.choices.PaymentWithReceipt.Builder embedded builder}, with all properties initialised with the current values of {@code this} instance.</p>
+     * <p>Returns a new instance of the {@linkplain catalogue.choices.PaymentWithReceipt.Builder embedded builder}, with all properties initialised with the current values of {@code this} instance. These values are not checked, so an incomplete instance can be completed; its builder checks the result.</p>
      * 
      * @return
      *     a new instance of the {@linkplain catalogue.choices.PaymentWithReceipt.Builder embedded builder}, initialised with the values of {@code this} instance
-     * @throws IllegalArgumentException
-     *     iff {@code this} instance holds any invalid field and, thus, the {@linkplain catalogue.choices.PaymentWithReceipt.Builder embedded builder} rejects it
      */
     @Override
-    protected PaymentWithReceipt.Builder toBuilder()
-        throws IllegalArgumentException
-    {
+    protected PaymentWithReceipt.Builder toBuilder() {
         return new PaymentWithReceipt.Builder(this);
     }
 
@@ -4393,7 +4377,7 @@ public class PaymentWithReceipt
          * @param blueprint
          *     the blueprint instance to get all initial values from
          * @throws IllegalArgumentException
-         *     iff the given blueprint instance is {@code null} or any blueprint instance's field is invalid (e.g., {@code null})
+         *     iff the given blueprint instance is {@code null}
          */
         protected Builder(final PaymentWithReceipt blueprint)
             throws IllegalArgumentException
@@ -4647,7 +4631,7 @@ public class Poll {
     }
 
     /**
-     * <p>Returns a new instance of the {@linkplain catalogue.choices.Poll.Builder embedded builder}, with all properties initialised with the current values of {@code this} instance.</p>
+     * <p>Returns a new instance of the {@linkplain catalogue.choices.Poll.Builder embedded builder}, with all properties initialised with the current values of {@code this} instance. These values are not checked, so an incomplete instance can be completed; its builder checks the result.</p>
      * 
      * @return
      *     a new instance of the {@linkplain catalogue.choices.Poll.Builder embedded builder}, initialised with the values of {@code this} instance
@@ -4735,7 +4719,7 @@ public class Poll {
          * @param blueprint
          *     the blueprint instance to get all initial values from
          * @throws IllegalArgumentException
-         *     iff the given blueprint instance is {@code null} or any blueprint instance's field is invalid (e.g., {@code null})
+         *     iff the given blueprint instance is {@code null}
          */
         protected Builder(final Poll blueprint)
             throws IllegalArgumentException
@@ -5000,7 +4984,7 @@ public class RecordState {
     }
 
     /**
-     * <p>Returns a new instance of the {@linkplain catalogue.choices.RecordState.Builder embedded builder}, with all properties initialised with the current values of {@code this} instance.</p>
+     * <p>Returns a new instance of the {@linkplain catalogue.choices.RecordState.Builder embedded builder}, with all properties initialised with the current values of {@code this} instance. These values are not checked, so an incomplete instance can be completed; its builder checks the result.</p>
      * 
      * @return
      *     a new instance of the {@linkplain catalogue.choices.RecordState.Builder embedded builder}, initialised with the values of {@code this} instance
@@ -5110,7 +5094,7 @@ public class RecordState {
          * @param blueprint
          *     the blueprint instance to get all initial values from
          * @throws IllegalArgumentException
-         *     iff the given blueprint instance is {@code null} or any blueprint instance's field is invalid (e.g., {@code null})
+         *     iff the given blueprint instance is {@code null}
          */
         protected Builder(final RecordState blueprint)
             throws IllegalArgumentException
@@ -5449,7 +5433,7 @@ public class Renamed {
     }
 
     /**
-     * <p>Returns a new instance of the {@linkplain catalogue.choices.Renamed.Builder embedded builder}, with all properties initialised with the current values of {@code this} instance.</p>
+     * <p>Returns a new instance of the {@linkplain catalogue.choices.Renamed.Builder embedded builder}, with all properties initialised with the current values of {@code this} instance. These values are not checked, so an incomplete instance can be completed; its builder checks the result.</p>
      * 
      * @return
      *     a new instance of the {@linkplain catalogue.choices.Renamed.Builder embedded builder}, initialised with the values of {@code this} instance
@@ -5581,7 +5565,7 @@ public class Renamed {
          * @param blueprint
          *     the blueprint instance to get all initial values from
          * @throws IllegalArgumentException
-         *     iff the given blueprint instance is {@code null} or any blueprint instance's field is invalid (e.g., {@code null})
+         *     iff the given blueprint instance is {@code null}
          */
         protected Builder(final Renamed blueprint)
             throws IllegalArgumentException
@@ -5908,7 +5892,7 @@ public class SequenceAlternative {
     }
 
     /**
-     * <p>Returns a new instance of the {@linkplain catalogue.choices.SequenceAlternative.Builder embedded builder}, with all properties initialised with the current values of {@code this} instance.</p>
+     * <p>Returns a new instance of the {@linkplain catalogue.choices.SequenceAlternative.Builder embedded builder}, with all properties initialised with the current values of {@code this} instance. These values are not checked, so an incomplete instance can be completed; its builder checks the result.</p>
      * 
      * @return
      *     a new instance of the {@linkplain catalogue.choices.SequenceAlternative.Builder embedded builder}, initialised with the values of {@code this} instance
@@ -6022,7 +6006,7 @@ public class SequenceAlternative {
          * @param blueprint
          *     the blueprint instance to get all initial values from
          * @throws IllegalArgumentException
-         *     iff the given blueprint instance is {@code null} or any blueprint instance's field is invalid (e.g., {@code null})
+         *     iff the given blueprint instance is {@code null}
          */
         protected Builder(final SequenceAlternative blueprint)
             throws IllegalArgumentException
@@ -6532,7 +6516,7 @@ public class Several {
     }
 
     /**
-     * <p>Returns a new instance of the {@linkplain catalogue.choices.Several.Builder embedded builder}, with all properties initialised with the current values of {@code this} instance.</p>
+     * <p>Returns a new instance of the {@linkplain catalogue.choices.Several.Builder embedded builder}, with all properties initialised with the current values of {@code this} instance. These values are not checked, so an incomplete instance can be completed; its builder checks the result.</p>
      * 
      * @return
      *     a new instance of the {@linkplain catalogue.choices.Several.Builder embedded builder}, initialised with the values of {@code this} instance
@@ -6752,7 +6736,7 @@ public class Several {
          * @param blueprint
          *     the blueprint instance to get all initial values from
          * @throws IllegalArgumentException
-         *     iff the given blueprint instance is {@code null} or any blueprint instance's field is invalid (e.g., {@code null})
+         *     iff the given blueprint instance is {@code null}
          */
         protected Builder(final Several blueprint)
             throws IllegalArgumentException
@@ -7078,7 +7062,7 @@ public class Survey {
     }
 
     /**
-     * <p>Returns a new instance of the {@linkplain catalogue.choices.Survey.Builder embedded builder}, with all properties initialised with the current values of {@code this} instance.</p>
+     * <p>Returns a new instance of the {@linkplain catalogue.choices.Survey.Builder embedded builder}, with all properties initialised with the current values of {@code this} instance. These values are not checked, so an incomplete instance can be completed; its builder checks the result.</p>
      * 
      * @return
      *     a new instance of the {@linkplain catalogue.choices.Survey.Builder embedded builder}, initialised with the values of {@code this} instance
@@ -7166,7 +7150,7 @@ public class Survey {
          * @param blueprint
          *     the blueprint instance to get all initial values from
          * @throws IllegalArgumentException
-         *     iff the given blueprint instance is {@code null} or any blueprint instance's field is invalid (e.g., {@code null})
+         *     iff the given blueprint instance is {@code null}
          */
         protected Builder(final Survey blueprint)
             throws IllegalArgumentException
@@ -7384,7 +7368,7 @@ public class Survey {
         }
 
         /**
-         * <p>Returns a new instance of the {@linkplain catalogue.choices.Survey.Choice.Builder embedded builder}, with all properties initialised with the current values of {@code this} instance.</p>
+         * <p>Returns a new instance of the {@linkplain catalogue.choices.Survey.Choice.Builder embedded builder}, with all properties initialised with the current values of {@code this} instance. These values are not checked, so an incomplete instance can be completed; its builder checks the result.</p>
          * 
          * @return
          *     a new instance of the {@linkplain catalogue.choices.Survey.Choice.Builder embedded builder}, initialised with the values of {@code this} instance
@@ -7472,7 +7456,7 @@ public class Survey {
              * @param blueprint
              *     the blueprint instance to get all initial values from
              * @throws IllegalArgumentException
-             *     iff the given blueprint instance is {@code null} or any blueprint instance's field is invalid (e.g., {@code null})
+             *     iff the given blueprint instance is {@code null}
              */
             protected Builder(final Survey.Choice blueprint)
                 throws IllegalArgumentException
@@ -7656,7 +7640,7 @@ public class Unbounded {
     }
 
     /**
-     * <p>Returns a new instance of the {@linkplain catalogue.choices.Unbounded.Builder embedded builder}, with all properties initialised with the current values of {@code this} instance.</p>
+     * <p>Returns a new instance of the {@linkplain catalogue.choices.Unbounded.Builder embedded builder}, with all properties initialised with the current values of {@code this} instance. These values are not checked, so an incomplete instance can be completed; its builder checks the result.</p>
      * 
      * @return
      *     a new instance of the {@linkplain catalogue.choices.Unbounded.Builder embedded builder}, initialised with the values of {@code this} instance
@@ -7737,7 +7721,7 @@ public class Unbounded {
          * @param blueprint
          *     the blueprint instance to get all initial values from
          * @throws IllegalArgumentException
-         *     iff the given blueprint instance is {@code null} or any blueprint instance's field is invalid (e.g., {@code null})
+         *     iff the given blueprint instance is {@code null}
          */
         protected Builder(final Unbounded blueprint)
             throws IllegalArgumentException

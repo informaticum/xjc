@@ -793,9 +793,7 @@ public class Person {
 
     [...]
 
-    public Person.Builder toBuilder()
-        throws IllegalArgumentException
-    {
+    public Person.Builder toBuilder() {
         return new Person.Builder(this);
     }
 
@@ -1163,6 +1161,7 @@ public class Person implements Cloneable
 
 Erzeugt einen Builder, d. h. eine verschachtelte Klasse `Builder` mit einer `#withXyz(T)`-Methode je Feld, dazu `#builder()` und `#toBuilder()` (und aktiviert `-construction-values-constructor`, den der Builder verwendet). Ist dieser Parameter nicht ebenfalls angegeben, ist der Konstruktor `protected`.
 Der Builder kopiert die übergebenen Werte (z. B. Collections und Arrays) unabhängig von `-general-defensive-copies`, da seine Adder seine Collections verändern und sie daher nie mit dem Aufrufer oder mit der Vorlage von `#toBuilder()` teilen dürfen.
+`#toBuilder()` prüft die Werte der Instanz nicht. So lässt sich eine unvollständige Instanz (z. B. nach dem Einlesen eines ungültigen Dokuments) vervollständigen: `person.toBuilder().withName("Max").build()`. Einen fehlenden Pflichtwert weist erst `#build()` zurück.
 Die Attribute einer Attribut-Wildcard (`xs:anyAttribute`, d. h. die Map `otherAttributes`) sind kein Parameter der Konstruktoren; stattdessen übernimmt der Builder sie mit `#toBuilder()` und ersetzt sie mit `#withOtherAttributes(Map)`.
 Mit `-general-initialise-collections` beginnt der Builder mit leeren Collections statt `null`; mit `-general-defensive-copies` kopiert zusätzlich der Konstruktor, den `#build()` aufruft, sodass sich auch Builder und erzeugte Instanz keine Werte teilen; mit `-general-pecs-parameters` akzeptieren die `#withXyz(T)`-Methoden von Collection-Feldern kovariante Collections (siehe [gemeinsame Parameter](#gemeinsame-parameter-von-construction-plugin-und-properties-plugin)).
 
@@ -1185,9 +1184,7 @@ public class Person {
 
     [...]
 
-    public Person.Builder toBuilder()
-        throws IllegalArgumentException
-    {
+    public Person.Builder toBuilder() {
         return new Person.Builder(this);
     }
 
