@@ -46,7 +46,7 @@ extends AdoptAnnotationsPlugin {
     private static final Logger LOG = getLogger(BoilerplatePlugin.class);
     protected static final String GENERATE_METHOD = "Generate method [{}#{}].";
     protected static final String SKIP_METHOD = "Skip creation of method [{}#{}] because {}.";
-    protected static final String BECAUSE_METHOD_ALREADY_EXISTS = "such method already exists";
+    protected static final String BECAUSE_METHOD_ALREADY_EXISTS = "such a method already exists";
 
     private static final String equals = "equals";
     private static final String EQUALS_SIGNATURE = format("#%s(Object)", equals);

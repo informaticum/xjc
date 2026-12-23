@@ -34,7 +34,7 @@ public abstract class AdoptAnnotationsPlugin
 extends BasePlugin {
 
     /**
-     * The fully-qualified name of the default {@code Generated} annotation. It copies the origin default value of {@link com.sun.tools.xjc.addon.at_generated.PluginImpl}.
+     * The fully-qualified name of the default {@code Generated} annotation. It copies the original default value of {@link com.sun.tools.xjc.addon.at_generated.PluginImpl}.
      *
      * @implNote This value represents the {@code @Generated} annotation class of Java 1.6. Much of the JavaEE code has been outsourced into the Jakarta project and, thus, the
      *           successor class is {@code jakarta.annotation.Generated}. (Actually Java 9 moved this annotation into module {@code java.xml.ws.annotation} (see
@@ -45,18 +45,18 @@ extends BasePlugin {
     private static final String JAVAX_ANNOTATION_GENERATED = "javax.annotation.Generated";
 
     /**
-     * The option name of the origin {@code Generated}-plug-in: {@link com.sun.tools.xjc.addon.at_generated.PluginImpl#getOptionName()}.
+     * The option name of the original {@code Generated}-plug-in: {@link com.sun.tools.xjc.addon.at_generated.PluginImpl#getOptionName()}.
      */
     protected static final CommandLineArgument ADOPT_GENERATED = new CommandLineArgument("mark-generated", ADOPT_GENERATED_DESCRIPTION.format(JAVAX_ANNOTATION_GENERATED));
 
     /**
-     * The additional argument of the origin {@code Generated}-plug-in to decide whether or not to include a date field:
+     * The additional argument of the original {@code Generated}-plug-in to decide whether or not to include a date field:
      * {@link com.sun.tools.xjc.addon.at_generated.PluginImpl#getUsage()}.
      */
     protected static final CommandLineArgument ADOPT_GENERATED_NODATE = new CommandLineArgument("noDate", ADOPT_GENERATED_NODATE_DESCRIPTION.text());
 
     /**
-     * The additional argument of the origin {@code Generated}-plug-in to specify an alternate {@code Generated} annotation class:
+     * The additional argument of the original {@code Generated}-plug-in to specify an alternate {@code Generated} annotation class:
      * {@link com.sun.tools.xjc.addon.at_generated.PluginImpl#getUsage()}.
      */
     protected static final CommandLineArgument ADOPT_GENERATED_CLASS = new CommandLineArgument("Xann", ADOPT_GENERATED_CLASS_DESCRIPTION.format("annotation", JAVAX_ANNOTATION_GENERATED), "annotation");

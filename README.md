@@ -79,7 +79,7 @@ public class ObjectFactory {
 ## Trace Plugin
 
 This plugin traces all generated sources, mainly intended to enable debugging purposes.
-(For this, the plugin -- likewise all other plugins -- uses [SLF4J](http://www.slf4j.org/) as the logging API.)
+(For this, the plugin -- like all other plugins -- uses [SLF4J](http://www.slf4j.org/) as the logging API.)
 Just put the plugin into the [`wsdl2java`](https://cxf.apache.org/docs/wsdl-to-java.html)'s classpath and activate by providing the `xjc` argument `-informaticum-xjc-trace`.
 The plugin parameter(s) are:
 

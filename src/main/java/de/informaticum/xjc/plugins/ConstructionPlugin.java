@@ -160,18 +160,18 @@ extends AssignmentPlugin {
     private static final Logger LOG = getLogger(ConstructionPlugin.class);
     private static final String GENERATE_CONSTRUCTOR = "Generate {} constructor for [{}].";
     private static final String SKIP_CONSTRUCTOR = "Skip creation of {} constructor for [{}] because {}.";
-    private static final String BECAUSE_CONSTRUCTOR_ALREADY_EXISTS = "such constructor (coincidentally?) already exists";
+    private static final String BECAUSE_CONSTRUCTOR_ALREADY_EXISTS = "such a constructor (coincidentally?) already exists";
     private static final String HIDE_CONSTRUCTOR = "Hide {} constructor of [{}].";
     private static final String SKIP_HIDING_OF_SIMILAR = "Skip hiding of {} constructor for [{}] because it is similar to the {} constructor.";
     private static final String ABORT_HIDING_OF = "Abort hiding of {} constructor for [{}] because {}.";
     private static final String BECAUSE_NO_ALTERNATIVE_EXISTS = "there is no alternative to create an instance";
     private static final String UNEXPECTED_BUILDER_WITHOUT_CONSTRUCTOR = "Unexpectedly, there is a builder but no other constructor (with parameters) for class [{}].";
     private static final String ADD_INTERFACE = "Add [{}] interface extension for [{}].";
-    private static final String SKIP_INTERFACE = "Skip [{}] interface extension for [{}] because interface is already implemented.";
+    private static final String SKIP_INTERFACE = "Skip [{}] interface extension for [{}] because the interface is already implemented.";
     private static final String GENERATE_NESTED_BUILDER = "Generate nested builder class for [{}].";
     private static final String SKIP_NESTED_BUILDER = "Skip creation of nested builder class for [{}] because {}.";
-    private static final String BECAUSE_NESTED_BUILDER_ALREADY_EXISTS = "such builder (coincidentally?) already exists";
-    private static final String MODIFY_FACTORY = "Set {} of factory method [{}#{}(...)] onto [{}].";
+    private static final String BECAUSE_NESTED_BUILDER_ALREADY_EXISTS = "such a builder (coincidentally?) already exists";
+    private static final String MODIFY_FACTORY = "Set {} of factory method [{}#{}(...)] to [{}].";
     private static final String REMOVE_FACTORY = "Remove factory method [{}#{}(...)].";
     private static final String defoult = "default";
     private static final String required_values = "required-values";
@@ -242,7 +242,7 @@ extends AssignmentPlugin {
         // activated.
         GENERATE_BUILDER.activates(GENERATE_VALUES_CONSTRUCTOR);
         // Further, any explicit constructor suppresses the implicit default constructor. Thus,
-        // {@link #GENERATE_DEFAULT_CONSTRUCTOR} must be activated when creating all-values constructor, or the
+        // {@link #GENERATE_DEFAULT_CONSTRUCTOR} must be activated when creating the all-values constructor, or the
         // required-values (a.k.a. basic) constructor, or the copy constructor. Similarly, the default constructor must
         // be created explicitly if that constructor shall be limited to 'protected' access.
         GENERATE_VALUES_CONSTRUCTOR.activates(GENERATE_DEFAULT_CONSTRUCTOR);
@@ -251,7 +251,7 @@ extends AssignmentPlugin {
         PROTECTED_DEFAULT_CONSTRUCTOR.activates(GENERATE_DEFAULT_CONSTRUCTOR);
         // Skip {@link #HIDE_DEFAULT_FACTORIES} if factory methods shall be removed.
         REMOVE_DEFAULT_FACTORIES.deactivates(HIDE_DEFAULT_FACTORIES);
-        // To generate #clone() methods correctly, all potential cloneable classes must implement Cloneable interface.
+        // To generate #clone() methods correctly, all potential cloneable classes must implement the Cloneable interface.
         GENERATE_CLONE.doOnActivation(() -> this.outline().getClasses().forEach(c -> this.addInterface(c, Cloneable.class)));
         // TODO: What about final classes in general? Unfortunately, in a multi-XJC-run maven build
         //       some XJC runs may generate final classes but other runs require non-final ;-(
@@ -294,7 +294,7 @@ extends AssignmentPlugin {
     }
 
     private final JMethod generateConstructor(final ClassOutline clazz, final String label, final Predicate<? super FieldOutline> passedAsParameter) {
-        // 0/3: Skip as necessary
+        // 0/4: Skip as necessary
         final var $lookup = getConstructor(clazz, parameterTypesOf(filter(superAndGeneratedPropertiesOf(clazz), passedAsParameter).values()));
         if ($lookup.isPresent()) {
             LOG.info(SKIP_CONSTRUCTOR, label, fullNameOf(clazz), BECAUSE_CONSTRUCTOR_ALREADY_EXISTS);
@@ -328,7 +328,7 @@ extends AssignmentPlugin {
                 }
             }
         });
-        // (B) Secondly, assign all declared fields with its according parameter:
+        // (B) Secondly, assign all declared fields with their according parameters:
         final var fieldsWithParameter = filter(generatedPropertiesOf(clazz), passedAsParameter).entrySet();
         if (!fieldsWithParameter.isEmpty()) {
             $constructor.body().directStatement("// below fields are assigned with their according parameter");
@@ -348,7 +348,7 @@ extends AssignmentPlugin {
     }
 
     private final void generateCopyConstructor(final ClassOutline clazz) {
-        // 0/3: Skip as necessary
+        // 0/4: Skip as necessary
         final var $lookup = getConstructor(clazz, clazz);
         if ($lookup.isPresent()) {
             LOG.warn(SKIP_CONSTRUCTOR, copy, fullNameOf(clazz), BECAUSE_CONSTRUCTOR_ALREADY_EXISTS);
@@ -640,7 +640,7 @@ extends AssignmentPlugin {
                 // TODO: Relay @throws? Currently no exception is thrown.
 }
 {
-                // (E.2) Override Builder's "remover"-method for each inherited Collection<T> property [XyzClass.Builder#removeAbc(T)]
+                // (D.2++) Override Builder's "remover"-method for each inherited Collection<T> property [XyzClass.Builder#removeAbc(T)]
                 final var $remover = $Builder.method(modifiers & ~ABSTRACT, $Builder, guessRemoverName(field));
                 $remover.annotate(Override.class);
                 this.hijackGeneratedAnnotation($ImplClass, $remover, ConstructionPlugin.class, BUILDER_REMOVER_COMMENT.text());

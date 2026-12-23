@@ -112,7 +112,7 @@ extends AdoptAnnotationsPlugin {
     protected boolean prepareRun() {
         // Collection PECS wildcard parameters cannot be assigned directly to the non-wildcard fields:
         //   > incompatible types: java.util.List<capture#1 of ? extends X> cannot be converted to java.util.List<X>
-        // Instead, they must be adopted by its copy statements. Thus, {@link #DEFENSIVE_COPIES} must be activated.
+        // Instead, they must be adopted by their copy statements. Thus, {@link #DEFENSIVE_COPIES} must be activated.
         PECS_PARAMETERS.activates(DEFENSIVE_COPIES);
         return true;
     }
@@ -130,12 +130,12 @@ extends AdoptAnnotationsPlugin {
     }
 
     /**
-     * Returns {@linkplain de.informaticum.xjc.util.OutlineAnalysis#defaultExpressionFor(FieldOutline, boolean, boolean) the default value for the given field if such value
+     * Returns {@linkplain de.informaticum.xjc.util.OutlineAnalysis#defaultExpressionFor(FieldOutline, boolean, boolean) the default value for the given field if such a value
      * exists}. The collection initialisation behaviour therefore is controlled by {@link #NOTNULL_COLLECTIONS} and {@link #UNMODIFIABLE_COLLECTIONS}.
      *
      * @param field
      *            the field to analyse
-     * @return an {@link Optional} holding the default value for the given field if such value exists; the {@linkplain Optional#empty() empty Optional} otherwise
+     * @return an {@link Optional} holding the default value for the given field if such a value exists; the {@linkplain Optional#empty() empty Optional} otherwise
      * @see #NOTNULL_COLLECTIONS
      * @see #UNMODIFIABLE_COLLECTIONS
      * @see de.informaticum.xjc.util.OutlineAnalysis#defaultExpressionFor(FieldOutline, boolean, boolean)
@@ -146,7 +146,7 @@ extends AdoptAnnotationsPlugin {
 
     /**
      * If {@link #DEFENSIVE_COPIES} is activated, this method returns {@linkplain de.informaticum.xjc.util.CodeModelAnalysis#cloneExpressionFor(JType, JExpression, boolean) the
-     * clone expression for the given type and the given actual expression if such clone expression exists}. The collection copy behaviour therefore is controlled by
+     * clone expression for the given type and the given actual expression if such a clone expression exists}. The collection copy behaviour therefore is controlled by
      * {@link #UNMODIFIABLE_COLLECTIONS}. If no such clone expression exists or if {@link #DEFENSIVE_COPIES} is not activated, the actual expression is returned (without any
      * modification). Note: The generated expression most likely cannot deal a {@code null} parameter accordingly, so you better generate a {@code null} check before executing this
      * expression.
@@ -155,7 +155,7 @@ extends AdoptAnnotationsPlugin {
      *            the type to analyse
      * @param $expression
      *            the actual expression
-     * @return the clone expression for the actual expression if {@link #DEFENSIVE_COPIES} is activated and such clone expression exists; the actual expression otherwise
+     * @return the clone expression for the actual expression if {@link #DEFENSIVE_COPIES} is activated and such a clone expression exists; the actual expression otherwise
      * @see #DEFENSIVE_COPIES
      * @see #UNMODIFIABLE_COLLECTIONS
      * @see de.informaticum.xjc.util.CodeModelAnalysis#cloneExpressionFor(JType, JExpression, boolean)
@@ -249,7 +249,7 @@ extends AdoptAnnotationsPlugin {
                 // in this case "this.$field = ($expression == null) ? $default : $nonNull;" is effectively similar to: "this.$field = $default;"
                 $setter.body().assign($this.ref($field), $default.get());
             } else {
-                // in this default case null-check is performed: "this.$field = ($expression == null) ? $default : $nonNull;"
+                // in this default case, a null-check is performed: "this.$field = ($expression == null) ? $default : $nonNull;"
                 $setter.body().assign($this.ref($field), cond($expression.eq($null), $default.get(), $nonNull));
             }
         } else if (isRequired(field)) {
@@ -284,7 +284,7 @@ extends AdoptAnnotationsPlugin {
      * @param property
      *            the property to consider
      * @param $setter
-     *            the method/constructor to append the Javadoc
+     *            the method/constructor to append the Javadoc to
      * @param $default
      *            the fallback default value
      */
@@ -321,7 +321,7 @@ extends AdoptAnnotationsPlugin {
      *            the amount of fields to analyse
      * @param enableDefault
      *            a flag enabling/disabling the existence of default values
-     * @return the subset of all fields that are able to cause an {@link IllegalArgumentException} within its according generated field assignment code
+     * @return the subset of all fields that are able to cause an {@link IllegalArgumentException} within their according generated field assignment code
      */
     protected static final Map<FieldOutline, JFieldVar> filterIllegalArgumentExceptionCandidates(final Map<? extends FieldOutline, ? extends JFieldVar> properties, final boolean enableDefault) {
         final var candidates = new LinkedHashMap<FieldOutline, JFieldVar>();

@@ -1154,7 +1154,7 @@ public class Item implements Cloneable
          * @return
          *     a new instance of the {@linkplain catalogue.collections.Item enclosing class}, initialised with the values of {@code this} instance
          * @throws IllegalArgumentException
-         *     if thrown by the origin constructor (indicating an insufficient builder preparation)
+         *     if thrown by the original constructor (indicating an insufficient builder preparation)
          */
         public Item build()
             throws IllegalArgumentException
@@ -1840,7 +1840,7 @@ public class Address implements Cloneable
          * @return
          *     a new instance of the {@linkplain catalogue.elements.Address enclosing class}, initialised with the values of {@code this} instance
          * @throws IllegalArgumentException
-         *     if thrown by the origin constructor (indicating an insufficient builder preparation)
+         *     if thrown by the original constructor (indicating an insufficient builder preparation)
          */
         public Address build()
             throws IllegalArgumentException
@@ -2441,7 +2441,7 @@ public class Customer implements Cloneable
          * @return
          *     a new instance of the {@linkplain catalogue.elements.Customer enclosing class}, initialised with the values of {@code this} instance
          * @throws IllegalArgumentException
-         *     if thrown by the origin constructor (indicating an insufficient builder preparation)
+         *     if thrown by the original constructor (indicating an insufficient builder preparation)
          */
         public Customer build()
             throws IllegalArgumentException
@@ -3919,7 +3919,7 @@ public class Fields implements Cloneable
          * @return
          *     a new instance of the {@linkplain catalogue.fields.Fields enclosing class}, initialised with the values of {@code this} instance
          * @throws IllegalArgumentException
-         *     if thrown by the origin constructor (indicating an insufficient builder preparation)
+         *     if thrown by the original constructor (indicating an insufficient builder preparation)
          */
         public Fields build()
             throws IllegalArgumentException
@@ -4641,7 +4641,7 @@ public class Customised implements Cloneable
          * @return
          *     a new instance of the {@linkplain catalogue.globalbindings.Customised enclosing class}, initialised with the values of {@code this} instance
          * @throws IllegalArgumentException
-         *     if thrown by the origin constructor (indicating an insufficient builder preparation)
+         *     if thrown by the original constructor (indicating an insufficient builder preparation)
          */
         public Customised build()
             throws IllegalArgumentException
@@ -5233,7 +5233,7 @@ public class DerivedFromFieldless
          * @return
          *     a new instance of the {@linkplain catalogue.inheritance.DerivedFromFieldless enclosing class}, initialised with the values of {@code this} instance
          * @throws IllegalArgumentException
-         *     if thrown by the origin constructor (indicating an insufficient builder preparation)
+         *     if thrown by the original constructor (indicating an insufficient builder preparation)
          */
         @Override
         public DerivedFromFieldless build()
@@ -5604,7 +5604,7 @@ public class FieldlessDerived
          * @return
          *     a new instance of the {@linkplain catalogue.inheritance.FieldlessDerived enclosing class}, initialised with the values of {@code this} instance
          * @throws IllegalArgumentException
-         *     if thrown by the origin constructor (indicating an insufficient builder preparation)
+         *     if thrown by the original constructor (indicating an insufficient builder preparation)
          */
         @Override
         public FieldlessDerived build()
@@ -5978,7 +5978,7 @@ public class Leaf
          * @return
          *     a new instance of the {@linkplain catalogue.inheritance.Leaf enclosing class}, initialised with the values of {@code this} instance
          * @throws IllegalArgumentException
-         *     if thrown by the origin constructor (indicating an insufficient builder preparation)
+         *     if thrown by the original constructor (indicating an insufficient builder preparation)
          */
         @Override
         public Leaf build()
@@ -6312,7 +6312,7 @@ public class Middle
          * @return
          *     a new instance of the {@linkplain catalogue.inheritance.Middle enclosing class}, initialised with the values of {@code this} instance
          * @throws IllegalArgumentException
-         *     if thrown by the origin constructor (indicating an insufficient builder preparation)
+         *     if thrown by the original constructor (indicating an insufficient builder preparation)
          */
         @Override
         public Middle build()
@@ -6981,7 +6981,7 @@ public class Outer implements Cloneable
          * @return
          *     a new instance of the {@linkplain catalogue.nested.Outer enclosing class}, initialised with the values of {@code this} instance
          * @throws IllegalArgumentException
-         *     if thrown by the origin constructor (indicating an insufficient builder preparation)
+         *     if thrown by the original constructor (indicating an insufficient builder preparation)
          */
         public Outer build()
             throws IllegalArgumentException
@@ -7403,7 +7403,7 @@ public class Outer implements Cloneable
              * @return
              *     a new instance of the {@linkplain catalogue.nested.Outer.Inner enclosing class}, initialised with the values of {@code this} instance
              * @throws IllegalArgumentException
-             *     if thrown by the origin constructor (indicating an insufficient builder preparation)
+             *     if thrown by the original constructor (indicating an insufficient builder preparation)
              */
             public Outer.Inner build()
                 throws IllegalArgumentException
@@ -8474,7 +8474,7 @@ public class Binaries implements Cloneable
          * @return
          *     a new instance of the {@linkplain catalogue.primitives.Binaries enclosing class}, initialised with the values of {@code this} instance
          * @throws IllegalArgumentException
-         *     if thrown by the origin constructor (indicating an insufficient builder preparation)
+         *     if thrown by the original constructor (indicating an insufficient builder preparation)
          */
         public Binaries build()
             throws IllegalArgumentException

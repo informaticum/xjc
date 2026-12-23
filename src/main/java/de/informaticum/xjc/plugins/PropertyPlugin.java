@@ -297,7 +297,7 @@ extends AssignmentPlugin {
     private final JMethod generateOrDefaultGetter(final PropertyAccessor accessor) {
         final var methodName = accessor.$method.name() + "OrDefault";
         final var $type = deoptionalisedTypeFor(accessor.$method.type().boxify()).orElse(accessor.$field.type());
-        // 0/3: Skip as necessary
+        // 0/4: Skip as necessary
         final var $lookup = getMethod(accessor.clazz, methodName, $type);
         if ($lookup.isPresent()) {
             LOG.warn(SKIP_ORDEFAULT, fullNameOf(accessor.clazz), methodName, $type, accessor.$field.name(), BECAUSE_METHOD_ALREADY_EXISTS);
@@ -324,7 +324,7 @@ extends AssignmentPlugin {
 
     private final Optional<JMethod> generateOrBuiltinGetter(final PropertyAccessor accessor, final JMethod $getOrDefault) {
         final var methodName = isCollectionMethod($getOrDefault) ? accessor.$method.name() + "OrEmpty" : $getOrDefault.name();
-        // 0/3: Skip as necessary
+        // 0/4: Skip as necessary
         final var $lookup = getMethod(accessor.clazz, methodName);
         if ($lookup.isPresent()) {
             LOG.warn(SKIP_ORDEFAULT, fullNameOf(accessor.clazz), methodName, "", accessor.$field.name(), BECAUSE_METHOD_ALREADY_EXISTS);
@@ -360,7 +360,7 @@ extends AssignmentPlugin {
             final var $field = property.getValue();
             assertThat(isCollectionType($field.type())).isTrue();
             final var setterName = guessSetterName(field);
-            // 0/3: Skip as necessary
+            // 0/4: Skip as necessary
             final var $lookup = getMethod(clazz, setterName, $field.type());
             if ($lookup.isPresent()) {
                 LOG.warn(SKIP_SETTER, fullNameOf(clazz), setterName, $field.type(), $field.name(), BECAUSE_METHOD_ALREADY_EXISTS);

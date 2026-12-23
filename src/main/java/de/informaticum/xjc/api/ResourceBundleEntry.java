@@ -31,7 +31,7 @@ public abstract interface ResourceBundleEntry {
 
     /**
      * The name of this single entry, used when returning a formatted message (either {@linkplain #format(Object...) with parameters} or {@linkplain #text() without}). This method
-     * name is intentional similar with {@link Enum#name()}.
+     * name is intentionally similar to {@link Enum#name()}.
      *
      * @return name of this single entry
      */
@@ -43,7 +43,7 @@ public abstract interface ResourceBundleEntry {
     public abstract ResourceBundle bundle();
 
     /**
-     * @implNote Before the message is formatted, the current implementation compresses all space-sequences within the origin resource bundle entry's {@link String} value (i.e.,
+     * @implNote Before the message is formatted, the current implementation compresses all space-sequences within the original resource bundle entry's {@link String} value (i.e.,
      *           replaces all {@code "\u0020+"} with {@code "\u0020"}).
      * @param arguments
      *            all arguments to be used for {@link MessageFormat#format(String, Object...)}.

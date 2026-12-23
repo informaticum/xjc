@@ -306,7 +306,7 @@ public enum CodeModelAnalysis {
     }
 
     /**
-     * Identifies the according {@linkplain JType value type} represented by the given {@code OptionalX} container class. If there is such value type, an {@link Optional} of that
+     * Identifies the according {@linkplain JType value type} represented by the given {@code OptionalX} container class. If there is such a value type, an {@link Optional} of that
      * value type is returned. If the given {@linkplain JClass class} neither represents {@link OptionalDouble}, {@link OptionalInt}, {@link OptionalLong}, nor {@link Optional
      * Optional&lt;T&gt;} an {@linkplain Optional#empty() empty Optional} is returned.
      * 
@@ -513,7 +513,7 @@ public enum CodeModelAnalysis {
     }
 
     /**
-     * This method returns the clone expression for the given type and for the given actual {@linkplain JExpression expression} if such clone expression exists. In detail, this
+     * This method returns the clone expression for the given type and for the given actual {@linkplain JExpression expression} if such a clone expression exists. In detail, this
      * means (in order):
      * <dl>
      * <dt>for any array</dt>
@@ -536,7 +536,7 @@ public enum CodeModelAnalysis {
      *            the actual expression
      * @param unmodifiableCollections
      *            switch to turn on/off the collection clones as being unmodifiable
-     * @return an {@link Optional} holding the clone expression for the actual expression if such clone expression exists; the {@linkplain Optional#empty() empty Optional}
+     * @return an {@link Optional} holding the clone expression for the actual expression if such a clone expression exists; the {@linkplain Optional#empty() empty Optional}
      *         otherwise
      */
     public static final Optional<JExpression> cloneExpressionFor(final JType $type, final JExpression $expression, final boolean unmodifiableCollections) {
@@ -544,7 +544,7 @@ public enum CodeModelAnalysis {
             // TODO: Deep copy (instead of shallow copy) for multi-dimensional arrays; Or even further, cloning the array's elements in general (a.k.a. deep clone)
             return Optional.of(cast($type, $expression.invoke("clone")));
         } else if ($type.owner().ref(Cloneable.class).isAssignableFrom($type.boxify())) {
-            // TODO: Get deep clone (instead of shallow copy) even if the origin type does not? (for example ArrayList#clone() only returns a shallow copy)
+            // TODO: Get deep clone (instead of shallow copy) even if the original type does not? (for example ArrayList#clone() only returns a shallow copy)
             return Optional.of(cast($type, $expression.invoke("clone")));
         } else if (isCollectionType($type)) {
             // TODO: Cloning the collection's elements (a.k.a. deep clone instead of shallow copy)
@@ -555,8 +555,8 @@ public enum CodeModelAnalysis {
 //          final var $AnonymousUnary = model.anonymousClass(model.ref(UnaryOperator.class).narrow($class));
 //          final var $apply = $AnonymousUnary.method(JMod.PUBLIC, $class, "apply");
 //          $apply.annotate(Override.class);
-//          $apply.javadoc().append("@implNote This implementation queries the actual class and tries to invoke the copy constructor. If no such constructor exists or cannot be invoked for any reason, the origin value is returned.");
-//          final var $arg = $apply.param($type, "arg");
+//          $apply.javadoc().append("@implNote This implementation queries the actual class and tries to invoke the copy constructor. If no such constructor exists or cannot be
+//          invoked for any reason, the original value is returned."); final var $arg = $apply.param($type, "arg");
 //          final var $reflectiveInvocation = $apply.body()._try();
 //          $reflectiveInvocation.body()._return($arg.invoke("getClass").invoke("getConstructor").arg($arg.invoke("getClass")).invoke("newInstance").arg($arg));
 //          final var $fallback = $reflectiveInvocation._catch(model.ref(Exception.class));

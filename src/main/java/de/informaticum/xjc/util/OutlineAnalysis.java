@@ -148,7 +148,7 @@ public enum OutlineAnalysis {
     private static short   DEFAULT_SHORT  ; /* no assignment, defaulted by Java instead */
 
     /**
-     * Returns the default value for the given field if such value exists. In detail, this means (in order):
+     * Returns the default value for the given field if such a value exists. In detail, this means (in order):
      * <dl>
      * <dt>for any field with a given lexical value</dt>
      * <dd>{@linkplain com.sun.tools.xjc.model.CDefaultValue#compute(com.sun.tools.xjc.outline.Outline) the according Java expression} is chosen if it can be computed,</dd>
@@ -168,7 +168,7 @@ public enum OutlineAnalysis {
      *            whether to initialise collections or not
      * @param unmodifiableCollections
      *            if collections are initialised this specifies whether to return an unmodifiable or a modifiable collection
-     * @return an {@link Optional} holding the default value for the given field if such value exists; the {@linkplain Optional#empty() empty Optional} otherwise
+     * @return an {@link Optional} holding the default value for the given field if such a value exists; the {@linkplain Optional#empty() empty Optional} otherwise
      * @see <a href="https://docs.oracle.com/javase/tutorial/java/nutsandbolts/datatypes.html">The Java™ Tutorials :: Primitive Data Types</a>
      */
     public static final Optional<JExpression> defaultExpressionFor(final FieldOutline field, final boolean initCollections, final boolean unmodifiableCollections) {
@@ -352,7 +352,7 @@ public enum OutlineAnalysis {
      *
      * @param field
      *            the given field
-     * @return the name of the according adder method
+     * @return the name of the according remover method
      */
     public static final String guessRemoverName(final FieldOutline field) {
         return REMOVE + field.getPropertyInfo().getName(true);
@@ -415,7 +415,7 @@ public enum OutlineAnalysis {
      * Values of the returned {@link LinkedHashMap} might be {@code null}: A {@linkplain FieldOutline field outline} might not map onto an according {@linkplain JFieldVar property}
      * (for whatever reason).
      *
-     * Further, the result map is ordered similar to the result order of {@link ClassOutline#getDeclaredFields()}.
+     * Further, the result map is ordered similarly to the result order of {@link ClassOutline#getDeclaredFields()}.
      */
     private static final LinkedHashMap<FieldOutline, JFieldVar> declaredPropertiesOf(final ClassOutline clazz) {
         final var properties = new LinkedHashMap<FieldOutline, JFieldVar>();
@@ -444,7 +444,7 @@ public enum OutlineAnalysis {
      * Values of the returned {@link LinkedHashMap} cannot be {@code null}: If a {@linkplain FieldOutline field outline} is not mapped onto an according {@linkplain JFieldVar
      * property} (for whatever reason), it is not contained in the returned result.
      *
-     * Further, the result map is ordered similar to the result order of {@link ClassOutline#getDeclaredFields()}.
+     * Further, the result map is ordered similarly to the result order of {@link ClassOutline#getDeclaredFields()}.
      *
      * @param clazz
      *            the class to analyse
@@ -703,11 +703,11 @@ public enum OutlineAnalysis {
     /**
      * Returns {@linkplain #generatedPropertiesOf(ClassOutline) all declared fields} and each according getter method of a given {@link ClassOutline class outline}.
      *
-     * The returned {@link LinkedHashMap} is ordered similar to the result order of {@link ClassOutline#getDeclaredFields()}.
+     * The returned {@link LinkedHashMap} is ordered similarly to the result order of {@link ClassOutline#getDeclaredFields()}.
      *
      * @param clazz
      *            the class to analyse
-     * @return a map of all declared fields and according getter method
+     * @return a map of all declared fields and their according getter methods
      */
     public static final LinkedHashMap<FieldOutline, Entry<JFieldVar, JMethod>> generatedGettersOf(final ClassOutline clazz) {
         final var getters = new LinkedHashMap<FieldOutline, Entry<JFieldVar, JMethod>>();
@@ -738,11 +738,11 @@ public enum OutlineAnalysis {
     /**
      * Returns {@linkplain #generatedPropertiesOf(ClassOutline) all declared fields} and each according setter method of a given {@link ClassOutline class outline}.
      *
-     * The returned {@link LinkedHashMap} is ordered similar to the result order of {@link ClassOutline#getDeclaredFields()}.
+     * The returned {@link LinkedHashMap} is ordered similarly to the result order of {@link ClassOutline#getDeclaredFields()}.
      *
      * @param clazz
      *            the class to analyse
-     * @return a map of all declared fields and according setter method
+     * @return a map of all declared fields and their according setter methods
      */
     public static final LinkedHashMap<FieldOutline, Entry<JFieldVar, JMethod>> generatedSettersOf(final ClassOutline clazz) {
         final var setters = new LinkedHashMap<FieldOutline, Entry<JFieldVar, JMethod>>();

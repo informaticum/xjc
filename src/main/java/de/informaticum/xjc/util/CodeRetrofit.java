@@ -125,11 +125,11 @@ public enum CodeRetrofit {
     }
 
     /**
-     * Adds {@linkplain de.informaticum.xjc.util.CodeModelAnalysis#allThrows(JMethod) all thrown exception types} of the origin method/constructor into the calling
+     * Adds {@linkplain de.informaticum.xjc.util.CodeModelAnalysis#allThrows(JMethod) all thrown exception types} of the original method/constructor into the calling
      * method/constructor, without any Javadoc message.
      *
      * @param $origin
-     *            the origin method/constructor
+     *            the original method/constructor
      * @param $caller
      *            the calling method/constructor
      * @see #relayThrows(JMethod, JMethod, String)
@@ -144,11 +144,11 @@ public enum CodeRetrofit {
     public static final String COPY_JAVADOC = "###-Copy-Javadoc-Marker-###";
 
     /**
-     * Adds {@linkplain de.informaticum.xjc.util.CodeModelAnalysis#allThrows(JMethod) all thrown exception types} of the origin method/constructor into the calling
+     * Adds {@linkplain de.informaticum.xjc.util.CodeModelAnalysis#allThrows(JMethod) all thrown exception types} of the original method/constructor into the calling
      * method/constructor.
      *
      * @param $origin
-     *            the origin method/constructor
+     *            the original method/constructor
      * @param $caller
      *            the calling method/constructor
      * @param reason
@@ -171,10 +171,10 @@ public enum CodeRetrofit {
     }
 
     /**
-     * Adds a specific parameter's {@code @param}-Javadoc description of the origin method/constructor into the calling method/constructor.
+     * Adds a specific parameter's {@code @param}-Javadoc description of the original method/constructor into the calling method/constructor.
      *
      * @param $origin
-     *            the origin method/constructor
+     *            the original method/constructor
      * @param $caller
      *            the calling method/constructor
      * @param $param
@@ -187,7 +187,7 @@ public enum CodeRetrofit {
     }
 
     /**
-     * Attaches a given annotation onto a given target, including all annotation's values.
+     * Attaches a given annotation to a given target, including all annotation's values.
      * 
      * @param $annotation
      *            the given annotation to attach/copy

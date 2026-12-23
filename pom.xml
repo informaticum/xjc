@@ -79,7 +79,7 @@
     <dependency>
       <!--
        ! Because this project is used in the context of an XJC execution, the "jaxb-xjc" dependency can be scoped as
-       ! "provided". This prevents version clashes in case when using this project in the context of a more up-to-date
+       ! "provided". This prevents version clashes when using this project in the context of a more up-to-date
        ! setup. (However, this dependency must be provided at runtime which is assumed to be the usual case.)  
        !-->
       <groupId>org.glassfish.jaxb</groupId>
@@ -98,7 +98,7 @@
     <dependency>
       <!--
        ! This project is linked against the slf4j API. In result, the specific execution context must provide a specific
-       ! implementation dependency, e.g., "logback-classic". (Unless such implementation dependency is provided, no
+       ! implementation dependency, e.g., "logback-classic". (Unless such an implementation dependency is provided, no
        ! logging messages will be seen.)
        !-->
       <groupId>org.slf4j</groupId>
