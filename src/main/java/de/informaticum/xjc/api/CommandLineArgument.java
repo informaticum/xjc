@@ -32,6 +32,8 @@ implements XjcOption {
 
     private boolean activated;
 
+    private boolean requested;
+
     /**
      * Creates a new {@linkplain #isActivated() inactive} instance without any further option arguments.
      *
@@ -74,6 +76,7 @@ implements XjcOption {
         this.optionParameters = new LinkedHashMap<>(optionParameters.size());
         optionParameters.forEach(p -> this.optionParameters.put(p, null));
         this.activated = false;
+        this.requested = false;
     }
 
     @Override
@@ -104,11 +107,22 @@ implements XjcOption {
         return this.activated;
     }
 
+    /**
+     * Tells whether the user has given this XJC option explicitly. In contrast to {@link #isActivated()}, an option that only has been {@linkplain #activates activated} by another
+     * option is not requested: Its result is needed, but it is just an implementation detail of that other option.
+     *
+     * @return {@code true} iff this XJC option is part of the command line
+     */
+    public final boolean isRequested() {
+        return this.requested;
+    }
+
     @Override
     public final int parseArgument(final Options options, final String[] arguments, int index)
     throws BadCommandLineException {
         assertThat(this.argument).isEqualTo(arguments[index]);
         this.activated = true;
+        this.requested = true;
         for (final var entry : this.optionParameters.entrySet()) {
             entry.setValue(options.requireArgument(this.argument, arguments, ++index));
         }

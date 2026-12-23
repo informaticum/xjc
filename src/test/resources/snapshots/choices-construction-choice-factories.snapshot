@@ -156,7 +156,7 @@ import javax.xml.bind.annotation.XmlType;
  * 
  * 
  * <p><strong>Implementation Note:</strong> This type has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process:<ul>
- * <li>Constructors: the all-values constructor has been added; the default constructor has been added</li>
+ * <li>Constructors: the default constructor has been added; the all-values constructor has been added ({@code protected}, since only the generated code itself and the sub-classes need it)</li>
  * <li>Choices: a static factory method {@code #ofXyz(T)} has been added for each alternative</li>
  * </ul>
  * 
@@ -194,7 +194,7 @@ public class Choice {
      * @param yes
      *     new value for {@link catalogue.choices.Choice#yes yes} (can be {@code null} because field is optional)
      */
-    public Choice(final String yes, final String no) {
+    protected Choice(final String yes, final String no) {
         // below fields are assigned with their according parameter
         this.yes = yes;
         this.no = no;
@@ -318,7 +318,7 @@ import javax.xml.bind.annotation.XmlType;
  * 
  * 
  * <p><strong>Implementation Note:</strong> This type has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process:<ul>
- * <li>Constructors: the all-values constructor has been added; the default constructor has been added</li>
+ * <li>Constructors: the default constructor has been added; the all-values constructor has been added ({@code protected}, since only the generated code itself and the sub-classes need it)</li>
  * <li>Choices: a static factory method {@code #ofXyz(T)} has been added for each alternative</li>
  * </ul>
  * 
@@ -362,7 +362,7 @@ public class Contact {
      * @param email
      *     new value for {@link catalogue.choices.Contact#email email} (can be {@code null} because field is optional)
      */
-    public Contact(final String email, final String phone, final String language) {
+    protected Contact(final String email, final String phone, final String language) {
         // below fields are assigned with their according parameter
         this.email = email;
         this.phone = phone;
@@ -520,7 +520,7 @@ import org.w3c.dom.Element;
  * 
  * 
  * <p><strong>Implementation Note:</strong> This type has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process:<ul>
- * <li>Constructors: the all-values constructor has been added; the default constructor has been added</li>
+ * <li>Constructors: the default constructor has been added; the all-values constructor has been added ({@code protected}, since only the generated code itself and the sub-classes need it)</li>
  * <li>Choices: a static factory method {@code #ofXyz(T)} has been added for each alternative</li>
  * </ul>
  * 
@@ -578,7 +578,7 @@ public class FieldTypes {
      * @param nillable
      *     new value for {@link catalogue.choices.FieldTypes#nillable nillable} (can be {@code null} because field is optional)
      */
-    public FieldTypes(final List<String> values, final byte[] document, final JAXBElement<String> nillable, final Object untyped, final Object any) {
+    protected FieldTypes(final List<String> values, final byte[] document, final JAXBElement<String> nillable, final Object untyped, final Object any) {
         // below fields are assigned with their according parameter
         this.values = values;
         this.document = document;
@@ -863,7 +863,7 @@ import javax.xml.bind.annotation.XmlType;
  * 
  * 
  * <p><strong>Implementation Note:</strong> This type has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process:<ul>
- * <li>Constructors: the all-values constructor has been added; the default constructor has been added</li>
+ * <li>Constructors: the default constructor has been added; the all-values constructor has been added ({@code protected}, since only the generated code itself and the sub-classes need it)</li>
  * <li>Choices: a static factory method {@code #ofXyz(T)} has been added for each alternative</li>
  * </ul>
  * 
@@ -890,7 +890,7 @@ public class Identifier
      * @param text
      *     new value for {@link catalogue.choices.AbstractIdentifier#text text} (can be {@code null} because field is optional)
      */
-    public Identifier(final Integer number, final String text) {
+    protected Identifier(final Integer number, final String text) {
         // below fields are assigned via super constructor
         super(number, text);
     }
@@ -971,7 +971,7 @@ import javax.xml.bind.annotation.XmlType;
  * 
  * 
  * <p><strong>Implementation Note:</strong> This type has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process:<ul>
- * <li>Constructors: the all-values constructor has been added; the default constructor has been added</li>
+ * <li>Constructors: the default constructor has been added; the all-values constructor has been added ({@code protected}, since only the generated code itself and the sub-classes need it)</li>
  * <li>Choices: a static factory method {@code #ofXyz(T)} has been added for each alternative</li>
  * </ul>
  * 
@@ -1021,7 +1021,7 @@ public class Nested {
      * @param d
      *     new value for {@link catalogue.choices.Nested#d d} (can be {@code null} because field is optional)
      */
-    public Nested(final String a, final String b, final String c, final String d) {
+    protected Nested(final String a, final String b, final String c, final String d) {
         // below fields are assigned with their according parameter
         this.a = a;
         this.b = b;
@@ -1467,7 +1467,7 @@ import javax.xml.bind.annotation.XmlType;
  * 
  * 
  * <p><strong>Implementation Note:</strong> This type has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process:<ul>
- * <li>Constructors: the all-values constructor has been added; the default constructor has been added</li>
+ * <li>Constructors: the default constructor has been added; the all-values constructor has been added ({@code protected}, since only the generated code itself and the sub-classes need it)</li>
  * <li>Choices: a static factory method {@code #ofXyz(T)} has been added for each alternative</li>
  * </ul>
  * 
@@ -1505,7 +1505,7 @@ public class OptionalAlternative {
      * @param second
      *     new value for {@link catalogue.choices.OptionalAlternative#second second} (can be {@code null} because field is optional)
      */
-    public OptionalAlternative(final String first, final String second) {
+    protected OptionalAlternative(final String first, final String second) {
         // below fields are assigned with their according parameter
         this.first = first;
         this.second = second;
@@ -2229,7 +2229,7 @@ import javax.xml.bind.annotation.XmlType;
  * 
  * 
  * <p><strong>Implementation Note:</strong> This type has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process:<ul>
- * <li>Constructors: the all-values constructor has been added; the default constructor has been added</li>
+ * <li>Constructors: the default constructor has been added; the all-values constructor has been added ({@code protected}, since only the generated code itself and the sub-classes need it)</li>
  * <li>Choices: a static factory method {@code #ofXyz(T)} has been added for each alternative</li>
  * </ul>
  * 
@@ -2267,7 +2267,7 @@ public class Poll {
      * @param comment
      *     new value for {@link catalogue.choices.Poll#comment comment} (can be {@code null} because field is optional)
      */
-    public Poll(final Choice selection, final String comment) {
+    protected Poll(final Choice selection, final String comment) {
         // below fields are assigned with their according parameter
         this.selection = selection;
         this.comment = comment;
@@ -2393,7 +2393,7 @@ import org.w3c.dom.Element;
  * 
  * 
  * <p><strong>Implementation Note:</strong> This type has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process:<ul>
- * <li>Constructors: the all-values constructor has been added; the default constructor has been added</li>
+ * <li>Constructors: the default constructor has been added; the all-values constructor has been added ({@code protected}, since only the generated code itself and the sub-classes need it)</li>
  * <li>Choices: a static factory method {@code #ofXyz(T)} has been added for each alternative</li>
  * </ul>
  * 
@@ -2437,7 +2437,7 @@ public class RecordState {
      * @param activated
      *     new value for {@link catalogue.choices.RecordState#activated activated} (can be {@code null} because field is optional)
      */
-    public RecordState(final Object unknown, final Object activated, final Object suspended) {
+    protected RecordState(final Object unknown, final Object activated, final Object suspended) {
         // below fields are assigned with their according parameter
         this.unknown = unknown;
         this.activated = activated;
@@ -3366,7 +3366,7 @@ import javax.xml.bind.annotation.XmlType;
  * 
  * 
  * <p><strong>Implementation Note:</strong> This type has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process:<ul>
- * <li>Constructors: the all-values constructor has been added; the default constructor has been added</li>
+ * <li>Constructors: the default constructor has been added; the all-values constructor has been added ({@code protected}, since only the generated code itself and the sub-classes need it)</li>
  * <li>Choices: a static factory method {@code #ofXyz(T)} has been added for each alternative</li>
  * </ul>
  * 
@@ -3405,7 +3405,7 @@ public class Survey {
      * @param choice
      *     new value for {@link catalogue.choices.Survey#choice choice} (can be {@code null} because field is optional)
      */
-    public Survey(final Survey.Choice choice, final String comment) {
+    protected Survey(final Survey.Choice choice, final String comment) {
         // below fields are assigned with their according parameter
         this.choice = choice;
         this.comment = comment;
@@ -3518,7 +3518,7 @@ public class Survey {
      * 
      * 
      * <p><strong>Implementation Note:</strong> This type has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process:<ul>
-     * <li>Constructors: the all-values constructor has been added; the default constructor has been added</li>
+     * <li>Constructors: the default constructor has been added; the all-values constructor has been added ({@code protected}, since only the generated code itself and the sub-classes need it)</li>
      * <li>Choices: a static factory method {@code #ofXyz(T)} has been added for each alternative</li>
      * </ul>
      * 
@@ -3556,7 +3556,7 @@ public class Survey {
          * @param green
          *     new value for {@link catalogue.choices.Survey.Choice#green green} (can be {@code null} because field is optional)
          */
-        public Choice(final String red, final String green) {
+        protected Choice(final String red, final String green) {
             // below fields are assigned with their according parameter
             this.red = red;
             this.green = green;

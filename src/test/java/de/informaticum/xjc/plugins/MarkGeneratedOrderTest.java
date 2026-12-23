@@ -50,7 +50,7 @@ public class MarkGeneratedOrderTest {
         final var single = result.source(SINGLE_COLLECTION);
         assertThat(annotationsOf(single, "public class SingleCollection")).contains(DRIVER);
         assertThat(annotationsOf(single, "public String toString()")).contains(BOILERPLATE).doesNotContain(DRIVER);
-        assertThat(annotationsOf(single, "public SingleCollection(final List<String> values)")).contains(CONSTRUCTION);
+        assertThat(annotationsOf(single, "protected SingleCollection(final List<String> values)")).contains(CONSTRUCTION);
         assertThat(annotationsOf(single, "public static class Builder")).contains(CONSTRUCTION);
         assertThat(annotationsOf(single, "public SingleCollection build()")).contains(CONSTRUCTION);
         try (final var compiled = result.compile()) {
@@ -68,7 +68,7 @@ public class MarkGeneratedOrderTest {
         assertThat(annotationsOf(single, "public class SingleCollection")).containsOnlyOnce("@Generated").contains(DRIVER);
         assertThat(annotationsOf(single, "public String toString()")).containsOnlyOnce("@Generated").contains(DRIVER);
         // XJC neither annotates constructors nor nested classes
-        assertThat(annotationsOf(single, "public SingleCollection(final List<String> values)")).doesNotContain("@Generated");
+        assertThat(annotationsOf(single, "protected SingleCollection(final List<String> values)")).doesNotContain("@Generated");
         assertThat(annotationsOf(single, "public static class Builder")).doesNotContain("@Generated");
         assertThat(annotationsOf(single, "public SingleCollection build()")).doesNotContain("@Generated");
         try (final var compiled = result.compile()) {

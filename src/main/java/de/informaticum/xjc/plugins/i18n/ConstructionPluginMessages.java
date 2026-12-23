@@ -132,6 +132,11 @@ implements ResourceBundleEntry {
     CONSTRUCTOR_NOTE,
 
     /**
+     * The note per class that a {@code protected} constructor has been added, i.e., one that no option asks for explicitly.
+     */
+    CONSTRUCTOR_INTERNAL_NOTE,
+
+    /**
      * The note per class that the default constructor is {@code protected} now.
      */
     PROTECTED_CONSTRUCTOR_NOTE,
@@ -140,6 +145,16 @@ implements ResourceBundleEntry {
      * The note per class that the default constructor is {@code protected} now (if the class has an embedded builder).
      */
     PROTECTED_CONSTRUCTOR_BUILDER_NOTE,
+
+    /**
+     * The note per class that the default constructor is {@code protected} now (if the embedded builder is the only public way to an instance).
+     */
+    PROTECTED_CONSTRUCTOR_BUILDER_ONLY_NOTE,
+
+    /**
+     * The note per class that the default constructor is {@code protected} now (if the factory methods of the alternatives are the only public way to an instance).
+     */
+    PROTECTED_CONSTRUCTOR_FACTORIES_NOTE,
 
     /**
      * The comment within the {@code @Generated} annotation of a default constructor that has been set {@code protected}.
@@ -182,6 +197,11 @@ implements ResourceBundleEntry {
     BUILDER_NOTE,
 
     /**
+     * The note per class that a {@code protected} embedded builder has been added, i.e., one that only the "wither" factory methods use.
+     */
+    BUILDER_INTERNAL_NOTE,
+
+    /**
      * The comment within the {@code @Generated} annotation of the embedded builder.
      */
     BUILDER_COMMENT,
@@ -190,6 +210,11 @@ implements ResourceBundleEntry {
      * The note per class that the embedded builder of an {@code abstract} class has been added.
      */
     BUILDER_ABSTRACT_NOTE,
+
+    /**
+     * The note per class that a {@code protected} embedded builder of an {@code abstract} class has been added.
+     */
+    BUILDER_ABSTRACT_INTERNAL_NOTE,
 
     /**
      * The Javadoc of the builder's default constructor.

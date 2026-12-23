@@ -33,7 +33,7 @@ public class AttributeWildcardKeptTest {
     throws Exception {
         final var result = XjcRunner.forSchema("/xsd/anyattribute.xsd")
                                     .args("-informaticum-xjc-boilerplate", "-boilerplate-equals", "-boilerplate-toString", "-informaticum-xjc-construction",
-                                          "-construction-copy-constructor", "-construction-clone", "-construction-factory-withers")
+                                          "-construction-copy-constructor", "-construction-clone", "-construction-builder", "-construction-factory-withers")
                                     .run();
         assertThat(result.isSuccessful()).isTrue();
         classes = result.compile();

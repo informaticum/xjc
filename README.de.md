@@ -554,12 +554,12 @@ Die Parameter des Plugins sind:
 
 * `-construction-default-constructor`: Erzeugt einen Default-Konstruktor. Standard: false
 * `-construction-hide-default-constructor`: Ändert die Sichtbarkeit der Default-Konstruktoren auf `protected` (aktiviert automatisch die Option `-construction-default-constructor`). Standard: false
-* `-construction-values-constructor`: Erzeugt einen Konstruktor für alle Werte (aktiviert automatisch die Option `-construction-default-constructor`). Standard: false
+* `-construction-values-constructor`: Erzeugt einen Konstruktor für alle Werte (aktiviert automatisch die Option `-construction-default-constructor`); wird die Option nur durch eine andere aktiviert, ist der Konstruktor `protected`, solange ein Builder oder eine Factory-Methode je Alternative eine vollständige Instanz erzeugt. Standard: false
 * `-construction-basic-constructor`: Erzeugt einen Konstruktor für die Basiswerte, d. h. für alle Pflichtfelder (aktiviert automatisch die Option `-construction-default-constructor`). Standard: false
 * `-construction-copy-constructor`: Erzeugt einen Copy-Konstruktor (aktiviert automatisch die Option `-construction-default-constructor`); er kopiert die Werte der Vorlage (z. B. Collections und Arrays) unabhängig von `-general-defensive-copies`, da eine Kopie von ihrer Vorlage unabhängig sein soll. Standard: false
 * `-construction-clone`: Erzeugt die Methode `#clone()`. (Überlegen Sie es sich zweimal, bevor Sie diese Option aktivieren. Lesen Sie zum Beispiel Effective Java, 3. Auflage, Item 13: Override clone judiciously.) Hinweis: Für manche Felder liefert die aktuelle generische `clone`-Methode womöglich keinen perfekten tiefen, sondern nur einen flachen Klon; sie kopiert die Werte (z. B. Collections und Arrays) unabhängig von `-general-defensive-copies`, da ein Klon von seinem Original unabhängig sein soll. Standard: false
-* `-construction-builder`: Erzeugt einen Builder (aktiviert automatisch die Option `-construction-values-constructor`); für einen Typ mit eigener Implementierungsklasse (JAXB-Klassen-Anpassung `implClass`) erzeugt der Builder eine Instanz dieser Klasse über deren Werte-Konstruktor, den diese Klasse bereitstellen muss; der Builder kopiert die übergebenen Werte (z. B. Collections und Arrays) unabhängig von `-general-defensive-copies`, da seine Adder seine Collections verändern und sie daher nie mit dem Aufrufer oder einer Vorlage teilen dürfen. Standard: false
-* `-construction-factory-withers`: Erzeugt `#withXyz(T)`-Factory-Methoden (aktiviert automatisch die Option `-construction-builder`). Standard: false
+* `-construction-builder`: Erzeugt einen Builder (aktiviert automatisch die Option `-construction-values-constructor`, der Konstruktor bleibt aber `protected`, sofern diese Option nicht ebenfalls angegeben ist); für einen Typ mit eigener Implementierungsklasse (JAXB-Klassen-Anpassung `implClass`) erzeugt der Builder eine Instanz dieser Klasse über deren Werte-Konstruktor, den diese Klasse bereitstellen muss; der Builder kopiert die übergebenen Werte (z. B. Collections und Arrays) unabhängig von `-general-defensive-copies`, da seine Adder seine Collections verändern und sie daher nie mit dem Aufrufer oder einer Vorlage teilen dürfen. Standard: false
+* `-construction-factory-withers`: Erzeugt `#withXyz(T)`-Factory-Methoden (aktiviert automatisch die Option `-construction-builder`, der Builder bleibt aber `protected`, sofern diese Option nicht ebenfalls angegeben ist). Standard: false
 * `-construction-additional-withers`: Erzeugt zusätzliche `#addXyz(T)`- und `#removeXyz(T)`-Methoden des Builders für Collection-Felder (aktiviert automatisch die Option `-construction-builder`); außerdem erzeugt es zusätzliche `#withAdditionalXyz(T)`- und `#withoutSpecificXyz(T)`-Factory-Methoden (ohne Wirkung, wenn `-construction-factory-withers` deaktiviert ist). Standard: false
 * `-construction-binary-withers`: Erzeugt `#withXyzFrom(ByteBuffer)`- und `#withXyzFrom(InputStream)`-Methoden des Builders für `byte[]`-Felder, die die gelesenen Bytes ohne weitere Kopie speichern (aktiviert automatisch die Option `-construction-builder`); wie bei NIO üblich, rückt die Position des Buffers bis zu seinem Limit vor, und der Stream wird bis zu seinem Ende gelesen, aber nicht geschlossen; außerdem erzeugt es entsprechende `#withXyzFrom(...)`-Factory-Methoden (ohne Wirkung, wenn `-construction-factory-withers` deaktiviert ist). Standard: false
 * `-construction-choice-checks`: Prüft die Alternativen jeder `xs:choice` im Konstruktor mit allen Werten (aktiviert automatisch die Option `-construction-values-constructor`), im Copy-Konstruktor und damit auch in `#build()` des Builders: Widerspricht die Anzahl gesetzter Alternativen dem Schema, wird eine `IllegalArgumentException` geworfen; außerdem ersetzen die Factory-Methoden der Option `-construction-factory-withers` dann die gesetzte Alternative durch die übergebene, d. h. sie setzen alle übrigen Alternativen zurück; eine Choice mit einer Alternative aus mehreren Feldern (d. h. einer Sequenz von Elementen) wird nicht berücksichtigt, was eine Log-Meldung anzeigt. Standard: false
@@ -629,7 +629,7 @@ public class Person {
         this.photo = null;
     }
 
-    public Person(final String name, final String email, final List<String> nicknames, final byte[] photo)
+    protected Person(final String name, final String email, final List<String> nicknames, final byte[] photo)
         throws IllegalArgumentException
     {
         // below fields are assigned with their according parameter
@@ -736,7 +736,7 @@ public class Person {
 
 #### `-construction-hide-default-constructor`
 
-Ändert die Sichtbarkeit des Default-Konstruktors auf `protected` (und aktiviert `-construction-default-constructor`). Das geschieht nur, wenn es eine andere Möglichkeit gibt, die Klasse zu instanziieren, z. B. einen weiteren Konstruktor oder einen Builder; die Beispiele verwenden deshalb zusätzlich `-construction-values-constructor`.
+Ändert die Sichtbarkeit des Default-Konstruktors auf `protected` (und aktiviert `-construction-default-constructor`). Das geschieht nur, wenn es eine andere öffentliche Möglichkeit gibt, die Klasse zu instanziieren, z. B. einen weiteren Konstruktor oder einen Builder; die Beispiele verwenden deshalb zusätzlich `-construction-values-constructor`.
 
 Ohne diesen Parameter (`-informaticum-xjc-construction -construction-values-constructor`):
 
@@ -781,6 +781,7 @@ public class Person {
 #### `-construction-values-constructor`
 
 Erzeugt einen Konstruktor mit einem Parameter je Feld (und aktiviert `-construction-default-constructor`). Pflichtfelder werden auf `null` geprüft.
+Der Konstruktor ist `public`, wenn dieser Parameter angegeben ist. Wird er nur durch einen anderen aktiviert (z. B. durch `-construction-builder`), ist der Konstruktor `protected`, da ihn niemand verlangt hat, aber nur, wenn es einen anderen öffentlichen Weg zu einer vollständigen Instanz gibt, d. h. den Builder oder eine Factory-Methode je Alternative (`-construction-choice-factories`).
 Mit `-general-initialise-collections` wird für ein Collection-Feld aus einem übergebenen `null` eine leere Collection; mit `-general-defensive-copies` speichert der Konstruktor Kopien der übergebenen Werte (z. B. von Collections und Arrays); mit `-general-pecs-parameters` akzeptiert er kovariante Collections (siehe [gemeinsame Parameter](#gemeinsame-parameter-von-construction-plugin-und-properties-plugin)).
 
 Ohne diesen Parameter (`-informaticum-xjc-construction`):
@@ -988,7 +989,7 @@ public class Person implements Cloneable
 
 #### `-construction-builder`
 
-Erzeugt einen Builder, d. h. eine verschachtelte Klasse `Builder` mit einer `#withXyz(T)`-Methode je Feld, dazu `#builder()` und `#toBuilder()` (und aktiviert `-construction-values-constructor`, den der Builder verwendet).
+Erzeugt einen Builder, d. h. eine verschachtelte Klasse `Builder` mit einer `#withXyz(T)`-Methode je Feld, dazu `#builder()` und `#toBuilder()` (und aktiviert `-construction-values-constructor`, den der Builder verwendet). Ist dieser Parameter nicht ebenfalls angegeben, ist der Konstruktor `protected`.
 Der Builder kopiert die übergebenen Werte (z. B. Collections und Arrays) unabhängig von `-general-defensive-copies`, da seine Adder seine Collections verändern und sie daher nie mit dem Aufrufer oder mit der Vorlage von `#toBuilder()` teilen dürfen.
 Die Attribute einer Attribut-Wildcard (`xs:anyAttribute`, d. h. die Map `otherAttributes`) sind kein Parameter der Konstruktoren; stattdessen übernimmt der Builder sie mit `#toBuilder()` und ersetzt sie mit `#withOtherAttributes(Map)`.
 Mit `-general-initialise-collections` beginnt der Builder mit leeren Collections statt `null`; mit `-general-defensive-copies` kopiert zusätzlich der Konstruktor, den `#build()` aufruft, sodass sich auch Builder und erzeugte Instanz keine Werte teilen; mit `-general-pecs-parameters` akzeptieren die `#withXyz(T)`-Methoden von Collection-Feldern kovariante Collections (siehe [gemeinsame Parameter](#gemeinsame-parameter-von-construction-plugin-und-properties-plugin)).
@@ -1052,7 +1053,7 @@ public class Person {
 
 #### `-construction-factory-withers`
 
-Erzeugt je Feld eine Factory-Methode `#withXyz(T)`, die eine neue Instanz mit dem übergebenen Wert liefert (und aktiviert `-construction-builder`, den diese Methoden verwenden).
+Erzeugt je Feld eine Factory-Methode `#withXyz(T)`, die eine neue Instanz mit dem übergebenen Wert liefert (und aktiviert `-construction-builder`, den diese Methoden verwenden). Ist der Builder nicht ebenfalls verlangt (durch `-construction-builder`, `-construction-additional-withers` oder `-construction-binary-withers`), sind die Klasse `Builder`, `#builder()` und `#toBuilder()` `protected`, und der Konstruktor mit allen Werten ist `public`.
 Mit `-general-pecs-parameters` akzeptieren die Methoden von Collection-Feldern kovariante Collections (siehe [gemeinsame Parameter](#gemeinsame-parameter-von-construction-plugin-und-properties-plugin)).
 
 Ohne diesen Parameter (`-informaticum-xjc-construction`):
@@ -1316,7 +1317,7 @@ public class Payment {
 
 #### `-construction-choice-factories`
 
-Erzeugt zu jeder Alternative einer Klasse, deren Inhalt aus einer einzigen `xs:choice` besteht, eine statische Factory-Methode `#ofXyz(T)` (und aktiviert `-construction-values-constructor`, den diese Methoden verwenden). Eine ungültige Anzahl von Alternativen ist damit gar nicht erst möglich. Optionale Attribute neben der Choice bleiben ungesetzt.
+Erzeugt zu jeder Alternative einer Klasse, deren Inhalt aus einer einzigen `xs:choice` besteht, eine statische Factory-Methode `#ofXyz(T)` (und aktiviert `-construction-values-constructor`, den diese Methoden verwenden; ist dieser Parameter nicht ebenfalls angegeben, ist der Konstruktor einer solchen Klasse `protected`). Eine ungültige Anzahl von Alternativen ist damit gar nicht erst möglich. Optionale Attribute neben der Choice bleiben ungesetzt.
 Für ein Element ohne Typ (hier `anonymous`) gibt es zusätzlich eine Methode ohne Parameter, die ein leeres Element setzt.
 Abstrakte Klassen und Klassen mit weiterem Inhalt neben der Choice werden nicht berücksichtigt.
 Wie der Konstruktor speichern die Methoden mit `-general-defensive-copies` Kopien der übergebenen Werte und akzeptieren mit `-general-pecs-parameters` kovariante Collections (siehe [gemeinsame Parameter](#gemeinsame-parameter-von-construction-plugin-und-properties-plugin)).
@@ -1343,7 +1344,7 @@ public class Contact {
 
     [...]
 
-    public Contact(final String email, final String phone, final Object anonymous) {
+    protected Contact(final String email, final String phone, final Object anonymous) {
         [...]
     }
 

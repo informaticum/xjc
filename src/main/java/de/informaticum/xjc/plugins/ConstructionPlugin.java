@@ -26,11 +26,13 @@ import static de.informaticum.xjc.plugins.i18n.ClassNotesMessages.WITHERS;
 import static de.informaticum.xjc.plugins.i18n.ConstructionPluginMessages.ADDITIONAL_WITHER_NOTE;
 import static de.informaticum.xjc.plugins.i18n.ConstructionPluginMessages.ATTRIBUTES_PARAM;
 import static de.informaticum.xjc.plugins.i18n.ConstructionPluginMessages.BINARY_WITHER_NOTE;
+import static de.informaticum.xjc.plugins.i18n.ConstructionPluginMessages.BUILDER_ABSTRACT_INTERNAL_NOTE;
 import static de.informaticum.xjc.plugins.i18n.ConstructionPluginMessages.BUILDER_ABSTRACT_NOTE;
 import static de.informaticum.xjc.plugins.i18n.ConstructionPluginMessages.BUILDER_ATTRIBUTES_JAVADOC;
 import static de.informaticum.xjc.plugins.i18n.ConstructionPluginMessages.BUILDER_BINARY_WITHER_HINT;
 import static de.informaticum.xjc.plugins.i18n.ConstructionPluginMessages.BUILDER_BUILD_IMPLCLASS_HINT;
 import static de.informaticum.xjc.plugins.i18n.ConstructionPluginMessages.BUILDER_COPIES_NOTE;
+import static de.informaticum.xjc.plugins.i18n.ConstructionPluginMessages.BUILDER_INTERNAL_NOTE;
 import static de.informaticum.xjc.plugins.i18n.ConstructionPluginMessages.BUILDER_NOTE;
 import static de.informaticum.xjc.plugins.i18n.ConstructionPluginMessages.CHOICE_CHECK_NOTE;
 import static de.informaticum.xjc.plugins.i18n.ConstructionPluginMessages.CHOICE_FACTORY_EMPTY_HINT;
@@ -38,12 +40,15 @@ import static de.informaticum.xjc.plugins.i18n.ConstructionPluginMessages.CHOICE
 import static de.informaticum.xjc.plugins.i18n.ConstructionPluginMessages.CLONE_JAVADOC;
 import static de.informaticum.xjc.plugins.i18n.ConstructionPluginMessages.CLONE_NOTE;
 import static de.informaticum.xjc.plugins.i18n.ConstructionPluginMessages.CLONE_RETURN;
+import static de.informaticum.xjc.plugins.i18n.ConstructionPluginMessages.CONSTRUCTOR_INTERNAL_NOTE;
 import static de.informaticum.xjc.plugins.i18n.ConstructionPluginMessages.CONSTRUCTOR_NOTE;
 import static de.informaticum.xjc.plugins.i18n.ConstructionPluginMessages.COPY_CONSTRUCTOR_COPIES_HINT;
 import static de.informaticum.xjc.plugins.i18n.ConstructionPluginMessages.DELEGATING_FACTORY_NOTE;
 import static de.informaticum.xjc.plugins.i18n.ConstructionPluginMessages.IMPLEMENTS_NOTE;
 import static de.informaticum.xjc.plugins.i18n.ConstructionPluginMessages.PRIVATE_FACTORY_NOTE;
 import static de.informaticum.xjc.plugins.i18n.ConstructionPluginMessages.PROTECTED_CONSTRUCTOR_BUILDER_NOTE;
+import static de.informaticum.xjc.plugins.i18n.ConstructionPluginMessages.PROTECTED_CONSTRUCTOR_BUILDER_ONLY_NOTE;
+import static de.informaticum.xjc.plugins.i18n.ConstructionPluginMessages.PROTECTED_CONSTRUCTOR_FACTORIES_NOTE;
 import static de.informaticum.xjc.plugins.i18n.ConstructionPluginMessages.PROTECTED_CONSTRUCTOR_NOTE;
 import static de.informaticum.xjc.plugins.i18n.ConstructionPluginMessages.REMOVED_FACTORY_NOTE;
 import static de.informaticum.xjc.plugins.i18n.ConstructionPluginMessages.TRANSFER_ATTRIBUTES_COMMENT;
@@ -156,8 +161,6 @@ import static de.informaticum.xjc.util.CodeRetrofit.javadocSection;
 import static de.informaticum.xjc.util.CodeRetrofit.relayParamDoc;
 import static de.informaticum.xjc.util.CodeRetrofit.relayThrows;
 import static de.informaticum.xjc.util.CodeRetrofit.sortJavadocThrows;
-import static de.informaticum.xjc.util.Lenience.LENIENT;
-import static de.informaticum.xjc.util.Lenience.LENIENT_BREAKPOINT_MESSAGE;
 import static de.informaticum.xjc.util.OutlineAnalysis.attributeWildcardOf;
 import static de.informaticum.xjc.util.OutlineAnalysis.declareAtInterface;
 import static de.informaticum.xjc.util.OutlineAnalysis.eagerCollectionClassOf;
@@ -240,7 +243,6 @@ extends AssignmentPlugin {
     private static final String SKIP_HIDING_OF_SIMILAR = "Skip hiding of {} constructor for [{}] because it is similar to the {} constructor.";
     private static final String ABORT_HIDING_OF = "Abort hiding of {} constructor for [{}] because {}.";
     private static final String BECAUSE_NO_ALTERNATIVE_EXISTS = "there is no alternative to create an instance";
-    private static final String UNEXPECTED_BUILDER_WITHOUT_CONSTRUCTOR = "Unexpectedly, there is a builder but no other constructor (with parameters) for class [{}].";
     private static final String ADD_INTERFACE = "Add [{}] interface extension for [{}].";
     private static final String SKIP_INTERFACE = "Skip [{}] interface extension for [{}] because the interface is already implemented.";
     private static final String GENERATE_NESTED_BUILDER = "Generate nested builder class for [{}].";
@@ -375,18 +377,40 @@ extends AssignmentPlugin {
     @Override
     protected final boolean runClass(final ClassOutline clazz) {
         this.optionGenerateChoiceChecks.doOnActivation(this::generateChoiceChecks, clazz); // before the constructors, since they call the checks
-        final var $defCtor = this.optionGenerateDefaultConstructor.getOnActivation(c -> this.generateConstructor(c, defoult, DEFAULT_CONSTRUCTOR_PARAMETER_FILTER), clazz);
-        final var $reqCtor = this.optionGenerateBasicConstructor.getOnActivation(c -> this.generateConstructor(c, required_values, MINIMUM_CONSTRUCTOR_PARAMETER_FILTER), clazz);
-        final var $valCtor = this.optionGenerateValuesConstructor.getOnActivation(c -> this.generateConstructor(c, all_values, VALUES_CONSTRUCTOR_PARAMETER_FILTER), clazz);
+        final var $defCtor = this.optionGenerateDefaultConstructor.getOnActivation(c -> this.generateConstructor(c, defoult, DEFAULT_CONSTRUCTOR_PARAMETER_FILTER, PUBLIC), clazz);
+        final var $reqCtor = this.optionGenerateBasicConstructor.getOnActivation(c -> this.generateConstructor(c, required_values, MINIMUM_CONSTRUCTOR_PARAMETER_FILTER, PUBLIC), clazz);
+        final var $valCtor = this.optionGenerateValuesConstructor.getOnActivation(c -> this.generateConstructor(c, all_values, VALUES_CONSTRUCTOR_PARAMETER_FILTER, this.accessOfValuesConstructor(c)), clazz);
         this.optionGenerateCopyConstructor.doOnActivation(this::generateCopyConstructor, clazz);
         this.optionGenerateClone.doOnActivation(this::generateClone, clazz);
         this.optionGenerateChoiceFactories.doOnActivation(c -> $valCtor.ifPresent($vc -> this.generateChoiceFactories(c, $vc)), clazz);
         final var $builder = this.optionGenerateBuilder.getOnActivation(c -> $valCtor.map($vc -> this.generateBuilder(c, $vc)).orElse(null), clazz);
         this.optionGenerateFactoryWither.doOnActivation(c -> $builder.ifPresent($b -> this.generateWithers(c, $b)), clazz);
-        this.optionProtectedDefaultConstructor.doOnActivation(c -> $defCtor.ifPresent($dc -> this.hideDefaultConstructor(c, $dc, $reqCtor, $valCtor, $builder)), clazz);
+        this.optionProtectedDefaultConstructor.doOnActivation(c -> $defCtor.ifPresent($dc -> this.hideDefaultConstructor(c, $dc, $reqCtor, $valCtor, $builder.filter($b -> this.isPublicBuilder()))), clazz);
         this.optionHideDefaultFactories.doOnActivation(this::hideDefaultFactory, clazz);
         this.optionRemoveDefaultFactories.doOnActivation(this::removeDefaultFactory, clazz);
         return true;
+    }
+
+    /**
+     * The embedded builder is part of the public API only if the user asks for it, either explicitly or by an option that adds further methods to the builder. In contrast, the
+     * factory wither-methods only utilise it. The accessibility is the same for all classes, since a builder extends the builder of the super-class.
+     */
+    private final boolean isPublicBuilder() {
+        return this.optionGenerateBuilder.isRequested() || this.optionGenerateAdditionalWither.isActivated() || this.optionGenerateBinaryWither.isActivated();
+    }
+
+    /**
+     * The all-values constructor is part of the public API if the user asks for it explicitly, or if there is no other public way to create a complete instance, i.e., neither a
+     * builder nor a factory method for each alternative. (The default constructor is no such way, since required fields may lack a setter.) Otherwise, it is {@code protected}, as
+     * the constructors of the sub-classes (even of other packages) call it.
+     */
+    private final int accessOfValuesConstructor(final ClassOutline clazz) {
+        final var anyOtherWayExists = (this.optionGenerateBuilder.isActivated() && this.isPublicBuilder()) || this.hasChoiceFactories(clazz);
+        return this.optionGenerateValuesConstructor.isRequested() || !anyOtherWayExists ? PUBLIC : PROTECTED;
+    }
+
+    private final boolean hasChoiceFactories(final ClassOutline clazz) {
+        return this.optionGenerateChoiceFactories.isActivated() && isSingleChoice(clazz) && !clazz.getImplClass().isAbstract();
     }
 
     private final void addInterface(final ClassOutline clazz, final Class<?> interfaceClass) {
@@ -402,7 +426,7 @@ extends AssignmentPlugin {
         }
     }
 
-    private final JMethod generateConstructor(final ClassOutline clazz, final String label, final Predicate<? super FieldOutline> passedAsParameter) {
+    private final JMethod generateConstructor(final ClassOutline clazz, final String label, final Predicate<? super FieldOutline> passedAsParameter, final int access) {
         // 0/4: Skip as necessary
         final var $lookup = getConstructor(clazz, this.parameterTypesOf(filter(superAndGeneratedPropertiesOf(clazz), passedAsParameter)));
         if ($lookup.isPresent()) {
@@ -414,14 +438,14 @@ extends AssignmentPlugin {
         LOG.info(GENERATE_CONSTRUCTOR, label, fullNameOf(clazz));
         final var superClass = Optional.ofNullable(clazz.getSuperClass());
         final var $ImplClass = clazz.getImplClass();
-        final var $constructor = $ImplClass.constructor(PUBLIC);
+        final var $constructor = $ImplClass.constructor(access);
         // 2/4: Annotate
         this.hijackGeneratedAnnotation($ImplClass, $constructor, ConstructionPlugin.class, CONSTRUCTOR_COMMENT.format(label));
         // 3/4: Document
         javadocSection($constructor).append(CONSTRUCTOR_JAVADOC_BEGIN.text());
         superClass.ifPresent(sc -> $constructor.javadoc().append(CONSTRUCTOR_JAVADOC_SUPER_CLASS.format(label)));
         $constructor.javadoc().append(CONSTRUCTOR_JAVADOC_END.text());
-        note($ImplClass, CONSTRUCTORS, CONSTRUCTOR_NOTE, label);
+        note($ImplClass, CONSTRUCTORS, access == PUBLIC ? CONSTRUCTOR_NOTE : CONSTRUCTOR_INTERNAL_NOTE, label);
         // 4/4: Implement
         // (A) Firstly, call super constructor (and pass through according parameters):
         superClass.ifPresent(sc -> {
@@ -527,14 +551,19 @@ extends AssignmentPlugin {
             return;
         }
         final var properties = superAndGeneratedPropertiesOf(clazz);
-        final var alternatives = choices.get(0).alternatives();
-        if (choices.size() > 1 || !properties.entrySet().stream().allMatch(p -> alternatives.containsKey(p.getKey()) || isOptionalAttribute(p))) {
+        if (!isSingleChoice(clazz)) {
             LOG.info(SKIP_CHOICE_FACTORIES, fullNameOf(clazz), BECAUSE_NOT_A_SINGLE_CHOICE);
         } else if (clazz.getImplClass().isAbstract()) {
             LOG.info(SKIP_CHOICE_FACTORIES, fullNameOf(clazz), BECAUSE_CLASS_IS_ABSTRACT);
         } else {
-            alternatives.keySet().forEach(alternative -> this.generateChoiceFactory(clazz, $valCtor, properties, alternative));
+            choices.get(0).alternatives().keySet().forEach(alternative -> this.generateChoiceFactory(clazz, $valCtor, properties, alternative));
         }
+    }
+
+    private static final boolean isSingleChoice(final ClassOutline clazz) {
+        final var choices = superAndDeclaredChoicesOf(clazz);
+        return choices.size() == 1
+               && superAndGeneratedPropertiesOf(clazz).entrySet().stream().allMatch(p -> choices.get(0).alternatives().containsKey(p.getKey()) || isOptionalAttribute(p));
     }
 
     private static final boolean isOptionalAttribute(final Entry<FieldOutline, JFieldVar> property) {
@@ -656,33 +685,22 @@ extends AssignmentPlugin {
 
     private final void hideDefaultConstructor(final ClassOutline clazz, final JMethod $defCtor,
                                               final Optional<? extends JMethod> $reqCtor, final Optional<? extends JMethod> $valCtor,
-                                              final Optional<? extends JDefinedClass> $Builder) {
-        final var anyOtherConstructorExists = !getConstructors(clazz, c -> c.params().size() > 0).isEmpty();
+                                              final Optional<? extends JDefinedClass> $publicBuilder) {
+        final var anyOtherConstructorExists = !getConstructors(clazz, c -> c.params().size() > 0 && (c.mods().getValue() & PUBLIC) != 0).isEmpty();
         if ($valCtor.isPresent() && $valCtor.get().params().isEmpty()) {
             LOG.info(SKIP_HIDING_OF_SIMILAR, defoult, fullNameOf(clazz), all_values);
         } else if ($reqCtor.isPresent() && $reqCtor.get().params().isEmpty()) {
             LOG.info(SKIP_HIDING_OF_SIMILAR, defoult, fullNameOf(clazz), required_values);
-        } else if (!anyOtherConstructorExists && $Builder.isEmpty()) {
+        } else if (!anyOtherConstructorExists && $publicBuilder.isEmpty() && !this.hasChoiceFactories(clazz)) {
             LOG.info(ABORT_HIDING_OF, defoult, fullNameOf(clazz), BECAUSE_NO_ALTERNATIVE_EXISTS);
         } else {
             LOG.info(HIDE_CONSTRUCTOR, defoult, fullNameOf(clazz));
             this.appendGeneratedAnnotation(enclosingClass($defCtor), $defCtor, PROTECTED_CONSTRUCTOR_COMMENT.format(ConstructionPlugin.class.getName()));
-            if (anyOtherConstructorExists) {
-                if ($Builder.isPresent()) {
-                    note(clazz.getImplClass(), CONSTRUCTORS, PROTECTED_CONSTRUCTOR_BUILDER_NOTE, javadocNameOf($Builder.get()));
-                } else {
-                    note(clazz.getImplClass(), CONSTRUCTORS, PROTECTED_CONSTRUCTOR_NOTE);
-                }
+            if ($publicBuilder.isPresent()) {
+                note(clazz.getImplClass(), CONSTRUCTORS, anyOtherConstructorExists ? PROTECTED_CONSTRUCTOR_BUILDER_NOTE : PROTECTED_CONSTRUCTOR_BUILDER_ONLY_NOTE,
+                     javadocNameOf($publicBuilder.get()));
             } else {
-                // Unreachable:
-                // (a) Without any other constructor and without builder, hiding has been aborted above.
-                // (b) A builder is generated from the all-values constructor only, which either
-                // (b.1) has no parameters, so hiding has been skipped above, or
-                // (b.2) has parameters, so it is itself such "other constructor".
-                LOG.error(UNEXPECTED_BUILDER_WITHOUT_CONSTRUCTOR, fullNameOf(clazz));
-                if (!LENIENT) {
-                    assertThat(anyOtherConstructorExists).withFailMessage(LENIENT_BREAKPOINT_MESSAGE).isTrue();
-                }
+                note(clazz.getImplClass(), CONSTRUCTORS, anyOtherConstructorExists ? PROTECTED_CONSTRUCTOR_NOTE : PROTECTED_CONSTRUCTOR_FACTORIES_NOTE);
             }
             $defCtor.mods().setProtected();
             if (!this.optionHideDefaultFactories.isActivated() && !this.optionRemoveDefaultFactories.isActivated()) { // otherwise, there will be no such factory method (see removeInterfaceFactory)
@@ -774,7 +792,8 @@ extends AssignmentPlugin {
         final var modifiers = $ImplClass.mods().getValue() & ~STATIC; // exclude "static" modifier (happens for nested types)
         // (A.1) Generate embedded Builder [XyzClass.Builder] ...
         LOG.info(GENERATE_NESTED_BUILDER, fullNameOf(clazz));
-        final var $Builder = this.outline().getClassFactory().createClass($ImplClass, modifiers, builderClassName, clazz.target.getLocator());
+        final var access = this.isPublicBuilder() ? modifiers : (modifiers & ~PUBLIC) | PROTECTED; // of the builder and its entry points only, not of its methods
+        final var $Builder = this.outline().getClassFactory().createClass($ImplClass, access, builderClassName, clazz.target.getLocator());
         this.hijackGeneratedAnnotation($ImplClass, $Builder, ConstructionPlugin.class, BUILDER_COMMENT.text());
         javadocSection($Builder).append(BUILDER_JAVADOC.format(javadocNameOf(clazz)));
         noteGenerated($Builder);
@@ -802,7 +821,7 @@ extends AssignmentPlugin {
         // do not declare static #builder() method generally because this method cannot be implemented if Builder is abstract
         // (B.2) Generate #toBuilder() method [XyzClass#toBuilder()]
         LOG.info(GENERATE_METHOD, fullNameOf(clazz), TOBUILDER_METHOD_SIGNATURE);
-        final var $toBuilder = $ImplClass.method(modifiers, $Builder, toBuilder);
+        final var $toBuilder = $ImplClass.method(access, $Builder, toBuilder);
         javadocSection($toBuilder).append(TOBUILDER_METHOD_JAVADOC.format(javadocNameOf($Builder)));
         javadocSection($toBuilder.javadoc().addReturn()).append(TOBUILDER_METHOD_RETURN.format(javadocNameOf($Builder)));
         // 2/5: Follow class hierarchy
@@ -822,9 +841,9 @@ extends AssignmentPlugin {
         this.hijackGeneratedAnnotation($ImplClass, $build, ConstructionPlugin.class, BUILDER_BUILD_COMMENT.text());
         // 3/5: Implement relevant builder methods (they remain abstract if the class is abstract; the explicit declaration forces sub-classes to override them accordingly)
         if ($Builder.isAbstract()) {
-            note($ImplClass, BUILDER, BUILDER_ABSTRACT_NOTE, javadocNameOf($Builder));
+            note($ImplClass, BUILDER, this.isPublicBuilder() ? BUILDER_ABSTRACT_NOTE : BUILDER_ABSTRACT_INTERNAL_NOTE, javadocNameOf($Builder));
         } else {
-            note($ImplClass, BUILDER, BUILDER_NOTE, javadocNameOf($Builder));
+            note($ImplClass, BUILDER, this.isPublicBuilder() ? BUILDER_NOTE : BUILDER_INTERNAL_NOTE, javadocNameOf($Builder));
             // (A.4++) Implement embedded Builder's #build() method [XyzClass.Builder#build()]
             // a user-specified implementation class (JAXB class customisation implClass) is the one and only class to instantiate (as the object factory does)
             if (clazz.implRef != $ImplClass) {
@@ -838,7 +857,7 @@ extends AssignmentPlugin {
 {
             // (B.1++) Generate/Implement static #builder() method [XyzClass#builder()]
             LOG.info(GENERATE_METHOD, fullNameOf(clazz), BUILDER_METHOD_SIGNATURE);
-            final var $builder = $ImplClass.method(modifiers | STATIC, $Builder, builder);
+            final var $builder = $ImplClass.method(access | STATIC, $Builder, builder);
             this.hijackGeneratedAnnotation($ImplClass, $builder, ConstructionPlugin.class, BUILDER_METHOD_COMMENT.text());
             javadocSection($builder).append(BUILDER_METHOD_JAVADOC.format(javadocNameOf($Builder)));
             javadocSection($builder.javadoc().addReturn()).append(BUILDER_METHOD_RETURN.format(javadocNameOf($Builder)));

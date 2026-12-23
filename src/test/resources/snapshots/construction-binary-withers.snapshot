@@ -42,7 +42,7 @@ import javax.xml.bind.annotation.XmlType;
  * 
  * 
  * <p><strong>Implementation Note:</strong> This type has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process:<ul>
- * <li>Constructors: the all-values constructor has been added; the default constructor has been added</li>
+ * <li>Constructors: the default constructor has been added; the all-values constructor has been added ({@code protected}, since only the generated code itself and the sub-classes need it)</li>
  * <li>Builder: the {@linkplain catalogue.collections.Collections.Builder embedded builder} and the methods {@link #builder()} and {@link #toBuilder()} have been added</li>
  * </ul>
  * 
@@ -106,7 +106,7 @@ public class Collections {
      * @throws IllegalArgumentException
      *     iff a given argument is invalid (e.g., illegally {@code null})
      */
-    public Collections(final List<String> optionalStrings, final List<String> requiredStrings, final List<Integer> boundedInts, final List<Item> items, final List<Serializable> textOrNumber)
+    protected Collections(final List<String> optionalStrings, final List<String> requiredStrings, final List<Integer> boundedInts, final List<Item> items, final List<Serializable> textOrNumber)
         throws IllegalArgumentException
     {
         // below fields are assigned with their according parameter
@@ -475,7 +475,7 @@ import javax.xml.bind.annotation.XmlType;
  * 
  * 
  * <p><strong>Implementation Note:</strong> This type has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process:<ul>
- * <li>Constructors: the all-values constructor has been added; the default constructor has been added</li>
+ * <li>Constructors: the default constructor has been added; the all-values constructor has been added ({@code protected}, since only the generated code itself and the sub-classes need it)</li>
  * <li>Builder: the {@linkplain catalogue.collections.Item.Builder embedded builder} and the methods {@link #builder()} and {@link #toBuilder()} have been added</li>
  * </ul>
  * 
@@ -510,7 +510,7 @@ public class Item {
      * @throws IllegalArgumentException
      *     iff a given argument is invalid (e.g., illegally {@code null})
      */
-    public Item(final String label)
+    protected Item(final String label)
         throws IllegalArgumentException
     {
         // below fields are assigned with their according parameter
@@ -752,7 +752,7 @@ import javax.xml.bind.annotation.XmlType;
  * 
  * 
  * <p><strong>Implementation Note:</strong> This type has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process:<ul>
- * <li>Constructors: the all-values constructor has been added; the default constructor has been added</li>
+ * <li>Constructors: the default constructor has been added; the all-values constructor has been added ({@code protected}, since only the generated code itself and the sub-classes need it)</li>
  * <li>Builder: the {@linkplain catalogue.collections.SingleCollection.Builder embedded builder} and the methods {@link #builder()} and {@link #toBuilder()} have been added</li>
  * </ul>
  * 
@@ -784,7 +784,7 @@ public class SingleCollection {
      * @param values
      *     new value for {@link catalogue.collections.SingleCollection#values values} (can be {@code null} because field is optional)
      */
-    public SingleCollection(final List<String> values) {
+    protected SingleCollection(final List<String> values) {
         // below fields are assigned with their according parameter
         this.values = values;
     }
@@ -934,7 +934,7 @@ import javax.xml.bind.annotation.XmlType;
  * 
  * 
  * <p><strong>Implementation Note:</strong> This type has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process:<ul>
- * <li>Constructors: the all-values constructor has been added; the default constructor has been added</li>
+ * <li>Constructors: the default constructor has been added; the all-values constructor has been added ({@code protected}, since only the generated code itself and the sub-classes need it)</li>
  * <li>Builder: the {@linkplain catalogue.elements.Address.Builder embedded builder} and the methods {@link #builder()} and {@link #toBuilder()} have been added</li>
  * </ul>
  * 
@@ -976,7 +976,7 @@ public class Address {
      * @throws IllegalArgumentException
      *     iff a given argument is invalid (e.g., illegally {@code null})
      */
-    public Address(final String street, final String city)
+    protected Address(final String street, final String city)
         throws IllegalArgumentException
     {
         // below fields are assigned with their according parameter
@@ -1208,7 +1208,7 @@ import javax.xml.bind.annotation.XmlType;
  * 
  * 
  * <p><strong>Implementation Note:</strong> This type has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process:<ul>
- * <li>Constructors: the all-values constructor has been added; the default constructor has been added</li>
+ * <li>Constructors: the default constructor has been added; the all-values constructor has been added ({@code protected}, since only the generated code itself and the sub-classes need it)</li>
  * <li>Builder: the {@linkplain catalogue.elements.Customer.Builder embedded builder} and the methods {@link #builder()} and {@link #toBuilder()} have been added</li>
  * </ul>
  * 
@@ -1270,7 +1270,7 @@ public class Customer {
      * @throws IllegalArgumentException
      *     iff a given argument is invalid (e.g., illegally {@code null})
      */
-    public Customer(final String name, final Address homeAddress, final Address workAddress, final List<String> comment, final JAXBElement<String> nickname)
+    protected Customer(final String name, final Address homeAddress, final Address workAddress, final List<String> comment, final JAXBElement<String> nickname)
         throws IllegalArgumentException
     {
         // below fields are assigned with their according parameter
@@ -1860,7 +1860,7 @@ import javax.xml.datatype.XMLGregorianCalendar;
  * 
  * 
  * <p><strong>Implementation Note:</strong> This type has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process:<ul>
- * <li>Constructors: the all-values constructor has been added; the default constructor has been added</li>
+ * <li>Constructors: the default constructor has been added; the all-values constructor has been added ({@code protected}, since only the generated code itself and the sub-classes need it)</li>
  * <li>Builder: the {@linkplain catalogue.fields.Fields.Builder embedded builder} and the methods {@link #builder()} and {@link #toBuilder()} have been added</li>
  * </ul>
  * 
@@ -1991,7 +1991,7 @@ public class Fields {
      * @throws IllegalArgumentException
      *     iff a given argument is invalid (e.g., illegally {@code null})
      */
-    public Fields(final String requiredString, final String optionalString, final String defaultedString, final int requiredInt, final Integer optionalInt, final Integer defaultedInt, final boolean requiredBoolean, final Boolean optionalBoolean, final BigDecimal requiredDecimal, final XMLGregorianCalendar optionalDate, final String nillableString, final JAXBElement<String> optionalNillableString, final String requiredAttribute, final String optionalAttribute, final Long defaultedAttribute, final String fixedAttribute)
+    protected Fields(final String requiredString, final String optionalString, final String defaultedString, final int requiredInt, final Integer optionalInt, final Integer defaultedInt, final boolean requiredBoolean, final Boolean optionalBoolean, final BigDecimal requiredDecimal, final XMLGregorianCalendar optionalDate, final String nillableString, final JAXBElement<String> optionalNillableString, final String requiredAttribute, final String optionalAttribute, final Long defaultedAttribute, final String fixedAttribute)
         throws IllegalArgumentException
     {
         // below fields are assigned with their according parameter
@@ -2882,7 +2882,7 @@ import javax.xml.bind.annotation.XmlType;
  * 
  * 
  * <p><strong>Implementation Note:</strong> This type has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process:<ul>
- * <li>Constructors: the all-values constructor has been added; the default constructor has been added</li>
+ * <li>Constructors: the default constructor has been added; the all-values constructor has been added ({@code protected}, since only the generated code itself and the sub-classes need it)</li>
  * <li>Builder: the {@linkplain catalogue.inheritance.AbstractBase.Builder embedded builder} and the method {@link #toBuilder()} have been added ({@code abstract}, since this class is)</li>
  * </ul>
  * 
@@ -2920,7 +2920,7 @@ public abstract class AbstractBase {
      * @throws IllegalArgumentException
      *     iff a given argument is invalid (e.g., illegally {@code null})
      */
-    public AbstractBase(final String id)
+    protected AbstractBase(final String id)
         throws IllegalArgumentException
     {
         // below fields are assigned with their according parameter
@@ -3065,7 +3065,7 @@ import javax.xml.bind.annotation.XmlType;
  * 
  * 
  * <p><strong>Implementation Note:</strong> This type has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process:<ul>
- * <li>Constructors: the all-values constructor has been added; the default constructor has been added</li>
+ * <li>Constructors: the default constructor has been added; the all-values constructor has been added ({@code protected}, since only the generated code itself and the sub-classes need it)</li>
  * <li>Builder: the {@linkplain catalogue.inheritance.DerivedFromFieldless.Builder embedded builder} and the methods {@link #builder()} and {@link #toBuilder()} have been added</li>
  * </ul>
  * 
@@ -3102,7 +3102,7 @@ public class DerivedFromFieldless
      * @throws IllegalArgumentException
      *     iff a given argument is invalid (e.g., illegally {@code null})
      */
-    public DerivedFromFieldless(final String value)
+    protected DerivedFromFieldless(final String value)
         throws IllegalArgumentException
     {
         // below fields are assigned with their according parameter
@@ -3384,7 +3384,7 @@ import javax.xml.bind.annotation.XmlType;
  * 
  * 
  * <p><strong>Implementation Note:</strong> This type has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process:<ul>
- * <li>Constructors: the all-values constructor has been added; the default constructor has been added</li>
+ * <li>Constructors: the default constructor has been added; the all-values constructor has been added ({@code protected}, since only the generated code itself and the sub-classes need it)</li>
  * <li>Builder: the {@linkplain catalogue.inheritance.FieldlessDerived.Builder embedded builder} and the methods {@link #builder()} and {@link #toBuilder()} have been added</li>
  * </ul>
  * 
@@ -3413,7 +3413,7 @@ public class FieldlessDerived
      * @throws IllegalArgumentException
      *     iff a given argument is invalid (e.g., illegally {@code null})
      */
-    public FieldlessDerived(final String id, final String name)
+    protected FieldlessDerived(final String id, final String name)
         throws IllegalArgumentException
     {
         // below fields are assigned via super constructor
@@ -3544,7 +3544,7 @@ import javax.xml.bind.annotation.XmlType;
  * 
  * 
  * <p><strong>Implementation Note:</strong> This type has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process:<ul>
- * <li>Constructors: the all-values constructor has been added; the default constructor has been added</li>
+ * <li>Constructors: the default constructor has been added; the all-values constructor has been added ({@code protected}, since only the generated code itself and the sub-classes need it)</li>
  * <li>Builder: the {@linkplain catalogue.inheritance.Leaf.Builder embedded builder} and the methods {@link #builder()} and {@link #toBuilder()} have been added</li>
  * </ul>
  * 
@@ -3590,7 +3590,7 @@ public class Leaf
      * @throws IllegalArgumentException
      *     iff a given argument is invalid (e.g., illegally {@code null})
      */
-    public Leaf(final String id, final String name, final int count, final List<String> tags)
+    protected Leaf(final String id, final String name, final int count, final List<String> tags)
         throws IllegalArgumentException
     {
         // below fields are assigned via super constructor
@@ -3797,7 +3797,7 @@ import javax.xml.bind.annotation.XmlType;
  * 
  * 
  * <p><strong>Implementation Note:</strong> This type has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process:<ul>
- * <li>Constructors: the all-values constructor has been added; the default constructor has been added</li>
+ * <li>Constructors: the default constructor has been added; the all-values constructor has been added ({@code protected}, since only the generated code itself and the sub-classes need it)</li>
  * <li>Builder: the {@linkplain catalogue.inheritance.Middle.Builder embedded builder} and the methods {@link #builder()} and {@link #toBuilder()} have been added</li>
  * </ul>
  * 
@@ -3839,7 +3839,7 @@ public class Middle
      * @throws IllegalArgumentException
      *     iff a given argument is invalid (e.g., illegally {@code null})
      */
-    public Middle(final String id, final String name)
+    protected Middle(final String id, final String name)
         throws IllegalArgumentException
     {
         // below fields are assigned via super constructor
@@ -4228,7 +4228,7 @@ import javax.xml.bind.annotation.XmlType;
  * 
  * 
  * <p><strong>Implementation Note:</strong> This type has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process:<ul>
- * <li>Constructors: the all-values constructor has been added; the default constructor has been added</li>
+ * <li>Constructors: the default constructor has been added; the all-values constructor has been added ({@code protected}, since only the generated code itself and the sub-classes need it)</li>
  * <li>Builder: the {@linkplain catalogue.nested.Outer.Builder embedded builder} and the methods {@link #builder()} and {@link #toBuilder()} have been added</li>
  * </ul>
  * 
@@ -4283,7 +4283,7 @@ public class Outer {
      * @throws IllegalArgumentException
      *     iff a given argument is invalid (e.g., illegally {@code null})
      */
-    public Outer(final Colour colour, final Outer.Inner inner, final List<Outer.Inners> inners, final String size)
+    protected Outer(final Colour colour, final Outer.Inner inner, final List<Outer.Inners> inners, final String size)
         throws IllegalArgumentException
     {
         // below fields are assigned with their according parameter
@@ -4592,7 +4592,7 @@ public class Outer {
      * 
      * 
      * <p><strong>Implementation Note:</strong> This type has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process:<ul>
-     * <li>Constructors: the all-values constructor has been added; the default constructor has been added</li>
+     * <li>Constructors: the default constructor has been added; the all-values constructor has been added ({@code protected}, since only the generated code itself and the sub-classes need it)</li>
      * <li>Builder: the {@linkplain catalogue.nested.Outer.Inner.Builder embedded builder} and the methods {@link #builder()} and {@link #toBuilder()} have been added</li>
      * </ul>
      * 
@@ -4633,7 +4633,7 @@ public class Outer {
          * @throws IllegalArgumentException
          *     iff a given argument is invalid (e.g., illegally {@code null})
          */
-        public Inner(final String text, final Outer.Inner.Innermost innermost)
+        protected Inner(final String text, final Outer.Inner.Innermost innermost)
             throws IllegalArgumentException
         {
             // below fields are assigned with their according parameter
@@ -4830,7 +4830,7 @@ public class Outer {
          * 
          * 
          * <p><strong>Implementation Note:</strong> This type has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process:<ul>
-         * <li>Constructors: the all-values constructor has been added; the default constructor has been added</li>
+         * <li>Constructors: the default constructor has been added; the all-values constructor has been added ({@code protected}, since only the generated code itself and the sub-classes need it)</li>
          * <li>Builder: the {@linkplain catalogue.nested.Outer.Inner.Innermost.Builder embedded builder} and the methods {@link #builder()} and {@link #toBuilder()} have been added</li>
          * </ul>
          * 
@@ -4862,7 +4862,7 @@ public class Outer {
              * @param flag
              *     new value for {@link catalogue.nested.Outer.Inner.Innermost#flag flag}
              */
-            public Innermost(final boolean flag) {
+            protected Innermost(final boolean flag) {
                 // below fields are assigned with their according parameter
                 this.flag = flag;
             }
@@ -4989,7 +4989,7 @@ public class Outer {
      * 
      * 
      * <p><strong>Implementation Note:</strong> This type has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process:<ul>
-     * <li>Constructors: the all-values constructor has been added; the default constructor has been added</li>
+     * <li>Constructors: the default constructor has been added; the all-values constructor has been added ({@code protected}, since only the generated code itself and the sub-classes need it)</li>
      * <li>Builder: the {@linkplain catalogue.nested.Outer.Inners.Builder embedded builder} and the methods {@link #builder()} and {@link #toBuilder()} have been added</li>
      * </ul>
      * 
@@ -5021,7 +5021,7 @@ public class Outer {
          * @param number
          *     new value for {@link catalogue.nested.Outer.Inners#number number}
          */
-        public Inners(final int number) {
+        protected Inners(final int number) {
             // below fields are assigned with their according parameter
             this.number = number;
         }
@@ -5172,7 +5172,7 @@ import javax.xml.bind.annotation.adapters.XmlJavaTypeAdapter;
  * 
  * 
  * <p><strong>Implementation Note:</strong> This type has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process:<ul>
- * <li>Constructors: the all-values constructor has been added; the default constructor has been added</li>
+ * <li>Constructors: the default constructor has been added; the all-values constructor has been added ({@code protected}, since only the generated code itself and the sub-classes need it)</li>
  * <li>Builder: the {@linkplain catalogue.primitives.Binaries.Builder embedded builder} and the methods {@link #builder()} and {@link #toBuilder()} have been added</li>
  * </ul>
  * 
@@ -5237,7 +5237,7 @@ public class Binaries {
      * @throws IllegalArgumentException
      *     iff a given argument is invalid (e.g., illegally {@code null})
      */
-    public Binaries(final byte[] base64, final byte[] optionalBase64, final byte[] hex, final List<byte[]> base64S, final List<Integer> ints)
+    protected Binaries(final byte[] base64, final byte[] optionalBase64, final byte[] hex, final List<byte[]> base64S, final List<Integer> ints)
         throws IllegalArgumentException
     {
         // below fields are assigned with their according parameter
@@ -5806,7 +5806,7 @@ import javax.xml.bind.annotation.XmlType;
  * 
  * 
  * <p><strong>Implementation Note:</strong> This type has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process:<ul>
- * <li>Constructors: the all-values constructor has been added; the default constructor has been added</li>
+ * <li>Constructors: the default constructor has been added; the all-values constructor has been added ({@code protected}, since only the generated code itself and the sub-classes need it)</li>
  * <li>Builder: the {@linkplain catalogue.primitives.Primitives.Builder embedded builder} and the methods {@link #builder()} and {@link #toBuilder()} have been added</li>
  * </ul>
  * 
@@ -5916,7 +5916,7 @@ public class Primitives {
      * @param aByte
      *     new value for {@link catalogue.primitives.Primitives#aByte aByte}
      */
-    public Primitives(final boolean aBoolean, final byte aByte, final short aShort, final int anInt, final long aLong, final float aFloat, final double aDouble, final Boolean optionalBoolean, final Byte optionalByte, final Short optionalShort, final Integer optionalInt, final Long optionalLong, final Float optionalFloat, final Double optionalDouble) {
+    protected Primitives(final boolean aBoolean, final byte aByte, final short aShort, final int anInt, final long aLong, final float aFloat, final double aDouble, final Boolean optionalBoolean, final Byte optionalByte, final Short optionalShort, final Integer optionalInt, final Long optionalLong, final Float optionalFloat, final Double optionalDouble) {
         // below fields are assigned with their according parameter
         this.aBoolean = aBoolean;
         this.aByte = aByte;

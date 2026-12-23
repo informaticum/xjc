@@ -33,7 +33,7 @@ import javax.xml.bind.annotation.XmlType;
  * 
  * 
  * <p><strong>Implementation Note:</strong> This type has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process:<ul>
- * <li>Constructors: the all-values constructor has been added; the default constructor has been added</li>
+ * <li>Constructors: the default constructor has been added; the all-values constructor has been added ({@code protected}, since only the generated code itself and the sub-classes need it)</li>
  * <li>Builder: the {@linkplain catalogue.inheritedcollections.AbstractContainer.Builder embedded builder} and the method {@link #toBuilder()} have been added ({@code abstract}, since this class is)</li>
  * <li>Withers: the {@code #withXyz(T)} methods have been added, which return a modified copy of {@code this} instance (by the {@linkplain catalogue.inheritedcollections.AbstractContainer.Builder embedded builder}); the {@code #withAdditionalXyz(T)} and {@code #withoutSpecificXyz(T)} methods have been added</li>
  * </ul>
@@ -69,7 +69,7 @@ public abstract class AbstractContainer {
      * @param entries
      *     new value for {@link catalogue.inheritedcollections.AbstractContainer#entries entries} (can be {@code null} because field is optional)
      */
-    public AbstractContainer(final List<String> entries) {
+    protected AbstractContainer(final List<String> entries) {
         // below fields are assigned with their according parameter
         this.entries = entries;
     }
@@ -265,7 +265,7 @@ import javax.xml.bind.annotation.XmlType;
  * 
  * 
  * <p><strong>Implementation Note:</strong> This type has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process:<ul>
- * <li>Constructors: the all-values constructor has been added; the default constructor has been added</li>
+ * <li>Constructors: the default constructor has been added; the all-values constructor has been added ({@code protected}, since only the generated code itself and the sub-classes need it)</li>
  * <li>Builder: the {@linkplain catalogue.inheritedcollections.Container.Builder embedded builder} and the methods {@link #builder()} and {@link #toBuilder()} have been added</li>
  * <li>Withers: the {@code #withXyz(T)} methods have been added, which return a modified copy of {@code this} instance (by the {@linkplain catalogue.inheritedcollections.Container.Builder embedded builder}); the {@code #withAdditionalXyz(T)} and {@code #withoutSpecificXyz(T)} methods have been added</li>
  * </ul>
@@ -306,7 +306,7 @@ public class Container
      * @param numbers
      *     new value for {@link catalogue.inheritedcollections.Container#numbers numbers} (can be {@code null} because field is optional)
      */
-    public Container(final List<String> entries, final List<Integer> numbers) {
+    protected Container(final List<String> entries, final List<Integer> numbers) {
         // below fields are assigned via super constructor
         super(entries);
         // below fields are assigned with their according parameter
@@ -605,7 +605,7 @@ import javax.xml.bind.annotation.XmlType;
  * 
  * 
  * <p><strong>Implementation Note:</strong> This type has been refactored by <a href="https://github.com/informaticum/xjc">the informaticum's XJC plug-ins</a> during the JAXB/XJC code generating process:<ul>
- * <li>Constructors: the all-values constructor has been added; the default constructor has been added</li>
+ * <li>Constructors: the default constructor has been added; the all-values constructor has been added ({@code protected}, since only the generated code itself and the sub-classes need it)</li>
  * <li>Builder: the {@linkplain catalogue.inheritedcollections.SpecialContainer.Builder embedded builder} and the methods {@link #builder()} and {@link #toBuilder()} have been added</li>
  * <li>Withers: the {@code #withXyz(T)} methods have been added, which return a modified copy of {@code this} instance (by the {@linkplain catalogue.inheritedcollections.SpecialContainer.Builder embedded builder}); the {@code #withAdditionalXyz(T)} and {@code #withoutSpecificXyz(T)} methods have been added</li>
  * </ul>
@@ -633,7 +633,7 @@ public class SpecialContainer
      * @param numbers
      *     new value for {@link catalogue.inheritedcollections.Container#numbers numbers} (can be {@code null} because field is optional)
      */
-    public SpecialContainer(final List<String> entries, final List<Integer> numbers) {
+    protected SpecialContainer(final List<String> entries, final List<Integer> numbers) {
         // below fields are assigned via super constructor
         super(entries, numbers);
     }

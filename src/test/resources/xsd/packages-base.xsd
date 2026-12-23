@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- base type of a class hierarchy across two packages, see packages-derived.xsd -->
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+           xmlns="urn:informaticum:xjc:test:packages:base"
+           targetNamespace="urn:informaticum:xjc:test:packages:base"
+           xmlns:jaxb="http://java.sun.com/xml/ns/jaxb"
+           jaxb:version="2.1"
+           elementFormDefault="qualified">
+
+  <xs:annotation>
+    <xs:appinfo>
+      <jaxb:schemaBindings><jaxb:package name="catalogue.packages.base"/></jaxb:schemaBindings>
+    </xs:appinfo>
+  </xs:annotation>
+
+  <xs:complexType name="Vehicle">
+    <xs:sequence>
+      <xs:element name="plate" type="xs:string"/>
+    </xs:sequence>
+  </xs:complexType>
+
+</xs:schema>

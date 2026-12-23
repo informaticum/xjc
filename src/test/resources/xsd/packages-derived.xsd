@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- derived type of a class hierarchy across two packages, see packages-base.xsd -->
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+           xmlns:base="urn:informaticum:xjc:test:packages:base"
+           targetNamespace="urn:informaticum:xjc:test:packages:derived"
+           xmlns:jaxb="http://java.sun.com/xml/ns/jaxb"
+           jaxb:version="2.1"
+           elementFormDefault="qualified">
+
+  <xs:annotation>
+    <xs:appinfo>
+      <jaxb:schemaBindings><jaxb:package name="catalogue.packages.derived"/></jaxb:schemaBindings>
+    </xs:appinfo>
+  </xs:annotation>
+
+  <xs:import namespace="urn:informaticum:xjc:test:packages:base" schemaLocation="packages-base.xsd"/>
+
+  <xs:complexType name="Truck">
+    <xs:complexContent>
+      <xs:extension base="base:Vehicle">
+        <xs:sequence>
+          <xs:element name="axles" type="xs:int"/>
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+
+</xs:schema>
