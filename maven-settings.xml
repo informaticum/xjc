@@ -3,6 +3,18 @@
           xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
           xsi:schemaLocation="http://maven.apache.org/SETTINGS/1.2.0 https://maven.apache.org/xsd/settings-1.2.0.xsd">
 
+  <servers>
+    <server>
+      <!-- The user token of the Sonatype Central Portal, provided by "make release" (never write its values into this file). -->
+      <id>central-sonatype-com</id>
+      <username>${env.CENTRAL_USERNAME}</username>
+      <password>${env.CENTRAL_PASSWORD}</password>
+      <repositoryOrigins>
+        <repositoryOrigin>https://central.sonatype.com</repositoryOrigin>
+      </repositoryOrigins>
+    </server>
+  </servers>
+
   <mirrors>
     <mirror>
       <id>maven-default-http-blocker</id>
