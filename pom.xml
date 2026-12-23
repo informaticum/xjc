@@ -57,6 +57,9 @@
     <project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
     <!-- Test Tool Versions -->
     <version.archunit>1.5.1</version.archunit>
+    <!-- Build Tool Versions -->
+    <!-- the latest version that runs with Java 11 (see "version.java.build") -->
+    <version.error-prone>2.31.0</version.error-prone>
     <!-- Dependency Versions -->
     <version.apache-codegen>3.6.14</version.apache-codegen>
     <!-- not managed by the CXF BOM, must equal its "jaxb-xjc"; see org.apache.cxf:cxf-parent:3.6.14#cxf.jaxb.xjc.version -->
@@ -343,7 +346,18 @@
         <configuration>
           <compilerArgs>
             <compilerArg>-Xlint:all</compilerArg>
+            <!-- Error Prone is used for one check only: the result of a method annotated by @CheckReturnValue (e.g., AssertJ's "assertThat") must be used. -->
+            <compilerArg>-XDcompilePolicy=simple</compilerArg>
+            <compilerArg>--should-stop=ifError=FLOW</compilerArg>
+            <compilerArg>-Xplugin:ErrorProne -XepDisableAllChecks -Xep:CheckReturnValue:ERROR</compilerArg>
           </compilerArgs>
+          <annotationProcessorPaths>
+            <path>
+              <groupId>com.google.errorprone</groupId>
+              <artifactId>error_prone_core</artifactId>
+              <version>${version.error-prone}</version>
+            </path>
+          </annotationProcessorPaths>
           <release>${version.java}</release>
           <encoding>${project.build.sourceEncoding}</encoding>
           <failOnError>true</failOnError>
