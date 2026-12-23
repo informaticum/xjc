@@ -8,12 +8,16 @@ import static de.informaticum.xjc.util.PackageOutlineComparator.sorted;
 import static java.lang.String.format;
 import static java.util.Comparator.comparingInt;
 import static java.util.stream.Collectors.toList;
+import static java.util.stream.Stream.concat;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.slf4j.LoggerFactory.getLogger;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.OptionalInt;
+import java.util.Set;
+import java.util.concurrent.ConcurrentHashMap;
 import java.util.function.Consumer;
+import java.util.stream.Stream;
 import com.sun.codemodel.JDefinedClass;
 import com.sun.tools.xjc.AbortException;
 import com.sun.tools.xjc.BadCommandLineException;
@@ -39,6 +43,14 @@ extends PluginWithXjcOptions
 implements InitialisedOutline, InitialisedOptions, InitialisedErrorHandler {
 
     private static final Logger LOG = getLogger(BasePlugin.class);
+
+    /**
+     * The option names of all plug-ins that have already been introduced by {@link #sayHi()}.
+     *
+     * @implNote This is static on purpose (i.e., it is shared by all XJC runs within one JVM), since a build usually executes many XJC runs, e.g., one per WSDL file. It has no
+     *           effect on the generated code.
+     */
+    private static final Set<String> INTRODUCED = ConcurrentHashMap.newKeySet();
 
     private Outline currentOutline = null;
 
@@ -169,7 +181,6 @@ implements InitialisedOutline, InitialisedOptions, InitialisedErrorHandler {
     @Override
     public final boolean run(final Outline outline, final Options options, final ErrorHandler errorHandler)
     throws SAXException {
-        // TODO: do something with the options (e.g., change the #sayHi() behaviour)
         try {
             this.currentOutline = outline;
             this.currentOptions = options;
@@ -193,36 +204,43 @@ implements InitialisedOutline, InitialisedOptions, InitialisedErrorHandler {
     }
 
     /**
-     * This method is called by {@link #run(Outline, Options, ErrorHandler)} and logs/prints short information about the current XJC plug-in. Can be overridden.
-     * 
-     * @implNote Depending on the actual logging activation/level, the current implementation runs {@link #sayHi(Consumer)} for {@linkplain org.slf4j.Logger#isInfoEnabled() info},
-     *           {@linkplain org.slf4j.Logger#isWarnEnabled() warn}, or {@linkplain org.slf4j.Logger#isErrorEnabled() error} level. If none of these apply, {@link System#out} is
-     *           used instead.
+     * This method is called by {@link #run(Outline, Options, ErrorHandler)} and logs/prints short information about all activated XJC plug-ins of the current XJC run, but only
+     * about those that have not been introduced yet. Thus, each plug-in is introduced once per JVM. Can be overridden.
+     *
+     * @implNote Depending on the actual logging activation/level, the current implementation runs {@link #sayHi(Consumer, List)} for
+     *           {@linkplain org.slf4j.Logger#isInfoEnabled() info}, {@linkplain org.slf4j.Logger#isWarnEnabled() warn}, or {@linkplain org.slf4j.Logger#isErrorEnabled() error}
+     *           level. Regardless of that, it additionally runs it for {@link System#out}, since the logging may be redirected (e.g., into a file only).
      */
     protected void sayHi() {
-        if      (LOG.isInfoEnabled())  { this.sayHi(LOG::info);  }
-        else if (LOG.isWarnEnabled())  { this.sayHi(LOG::warn);  }
-        else if (LOG.isErrorEnabled()) { this.sayHi(LOG::error); }
-        this.sayHi(System.out::println);
+        final var activated = this.options().activePlugins.stream().filter(BasePlugin.class::isInstance).map(BasePlugin.class::cast);
+        final var plugins = concat(Stream.of(this), activated).filter(p -> INTRODUCED.add(p.getOptionName())).collect(toList());
+        if (!plugins.isEmpty()) {
+            if      (LOG.isInfoEnabled())  { this.sayHi(LOG::info, plugins);  }
+            else if (LOG.isWarnEnabled())  { this.sayHi(LOG::warn, plugins);  }
+            else if (LOG.isErrorEnabled()) { this.sayHi(LOG::error, plugins); }
+            this.sayHi(System.out::println, plugins);
+        }
     }
 
     /**
-     * This method is called by {@link #sayHi()} and commits to the given message consumer short information about the current XJC plug-in. Can be overridden.
+     * This method is called by {@link #sayHi()} and commits to the given message consumer short information about the given XJC plug-ins. Can be overridden.
      *
      * @param sink
      *            the consumer of all single message lines
+     * @param plugins
+     *            the plug-ins to introduce
      */
-    protected void sayHi(final Consumer<? super String> sink) {
-        sink.accept(       "########################################################################");
-        sink.accept(       "### Hey JAXB/JAX-WS user,"                                               );
-        sink.accept(       "### you are using one of the informaticum's XJC plug-ins, i.e., the:"    );
-        sink.accept(format("###   - %s (%s),", this.getOptionName(), this.getOptionDescription())    );
-        sink.accept(       "### If you appreciate it, let me know at:"                               );
-        sink.accept(       "###   - mailto:xjc@informaticum.de"                                      );
-        sink.accept(       "### If you have any improvement or feature suggestion, feel free to"     );
-        sink.accept(       "### add these at:"                                                       );
-        sink.accept(       "###   - https://github.com/informaticum/xjc"                             );
-        sink.accept(       "########################################################################");
+    protected void sayHi(final Consumer<? super String> sink, final List<? extends BasePlugin> plugins) {
+        sink.accept("########################################################################");
+        sink.accept("### Hey JAXB/JAX-WS user,"                                               );
+        sink.accept("### you are using the informaticum's XJC plug-ins, i.e.:"                );
+        plugins.forEach(p -> sink.accept(format("###   - %s (%s)", p.getOptionName(), p.getOptionDescription())));
+        sink.accept("### If you appreciate it, let me know at:"                               );
+        sink.accept("###   - mailto:xjc@informaticum.de"                                      );
+        sink.accept("### If you have any improvement or feature suggestion, feel free to"     );
+        sink.accept("### add these at:"                                                       );
+        sink.accept("###   - https://github.com/informaticum/xjc"                             );
+        sink.accept("########################################################################");
     }
 
     /**
