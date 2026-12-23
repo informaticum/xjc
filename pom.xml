@@ -50,6 +50,8 @@
   <properties>
       <!-- Project Properties -->
     <version.java>11</version.java>
+    <!-- The JDK to build and test with: the Java version required by the "cxf-codegen-plugin" of the CXF version in use (see ".sdkmanrc", too). -->
+    <version.java.build>[11,12)</version.java.build>
     <version.maven>3.9.0</version.maven>
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
     <project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
@@ -395,8 +397,8 @@
                   </excludedScopes>
                 </dependencyConvergence>
                 <requireJavaVersion>
-                  <message>Java version must be at least version ${version.java}!</message>
-                  <version>${version.java}</version>
+                  <message>Java version must be within ${version.java.build}, i.e., the one required by the cxf-codegen-plugin! (With SDKMAN!, run: sdk env)</message>
+                  <version>${version.java.build}</version>
                 </requireJavaVersion>
                 <requireMavenVersion>
                   <message>Maven version must be at least version ${version.maven}!</message>
