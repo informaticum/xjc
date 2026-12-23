@@ -1,0 +1,713 @@
+# Snapshot of case: documented-properties-schema-documentation
+# Schemas: /xsd/documented.xsd
+# XJC arguments: -informaticum-xjc-properties -properties-schema-documentation
+# Successful: true
+=== FILE catalogue/documented/Declared.java ===
+
+package catalogue.documented;
+
+import java.util.ArrayList;
+import java.util.List;
+import javax.xml.bind.JAXBElement;
+import javax.xml.bind.annotation.XmlAccessType;
+import javax.xml.bind.annotation.XmlAccessorType;
+import javax.xml.bind.annotation.XmlAttribute;
+import javax.xml.bind.annotation.XmlElementRef;
+import javax.xml.bind.annotation.XmlElementRefs;
+import javax.xml.bind.annotation.XmlType;
+
+
+/**
+ * <p>Java-Klasse für Declared complex type.
+ * 
+ * <p>Das folgende Schemafragment gibt den erwarteten Content an, der in dieser Klasse enthalten ist.
+ * 
+ * <pre>
+ * &lt;complexType name="Declared"&gt;
+ *   &lt;complexContent&gt;
+ *     &lt;restriction base="{http://www.w3.org/2001/XMLSchema}anyType"&gt;
+ *       &lt;sequence&gt;
+ *         &lt;element name="birthday" type="{http://www.w3.org/2001/XMLSchema}string" minOccurs="0"/&gt;
+ *         &lt;element name="allergy" type="{http://www.w3.org/2001/XMLSchema}string" maxOccurs="unbounded" minOccurs="0"/&gt;
+ *         &lt;element ref="{urn:informaticum:xjc:test:documented}insurance" minOccurs="0"/&gt;
+ *         &lt;choice maxOccurs="unbounded" minOccurs="0"&gt;
+ *           &lt;element name="fax" type="{http://www.w3.org/2001/XMLSchema}string"/&gt;
+ *           &lt;element name="mail" type="{http://www.w3.org/2001/XMLSchema}string"/&gt;
+ *         &lt;/choice&gt;
+ *       &lt;/sequence&gt;
+ *       &lt;attribute name="active" type="{http://www.w3.org/2001/XMLSchema}boolean" /&gt;
+ *       &lt;attribute ref="{urn:informaticum:xjc:test:documented}version"/&gt;
+ *     &lt;/restriction&gt;
+ *   &lt;/complexContent&gt;
+ * &lt;/complexType&gt;
+ * </pre>
+ * 
+ * 
+ */
+@XmlAccessorType(XmlAccessType.FIELD)
+@XmlType(name = "Declared", propOrder = {
+    "birthday",
+    "allergy",
+    "insurance",
+    "faxOrMail"
+})
+public class Declared {
+
+    protected String birthday;
+    protected List<String> allergy;
+    protected String insurance;
+    @XmlElementRefs({
+        @XmlElementRef(name = "fax", namespace = "urn:informaticum:xjc:test:documented", type = JAXBElement.class, required = false),
+        @XmlElementRef(name = "mail", namespace = "urn:informaticum:xjc:test:documented", type = JAXBElement.class, required = false)
+    })
+    protected List<JAXBElement<String>> faxOrMail;
+    @XmlAttribute(name = "active")
+    protected Boolean active;
+    @XmlAttribute(name = "version", namespace = "urn:informaticum:xjc:test:documented")
+    protected String version;
+
+    /**
+     * The birthday as given by the patient.
+     * 
+     * 
+     * 
+     * @return
+     *     possible object is
+     *     {@link String }
+     *     
+     */
+    public String getBirthday() {
+        return birthday;
+    }
+
+    /**
+     * Legt den Wert der birthday-Eigenschaft fest.
+     * 
+     * @param value
+     *     allowed object is
+     *     {@link String }
+     *     
+     */
+    public void setBirthday(String value) {
+        this.birthday = value;
+    }
+
+    /**
+     * Die bekannten Allergien.
+     * 
+     * Gets the value of the allergy property.
+     * 
+     * <p>
+     * This accessor method returns a reference to the live list,
+     * not a snapshot. Therefore any modification you make to the
+     * returned list will be present inside the JAXB object.
+     * This is why there is not a <CODE>set</CODE> method for the allergy property.
+     * 
+     * <p>
+     * For example, to add a new item, do as follows:
+     * <pre>
+     *    getAllergy().add(newItem);
+     * </pre>
+     * 
+     * 
+     * <p>
+     * Objects of the following type(s) are allowed in the list
+     * {@link String }
+     * 
+     * 
+     */
+    public List<String> getAllergy() {
+        if (allergy == null) {
+            allergy = new ArrayList<String>();
+        }
+        return this.allergy;
+    }
+
+    /**
+     * The insurance company.
+     * 
+     * 
+     * 
+     * @return
+     *     possible object is
+     *     {@link String }
+     *     
+     */
+    public String getInsurance() {
+        return insurance;
+    }
+
+    /**
+     * Legt den Wert der insurance-Eigenschaft fest.
+     * 
+     * @param value
+     *     allowed object is
+     *     {@link String }
+     *     
+     */
+    public void setInsurance(String value) {
+        this.insurance = value;
+    }
+
+    /**
+     * The contacts.
+     * 
+     * <ul>
+     * <li>{@code fax}: The fax number.</li>
+     * </ul>
+     * 
+     * Gets the value of the faxOrMail property.
+     * 
+     * <p>
+     * This accessor method returns a reference to the live list,
+     * not a snapshot. Therefore any modification you make to the
+     * returned list will be present inside the JAXB object.
+     * This is why there is not a <CODE>set</CODE> method for the faxOrMail property.
+     * 
+     * <p>
+     * For example, to add a new item, do as follows:
+     * <pre>
+     *    getFaxOrMail().add(newItem);
+     * </pre>
+     * 
+     * 
+     * <p>
+     * Objects of the following type(s) are allowed in the list
+     * {@link JAXBElement }{@code <}{@link String }{@code >}
+     * {@link JAXBElement }{@code <}{@link String }{@code >}
+     * 
+     * 
+     */
+    public List<JAXBElement<String>> getFaxOrMail() {
+        if (faxOrMail == null) {
+            faxOrMail = new ArrayList<JAXBElement<String>>();
+        }
+        return this.faxOrMail;
+    }
+
+    /**
+     * Whether or not the record is active.
+     * 
+     * 
+     * 
+     * @return
+     *     possible object is
+     *     {@link Boolean }
+     *     
+     */
+    public Boolean isActive() {
+        return active;
+    }
+
+    /**
+     * Legt den Wert der active-Eigenschaft fest.
+     * 
+     * @param value
+     *     allowed object is
+     *     {@link Boolean }
+     *     
+     */
+    public void setActive(Boolean value) {
+        this.active = value;
+    }
+
+    /**
+     * The version of the record.
+     * 
+     * 
+     * 
+     * @return
+     *     possible object is
+     *     {@link String }
+     *     
+     */
+    public String getVersion() {
+        return version;
+    }
+
+    /**
+     * Legt den Wert der version-Eigenschaft fest.
+     * 
+     * @param value
+     *     allowed object is
+     *     {@link String }
+     *     
+     */
+    public void setVersion(String value) {
+        this.version = value;
+    }
+
+}
+=== FILE catalogue/documented/Documented.java ===
+
+package catalogue.documented;
+
+import java.util.ArrayList;
+import java.util.List;
+import javax.xml.bind.annotation.XmlAccessType;
+import javax.xml.bind.annotation.XmlAccessorType;
+import javax.xml.bind.annotation.XmlType;
+
+
+/**
+ * <p>Java-Klasse für Documented complex type.
+ * 
+ * <p>Das folgende Schemafragment gibt den erwarteten Content an, der in dieser Klasse enthalten ist.
+ * 
+ * <pre>
+ * &lt;complexType name="Documented"&gt;
+ *   &lt;complexContent&gt;
+ *     &lt;restriction base="{http://www.w3.org/2001/XMLSchema}anyType"&gt;
+ *       &lt;sequence&gt;
+ *         &lt;element ref="{urn:informaticum:xjc:test:documented}gender" minOccurs="0"/&gt;
+ *         &lt;element name="plain" type="{http://www.w3.org/2001/XMLSchema}string" minOccurs="0"/&gt;
+ *         &lt;element ref="{urn:informaticum:xjc:test:documented}phone" maxOccurs="unbounded" minOccurs="0"/&gt;
+ *         &lt;element name="tag" type="{http://www.w3.org/2001/XMLSchema}string" maxOccurs="unbounded" minOccurs="0"/&gt;
+ *       &lt;/sequence&gt;
+ *     &lt;/restriction&gt;
+ *   &lt;/complexContent&gt;
+ * &lt;/complexType&gt;
+ * </pre>
+ * 
+ * 
+ */
+@XmlAccessorType(XmlAccessType.FIELD)
+@XmlType(name = "Documented", propOrder = {
+    "gender",
+    "plain",
+    "phone",
+    "tag"
+})
+public class Documented {
+
+    protected String gender;
+    protected String plain;
+    protected List<String> phone;
+    protected List<String> tag;
+
+    /**
+     * The gender of the insured person: M, W, X, or D.
+     * 
+     * @return
+     *     possible object is
+     *     {@link String }
+     *     
+     */
+    public String getGender() {
+        return gender;
+    }
+
+    /**
+     * Legt den Wert der gender-Eigenschaft fest.
+     * 
+     * @param value
+     *     allowed object is
+     *     {@link String }
+     *     
+     */
+    public void setGender(String value) {
+        this.gender = value;
+    }
+
+    /**
+     * Ruft den Wert der plain-Eigenschaft ab.
+     * 
+     * @return
+     *     possible object is
+     *     {@link String }
+     *     
+     */
+    public String getPlain() {
+        return plain;
+    }
+
+    /**
+     * Legt den Wert der plain-Eigenschaft fest.
+     * 
+     * @param value
+     *     allowed object is
+     *     {@link String }
+     *     
+     */
+    public void setPlain(String value) {
+        this.plain = value;
+    }
+
+    /**
+     * The phone numbers in descending priority.Gets the value of the phone property.
+     * 
+     * <p>
+     * This accessor method returns a reference to the live list,
+     * not a snapshot. Therefore any modification you make to the
+     * returned list will be present inside the JAXB object.
+     * This is why there is not a <CODE>set</CODE> method for the phone property.
+     * 
+     * <p>
+     * For example, to add a new item, do as follows:
+     * <pre>
+     *    getPhone().add(newItem);
+     * </pre>
+     * 
+     * 
+     * <p>
+     * Objects of the following type(s) are allowed in the list
+     * {@link String }
+     * 
+     * 
+     */
+    public List<String> getPhone() {
+        if (phone == null) {
+            phone = new ArrayList<String>();
+        }
+        return this.phone;
+    }
+
+    /**
+     * Gets the value of the tag property.
+     * 
+     * <p>
+     * This accessor method returns a reference to the live list,
+     * not a snapshot. Therefore any modification you make to the
+     * returned list will be present inside the JAXB object.
+     * This is why there is not a <CODE>set</CODE> method for the tag property.
+     * 
+     * <p>
+     * For example, to add a new item, do as follows:
+     * <pre>
+     *    getTag().add(newItem);
+     * </pre>
+     * 
+     * 
+     * <p>
+     * Objects of the following type(s) are allowed in the list
+     * {@link String }
+     * 
+     * 
+     */
+    public List<String> getTag() {
+        if (tag == null) {
+            tag = new ArrayList<String>();
+        }
+        return this.tag;
+    }
+
+}
+=== FILE catalogue/documented/ObjectFactory.java ===
+
+package catalogue.documented;
+
+import javax.xml.bind.JAXBElement;
+import javax.xml.bind.annotation.XmlElementDecl;
+import javax.xml.bind.annotation.XmlRegistry;
+import javax.xml.namespace.QName;
+
+
+/**
+ * This object contains factory methods for each 
+ * Java content interface and Java element interface 
+ * generated in the catalogue.documented package. 
+ * <p>An ObjectFactory allows you to programatically 
+ * construct new instances of the Java representation 
+ * for XML content. The Java representation of XML 
+ * content can consist of schema derived interfaces 
+ * and classes representing the binding of schema 
+ * type definitions, element declarations and model 
+ * groups.  Factory methods for each of these are 
+ * provided in this class.
+ * 
+ */
+@XmlRegistry
+public class ObjectFactory {
+
+    private final static QName _Gender_QNAME = new QName("urn:informaticum:xjc:test:documented", "gender");
+    private final static QName _Phone_QNAME = new QName("urn:informaticum:xjc:test:documented", "phone");
+    private final static QName _Insurance_QNAME = new QName("urn:informaticum:xjc:test:documented", "insurance");
+    private final static QName _SpecialPager_QNAME = new QName("urn:informaticum:xjc:test:documented", "pager");
+    private final static QName _SpecialSilent_QNAME = new QName("urn:informaticum:xjc:test:documented", "silent");
+    private final static QName _DeclaredFax_QNAME = new QName("urn:informaticum:xjc:test:documented", "fax");
+    private final static QName _DeclaredMail_QNAME = new QName("urn:informaticum:xjc:test:documented", "mail");
+
+    /**
+     * Create a new ObjectFactory that can be used to create new instances of schema derived classes for package: catalogue.documented
+     * 
+     */
+    public ObjectFactory() {
+    }
+
+    /**
+     * Create an instance of {@link Declared }
+     * 
+     */
+    public Declared createDeclared() {
+        return new Declared();
+    }
+
+    /**
+     * Create an instance of {@link Special }
+     * 
+     */
+    public Special createSpecial() {
+        return new Special();
+    }
+
+    /**
+     * Create an instance of {@link Documented }
+     * 
+     */
+    public Documented createDocumented() {
+        return new Documented();
+    }
+
+    /**
+     * Create an instance of {@link JAXBElement }{@code <}{@link String }{@code >}
+     * 
+     * @param value
+     *     Java instance representing xml element's value.
+     * @return
+     *     the new instance of {@link JAXBElement }{@code <}{@link String }{@code >}
+     */
+    @XmlElementDecl(namespace = "urn:informaticum:xjc:test:documented", name = "gender")
+    public JAXBElement<String> createGender(String value) {
+        return new JAXBElement<String>(_Gender_QNAME, String.class, null, value);
+    }
+
+    /**
+     * Create an instance of {@link JAXBElement }{@code <}{@link String }{@code >}
+     * 
+     * @param value
+     *     Java instance representing xml element's value.
+     * @return
+     *     the new instance of {@link JAXBElement }{@code <}{@link String }{@code >}
+     */
+    @XmlElementDecl(namespace = "urn:informaticum:xjc:test:documented", name = "phone")
+    public JAXBElement<String> createPhone(String value) {
+        return new JAXBElement<String>(_Phone_QNAME, String.class, null, value);
+    }
+
+    /**
+     * Create an instance of {@link JAXBElement }{@code <}{@link String }{@code >}
+     * 
+     * @param value
+     *     Java instance representing xml element's value.
+     * @return
+     *     the new instance of {@link JAXBElement }{@code <}{@link String }{@code >}
+     */
+    @XmlElementDecl(namespace = "urn:informaticum:xjc:test:documented", name = "insurance")
+    public JAXBElement<String> createInsurance(String value) {
+        return new JAXBElement<String>(_Insurance_QNAME, String.class, null, value);
+    }
+
+    /**
+     * Create an instance of {@link JAXBElement }{@code <}{@link String }{@code >}
+     * 
+     * @param value
+     *     Java instance representing xml element's value.
+     * @return
+     *     the new instance of {@link JAXBElement }{@code <}{@link String }{@code >}
+     */
+    @XmlElementDecl(namespace = "urn:informaticum:xjc:test:documented", name = "pager", scope = Special.class)
+    public JAXBElement<String> createSpecialPager(String value) {
+        return new JAXBElement<String>(_SpecialPager_QNAME, String.class, Special.class, value);
+    }
+
+    /**
+     * Create an instance of {@link JAXBElement }{@code <}{@link String }{@code >}
+     * 
+     * @param value
+     *     Java instance representing xml element's value.
+     * @return
+     *     the new instance of {@link JAXBElement }{@code <}{@link String }{@code >}
+     */
+    @XmlElementDecl(namespace = "urn:informaticum:xjc:test:documented", name = "silent", scope = Special.class)
+    public JAXBElement<String> createSpecialSilent(String value) {
+        return new JAXBElement<String>(_SpecialSilent_QNAME, String.class, Special.class, value);
+    }
+
+    /**
+     * Create an instance of {@link JAXBElement }{@code <}{@link String }{@code >}
+     * 
+     * @param value
+     *     Java instance representing xml element's value.
+     * @return
+     *     the new instance of {@link JAXBElement }{@code <}{@link String }{@code >}
+     */
+    @XmlElementDecl(namespace = "urn:informaticum:xjc:test:documented", name = "fax", scope = Declared.class)
+    public JAXBElement<String> createDeclaredFax(String value) {
+        return new JAXBElement<String>(_DeclaredFax_QNAME, String.class, Declared.class, value);
+    }
+
+    /**
+     * Create an instance of {@link JAXBElement }{@code <}{@link String }{@code >}
+     * 
+     * @param value
+     *     Java instance representing xml element's value.
+     * @return
+     *     the new instance of {@link JAXBElement }{@code <}{@link String }{@code >}
+     */
+    @XmlElementDecl(namespace = "urn:informaticum:xjc:test:documented", name = "mail", scope = Declared.class)
+    public JAXBElement<String> createDeclaredMail(String value) {
+        return new JAXBElement<String>(_DeclaredMail_QNAME, String.class, Declared.class, value);
+    }
+
+}
+=== FILE catalogue/documented/Special.java ===
+
+package catalogue.documented;
+
+import java.util.ArrayList;
+import java.util.List;
+import javax.xml.bind.JAXBElement;
+import javax.xml.bind.annotation.XmlAccessType;
+import javax.xml.bind.annotation.XmlAccessorType;
+import javax.xml.bind.annotation.XmlAnyElement;
+import javax.xml.bind.annotation.XmlElement;
+import javax.xml.bind.annotation.XmlElementRef;
+import javax.xml.bind.annotation.XmlElementRefs;
+import javax.xml.bind.annotation.XmlType;
+import org.w3c.dom.Element;
+
+
+/**
+ * <p>Java-Klasse für Special complex type.
+ * 
+ * <p>Das folgende Schemafragment gibt den erwarteten Content an, der in dieser Klasse enthalten ist.
+ * 
+ * <pre>
+ * &lt;complexType name="Special"&gt;
+ *   &lt;complexContent&gt;
+ *     &lt;restriction base="{http://www.w3.org/2001/XMLSchema}anyType"&gt;
+ *       &lt;sequence&gt;
+ *         &lt;element name="rule" type="{http://www.w3.org/2001/XMLSchema}string"/&gt;
+ *         &lt;element name="markup" type="{http://www.w3.org/2001/XMLSchema}string"/&gt;
+ *         &lt;sequence maxOccurs="unbounded" minOccurs="0"&gt;
+ *           &lt;element ref="{urn:informaticum:xjc:test:documented}insurance"/&gt;
+ *           &lt;group ref="{urn:informaticum:xjc:test:documented}others"/&gt;
+ *           &lt;element name="silent" type="{http://www.w3.org/2001/XMLSchema}string"/&gt;
+ *         &lt;/sequence&gt;
+ *       &lt;/sequence&gt;
+ *     &lt;/restriction&gt;
+ *   &lt;/complexContent&gt;
+ * &lt;/complexType&gt;
+ * </pre>
+ * 
+ * 
+ */
+@XmlAccessorType(XmlAccessType.FIELD)
+@XmlType(name = "Special", propOrder = {
+    "rule",
+    "markup",
+    "insuranceAndPagerOrInsurance"
+})
+public class Special {
+
+    @XmlElement(required = true)
+    protected String rule;
+    @XmlElement(required = true)
+    protected String markup;
+    @XmlElementRefs({
+        @XmlElementRef(name = "insurance", namespace = "urn:informaticum:xjc:test:documented", type = JAXBElement.class, required = false),
+        @XmlElementRef(name = "pager", namespace = "urn:informaticum:xjc:test:documented", type = JAXBElement.class, required = false),
+        @XmlElementRef(name = "silent", namespace = "urn:informaticum:xjc:test:documented", type = JAXBElement.class, required = false)
+    })
+    @XmlAnyElement(lax = true)
+    protected List<Object> insuranceAndPagerOrInsurance;
+
+    /**
+     * Either &lt; 5 &amp; even, or &gt; 10; &#064;deprecated {&#064;code rule} *<!---->/ &lt;b&gt;
+     * 
+     * 
+     * 
+     * @return
+     *     possible object is
+     *     {@link String }
+     *     
+     */
+    public String getRule() {
+        return rule;
+    }
+
+    /**
+     * Legt den Wert der rule-Eigenschaft fest.
+     * 
+     * @param value
+     *     allowed object is
+     *     {@link String }
+     *     
+     */
+    public void setRule(String value) {
+        this.rule = value;
+    }
+
+    /**
+     * A &lt; B: 
+     * <pre>
+     * &lt;?xml version="1.0" encoding="UTF-8"?&gt;&lt;b xmlns="urn:x" xmlns:jaxb="http://java.sun.com/xml/ns/jaxb" xmlns:xs="http://www.w3.org/2001/XMLSchema"&gt;bold &#064;home&lt;/b&gt;
+     * </pre>
+     *  done &amp; dusted
+     * 
+     * 
+     * 
+     * @return
+     *     possible object is
+     *     {@link String }
+     *     
+     */
+    public String getMarkup() {
+        return markup;
+    }
+
+    /**
+     * Legt den Wert der markup-Eigenschaft fest.
+     * 
+     * @param value
+     *     allowed object is
+     *     {@link String }
+     *     
+     */
+    public void setMarkup(String value) {
+        this.markup = value;
+    }
+
+    /**
+     * <ul>
+     * <li>{@code insurance}: The preferred insurance.</li>
+     * <li>{@code pager}: The pager, see &#064;office.</li>
+     * <li>{@code insurance}: The insurance company.</li>
+     * </ul>
+     * 
+     * Gets the value of the insuranceAndPagerOrInsurance property.
+     * 
+     * <p>
+     * This accessor method returns a reference to the live list,
+     * not a snapshot. Therefore any modification you make to the
+     * returned list will be present inside the JAXB object.
+     * This is why there is not a <CODE>set</CODE> method for the insuranceAndPagerOrInsurance property.
+     * 
+     * <p>
+     * For example, to add a new item, do as follows:
+     * <pre>
+     *    getInsuranceAndPagerOrInsurance().add(newItem);
+     * </pre>
+     * 
+     * 
+     * <p>
+     * Objects of the following type(s) are allowed in the list
+     * {@link Object }
+     * {@link JAXBElement }{@code <}{@link String }{@code >}
+     * {@link JAXBElement }{@code <}{@link String }{@code >}
+     * {@link JAXBElement }{@code <}{@link String }{@code >}
+     * {@link Element }
+     * 
+     * 
+     */
+    public List<Object> getInsuranceAndPagerOrInsurance() {
+        if (insuranceAndPagerOrInsurance == null) {
+            insuranceAndPagerOrInsurance = new ArrayList<Object>();
+        }
+        return this.insuranceAndPagerOrInsurance;
+    }
+
+}
+=== FILE catalogue/documented/package-info.java ===
+@javax.xml.bind.annotation.XmlSchema(namespace = "urn:informaticum:xjc:test:documented", elementFormDefault = javax.xml.bind.annotation.XmlNsForm.QUALIFIED)
+package catalogue.documented;

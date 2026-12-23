@@ -86,6 +86,7 @@ public final class SnapshotCase {
 
     private static final List<String> PROPERTIES_OPTIONS = List.of("-properties-private-fields", "-properties-final-fields", "-properties-adopt-getters",
                                                                    "-properties-optional-getters", "-properties-optional-ordefault", "-properties-final-getters",
+                                                                   "-properties-schema-documentation",
                                                                    "-properties-binary-views", "-properties-choice-enums", "-properties-collection-setters",
                                                                    "-properties-adopt-setters", "-properties-final-setters",
                                                                    "-properties-binary-assignments", "-properties-remove-setters");
@@ -212,6 +213,8 @@ public final class SnapshotCase {
                                    "-construction-instance-withers", "-construction-additional-instance-withers", "-construction-binary-instance-withers"));
         cases.add(new SnapshotCase("choices-construction-choice-factories", CHOICES, CONSTRUCTION, "-construction-choice-factories"));
         cases.add(new SnapshotCase("choices-all-plugins", CHOICES, allPluginsAllOptions()));
+        // schema documentation
+        cases.add(new SnapshotCase("documented-properties-schema-documentation", List.of("/xsd/documented.xsd"), PROPERTIES, "-properties-schema-documentation"));
         // attribute wildcards
         cases.add(new SnapshotCase("anyattribute-baseline", ANY_ATTRIBUTE));
         cases.add(new SnapshotCase("anyattribute-boilerplate-all", ANY_ATTRIBUTE, concat(BOILERPLATE, BOILERPLATE_OPTIONS)));

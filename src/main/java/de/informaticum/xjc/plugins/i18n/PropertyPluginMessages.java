@@ -75,6 +75,11 @@ implements ResourceBundleEntry {
     CHOICE_ENUMS_DESCRIPTION,
 
     /**
+     * The description of option {@code -properties-schema-documentation}.
+     */
+    SCHEMA_DOCUMENTATION_DESCRIPTION,
+
+    /**
      * The description of the XJC option {@code -properties-collection-setters}.
      */
     COLLECTION_SETTERS_DESCRIPTION,

@@ -14,6 +14,7 @@ import static de.informaticum.xjc.util.Lenience.LENIENT;
 import static de.informaticum.xjc.util.Lenience.LENIENT_BREAKPOINT_MESSAGE;
 import static de.informaticum.xjc.util.ReflectionUtil.readInternalField;
 import static java.util.Arrays.stream;
+import static java.util.stream.Collectors.joining;
 import static java.util.stream.Collectors.toList;
 import static org.slf4j.LoggerFactory.getLogger;
 import java.util.AbstractMap.SimpleImmutableEntry;
@@ -27,6 +28,7 @@ import java.util.Optional;
 import java.util.function.Predicate;
 import java.util.regex.Pattern;
 import javax.xml.namespace.QName;
+import com.sun.codemodel.JCommentPart;
 import com.sun.codemodel.JClass;
 import com.sun.codemodel.JDefinedClass;
 import com.sun.codemodel.JExpression;
@@ -42,6 +44,7 @@ import com.sun.tools.xjc.model.CAttributePropertyInfo;
 import com.sun.tools.xjc.model.CBuiltinLeafInfo;
 import com.sun.tools.xjc.model.CElementInfo;
 import com.sun.tools.xjc.model.CElementPropertyInfo;
+import com.sun.tools.xjc.model.CPropertyInfo;
 import com.sun.tools.xjc.model.CReferencePropertyInfo;
 import com.sun.tools.xjc.model.CValuePropertyInfo;
 import com.sun.tools.xjc.model.nav.NClass;
@@ -51,8 +54,12 @@ import com.sun.tools.xjc.outline.CustomizableOutline;
 import com.sun.tools.xjc.outline.FieldOutline;
 import com.sun.tools.xjc.outline.Outline;
 import com.sun.tools.xjc.outline.PackageOutline;
-import com.sun.xml.xsom.XSParticle;
+import com.sun.tools.xjc.reader.xmlschema.bindinfo.BindInfo;
+import com.sun.xml.xsom.XSAnnotation;
+import com.sun.xml.xsom.XSAttributeUse;
+import com.sun.xml.xsom.XSComponent;
 import javax.xml.bind.annotation.W3CDomHandler;
+import com.sun.xml.xsom.XSParticle;
 import org.slf4j.Logger;
 import com.sun.xml.bind.v2.model.core.ID;
 
@@ -64,6 +71,14 @@ public enum OutlineAnalysis {
 
     private static final Logger LOG = getLogger(OutlineAnalysis.class);
     private static final String OMITTED_DEFAULT_VALUE = "The XSD default value of [{}#{}] has no Java representation (type [{}]); as XJC does, it is omitted.";
+    private static final Pattern PREFORMATTED = Pattern.compile("\n<pre>\n.*?\n</pre>\n", Pattern.DOTALL);
+
+    /**
+     * Whether XJC itself escapes {@link CPropertyInfo#javadoc} when writing the Javadoc. This applies to XJC 4 (which also adopts the documentation of the declarations on its
+     * own), but not to its predecessors. It is recognised by the method the code model offers for that purpose.
+     */
+    static final boolean XJC_ESCAPES_DOCUMENTATION = stream(JCommentPart.class.getMethods()).anyMatch(m -> "appendXML".equals(m.getName()));
+
     private static final String UNKNOWN_PROPERTY_KIND = "Unexpectedly, the property [{}#{}] is of unknown kind [{}]!";
     private static final String UNEXPECTED_DOM_HANDLER = "Unexpectedly, the wildcard property [{}] is processed by DOM handler [{}] instead of [{}]!";
 
@@ -1264,6 +1279,112 @@ public enum OutlineAnalysis {
      */
     public static final Optional<JDefinedClass> getEmbeddedClass(final ClassOutline clazz, final String name) {
         return CodeModelAnalysis.getEmbeddedClass(clazz.getImplClass(), name);
+    }
+
+    /**
+     * Returns the schema documentation ({@code xs:documentation}) of the declaration of the given property, i.e., the one of the element or attribute declared in place, or the one
+     * of the global declaration a reference refers to. (In comparison, {@link CPropertyInfo#javadoc} only contains the documentation given at such a reference.) For a property
+     * that is made of several elements, this is the documentation of their common group (e.g., {@code xs:choice}).
+     *
+     * @param property
+     *            the property to analyse
+     * @return the documentation as required by {@link CPropertyInfo#javadoc} (i.e., escaped for Javadoc unless XJC does it), if there is any
+     * @see #elementDocumentationsOf(CPropertyInfo)
+     */
+    public static final Optional<String> declaredDocumentationOf(final CPropertyInfo property) {
+        final var component = property.getSchemaComponent();
+        if (component instanceof XSParticle) {
+            final var particle = (XSParticle) component;
+            final var elements = elementsOf(particle);
+            return documentationOf(elements.size() == 1 ? elements.get(0) : particle);
+        } else if (component instanceof XSAttributeUse) {
+            return documentationOf(((XSAttributeUse) component).getDecl());
+        } else {
+            return Optional.empty();
+        }
+    }
+
+    /**
+     * Returns the schema documentations ({@code xs:documentation}) of all elements that make up the given property (e.g., because of a repeated {@code xs:choice}).
+     *
+     * @param property
+     *            the property to analyse
+     * @return a list of the element names and their documentations as required by {@link CPropertyInfo#javadoc}, except for elements without any documentation; empty if there is
+     *         no documentation at all, or if the property is not made of several elements
+     * @implNote This is an HTML list. But if XJC itself escapes the documentation, it would escape the tags, too; and so, each element is just a line of its own in that case.
+     * @see #declaredDocumentationOf(CPropertyInfo)
+     */
+    public static final Optional<String> elementDocumentationsOf(final CPropertyInfo property) {
+        final var component = property.getSchemaComponent();
+        final var elements = component instanceof XSParticle ? elementsOf((XSParticle) component) : List.<XSParticle>of();
+        if (elements.size() <= 1) {
+            return Optional.empty();
+        }
+        final var items = elements.stream().flatMap(e -> documentationOf(e).map(d -> itemOf(e.getTerm().asElementDecl().getName(), d)).stream())
+                                  .distinct().collect(joining("\n"));
+        return items.isEmpty() ? Optional.empty() : Optional.of(XJC_ESCAPES_DOCUMENTATION ? items : "<ul>\n" + items + "\n</ul>");
+    }
+
+    private static final String itemOf(final String name, final String documentation) {
+        return XJC_ESCAPES_DOCUMENTATION ? name + ": " + documentation : "<li>{@code " + name + "}: " + documentation + "</li>";
+    }
+
+    /** @return the particles of all elements within the given particle, including those of nested groups; wildcards are ignored */
+    private static final List<XSParticle> elementsOf(final XSParticle particle) {
+        final var term = particle.getTerm();
+        if (term.isElementDecl()) {
+            return List.of(particle);
+        } else if (term.isModelGroup() || term.isModelGroupDecl()) {
+            final var group = term.isModelGroup() ? term.asModelGroup() : term.asModelGroupDecl().getModelGroup();
+            return stream(group.getChildren()).flatMap(p -> elementsOf(p).stream()).collect(toList());
+        } else {
+            return List.of();
+        }
+    }
+
+    /** @return the documentation given at the reference (which takes precedence), or the one of the term itself */
+    private static final Optional<String> documentationOf(final XSParticle particle) {
+        return documentationOf((XSComponent) particle).or(() -> documentationOf((XSComponent) particle.getTerm()));
+    }
+
+    private static final Optional<String> documentationOf(final XSComponent component) {
+        return Optional.ofNullable(component.getAnnotation()).map(XSAnnotation::getAnnotation).filter(BindInfo.class::isInstance).map(BindInfo.class::cast)
+                       .map(BindInfo::getDocumentation).map(String::strip).filter(d -> !d.isEmpty())
+                       .map(d -> XJC_ESCAPES_DOCUMENTATION ? d : escapeForJavadoc(d));
+    }
+
+    /**
+     * Returns the documentation of the given property in a form that can be directly appended to any Javadoc.
+     *
+     * @param property
+     *            the property to analyse
+     * @return the content of {@link CPropertyInfo#javadoc}, escaped if XJC relies on doing so itself; an empty string if there is no documentation
+     */
+    public static final String javadocOf(final CPropertyInfo property) {
+        final var documentation = property.javadoc == null ? "" : property.javadoc.strip();
+        return XJC_ESCAPES_DOCUMENTATION ? escapeForJavadoc(documentation) : documentation;
+    }
+
+    /**
+     * Escapes all characters with a special meaning in Javadoc, so the text is displayed as it has been written within the schema. (The end of a comment is escaped by the code
+     * model itself.)
+     *
+     * @implNote If the documentation contains XML elements, XJC writes them (already escaped) into {@code <pre>} blocks of their own. These blocks remain as they are, except for
+     *           the at sign.
+     */
+    static final String escapeForJavadoc(final String documentation) {
+        final var escaped = new StringBuilder();
+        final var preformatted = PREFORMATTED.matcher(documentation);
+        var end = 0;
+        while (preformatted.find()) {
+            escaped.append(escapeMarkup(documentation.substring(end, preformatted.start()))).append(preformatted.group());
+            end = preformatted.end();
+        }
+        return escaped.append(escapeMarkup(documentation.substring(end))).toString().replace("@", "&#064;");
+    }
+
+    private static final String escapeMarkup(final String text) {
+        return text.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;");
     }
 
 }

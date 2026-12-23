@@ -9,7 +9,11 @@
   <xs:complexType name="Person">
     <xs:sequence>
       <xs:element name="name" type="xs:string"/>
-      <xs:element name="email" type="xs:string" minOccurs="0"/>
+      <xs:element name="email" type="xs:string" minOccurs="0">
+        <xs:annotation>
+          <xs:documentation>The preferred address of the person.</xs:documentation>
+        </xs:annotation>
+      </xs:element>
       <xs:element name="nicknames" type="xs:string" minOccurs="0" maxOccurs="unbounded"/>
       <xs:element name="photo" type="xs:base64Binary" minOccurs="0"/>
     </xs:sequence>

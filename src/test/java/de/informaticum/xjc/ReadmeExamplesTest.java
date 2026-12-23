@@ -77,6 +77,7 @@ public class ReadmeExamplesTest {
         example("-properties-optional-ordefault", List.of(PROPERTIES, "-properties-optional-getters")),
         example("-properties-final-getters", List.of(PROPERTIES)),
         example("-properties-binary-views", List.of(PROPERTIES)),
+        example("-properties-schema-documentation", List.of(PROPERTIES)),
         example("-properties-choice-enums", List.of(PROPERTIES)),
         example("-properties-collection-setters", List.of(PROPERTIES)),
         example("-properties-adopt-setters", List.of(PROPERTIES, "-general-defensive-copies")),

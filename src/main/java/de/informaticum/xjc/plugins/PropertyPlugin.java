@@ -76,6 +76,7 @@ import static de.informaticum.xjc.plugins.i18n.PropertyPluginMessages.REFACTORED
 import static de.informaticum.xjc.plugins.i18n.PropertyPluginMessages.REMOVED_SETTERS_COMMENT;
 import static de.informaticum.xjc.plugins.i18n.PropertyPluginMessages.REMOVED_SETTERS_NOTE;
 import static de.informaticum.xjc.plugins.i18n.PropertyPluginMessages.REMOVE_SETTERS_DESCRIPTION;
+import static de.informaticum.xjc.plugins.i18n.PropertyPluginMessages.SCHEMA_DOCUMENTATION_DESCRIPTION;
 import static de.informaticum.xjc.plugins.i18n.PropertyPluginMessages.VIEW_OF_DEFAULT;
 import static de.informaticum.xjc.plugins.i18n.PropertyPluginMessages.VIEW_OF_NULL;
 import static de.informaticum.xjc.plugins.i18n.PropertyPluginMessages.VIEW_OF_OPTIONAL;
@@ -122,6 +123,8 @@ import static de.informaticum.xjc.util.CodeRetrofit.eraseBody;
 import static de.informaticum.xjc.util.CodeRetrofit.javadocSection;
 import static de.informaticum.xjc.util.OutlineAnalysis.accessorTypesOf;
 import static de.informaticum.xjc.util.OutlineAnalysis.declareAtInterface;
+import static de.informaticum.xjc.util.OutlineAnalysis.declaredDocumentationOf;
+import static de.informaticum.xjc.util.OutlineAnalysis.elementDocumentationsOf;
 import static de.informaticum.xjc.util.OutlineAnalysis.eagerCollectionClassOf;
 import static de.informaticum.xjc.util.OutlineAnalysis.filter;
 import static de.informaticum.xjc.util.OutlineAnalysis.fullNameOf;
@@ -138,6 +141,7 @@ import static de.informaticum.xjc.util.OutlineAnalysis.removeAtInterface;
 import static de.informaticum.xjc.util.OutlineAnalysis.javadocNameOf;
 import static de.informaticum.xjc.util.OutlineAnalysis.userClassesExtending;
 import static java.util.Arrays.asList;
+import static java.util.stream.Collectors.joining;
 import static java.util.stream.Collectors.toList;
 import static java.util.stream.Stream.concat;
 import static org.slf4j.LoggerFactory.getLogger;
@@ -163,6 +167,8 @@ import com.sun.codemodel.JMethod;
 import com.sun.tools.xjc.AbortException;
 import com.sun.tools.xjc.BadCommandLineException;
 import com.sun.tools.xjc.Options;
+import com.sun.tools.xjc.model.CPropertyInfo;
+import com.sun.tools.xjc.model.Model;
 import com.sun.tools.xjc.outline.ClassOutline;
 import com.sun.tools.xjc.outline.FieldOutline;
 import de.informaticum.xjc.api.CommandLineArgument;
@@ -170,6 +176,7 @@ import de.informaticum.xjc.api.XjcOption;
 import de.informaticum.xjc.util.Choice;
 import de.informaticum.xjc.util.OutlineAnalysis;
 import org.slf4j.Logger;
+import org.xml.sax.ErrorHandler;
 import org.xml.sax.SAXException;
 import org.xml.sax.SAXParseException;
 
@@ -204,6 +211,7 @@ extends AssignmentPlugin {
     private static final String SKIP_SETTER = "Skip creation of setter method [{}#{}({})] for property [{}] because {}.";
     private static final String REMOVE_EAGER_INSTANTIATION = "Remove the eager instantiation of final field [{}#{}], because the constructors assign it.";
     private static final String SKIP_FOR_USER_CLASS = "Skip the options {} for class [{}], because the user-specified implementation class(es) {} extend(s) it.";
+    private static final String ADOPT_DOCUMENTATION = "Adopt the schema documentation of the declaration of property [{}].";
     private static final String REMOVE_SETTER = "Remove setter method [{}#{}(...)].";
     private static final String REFACTOR_SETTER = "Refactor [{}#{}({})]: store a defensive copy of the given value.";
     private static final String SKIP_OPTIONAL_GETTER = "Skip refactoring of getter method [{}#{}] because it already returns [{}].";
@@ -213,6 +221,7 @@ extends AssignmentPlugin {
     private static final String OPTION_NAME = "informaticum-xjc-properties";
     private final CommandLineArgument optionFinalGetters      = new CommandLineArgument("properties-final-getters",      FINAL_GETTERS_DESCRIPTION.text());
     private final CommandLineArgument optionBinaryViews       = new CommandLineArgument("properties-binary-views",       BINARY_VIEWS_DESCRIPTION.format(this.optionDefensiveCopies));
+    private final CommandLineArgument optionSchemaDocumentation = new CommandLineArgument("properties-schema-documentation", SCHEMA_DOCUMENTATION_DESCRIPTION.text());
     private final CommandLineArgument optionChoiceEnums       = new CommandLineArgument("properties-choice-enums",       CHOICE_ENUMS_DESCRIPTION.text());
     private final CommandLineArgument optionFinalSetters      = new CommandLineArgument("properties-final-setters",      FINAL_SETTERS_DESCRIPTION.text());
     private final CommandLineArgument optionAdoptGetters      = new CommandLineArgument("properties-adopt-getters",      ADOPT_GETTERS_DESCRIPTION.text());
@@ -251,6 +260,7 @@ extends AssignmentPlugin {
     public final List<XjcOption> getPluginArguments() {
         final var args = asList(this.optionPrivateFields, this.optionFinalFields,                                          // field options
                                 this.optionAdoptGetters, this.optionOptionalGetters, this.optionOptionalOrDefault, this.optionFinalGetters, // getter options
+                                this.optionSchemaDocumentation,                                               // documentation options
                                 this.optionBinaryViews,                                                       // view options
                                 this.optionChoiceEnums,                                                       // choice options
                                 this.optionCollectionSetters, this.optionAdoptSetters, this.optionFinalSetters, this.optionRemoveSetters,   // setter options
@@ -268,6 +278,27 @@ extends AssignmentPlugin {
         //       > final var originNameConverter = options.getNameConverter();
         //       > options.setNameConverter(originNameConverter, this);
         super.onActivated(options);
+    }
+
+    /**
+     * @implNote The documentation is added to the model, i.e., before XJC generates any code. Thus, both XJC's own getters and the refactored ones adopt it.
+     */
+    @Override
+    public final void postProcessModel(final Model model, final ErrorHandler errorHandler) {
+        super.postProcessModel(model, errorHandler);
+        this.optionSchemaDocumentation.doOnActivation(() -> model.beans().values().stream().flatMap(b -> b.getProperties().stream()).forEach(PropertyPlugin::adoptDocumentation));
+    }
+
+    private static final void adoptDocumentation(final CPropertyInfo property) {
+        final var given = Optional.ofNullable(property.javadoc).filter(d -> !d.isBlank()); // the documentation given at the reference
+        final var elements = elementDocumentationsOf(property);
+        if (given.isEmpty() || elements.isPresent()) {
+            final var documentation = Stream.of(given.or(() -> declaredDocumentationOf(property)), elements).flatMap(Optional::stream).map(String::strip).collect(joining("\n\n"));
+            if (!documentation.isEmpty()) {
+                LOG.debug(ADOPT_DOCUMENTATION, property.getName(true));
+                property.javadoc = documentation + "\n\n"; // XJC directly appends its own description of a collection's live list
+            }
+        }
     }
 
     @Override

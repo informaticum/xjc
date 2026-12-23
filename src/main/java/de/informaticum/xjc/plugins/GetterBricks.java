@@ -4,6 +4,7 @@ import static de.informaticum.xjc.util.Assertions.assertCollectionType;
 import static de.informaticum.xjc.util.CodeModelAnalysis.$this;
 import static de.informaticum.xjc.util.CodeModelAnalysis.optionalTypeFor;
 import static de.informaticum.xjc.util.CodeModelAnalysis.unmodifiableViewFactoryFor;
+import static de.informaticum.xjc.util.OutlineAnalysis.javadocOf;
 import static java.util.stream.Collectors.joining;
 import java.util.ArrayList;
 import java.util.List;
@@ -95,7 +96,7 @@ import com.sun.tools.xjc.outline.FieldOutline;
     }
 
     private static final String descriptionOf(final CPropertyInfo info, final JMethod $getter) {
-        final var documentation = info.javadoc == null ? "" : info.javadoc.strip();
+        final var documentation = javadocOf(info);
         if (!documentation.isEmpty()) {
             return documentation;
         }
