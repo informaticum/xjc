@@ -178,6 +178,95 @@ public class Person {
 }
 ```
 
+## Usage Without Apache CXF
+
+The following sections show the configuration of the `cxf-codegen-plugin`. But `xjc` finds the plugins in any other context, too, if they are within its classpath, together with their dependency SLF4J (otherwise, `xjc` rejects their arguments as unknown). The `xjc` arguments remain the same.
+
+With the `jaxb-maven-plugin` (the successor of the `maven-jaxb2-plugin`), the plugins have their own place:
+
+```xml
+<plugin>
+  <groupId>org.jvnet.jaxb</groupId>
+  <artifactId>jaxb-maven-plugin</artifactId>
+  <version>2.0.16</version>
+  <executions>
+    <execution>
+      <goals>
+        <goal>generate</goal>
+      </goals>
+      <configuration>
+        <generatePackage>example</generatePackage>
+        <args>
+          <arg>-informaticum-xjc-construction</arg>
+          <arg>-construction-builder</arg>
+        </args>
+        <plugins>
+          <plugin>
+            <groupId>de.informaticum.xjc</groupId>
+            <artifactId>xjc-plugins</artifactId>
+            <version>${current-project-version}</version>
+          </plugin>
+        </plugins>
+      </configuration>
+    </execution>
+  </executions>
+</plugin>
+```
+
+With the `jaxb2-maven-plugin`, the plugins are a dependency of the Maven plugin:
+
+```xml
+<plugin>
+  <groupId>org.codehaus.mojo</groupId>
+  <artifactId>jaxb2-maven-plugin</artifactId>
+  <version>2.5.0</version>
+  <dependencies>
+    <dependency>
+      <groupId>de.informaticum.xjc</groupId>
+      <artifactId>xjc-plugins</artifactId>
+      <version>${current-project-version}</version>
+    </dependency>
+  </dependencies>
+  <executions>
+    <execution>
+      <goals>
+        <goal>xjc</goal>
+      </goals>
+      <configuration>
+        <packageName>example</packageName>
+        <arguments>
+          <argument>-informaticum-xjc-construction</argument>
+          <argument>-construction-builder</argument>
+        </arguments>
+      </configuration>
+    </execution>
+  </executions>
+</plugin>
+```
+
+Both versions belong to JAXB 2 (`javax.xml.bind`), as these plugins do.
+
+On the command line (`[...]` are the further dependencies of `jaxb-xjc`; `xjc` needs `jaxb-runtime` for schemas with annotations; the target directory must exist):
+
+```bash
+mkdir -p target/generated
+java -cp "xjc-plugins.jar:slf4j-api.jar:jaxb-xjc.jar:jaxb-runtime.jar:[...]" com.sun.tools.xjc.XJCFacade \
+     -d target/generated -p example person.xsd \
+     -informaticum-xjc-construction -construction-builder
+```
+
+With Apache Ant (the classpath `xjc.classpath` contains the same files):
+
+```xml
+<taskdef name="xjc" classname="com.sun.tools.xjc.XJC2Task" classpathref="xjc.classpath"/>
+<target name="generate">
+  <mkdir dir="target/generated"/>
+  <xjc schema="person.xsd" destdir="target/generated" package="example">
+    <arg line="-informaticum-xjc-construction -construction-builder"/>
+  </xjc>
+</target>
+```
+
 ## Trace Plugin
 
 This plugin traces all generated sources, mainly intended to enable debugging purposes.
