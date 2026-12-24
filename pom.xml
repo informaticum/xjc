@@ -66,6 +66,7 @@
     <version.apache-codegen>3.6.14</version.apache-codegen>
     <!-- not managed by the CXF BOM, must equal its "jaxb-xjc"; see org.apache.cxf:cxf-parent:3.6.14#cxf.jaxb.xjc.version -->
     <version.jaxb-xjc>2.3.5</version.jaxb-xjc>
+    <version.javaparser>3.25.5</version.javaparser>
   </properties>
 
   <dependencyManagement>
@@ -125,6 +126,24 @@
       <groupId>jakarta.xml.bind</groupId>
       <artifactId>jakarta.xml.bind-api</artifactId>
       <scope>provided</scope>
+    </dependency>
+    <dependency>
+      <!--
+       ! In order to adopt Java source files within the runtime code-model, there must be (1) a Java parser ...
+       !-->
+      <groupId>com.github.javaparser</groupId>
+      <artifactId>javaparser-core</artifactId>
+      <version>${version.javaparser}</version>
+      <scope>compile</scope>
+    </dependency>
+    <dependency>
+      <!--
+       ! ... and (2) a Java type/symbol solver.
+       !-->
+      <groupId>com.github.javaparser</groupId>
+      <artifactId>javaparser-symbol-solver-core</artifactId>
+      <version>${version.javaparser}</version>
+      <scope>compile</scope>
     </dependency>
     <dependency>
       <!--
@@ -189,6 +208,14 @@
     </dependency>
     <dependency>
       <!--
+       ! Further, tests shall produce logging messages.
+       !-->
+      <groupId>ch.qos.logback</groupId>
+      <artifactId>logback-classic</artifactId>
+      <scope>test</scope>
+    </dependency>
+    <dependency>
+      <!--
        ! Finds the classes to be tested (e.g., all enums of message keys), instead of listing them by hand.
        !-->
       <groupId>com.tngtech.archunit</groupId>
@@ -199,6 +226,43 @@
   </dependencies>
 
   <profiles>
+    <profile>
+      <!--
+       ! For testing the AST classes (de.informaticum.xjc.ast.*), there are is a specific folder containing various Java
+       ! source files. Just activate this profile to add this folder into the IDE (e.g., to analyse/refactor the
+       ! source files).
+       !
+       ! However, these files MUST NOT be in classpath when running the tests or building this project. It is important
+       ! to have these classes neither compiled nor as elements of the classpath. They must be available through the
+       ! source files only. Otherwise the AST parsing/AST unit tests will behave non-deterministic.
+       !
+       ! Note, some AST classes contains source code refering to missing packages and/or types. This is on purpose in
+       ! order to prove the test assertions.
+       !-->
+      <id>test-ast-sources</id>
+      <build>
+        <plugins>
+          <plugin>
+            <groupId>org.codehaus.mojo</groupId>
+            <artifactId>build-helper-maven-plugin</artifactId>
+            <executions>
+              <execution>
+                <id>add-test-source</id>
+                <phase>generate-test-sources</phase>
+                <goals>
+                  <goal>add-test-source</goal>
+                </goals>
+                <configuration>
+                  <sources>
+                    <source>src/test/jp2cm</source>
+                  </sources>
+                </configuration>
+              </execution>
+            </executions>
+          </plugin>
+        </plugins>
+      </build>
+    </profile>
     <profile>
       <id>gpg-signing</id>
       <activation>
