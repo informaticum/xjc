@@ -16,6 +16,20 @@ A plugin that is activated without any of its own options is reported as a warni
 In contrast, an option given without activating its plugin is a misuse: it has no effect at all, and it is not reported.
 Which options combine well, which are strongly recommended together, and which are discouraged, is shown in the following section.
 
+## Artifacts per Jakarta EE Version
+
+There is a separate artifact for each Jakarta EE version, since the plugins have to match the version of `xjc`. All of them offer the same plugins and options:
+
+| Artifact | Jakarta EE | Apache CXF | JAXB | Namespace |
+|---|---|---|---|---|
+| `xjc-plugins-jakarta8` | 8 | 3.5.x, 3.6.x | 2.3 | `javax.xml.bind` |
+| `xjc-plugins-jakarta9` | 9 | 4.0.x | 3.0 | `jakarta.xml.bind` |
+| `xjc-plugins-jakarta10` | 10 | 4.1.x | 4.0 | `jakarta.xml.bind` |
+| `xjc-plugins-jakarta11` | 11 | 4.2.x | 4.0 | `jakarta.xml.bind` |
+
+Choose the artifact by the version of Apache CXF resp. JAXB you generate the code with. Within the examples of this document, replace `${current-jakarta-version}` by `8`, `9`, `10`, or `11`.
+(Up to version 2.0.0, there was a single artifact named `xjc-plugins`.)
+
 ## Recommendations: Combinations of the Plugin Options
 
 This matrix shows for each option of the informaticum's XJC plugins (row) how it combines with each other option (column): whether the combination is possible, whether the column option is required or strongly recommended once the row option is given, or whether the combination is discouraged.
@@ -204,7 +218,7 @@ With the `jaxb-maven-plugin` (the successor of the `maven-jaxb2-plugin`), the pl
         <plugins>
           <plugin>
             <groupId>de.informaticum.xjc</groupId>
-            <artifactId>xjc-plugins</artifactId>
+            <artifactId>xjc-plugins-jakarta${current-jakarta-version}</artifactId>
             <version>${current-project-version}</version>
           </plugin>
         </plugins>
@@ -224,7 +238,7 @@ With the `jaxb2-maven-plugin`, the plugins are a dependency of the Maven plugin:
   <dependencies>
     <dependency>
       <groupId>de.informaticum.xjc</groupId>
-      <artifactId>xjc-plugins</artifactId>
+      <artifactId>xjc-plugins-jakarta${current-jakarta-version}</artifactId>
       <version>${current-project-version}</version>
     </dependency>
   </dependencies>
@@ -288,7 +302,7 @@ is:
   <dependencies>
     <dependency>
       <groupId>de.informaticum.xjc</groupId>
-      <artifactId>xjc-plugins</artifactId>
+      <artifactId>xjc-plugins-jakarta${current-jakarta-version}</artifactId>
       <version>${current-project-version}</version>
     </dependency>
     <dependency>
@@ -343,7 +357,7 @@ In case you are using Maven and the CXF plugin, the configuration is:
   <dependencies>
     <dependency>
       <groupId>de.informaticum.xjc</groupId>
-      <artifactId>xjc-plugins</artifactId>
+      <artifactId>xjc-plugins-jakarta${current-jakarta-version}</artifactId>
       <version>${current-project-version}</version>
     </dependency>
     <dependency>
@@ -448,7 +462,7 @@ In case you are using Maven and the CXF plugin, the configuration is:
   <dependencies>
     <dependency>
       <groupId>de.informaticum.xjc</groupId>
-      <artifactId>xjc-plugins</artifactId>
+      <artifactId>xjc-plugins-jakarta${current-jakarta-version}</artifactId>
       <version>${current-project-version}</version>
     </dependency>
     <dependency>
@@ -816,7 +830,7 @@ In case you are using Maven and the CXF plugin, the configuration is:
   <dependencies>
     <dependency>
       <groupId>de.informaticum.xjc</groupId>
-      <artifactId>xjc-plugins</artifactId>
+      <artifactId>xjc-plugins-jakarta${current-jakarta-version}</artifactId>
       <version>${current-project-version}</version>
     </dependency>
     <dependency>
@@ -1808,7 +1822,7 @@ In case you are using Maven and the CXF plugin, the configuration is:
   <dependencies>
     <dependency>
       <groupId>de.informaticum.xjc</groupId>
-      <artifactId>xjc-plugins</artifactId>
+      <artifactId>xjc-plugins-jakarta${current-jakarta-version}</artifactId>
       <version>${current-project-version}</version>
     </dependency>
     <dependency>

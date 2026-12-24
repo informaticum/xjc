@@ -21,7 +21,7 @@ Ein eigenes Plugin ist ein eigenes Maven-Projekt (oder ein beliebiges anderes JA
 <dependencies>
   <dependency>
     <groupId>de.informaticum.xjc</groupId>
-    <artifactId>xjc-plugins</artifactId>
+    <artifactId>xjc-plugins-jakarta${current-jakarta-version}</artifactId>
     <version>${current-project-version}</version>
   </dependency>
   <dependency>
@@ -33,6 +33,7 @@ Ein eigenes Plugin ist ein eigenes Maven-Projekt (oder ein beliebiges anderes JA
 </dependencies>
 ```
 
+Ersetzen Sie `${current-jakarta-version}` durch die Jakarta-EE-Version, für die Sie entwickeln (siehe [Artefakte je Jakarta-EE-Version](README.de.md#artefakte-je-jakarta-ee-version)).
 `jaxb-xjc` ist `provided`, denn zur Laufzeit bringt `xjc` es selbst mit. Verwenden Sie die Version, mit der dieses Projekt gebaut ist (siehe `version.jaxb-xjc` in der [pom.xml](pom.xml)).
 
 `xjc` findet Plugins über die Datei `META-INF/services/com.sun.tools.xjc.Plugin` im JAR. Sie enthält den vollständigen Namen jeder Plugin-Klasse, einen je Zeile; jede Klasse braucht einen öffentlichen Konstruktor ohne Parameter:

@@ -98,7 +98,7 @@ release: ## Runs maven release incl. GPG signing and upload to the Central Porta
 	     clean \
 	     build-helper:parse-version \
 	     release:prepare --define resume=false \
-	                     --define tag=$$\{parsedVersion.majorVersion\}.$$\{parsedVersion.minorVersion\}.$$\{parsedVersion.incrementalVersion\} \
+	                     --define tag=$$\{project.artifactId\}-$$\{parsedVersion.majorVersion\}.$$\{parsedVersion.minorVersion\}.$$\{parsedVersion.incrementalVersion\} \
 	                     --define releaseVersion=$$\{parsedVersion.majorVersion\}.$$\{parsedVersion.minorVersion\}.$$\{parsedVersion.incrementalVersion\} \
 	                     --define preparationGoals="clean deploy" \
 	                     --define arguments="--no-transfer-progress --define gpg.keyname=$(GPG_KEYNAME)" \

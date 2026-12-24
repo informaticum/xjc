@@ -21,7 +21,7 @@ An own plugin is a Maven project of its own (or any other JAR) with these depend
 <dependencies>
   <dependency>
     <groupId>de.informaticum.xjc</groupId>
-    <artifactId>xjc-plugins</artifactId>
+    <artifactId>xjc-plugins-jakarta${current-jakarta-version}</artifactId>
     <version>${current-project-version}</version>
   </dependency>
   <dependency>
@@ -33,6 +33,7 @@ An own plugin is a Maven project of its own (or any other JAR) with these depend
 </dependencies>
 ```
 
+Replace `${current-jakarta-version}` by the Jakarta EE version you develop for (see [Artifacts per Jakarta EE Version](README.md#artifacts-per-jakarta-ee-version)).
 `jaxb-xjc` is `provided`, since `xjc` itself brings it along at runtime. Use the version this project is built with (see `version.jaxb-xjc` in the [pom.xml](pom.xml)).
 
 `xjc` finds plugins by the file `META-INF/services/com.sun.tools.xjc.Plugin` within the JAR. It contains the full name of each plugin class, one per line; each class needs a public constructor without parameters:
